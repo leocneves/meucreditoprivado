@@ -39,7 +39,7 @@ const Contact: React.FC = () => {
             Pague um café ao desenvolvedor! ☕
           </h1>
           <p className="text-slate-300 text-base md:text-lg leading-relaxed font-normal">
-            O FIXDATA é uma plataforma independente criada para oferecer dados, analytics e pré-renderização de ativos do Mercado Secundário e Crédito Privado no Brasil. Se essas ferramentas facilitam suas análises e rotina diária, considere apoiar a continuidade e evolução do projeto!
+            O FIXDATA reúne gratuitamente o que antes só existia em terminais pagos: negócios diários na B3, spreads sobre NTN-B, calculadora padrão ANBIMA, agenda de pagamentos, ofertas CVM 160 e Raio-X financeiro dos devedores em Debêntures, CRIs e CRAs. Se o site economiza seu tempo e melhora suas decisões, apoie o projeto para manter tudo no ar e evoluindo!
           </p>
         </div>
       </div>
@@ -62,9 +62,6 @@ const Contact: React.FC = () => {
               </div>
               <p className="text-slate-600 font-medium text-sm md:text-base">
                 Idealizador e Desenvolvedor do FIXDATA
-              </p>
-              <p className="text-slate-400 text-xs sm:text-sm">
-                Especialista em inteligência de dados de renda fixa, mercado secundário e soluções automatizadas.
               </p>
             </div>
           </div>
