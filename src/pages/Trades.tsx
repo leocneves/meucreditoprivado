@@ -368,8 +368,9 @@ const Trades: React.FC = () => {
   // Período do Box de Destaques
   const [kpiPeriod, setKpiPeriod] = useState<'pregao' | '30d' | 'ytd'>('pregao');
 
-  // Filtros Unificados da Tabela, Gráfico e Download (Default de 7 dias)
-  const [periodFilter, setPeriodFilter] = useState<'ultimo' | '7d' | '15d' | '30d' | 'ytd'>('7d');
+  // Filtros Unificados da Tabela, Gráfico e Download (Default: últimos 5 pregões)
+  const [startDate, setStartDate] = useState<string>('');
+  const [endDate, setEndDate] = useState<string>('');
   const [instrumentFilter, setInstrumentFilter] = useState<string>('TODOS');
   const [indexerFilter, setIndexerFilter] = useState<string>('TODOS');
   const [sectorFilter, setSectorFilter] = useState<string>('TODOS');
@@ -514,6 +515,22 @@ const Trades: React.FC = () => {
   }, [trades]);
 
   const latestDate = availableDates[0] || (kpis?.ultimo_pregao?.data || '2026-09-03');
+  const earliestDate = availableDates[availableDates.length - 1] || latestDate;
+  const defaultStartDate = availableDates[Math.min(4, Math.max(availableDates.length - 1, 0))] || latestDate;
+  const effectiveStartDate = startDate || defaultStartDate;
+  const effectiveEndDate = endDate || latestDate;
+
+  const handleStartDateChange = (val: string) => {
+    if (!val) return;
+    setStartDate(val);
+    if (val > effectiveEndDate) setEndDate(val);
+  };
+
+  const handleEndDateChange = (val: string) => {
+    if (!val) return;
+    setEndDate(val);
+    if (val < effectiveStartDate) setStartDate(val);
+  };
 
   /* ================= LISTA DE SETORES E DEVEDORES PARA FILTROS ================= */
 
@@ -582,24 +599,6 @@ const Trades: React.FC = () => {
 
   /* ================= FILTRAGEM REATIVA DA BASE DE TRADES ================= */
 
-  // Limite de data estritamente compartilhado entre Gráfico e Tabela
-  const cutoffDate = useMemo(() => {
-    if (periodFilter === 'ultimo') return latestDate;
-    if (periodFilter === '7d') {
-      const last7 = availableDates.slice(0, 5); // 5 pregões = ~7 dias corridos
-      return last7[last7.length - 1] || latestDate;
-    }
-    if (periodFilter === '15d') {
-      const last15 = availableDates.slice(0, 11); // 11 pregões = ~15 dias corridos
-      return last15[last15.length - 1] || latestDate;
-    }
-    if (periodFilter === '30d') {
-      const last30 = availableDates.slice(0, 22); // 22 pregões = ~30 dias corridos
-      return last30[last30.length - 1] || availableDates[availableDates.length - 1] || latestDate;
-    }
-    return '2026-01-01'; // 'ytd'
-  }, [periodFilter, latestDate, availableDates]);
-
   const filteredTrades = useMemo(() => {
     if (!trades.length) return [];
 
@@ -618,11 +617,9 @@ const Trades: React.FC = () => {
         return false;
       }
 
-      // 1. Filtro de Período
-      if (periodFilter === 'ultimo') {
-        if (t.data_negocio !== latestDate) return false;
-      } else if (periodFilter !== 'ytd') {
-        if (t.data_negocio < cutoffDate) return false;
+      // 1. Filtro de Período por intervalo de datas
+      if (t.data_negocio < effectiveStartDate || t.data_negocio > effectiveEndDate) {
+        return false;
       }
 
       // 2. Filtro de Instrumento
@@ -677,7 +674,7 @@ const Trades: React.FC = () => {
 
       return true;
     });
-  }, [trades, periodFilter, latestDate, availableDates, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers]);
+  }, [trades, effectiveStartDate, effectiveEndDate, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers]);
 
   // Lista de Tickers distintos para o Seletor do Gráfico (alimentada pelos filtros reativos)
   const availableTickers = useMemo(() => {
@@ -768,7 +765,7 @@ const Trades: React.FC = () => {
   useEffect(() => {
     setCurrentPage(1);
     setNoRatePage(1);
-  }, [periodFilter, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers, pageSize, noRatePageSize]);
+  }, [effectiveStartDate, effectiveEndDate, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers, pageSize, noRatePageSize]);
 
   /* ================= DADOS DO BOX DE DESTAQUES (KPIs) COM CÁLCULO DE FALLBACK ================= */
 
@@ -944,9 +941,7 @@ const Trades: React.FC = () => {
         if (includedTickers.length > 0 && !includedTickers.includes(tkUpper)) return false;
 
         // 1. Período
-        if (periodFilter === 'ultimo') {
-          if (t.data_negocio !== latestDate) return false;
-        } else if (periodFilter !== 'ytd' && t.data_negocio < cutoffDate) {
+        if (t.data_negocio < effectiveStartDate || t.data_negocio > effectiveEndDate) {
           return false;
         }
 
@@ -1102,8 +1097,7 @@ const Trades: React.FC = () => {
 
     const assetTrades = trades.filter(t => {
       if ((t.ticker || '').trim().toUpperCase() !== targetTicker) return false;
-      if (periodFilter === 'ultimo') return t.data_negocio === latestDate;
-      if (periodFilter !== 'ytd' && t.data_negocio < cutoffDate) return false;
+      if (t.data_negocio < effectiveStartDate || t.data_negocio > effectiveEndDate) return false;
       return true;
     });
 
@@ -1169,7 +1163,7 @@ const Trades: React.FC = () => {
       const ma = vals.length > 0 ? Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2)) : null;
       return { ...p, maValue: ma };
     });
-  }, [trades, selectedTicker, includedTickers, excludedTickers, periodFilter, chartTarget, chartMetric, movingAveragePeriod, availableDates, cutoffDate, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, instrumentFilter, indexerFilter, search]);
+  }, [trades, selectedTicker, includedTickers, excludedTickers, effectiveStartDate, effectiveEndDate, chartTarget, chartMetric, movingAveragePeriod, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, instrumentFilter, indexerFilter, search]);
 
   // Resumo estatístico do período para o cabeçalho do gráfico
   const chartSummary = useMemo(() => {
@@ -1298,11 +1292,7 @@ const Trades: React.FC = () => {
       if (excludedTickers.length > 0 && excludedTickers.includes(tkUpper)) return false;
       if (includedTickers.length > 0 && !includedTickers.includes(tkUpper)) return false;
 
-      if (periodFilter === 'ultimo') {
-        if (item.ultimo_pregao !== latestDate) return false;
-      } else if (periodFilter !== 'ytd') {
-        if (item.ultimo_pregao < cutoffDate) return false;
-      }
+      if (item.ultimo_pregao < effectiveStartDate || item.ultimo_pregao > effectiveEndDate) return false;
 
       if (instrumentFilter !== 'TODOS') {
         const tp = (item.tipo || '').toUpperCase();
@@ -1348,7 +1338,7 @@ const Trades: React.FC = () => {
 
       return true;
     });
-  }, [noRatePayload, periodFilter, latestDate, cutoffDate, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers]);
+  }, [noRatePayload, effectiveStartDate, effectiveEndDate, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers]);
 
   const noRateFilteredSummary = useMemo(() => {
     const totalVol = filteredNoRateAssets.reduce((acc, item) => acc + (Number(item.total_volume) || 0), 0);
@@ -1564,7 +1554,8 @@ const Trades: React.FC = () => {
   };
 
   const resetAllFilters = () => {
-    setPeriodFilter('7d');
+    setStartDate('');
+    setEndDate('');
     setInstrumentFilter('TODOS');
     setIndexerFilter('TODOS');
     setSectorFilter('TODOS');
@@ -1590,7 +1581,8 @@ const Trades: React.FC = () => {
     indexerFilter !== 'TODOS' ||
     secondaryFiltersCount > 0 ||
     Boolean(search.trim()) ||
-    periodFilter !== '7d' ||
+    effectiveStartDate !== defaultStartDate ||
+    effectiveEndDate !== latestDate ||
     includedTickers.length > 0;
 
   /* ================= RENDER ================= */
@@ -1608,6 +1600,23 @@ const Trades: React.FC = () => {
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Negócios na B3
             </h1>
+            <div className="relative group inline-flex items-center">
+              <button
+                type="button"
+                aria-label="Regras dos dados"
+                className="p-1 text-slate-400 hover:text-blue-600 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-help transition-colors"
+              >
+                <Info size={16} />
+              </button>
+              <div className="hidden group-hover:block group-focus-within:block absolute left-0 top-full mt-2 w-80 p-3.5 bg-slate-900 text-white text-xs rounded-xl shadow-2xl border border-slate-700 z-50 leading-relaxed space-y-1">
+                <p className="font-bold text-blue-300">Regras dos dados</p>
+                <p className="text-slate-200">
+                  Negócios extraídos dos boletins diários da B3 para debêntures, CRIs e CRAs.
+                  Cada operação entra uma única vez (sem somar ponta compradora e vendedora).
+                  PU médio e taxa média são ponderados pelo volume negociado no pregão.
+                </p>
+              </div>
+            </div>
           </div>
           <p className="text-slate-600 text-sm sm:text-base">
             Debêntures, CRIs e CRAs negociados no mercado secundário, com preço médio (PU), taxa e volume.
@@ -1615,13 +1624,6 @@ const Trades: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <span
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-600"
-            title="Volume calculado sem dupla contagem entre ponta compradora e vendedora"
-          >
-            <Info size={13} className="text-blue-600 shrink-0" />
-            Sem dupla contagem ponta a ponta
-          </span>
           <div className="bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-xl flex items-center gap-2 shadow-2xs">
             <div className="w-2 h-2 rounded-full bg-emerald-500" />
             <span className="text-xs font-bold text-emerald-800">
@@ -1920,28 +1922,31 @@ const Trades: React.FC = () => {
             )}
           </div>
 
-          {/* Período */}
-          <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start xl:self-auto flex-wrap">
-            {([
-              { id: 'ultimo', label: 'Último pregão' },
-              { id: '7d', label: '7 dias' },
-              { id: '15d', label: '15 dias' },
-              { id: '30d', label: '30 dias' },
-              { id: 'ytd', label: '2026' }
-            ] as const).map(p => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setPeriodFilter(p.id)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  periodFilter === p.id
-                    ? 'bg-white text-blue-600 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
+          {/* Período por intervalo de datas */}
+          <div
+            className="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs self-start xl:self-auto"
+            title={`Histórico detalhado dos últimos ${availableDates.length} pregões (${formatDateBR(earliestDate)} a ${formatDateBR(latestDate)})`}
+          >
+            <span className="font-bold text-slate-500">Período:</span>
+            <input
+              type="date"
+              aria-label="Data inicial do período"
+              value={effectiveStartDate}
+              min={earliestDate}
+              max={latestDate}
+              onChange={e => handleStartDateChange(e.target.value)}
+              className="bg-transparent font-mono font-semibold text-slate-800 focus:outline-none cursor-pointer"
+            />
+            <span className="text-slate-400">a</span>
+            <input
+              type="date"
+              aria-label="Data final do período"
+              value={effectiveEndDate}
+              min={earliestDate}
+              max={latestDate}
+              onChange={e => handleEndDateChange(e.target.value)}
+              className="bg-transparent font-mono font-semibold text-slate-800 focus:outline-none cursor-pointer"
+            />
           </div>
 
           {/* Tipo + Indexador + Mais filtros */}
@@ -2213,9 +2218,24 @@ const Trades: React.FC = () => {
               </button>
             </div>
 
-            {/* Média Móvel discreta */}
+            {/* Média Móvel discreta com tooltip explicativo */}
             <div className="inline-flex items-center p-1 bg-slate-100 border border-slate-200 rounded-xl shadow-2xs">
-              <span className="text-[11px] font-bold text-slate-500 px-2">MM:</span>
+              <div className="relative group inline-flex items-center gap-1 px-2">
+                <span className="text-[11px] font-bold text-slate-500">MM:</span>
+                <button
+                  type="button"
+                  aria-label="O que é Média Móvel"
+                  className="text-slate-400 hover:text-blue-600 focus:outline-none cursor-help transition-colors"
+                >
+                  <Info size={12} />
+                </button>
+                <div className="hidden group-hover:block group-focus-within:block absolute left-0 bottom-full mb-2 w-60 p-2.5 bg-slate-900 text-white text-[11px] rounded-xl shadow-2xl border border-slate-700 z-50 leading-relaxed">
+                  <p className="font-bold text-blue-300 mb-0.5">Média Móvel</p>
+                  <p className="text-slate-200">
+                    Suaviza a série calculando a média dos últimos 3 ou 5 pregões para facilitar a leitura da tendência.
+                  </p>
+                </div>
+              </div>
               {([0, 3, 5] as const).map(p => (
                 <button
                   key={p}
@@ -2421,7 +2441,7 @@ const Trades: React.FC = () => {
                     chartMetric === 'spread' ? 'colorSpread' : 'colorVolume'
                   })`}
                   dot={{
-                    r: periodFilter === 'ytd' ? 1.5 : 3,
+                    r: chartData.length > 40 ? 1.5 : 3,
                     fill: chartMetric === 'price' ? '#2563eb' : chartMetric === 'yield' ? '#059669' : chartMetric === 'spread' ? '#d97706' : '#7c3aed'
                   }}
                   activeDot={{ r: 6 }}
