@@ -2868,16 +2868,16 @@ def build_rich_static_page_body(slug: str, df_active_count: int, format_currency
         body = f"""
       <main class="container mx-auto px-4 py-8 space-y-8 max-w-7xl">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
-          <h1 class="text-2xl sm:text-3xl font-black text-slate-900">Negócios B3 — Mercado Secundário de Crédito Privado</h1>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900">Negócios na B3 — Mercado Secundário</h1>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-            No último pregão consolidado ({esc(fmt_br_date(dt_dia))}), o mercado secundário da B3 registrou <strong>{esc(vol_dia)}</strong> em volume financeiro através de <strong>{esc(trades_dia)} negócios</strong> distribuídos em <strong>{esc(ativos_dia)} títulos</strong> de Debêntures, CRIs e CRAs.
+            No pregão de {esc(fmt_br_date(dt_dia))}, o mercado secundário da B3 registrou <strong>{esc(vol_dia)}</strong> em volume financeiro, com <strong>{esc(trades_dia)} negócios</strong> em <strong>{esc(ativos_dia)} títulos</strong> de Debêntures, CRIs e CRAs.
           </p>
           <div class="overflow-x-auto pt-2">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-400 uppercase">
                   <th class="py-2 px-3">Ticker</th><th class="py-2 px-3">Tipo</th><th class="py-2 px-3">Devedor</th>
-                  <th class="py-2 px-3 text-right">Taxa VWAP</th><th class="py-2 px-3 text-right">PU Médio</th>
+                  <th class="py-2 px-3 text-right">Taxa média</th><th class="py-2 px-3 text-right">PU médio</th>
                   <th class="py-2 px-3 text-right">Volume</th><th class="py-2 px-3 text-right">Data</th>
                 </tr>
               </thead>

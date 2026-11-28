@@ -4,41 +4,24 @@ import { assetPath } from '../utils/urls';
 import { captureEvent } from '../utils/posthog';
 import { useAuth } from '../contexts/AuthContext';
 import { CsvLoginModal } from '../components/CsvLoginModal';
-import { 
-  ArrowLeftRight, 
-  Search, 
-  TrendingUp, 
+import {
+  ArrowLeftRight,
+  Search,
+  TrendingUp,
   TrendingDown,
-  Award, 
-  Layers, 
-  Clock, 
-  Download, 
-  ChevronLeft, 
-  ChevronRight, 
-  ArrowUpDown, 
+  Download,
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpDown,
   ArrowUp,
   ArrowDown,
   SlidersHorizontal,
-  Calendar,
-  Building2,
-  Percent,
-  CheckCircle2,
-  Sparkles,
   RefreshCw,
-  Tag,
-  HelpCircle,
   LineChart,
-  BarChart3,
-  Activity,
-  Briefcase,
   Eye,
-  AlertCircle,
   Filter,
   Info,
-  Plus,
-  Minus,
-  X,
-  Check
+  X
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -206,20 +189,21 @@ const formatTaxa = (val?: number | string | null, indexador?: string) => {
   const num = typeof val === 'string' ? parseFloat(val) : val;
   if (isNaN(num)) return '-';
 
+  const formatted = num.toFixed(2).replace('.', ',');
   const idx = (indexador || '').toUpperCase();
   if (idx.includes('IPCA') || idx.includes('IGP')) {
-    return `${num.toFixed(2)}% a.a.`;
+    return `${formatted}% a.a.`;
   }
   if (idx.includes('DI+') || idx.includes('CDI+')) {
-    return `+${num.toFixed(2)}% bps`;
+    return `CDI + ${formatted}%`;
   }
   if (idx.includes('DI%') || idx.includes('%CDI')) {
-    return `${num.toFixed(2)}% CDI`;
+    return `${formatted}% CDI`;
   }
   if (idx.includes('PRÉ') || idx.includes('PRE')) {
-    return `${num.toFixed(2)}% a.a.`;
+    return `${formatted}% a.a.`;
   }
-  return `${num.toFixed(2)}%`;
+  return `${formatted}%`;
 };
 
 const formatDateBR = (isoDate?: string) => {
@@ -304,14 +288,14 @@ const CustomChartTooltip: React.FC<{
   return (
     <div className="bg-slate-900 text-white p-3.5 rounded-xl shadow-2xl border border-slate-700 text-xs space-y-1.5 min-w-[220px] z-50">
       <div className="flex items-center justify-between border-b border-slate-700/80 pb-1.5 font-mono">
-        <span className="font-bold text-slate-300">Pregão B3:</span>
+        <span className="font-bold text-slate-300">Pregão:</span>
         <span className="font-black text-white">{formatDateBR(data.date)}</span>
       </div>
 
       <div className="space-y-1 pt-0.5">
         {data.spread !== undefined && data.spread !== null && (
           <div className="flex items-center justify-between">
-            <span className="text-amber-300 font-medium">Spread Over:</span>
+            <span className="text-amber-300 font-medium">Spread:</span>
             <strong className="text-amber-400 font-mono text-sm">
               {data.spread > 0 ? `+${Number(data.spread).toFixed(1)} bps` : `${Number(data.spread).toFixed(1)} bps`}
             </strong>
@@ -319,38 +303,38 @@ const CustomChartTooltip: React.FC<{
         )}
 
         <div className="flex items-center justify-between">
-          <span className="text-slate-400">Preço (VWAP):</span>
+          <span className="text-slate-400">PU médio:</span>
           <strong className="text-blue-400 font-mono text-sm">{formatPU(data.price)}</strong>
         </div>
 
         {data.priceMin && data.priceMax && data.priceMin !== data.priceMax && (
           <div className="flex items-center justify-between text-[11px] text-slate-400">
-            <span>Intervalo Mín-Máx:</span>
-            <span className="font-mono text-slate-200">[{Number(data.priceMin).toFixed(0)} - {Number(data.priceMax).toFixed(0)}]</span>
+            <span>Mín–Máx:</span>
+            <span className="font-mono text-slate-200">{Number(data.priceMin).toFixed(0)} – {Number(data.priceMax).toFixed(0)}</span>
           </div>
         )}
 
         {data.yield !== undefined && (
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Taxa Média:</span>
+            <span className="text-slate-400">Taxa média:</span>
             <strong className="text-emerald-400 font-mono">{formatTaxa(data.yield, idx)}</strong>
           </div>
         )}
 
         <div className="flex items-center justify-between">
-          <span className="text-slate-400">Volume Negociado:</span>
+          <span className="text-slate-400">Volume:</span>
           <strong className="text-white font-mono">{formatMoney(data.volumeRaw || data.volume * 1e6)}</strong>
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-slate-400">Trades Confirmados:</span>
+          <span className="text-slate-400">Negócios:</span>
           <strong className="text-amber-300 font-mono">{Number(data.trades || 0).toLocaleString('pt-BR')}</strong>
         </div>
 
         {movingAveragePeriod && movingAveragePeriod > 0 && data.maValue !== undefined && data.maValue !== null && (
           <div className="flex items-center justify-between text-amber-300 pt-1.5 border-t border-slate-700/80">
-            <span className="font-bold flex items-center gap-1">
-              <Sparkles size={11} className="text-amber-400" /> MM ({movingAveragePeriod}D):
+            <span className="font-bold">
+              MM ({movingAveragePeriod}d):
             </span>
             <strong className="font-mono text-amber-300 font-black">
               {metric === 'price' ? formatPU(data.maValue) :
@@ -394,10 +378,11 @@ const Trades: React.FC = () => {
   const [taxFreeFilter, setTaxFreeFilter] = useState<string>('TODOS');
   const [search, setSearch] = useState('');
 
-  // Filtro Consolidado de Ativos (Inclusão Múltipla & Exclusão de Distorções / Outliers)
+  // Filtro Consolidado de Ativos (Foco em ativo e exclusão de distorções da média)
   const [includedTickers, setIncludedTickers] = useState<string[]>([]);
   const [excludedTickers, setExcludedTickers] = useState<string[]>([]);
-  const [tickerInputValue, setTickerInputValue] = useState<string>('');
+  const [excludeInputValue, setExcludeInputValue] = useState<string>('');
+  const [showMoreFilters, setShowMoreFilters] = useState<boolean>(false);
 
   // Estados do Gráfico (Defaults: Mercado Geral em Volume)
   const [chartMetric, setChartMetric] = useState<'price' | 'yield' | 'spread' | 'volume'>('volume');
@@ -409,14 +394,8 @@ const Trades: React.FC = () => {
   const [marketSeries, setMarketSeries] = useState<B3MarketSeriesPayload | null>(null);
   const [noRatePayload, setNoRatePayload] = useState<B3NoRatePayload | null>(null);
 
-  // Controle de colapso de gestão de outliers
-  const [showOutlierSection, setShowOutlierSection] = useState<boolean>(false);
-
-  // Estados para Papéis Negociados a PU (Sem Taxa B3)
-  const [noRateSearch, setNoRateSearch] = useState('');
-  const [noRateTipoFilter, setNoRateTipoFilter] = useState('TODOS');
-  const [noRateIndexerFilter, setNoRateIndexerFilter] = useState('TODOS');
-  const [noRateRatingFilter, setNoRateRatingFilter] = useState('TODOS');
+  // Aba ativa da tabela (Com taxa vs Sem taxa / a PU)
+  const [activeTableTab, setActiveTableTab] = useState<'com_taxa' | 'sem_taxa'>('com_taxa');
   const [noRatePage, setNoRatePage] = useState(1);
   const [noRatePageSize, setNoRatePageSize] = useState(25);
   const [noRateSortField, setNoRateSortField] = useState<
@@ -581,7 +560,6 @@ const Trades: React.FC = () => {
       setIncludedTickers(prev => [...prev, clean]);
     }
     setExcludedTickers(prev => prev.filter(t => t !== clean));
-    setTickerInputValue('');
   };
 
   const handleRemoveIncludedTicker = (tk: string) => {
@@ -595,7 +573,7 @@ const Trades: React.FC = () => {
       setExcludedTickers(prev => [...prev, clean]);
     }
     setIncludedTickers(prev => prev.filter(t => t !== clean));
-    setTickerInputValue('');
+    setExcludeInputValue('');
   };
 
   const handleRemoveExcludedTicker = (tk: string) => {
@@ -789,7 +767,8 @@ const Trades: React.FC = () => {
   // Reseta página ao alterar filtros
   useEffect(() => {
     setCurrentPage(1);
-  }, [periodFilter, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, pageSize]);
+    setNoRatePage(1);
+  }, [periodFilter, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers, pageSize, noRatePageSize]);
 
   /* ================= DADOS DO BOX DE DESTAQUES (KPIs) COM CÁLCULO DE FALLBACK ================= */
 
@@ -1240,12 +1219,9 @@ const Trades: React.FC = () => {
     };
   }, [chartData, trades, selectedTicker]);
 
-  // Handler de mudança de métrica (ajusta indexador se spread for selecionado)
+  // Handler de mudança de métrica do gráfico
   const handleMetricChange = (metric: 'price' | 'yield' | 'spread' | 'volume') => {
     setChartMetric(metric);
-    if (metric === 'spread' && indexerFilter === 'TODOS') {
-      setIndexerFilter('IPCA');
-    }
   };
 
   // Handler para focar gráfico a partir do clique em uma linha da tabela
@@ -1314,35 +1290,53 @@ const Trades: React.FC = () => {
   const filteredNoRateAssets = useMemo(() => {
     if (!noRatePayload?.items) return [];
 
-    const cleanSearch = noRateSearch.trim().toLowerCase();
+    const cleanSearch = search.trim().toLowerCase();
 
     return noRatePayload.items.filter(item => {
-      // 1. Tipo
-      if (noRateTipoFilter !== 'TODOS') {
+      const tkUpper = (item.ticker || '').trim().toUpperCase();
+
+      if (excludedTickers.length > 0 && excludedTickers.includes(tkUpper)) return false;
+      if (includedTickers.length > 0 && !includedTickers.includes(tkUpper)) return false;
+
+      if (periodFilter === 'ultimo') {
+        if (item.ultimo_pregao !== latestDate) return false;
+      } else if (periodFilter !== 'ytd') {
+        if (item.ultimo_pregao < cutoffDate) return false;
+      }
+
+      if (instrumentFilter !== 'TODOS') {
         const tp = (item.tipo || '').toUpperCase();
-        if (noRateTipoFilter === 'DEB' && !tp.includes('DEB')) return false;
-        if (noRateTipoFilter === 'CRI' && !tp.includes('CRI')) return false;
-        if (noRateTipoFilter === 'CRA' && !tp.includes('CRA')) return false;
+        if (instrumentFilter === 'DEB' && !tp.includes('DEB')) return false;
+        if (instrumentFilter === 'CRI' && !tp.includes('CRI')) return false;
+        if (instrumentFilter === 'CRA' && !tp.includes('CRA')) return false;
       }
 
-      // 2. Indexador
-      if (noRateIndexerFilter !== 'TODOS') {
+      if (indexerFilter !== 'TODOS') {
         const idx = (item.indexador || '').toUpperCase();
-        if (noRateIndexerFilter === 'DI+' && !idx.includes('DI+') && !idx.includes('CDI+')) return false;
-        if (noRateIndexerFilter === 'IPCA' && !idx.includes('IPCA')) return false;
-        if (noRateIndexerFilter === 'DI%' && !idx.includes('DI%') && !idx.includes('%CDI')) return false;
-        if (noRateIndexerFilter === 'PRE' && !idx.includes('PRÉ') && !idx.includes('PRE')) return false;
+        if (indexerFilter === 'DI+' && !idx.includes('DI+') && !idx.includes('CDI+')) return false;
+        if (indexerFilter === 'IPCA' && !idx.includes('IPCA')) return false;
+        if (indexerFilter === 'DI%' && !idx.includes('DI%') && !idx.includes('%CDI')) return false;
+        if (indexerFilter === 'PRE' && !idx.includes('PRÉ') && !idx.includes('PRE')) return false;
       }
 
-      // 3. Rating
-      if (noRateRatingFilter !== 'TODOS') {
+      if (sectorFilter !== 'TODOS') {
+        if ((item.setor || '').trim().toUpperCase() !== sectorFilter.toUpperCase()) return false;
+      }
+
+      if (debtorFilter !== 'TODOS') {
+        if ((item.devedor || '').trim().toUpperCase() !== debtorFilter.toUpperCase()) return false;
+      }
+
+      if (ratingFilter !== 'TODOS') {
         const r = (item.rating || '').toUpperCase();
-        if (noRateRatingFilter === 'AAA' && !r.includes('AAA')) return false;
-        if (noRateRatingFilter === 'AA' && !r.includes('AA') && !r.includes('AAA')) return false;
-        if (noRateRatingFilter === 'SEM_RATING' && (r !== '-' && r !== 'NAN' && r !== 'N/D' && r !== '')) return false;
+        if (ratingFilter === 'AAA' && !r.includes('AAA')) return false;
+        if (ratingFilter === 'AA' && !r.includes('AA') && !r.includes('AAA')) return false;
+        if (ratingFilter === 'OUTROS' && (r.includes('AAA') || r.includes('AA'))) return false;
       }
 
-      // 4. Busca
+      if (taxFreeFilter === 'SIM' && item.incentivada !== 'Sim') return false;
+      if (taxFreeFilter === 'NAO' && item.incentivada === 'Sim') return false;
+
       if (cleanSearch) {
         const tk = (item.ticker || '').toLowerCase();
         const dev = (item.devedor || '').toLowerCase();
@@ -1354,7 +1348,17 @@ const Trades: React.FC = () => {
 
       return true;
     });
-  }, [noRatePayload, noRateTipoFilter, noRateIndexerFilter, noRateRatingFilter, noRateSearch]);
+  }, [noRatePayload, periodFilter, latestDate, cutoffDate, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers]);
+
+  const noRateFilteredSummary = useMemo(() => {
+    const totalVol = filteredNoRateAssets.reduce((acc, item) => acc + (Number(item.total_volume) || 0), 0);
+    const totalTrd = filteredNoRateAssets.reduce((acc, item) => acc + (Number(item.total_trades) || 0), 0);
+    return {
+      totalAtivos: filteredNoRateAssets.length,
+      totalVolume: totalVol,
+      totalTrades: totalTrd
+    };
+  }, [filteredNoRateAssets]);
 
   const handleNoRateSort = (
     field:
@@ -1559,68 +1563,85 @@ const Trades: React.FC = () => {
     );
   };
 
+  const resetAllFilters = () => {
+    setPeriodFilter('7d');
+    setInstrumentFilter('TODOS');
+    setIndexerFilter('TODOS');
+    setSectorFilter('TODOS');
+    setDebtorFilter('TODOS');
+    setRatingFilter('TODOS');
+    setTaxFreeFilter('TODOS');
+    setSearch('');
+    setIncludedTickers([]);
+    setExcludedTickers([]);
+    setExcludeInputValue('');
+    setChartTarget('market');
+  };
+
+  const secondaryFiltersCount =
+    (sectorFilter !== 'TODOS' ? 1 : 0) +
+    (debtorFilter !== 'TODOS' ? 1 : 0) +
+    (ratingFilter !== 'TODOS' ? 1 : 0) +
+    (taxFreeFilter !== 'TODOS' ? 1 : 0) +
+    (excludedTickers.length > 0 ? 1 : 0);
+
+  const hasAnyActiveFilter =
+    instrumentFilter !== 'TODOS' ||
+    indexerFilter !== 'TODOS' ||
+    secondaryFiltersCount > 0 ||
+    Boolean(search.trim()) ||
+    periodFilter !== '7d' ||
+    includedTickers.length > 0;
+
   /* ================= RENDER ================= */
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8 max-w-7xl">
+    <div className="container mx-auto px-4 py-8 space-y-6 max-w-7xl">
       
       {/* HEADER PRINCIPAL */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-6">
-        <div>
-          <div className="flex items-center gap-2.5 mb-1.5">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b border-slate-200 pb-5">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2.5">
             <span className="p-2 bg-blue-600 text-white rounded-xl shadow-sm">
-              <ArrowLeftRight size={22} />
+              <ArrowLeftRight size={20} />
             </span>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              Negócios B3 — Mercado Secundário
+              Negócios na B3
             </h1>
           </div>
           <p className="text-slate-600 text-sm sm:text-base">
-            Fluxo diário de operações em Debêntures, CRIs e CRAs registrados na B3 com cruzamento cadastral, VWAP e taxas praticadas.
+            Debêntures, CRIs e CRAs negociados no mercado secundário, com preço médio (PU), taxa e volume.
           </p>
-          <div className="mt-2.5 flex items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100/90 border border-slate-200 rounded-lg text-xs text-slate-700">
-              <Info size={14} className="text-blue-600 shrink-0" />
-              <span className="font-semibold text-slate-900">Metodologia FixData:</span>
-              <span className="text-slate-600">Volume e contagem expurgados de dupla contagem bilateral (pontas casadas compra/venda) e quebras de lotes da B3 para refletir a liquidez econômica real.</span>
-            </div>
-          </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-600"
+            title="Volume calculado sem dupla contagem entre ponta compradora e vendedora"
+          >
+            <Info size={13} className="text-blue-600 shrink-0" />
+            Sem dupla contagem ponta a ponta
+          </span>
           <div className="bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-xl flex items-center gap-2 shadow-2xs">
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="w-2 h-2 rounded-full bg-emerald-500" />
             <span className="text-xs font-bold text-emerald-800">
-              Última atualização: {formatDateBR(latestDate)}
+              Pregão: {formatDateBR(latestDate)}
             </span>
           </div>
-
-          <button
-            onClick={handleRequestTradesCSV}
-            disabled={!sortedTrades.length}
-            className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 rounded-xl font-bold text-xs sm:text-sm shadow-2xs transition-all disabled:opacity-50 cursor-pointer"
-            title="Exportar dados da tabela filtrada para CSV"
-          >
-            <Download size={16} />
-            Exportar CSV
-          </button>
         </div>
       </div>
 
-      {/* ================= BOX DE PRINCIPAIS DADOS DO MERCADO (HIGHLIGHTS BOX) ================= */}
+      {/* ================= RESUMO DO MERCADO ================= */}
       <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6 border border-slate-700">
         
-        {/* Cabeçalho do Box & Seletor de Período */}
+        {/* Cabeçalho do Resumo & Seletor de Período */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700/80 pb-5">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Sparkles size={18} className="text-amber-400" />
-              <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">
-                Panorama de Liquidez &amp; Negociação B3
-              </h2>
-            </div>
+            <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">
+              Resumo do mercado
+            </h2>
             <p className="text-xs sm:text-sm text-slate-400">
-              Métricas consolidadas de volume e giro no mercado secundário de renda fixa privada
+              Volume e liquidez no mercado secundário de crédito privado
             </p>
           </div>
 
@@ -1628,33 +1649,33 @@ const Trades: React.FC = () => {
           <div className="inline-flex p-1 bg-slate-800 rounded-xl border border-slate-700 self-start sm:self-auto">
             <button
               onClick={() => setKpiPeriod('pregao')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 kpiPeriod === 'pregao'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Último Pregão
+              Último pregão
             </button>
             <button
               onClick={() => setKpiPeriod('30d')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 kpiPeriod === '30d'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Últimos 30 Dias
+              30 dias
             </button>
             <button
               onClick={() => setKpiPeriod('ytd')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 kpiPeriod === 'ytd'
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Acumulado 2026 (YTD)
+              2026
             </button>
           </div>
         </div>
@@ -1663,7 +1684,7 @@ const Trades: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/60">
             <span className="text-[11px] font-bold uppercase text-slate-400 tracking-wider block mb-1">
-              Volume Total Negociado
+              Volume negociado
             </span>
             <p className="text-xl sm:text-2xl font-black text-blue-400 font-mono">
               {formatMoney(activeKpiData?.volume)}
@@ -1675,54 +1696,43 @@ const Trades: React.FC = () => {
 
           <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/60">
             <span className="text-[11px] font-bold uppercase text-slate-400 tracking-wider block mb-1">
-              Trades Confirmados
+              Negócios
             </span>
             <p className="text-xl sm:text-2xl font-black text-emerald-400 font-mono">
               {activeKpiData?.trades ? Number(activeKpiData.trades).toLocaleString('pt-BR') : '-'}
             </p>
             <span className="text-[11px] text-slate-400 mt-0.5 block">
-              Giro de Balcão & B3
+              Operações registradas na B3
             </span>
           </div>
 
           <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/60">
             <span className="text-[11px] font-bold uppercase text-slate-400 tracking-wider block mb-1">
-              Papéis com Liquidez
+              Ativos negociados
             </span>
             <p className="text-xl sm:text-2xl font-black text-amber-400 font-mono">
               {activeKpiData?.ativos ? Number(activeKpiData.ativos).toLocaleString('pt-BR') : '-'}
             </p>
             <span className="text-[11px] text-slate-400 mt-0.5 block">
-              Ativos únicos negociados
+              Papéis distintos no período
             </span>
           </div>
         </div>
 
-        {/* ================= TOP 5 RANKINGS: VOLUME VS GIRO ================= */}
+        {/* ================= TOP 5: MAIOR VOLUME VS MAIS NEGOCIADOS ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
           
-          {/* Coluna 1: Top 5 em Volume Financeiro */}
+          {/* Coluna 1: Maior volume */}
           <div className="bg-slate-800/90 rounded-2xl border border-blue-800/40 p-5 shadow-lg flex flex-col justify-between">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="p-1.5 bg-blue-500/20 text-blue-400 rounded-lg border border-blue-500/30">
-                  <Award size={16} />
-                </span>
-                <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wider">
-                    Top 5 em Volume Financeiro
-                  </h3>
-                  <span className="text-[11px] text-slate-400">
-                    Maior volume financeiro acumulado no período
-                  </span>
-                </div>
-              </div>
-              <span className="text-[11px] font-mono text-blue-400 font-bold bg-blue-950/60 px-2 py-0.5 rounded border border-blue-800/50">
-                Ranking R$
+            <div className="pb-3 border-b border-slate-700/60 mb-3">
+              <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                Maior volume
+              </h3>
+              <span className="text-[11px] text-slate-400">
+                Top 5 por volume financeiro no período
               </span>
             </div>
 
-            {/* Lista dos 5 Ativos em Volume */}
             <div className="divide-y divide-slate-700/40 space-y-1">
               {(activeKpiData?.top_volume || []).slice(0, 5).map((item, idx) => {
                 const vol = item.volume_financeiro || item.volume_total || 0;
@@ -1738,7 +1748,6 @@ const Trades: React.FC = () => {
 
                 return (
                   <div key={`vol-${item.ticker}-${idx}`} className="py-2 flex items-center justify-between gap-3 group hover:bg-slate-750/50 rounded-xl px-2 transition-colors">
-                    {/* Rank + Ticker + Devedor */}
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] flex-shrink-0 ${rankBadgeClass}`}>
                         {idx + 1}
@@ -1756,12 +1765,11 @@ const Trades: React.FC = () => {
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-400 truncate max-w-[150px] sm:max-w-[220px]" title={item.devedor}>
-                          {item.devedor || 'Emissor Privado'}
+                          {item.devedor || 'Emissor privado'}
                         </p>
                       </div>
                     </div>
 
-                    {/* Métricas: VWAP, Taxa, Volume e Ação */}
                     <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0 text-right">
                       <div className="hidden sm:block text-[11px] font-mono text-slate-400">
                         <div>PU: <span className="text-white font-semibold">{formatPU(pu)}</span></div>
@@ -1773,14 +1781,14 @@ const Trades: React.FC = () => {
                           {formatMoney(vol)}
                         </div>
                         <div className="text-[10px] text-slate-400 font-mono">
-                          {trd.toLocaleString('pt-BR')} trades
+                          {trd.toLocaleString('pt-BR')} negócios
                         </div>
                       </div>
 
                       <button
                         onClick={() => handleFocusTickerChart(item.ticker)}
-                        className="p-1.5 text-slate-400 hover:text-blue-400 hover:bg-blue-900/40 rounded-lg transition-colors"
-                        title={`Visualizar evolução de ${item.ticker} no gráfico`}
+                        className="p-1.5 text-slate-400 hover:text-blue-400 hover:bg-blue-900/40 rounded-lg transition-colors cursor-pointer"
+                        title={`Ver ${item.ticker} no gráfico`}
                       >
                         <LineChart size={14} />
                       </button>
@@ -1791,28 +1799,17 @@ const Trades: React.FC = () => {
             </div>
           </div>
 
-          {/* Coluna 2: Top 5 em Giro (Mais Negociados) */}
+          {/* Coluna 2: Mais negociados */}
           <div className="bg-slate-800/90 rounded-2xl border border-emerald-800/40 p-5 shadow-lg flex flex-col justify-between">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="p-1.5 bg-emerald-500/20 text-emerald-400 rounded-lg border border-emerald-500/30">
-                  <TrendingUp size={16} />
-                </span>
-                <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wider">
-                    Top 5 em Giro (Mais Negociados)
-                  </h3>
-                  <span className="text-[11px] text-slate-400">
-                    Maior quantidade de trades confirmados no período
-                  </span>
-                </div>
-              </div>
-              <span className="text-[11px] font-mono text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/50">
-                Ranking Trades
+            <div className="pb-3 border-b border-slate-700/60 mb-3">
+              <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                Mais negociados
+              </h3>
+              <span className="text-[11px] text-slate-400">
+                Top 5 por número de negócios no período
               </span>
             </div>
 
-            {/* Lista dos 5 Ativos em Giro */}
             <div className="divide-y divide-slate-700/40 space-y-1">
               {(activeKpiData?.top_trades || []).slice(0, 5).map((item, idx) => {
                 const vol = item.volume_financeiro || item.volume_total || 0;
@@ -1828,7 +1825,6 @@ const Trades: React.FC = () => {
 
                 return (
                   <div key={`trd-${item.ticker}-${idx}`} className="py-2 flex items-center justify-between gap-3 group hover:bg-slate-750/50 rounded-xl px-2 transition-colors">
-                    {/* Rank + Ticker + Devedor */}
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] flex-shrink-0 ${rankBadgeClass}`}>
                         {idx + 1}
@@ -1846,12 +1842,11 @@ const Trades: React.FC = () => {
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-400 truncate max-w-[150px] sm:max-w-[220px]" title={item.devedor}>
-                          {item.devedor || 'Emissor Privado'}
+                          {item.devedor || 'Emissor privado'}
                         </p>
                       </div>
                     </div>
 
-                    {/* Métricas: VWAP, Taxa, Trades e Ação */}
                     <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0 text-right">
                       <div className="hidden sm:block text-[11px] font-mono text-slate-400">
                         <div>PU: <span className="text-white font-semibold">{formatPU(pu)}</span></div>
@@ -1860,7 +1855,7 @@ const Trades: React.FC = () => {
 
                       <div className="text-right">
                         <div className="text-xs sm:text-sm font-black text-emerald-400 font-mono">
-                          {trd.toLocaleString('pt-BR')} <span className="text-[10px] font-normal text-slate-400">trades</span>
+                          {trd.toLocaleString('pt-BR')} <span className="text-[10px] font-normal text-slate-400">negócios</span>
                         </div>
                         <div className="text-[10px] text-slate-400 font-mono">
                           {formatMoney(vol)}
@@ -1869,8 +1864,8 @@ const Trades: React.FC = () => {
 
                       <button
                         onClick={() => handleFocusTickerChart(item.ticker)}
-                        className="p-1.5 text-slate-400 hover:text-emerald-400 hover:bg-emerald-900/40 rounded-lg transition-colors"
-                        title={`Visualizar evolução de ${item.ticker} no gráfico`}
+                        className="p-1.5 text-slate-400 hover:text-emerald-400 hover:bg-emerald-900/40 rounded-lg transition-colors cursor-pointer"
+                        title={`Ver ${item.ticker} no gráfico`}
                       >
                         <LineChart size={14} />
                       </button>
@@ -1883,498 +1878,322 @@ const Trades: React.FC = () => {
         </div>
       </div>
 
-      {/* ================= BARRA DE FILTROS REATIVOS (CLEAN WORKSPACE) ================= */}
-      <div id="filtros-mercado-section" className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+      {/* ================= PAINEL ÚNICO DE FILTROS ================= */}
+      <div id="filtros-mercado-section" className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
         
-        {/* Linha 1: Busca Textual, Seletor de Período e Download */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-          {/* Busca textual */}
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-3 text-slate-400 pointer-events-none" size={17} />
+        {/* Linha principal: Busca + Período + Tipo + Indexador + Mais filtros */}
+        <div className="flex flex-col xl:flex-row xl:items-center gap-3">
+          {/* Busca unificada */}
+          <div className="relative flex-1 min-w-[230px]">
+            <Search className="absolute left-3.5 top-2.5 text-slate-400 pointer-events-none" size={16} />
             <input
               type="text"
+              list="b3-tickers-list"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Buscar por Ticker (ex: RENTQ8), Emissor, Setor ou ISIN..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-2xs"
+              onKeyDown={e => {
+                if (e.key === 'Enter' && search.trim()) {
+                  const candidate = search.trim().toUpperCase();
+                  if (availableTickers.some(t => t.ticker === candidate)) {
+                    setIncludedTickers([candidate]);
+                    setSelectedTicker(candidate);
+                    setChartTarget('ticker');
+                  }
+                }
+              }}
+              placeholder="Buscar por ticker, emissor, setor ou ISIN..."
+              className="w-full pl-9 pr-14 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
             />
+            <datalist id="b3-tickers-list">
+              {availableTickers.slice(0, 150).map(t => (
+                <option key={t.ticker} value={t.ticker}>{t.ticker} — {t.devedor || t.tipo}</option>
+              ))}
+            </datalist>
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-2.5 text-xs font-bold text-slate-400 hover:text-slate-600 p-0.5 rounded cursor-pointer"
+                className="absolute right-3 top-2 text-xs font-bold text-slate-400 hover:text-slate-700 cursor-pointer"
               >
                 Limpar
               </button>
             )}
           </div>
 
-          {/* Filtro de Período da Base e Download */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">
-              Período:
-            </span>
-            <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 shadow-2xs">
+          {/* Período */}
+          <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start xl:self-auto flex-wrap">
+            {([
+              { id: 'ultimo', label: 'Último pregão' },
+              { id: '7d', label: '7 dias' },
+              { id: '15d', label: '15 dias' },
+              { id: '30d', label: '30 dias' },
+              { id: 'ytd', label: '2026' }
+            ] as const).map(p => (
               <button
+                key={p.id}
                 type="button"
-                onClick={() => setPeriodFilter('ultimo')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  periodFilter === 'ultimo'
+                onClick={() => setPeriodFilter(p.id)}
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  periodFilter === p.id
                     ? 'bg-white text-blue-600 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
-                title={`Exibir exclusivamente negócios do pregão mais recente (${formatDateBR(latestDate)})`}
               >
-                Último Pregão
+                {p.label}
               </button>
-              <button
-                type="button"
-                onClick={() => setPeriodFilter('7d')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  periodFilter === '7d'
-                    ? 'bg-white text-blue-600 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-                title="Janela recente dos últimos 5 pregões (~7 dias corridos)"
-              >
-                7 Dias
-              </button>
-              <button
-                type="button"
-                onClick={() => setPeriodFilter('15d')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  periodFilter === '15d'
-                    ? 'bg-white text-blue-600 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-                title="Janela de 11 pregões (~15 dias corridos)"
-              >
-                15 Dias
-              </button>
-              <button
-                type="button"
-                onClick={() => setPeriodFilter('30d')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  periodFilter === '30d'
-                    ? 'bg-white text-blue-600 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-                title="Janela mensal de 22 pregões (~30 dias corridos)"
-              >
-                30 Dias
-              </button>
-              <button
-                type="button"
-                onClick={() => setPeriodFilter('ytd')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer ${
-                  periodFilter === 'ytd'
-                    ? 'bg-white text-blue-600 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-                title="Série acumulada no ano corrente (YTD 2026)"
-              >
-                <Sparkles size={11} className={periodFilter === 'ytd' ? 'text-amber-500' : 'text-slate-400'} />
-                Ano 2026
-              </button>
-            </div>
+            ))}
+          </div>
 
-            {/* Botão de Download CSV em destaque nos filtros */}
+          {/* Tipo + Indexador + Mais filtros */}
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Tipo de ativo"
+              value={instrumentFilter}
+              onChange={e => setInstrumentFilter(e.target.value)}
+              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            >
+              <option value="TODOS">Tipo: Todos</option>
+              <option value="DEB">Debêntures</option>
+              <option value="CRI">CRI</option>
+              <option value="CRA">CRA</option>
+            </select>
+
+            <select
+              aria-label="Indexador"
+              value={indexerFilter}
+              onChange={e => setIndexerFilter(e.target.value)}
+              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            >
+              <option value="TODOS">Indexador: Todos</option>
+              <option value="DI+">CDI+</option>
+              <option value="IPCA">IPCA+</option>
+              <option value="PRE">Pré-fixado</option>
+              <option value="DI%">% do CDI</option>
+            </select>
+
             <button
               type="button"
-              onClick={handleRequestTradesCSV}
-              disabled={!sortedTrades.length}
-              className="flex items-center gap-2 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-2xs transition-all disabled:opacity-50 cursor-pointer"
-              title="Exportar todos os registros filtrados para planilha CSV"
+              onClick={() => setShowMoreFilters(prev => !prev)}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                showMoreFilters || secondaryFiltersCount > 0
+                  ? 'bg-blue-50 border-blue-200 text-blue-700'
+                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+              }`}
             >
-              <Download size={14} />
-              Exportar CSV ({sortedTrades.length.toLocaleString('pt-BR')})
+              <SlidersHorizontal size={13} />
+              <span>Mais filtros{secondaryFiltersCount > 0 ? ` (${secondaryFiltersCount})` : ''}</span>
             </button>
           </div>
         </div>
 
-        {/* Linha 2: Grade de Filtros de Mercado com Tooltips Informativos */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-slate-100 text-xs">
-          {/* Instrumento */}
-          <div title="Filtrar por tipo de título de crédito privado: Debêntures Corporativas, CRIs ou CRAs">
-            <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
-              Instrumento
-            </label>
-            <select
-              value={instrumentFilter}
-              onChange={e => setInstrumentFilter(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-            >
-              <option value="TODOS">Todos (DEB/CRI/CRA)</option>
-              <option value="DEB">Apenas Debêntures</option>
-              <option value="CRI">Apenas CRIs</option>
-              <option value="CRA">Apenas CRAs</option>
-            </select>
-          </div>
-
-          {/* Indexador */}
-          <div title="Filtrar pelo regime de remuneração da emissão: CDI+, IPCA+, Pré-Fixado ou % do CDI">
-            <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
-              Indexador
-            </label>
-            <select
-              value={indexerFilter}
-              onChange={e => {
-                const val = e.target.value;
-                setIndexerFilter(val);
-                setNoRateIndexerFilter(val === 'TODOS' ? 'TODOS' : (val === 'DI+' ? 'DI+' : val === 'DI%' ? 'DI%' : val));
-              }}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-            >
-              <option value="TODOS">Todos Indexadores</option>
-              <option value="DI+">CDI+ (Spread)</option>
-              <option value="IPCA">IPCA+ (Inflação)</option>
-              <option value="PRE">Pré-Fixado</option>
-              <option value="DI%">% do CDI</option>
-            </select>
-          </div>
-
-          {/* Setor */}
-          <div title="Filtrar pelo setor econômico e de atividade do emissor">
-            <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
-              Setor
-            </label>
-            <select
-              value={sectorFilter}
-              onChange={e => setSectorFilter(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-            >
-              <option value="TODOS">Todos os Setores ({availableSectors.length})</option>
-              {availableSectors.map(s => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Devedor / Emissor */}
-          <div title="Filtrar por companhia emissora ou devedora principal">
-            <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
-              Devedor / Emissor
-            </label>
-            <select
-              value={debtorFilter}
-              onChange={e => setDebtorFilter(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-            >
-              <option value="TODOS">Todos os Devedores</option>
-              {availableDebtors.slice(0, 100).map(d => (
-                <option key={d} value={d}>{d.length > 25 ? `${d.slice(0, 25)}...` : d}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Rating */}
-          <div title="Filtrar por faixa de nota de crédito oficial atribuída por agências autorizadas">
-            <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
-              Rating Cadastral
-            </label>
-            <select
-              value={ratingFilter}
-              onChange={e => setRatingFilter(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-            >
-              <option value="TODOS">Todos os Ratings</option>
-              <option value="AAA">Apenas AAA (Prime)</option>
-              <option value="AA">Grau Alto (AAA e AA)</option>
-              <option value="OUTROS">Outros / Sem Rating</option>
-            </select>
-          </div>
-
-          {/* Incentivada */}
-          <div title="Debêntures de infraestrutura enquadradas na Lei 12.431 com isenção de IR para pessoas físicas">
-            <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
-              Isenção de IR (12.431)
-            </label>
-            <select
-              value={taxFreeFilter}
-              onChange={e => setTaxFreeFilter(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-            >
-              <option value="TODOS">Todas as Emissões</option>
-              <option value="SIM">Apenas Isentas (12.431)</option>
-              <option value="NAO">Tributadas Padrão</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Linha 3: Seleção Direta de Ativos, Mais Negociados e Gestão Compacta de Outliers */}
-        <div className="pt-2 border-t border-slate-100 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[280px]">
-              {/* Dropdown de Ativos */}
-              <div className="relative min-w-[190px] max-w-xs flex-1">
+        {/* Gaveta retrátil de filtros secundários */}
+        {showMoreFilters && (
+          <div className="pt-3 border-t border-slate-100 space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div>
+                <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
+                  Setor
+                </label>
                 <select
-                  value={includedTickers.length === 1 ? includedTickers[0] : ''}
-                  onChange={e => {
-                    const val = e.target.value;
-                    if (val && val !== 'TODOS') {
-                      setIncludedTickers([val]);
-                      setSelectedTicker(val);
-                      setChartTarget('ticker');
-                    } else {
-                      setIncludedTickers([]);
-                      setChartTarget('market');
-                    }
-                  }}
-                  className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs cursor-pointer"
+                  value={sectorFilter}
+                  onChange={e => setSectorFilter(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                 >
-                  <option value="">{includedTickers.length === 0 ? `Filtrar por Ativo (${availableTickers.length})` : 'Alterar Ativo...'}</option>
-                  {availableTickers.slice(0, 200).map(t => (
-                    <option key={t.ticker} value={t.ticker}>
-                      {t.ticker} ({t.tipo}) — {t.devedor ? t.devedor.slice(0, 24) : 'Emissor'}
-                    </option>
+                  <option value="TODOS">Todos os setores ({availableSectors.length})</option>
+                  {availableSectors.map(s => (
+                    <option key={s} value={s}>{s}</option>
                   ))}
                 </select>
               </div>
 
-              {/* Input Rápido por Ticker */}
-              <div className="relative w-36">
-                <input
-                  type="text"
-                  list="b3-tickers-list"
-                  value={tickerInputValue}
-                  onChange={e => setTickerInputValue(e.target.value.toUpperCase())}
-                  onKeyDown={e => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault();
-                      if (tickerInputValue.trim()) {
-                        const clean = tickerInputValue.trim().toUpperCase();
-                        handleAddIncludedTicker(clean);
-                        setSelectedTicker(clean);
-                        setChartTarget('ticker');
-                      }
-                    }
-                  }}
-                  placeholder="Ticker (ex: RENTQ8)..."
-                  className="w-full pl-2.5 pr-2 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 uppercase shadow-2xs"
-                />
-                <datalist id="b3-tickers-list">
-                  {availableTickers.slice(0, 150).map(t => (
-                    <option key={t.ticker} value={t.ticker}>{t.ticker} — {t.devedor || t.tipo}</option>
+              <div>
+                <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
+                  Emissor / Devedor
+                </label>
+                <select
+                  value={debtorFilter}
+                  onChange={e => setDebtorFilter(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                >
+                  <option value="TODOS">Todos os emissores</option>
+                  {availableDebtors.slice(0, 100).map(d => (
+                    <option key={d} value={d}>{d.length > 28 ? `${d.slice(0, 28)}...` : d}</option>
                   ))}
-                </datalist>
+                </select>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (tickerInputValue.trim()) {
-                    const clean = tickerInputValue.trim().toUpperCase();
-                    handleAddIncludedTicker(clean);
-                    setSelectedTicker(clean);
-                    setChartTarget('ticker');
+              <div>
+                <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
+                  Rating
+                </label>
+                <select
+                  value={ratingFilter}
+                  onChange={e => setRatingFilter(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                >
+                  <option value="TODOS">Todos os ratings</option>
+                  <option value="AAA">AAA</option>
+                  <option value="AA">AAA e AA</option>
+                  <option value="OUTROS">Outros / Sem rating</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
+                  Lei 12.431 (IR)
+                </label>
+                <select
+                  value={taxFreeFilter}
+                  onChange={e => setTaxFreeFilter(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                >
+                  <option value="TODOS">Todas as emissões</option>
+                  <option value="SIM">Incentivadas (isento IR)</option>
+                  <option value="NAO">Tributadas</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Exclusão discreta de ativos da média */}
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+              <span className="font-semibold text-slate-500">Excluir ativos da média:</span>
+              <input
+                type="text"
+                placeholder="Ticker (ex: ABC12)"
+                value={excludeInputValue}
+                onChange={e => setExcludeInputValue(e.target.value.toUpperCase())}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && excludeInputValue.trim()) {
+                    e.preventDefault();
+                    handleAddExcludedTicker(excludeInputValue);
                   }
                 }}
-                disabled={!tickerInputValue.trim()}
-                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white text-xs font-bold rounded-xl transition-all shadow-2xs cursor-pointer"
-                title="Filtrar por este papel específico no gráfico e tabela"
-              >
-                Filtrar
-              </button>
-
-              {/* Botão de Toggle para Gestão de Outliers */}
+                className="w-40 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-slate-800 uppercase focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
               <button
                 type="button"
-                onClick={() => setShowOutlierSection(prev => !prev)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
-                  showOutlierSection || excludedTickers.length > 0
-                    ? 'bg-rose-50 border-rose-300 text-rose-800'
-                    : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'
-                }`}
-                title="Abrir controle para excluir negócios atípicos que distorcem as médias de mercado"
+                onClick={() => handleAddExcludedTicker(excludeInputValue)}
+                disabled={!excludeInputValue.trim()}
+                className="px-2.5 py-1 bg-slate-800 hover:bg-slate-900 disabled:opacity-40 text-white font-bold rounded-lg transition cursor-pointer"
               >
-                <SlidersHorizontal size={13} className={excludedTickers.length > 0 ? 'text-rose-600' : 'text-slate-500'} />
-                <span>Outliers / Exclusões {excludedTickers.length > 0 ? `(${excludedTickers.length})` : ''}</span>
+                Excluir
               </button>
             </div>
-
-            {/* Pílulas rápidas com top ativos mais negociados */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-3xs font-bold uppercase text-slate-400 mr-0.5">Top Liquidez:</span>
-              {availableTickers.slice(0, 6).map(t => {
-                const isSelected = includedTickers.includes(t.ticker);
-                return (
-                  <button
-                    key={`quick-pill-${t.ticker}`}
-                    type="button"
-                    onClick={() => {
-                      if (isSelected) {
-                        handleRemoveIncludedTicker(t.ticker);
-                        if (includedTickers.length <= 1) {
-                          setChartTarget('market');
-                        }
-                      } else {
-                        setIncludedTickers([t.ticker]);
-                        setSelectedTicker(t.ticker);
-                        setChartTarget('ticker');
-                      }
-                    }}
-                    className={`px-2 py-0.5 rounded-lg text-xs font-bold font-mono transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'bg-slate-100 hover:bg-blue-50 text-slate-700 border border-slate-200/80 hover:border-blue-300'
-                    }`}
-                    title={`${t.ticker} (${t.tipo}) — ${t.devedor || 'Emissor'}`}
-                  >
-                    {t.ticker}
-                  </button>
-                );
-              })}
-            </div>
           </div>
+        )}
 
-          {/* Painel Colapsável de Gestão de Outliers */}
-          {showOutlierSection && (
-            <div className="p-3 bg-rose-50/60 rounded-xl border border-rose-200/70 space-y-2 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-rose-900 flex items-center gap-1.5">
-                  <AlertCircle size={14} className="text-rose-600" />
-                  Exclusão de Ativos Outliers / Negócios Atípicos
-                </span>
-                <span className="text-2xs text-rose-700">
-                  Os ativos excluídos são expurgados do cálculo das médias ponderadas e volumes
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  placeholder="Digitar ticker para excluir das agregações (ex: ABC12)..."
-                  value={tickerInputValue}
-                  onChange={e => setTickerInputValue(e.target.value.toUpperCase())}
-                  className="flex-1 max-w-sm pl-2.5 pr-2 py-1 bg-white border border-rose-300 rounded-lg text-xs font-mono font-bold text-rose-900 uppercase"
-                />
+        {/* Rodapé de chips ativos e contagem */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Filter size={13} className="text-blue-600 shrink-0" />
+            <span>
+              <strong>{sortedTrades.length.toLocaleString('pt-BR')}</strong> negócios com taxa ·{' '}
+              <strong>{sortedNoRateAssets.length.toLocaleString('pt-BR')}</strong> ativos a PU
+            </span>
+
+            {includedTickers.map(tk => (
+              <span
+                key={`inc-${tk}`}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-bold font-mono bg-blue-100 text-blue-800 border border-blue-200 ml-1"
+              >
+                <span>Ativo: {tk}</span>
                 <button
                   type="button"
-                  onClick={() => handleAddExcludedTicker(tickerInputValue)}
-                  disabled={!tickerInputValue.trim()}
-                  className="px-3 py-1 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white text-xs font-bold rounded-lg transition shadow-2xs cursor-pointer"
+                  onClick={() => {
+                    handleRemoveIncludedTicker(tk);
+                    if (includedTickers.length <= 1) setChartTarget('market');
+                  }}
+                  className="text-blue-600 hover:text-blue-900 cursor-pointer"
+                  title={`Remover foco em ${tk}`}
                 >
-                  Excluir Ativo
+                  <X size={12} />
                 </button>
-              </div>
-            </div>
-          )}
+              </span>
+            ))}
 
-          {/* Tags de Ativos Selecionados ou Excluídos */}
-          {(includedTickers.length > 0 || excludedTickers.length > 0) && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              {includedTickers.map(tk => (
-                <span
-                  key={`inc-${tk}`}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-bold font-mono bg-blue-100 text-blue-800 border border-blue-200"
+            {excludedTickers.map(tk => (
+              <span
+                key={`exc-${tk}`}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-bold font-mono bg-rose-100 text-rose-800 border border-rose-200 ml-1"
+              >
+                <span>Excluído: {tk}</span>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveExcludedTicker(tk)}
+                  className="text-rose-600 hover:text-rose-900 cursor-pointer"
+                  title={`Restaurar ${tk}`}
                 >
-                  <Check size={11} className="text-blue-600" />
-                  <span>{tk}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleRemoveIncludedTicker(tk);
-                      if (includedTickers.length <= 1) {
-                        setChartTarget('market');
-                      }
-                    }}
-                    className="ml-0.5 text-blue-500 hover:text-blue-900 rounded hover:bg-blue-200/60 cursor-pointer"
-                    title={`Remover filtro de ${tk}`}
-                  >
-                    <X size={12} />
-                  </button>
-                </span>
-              ))}
-
-              {excludedTickers.map(tk => (
-                <span
-                  key={`exc-${tk}`}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-bold font-mono bg-rose-100 text-rose-800 border border-rose-200"
-                >
-                  <AlertCircle size={11} className="text-rose-600" />
-                  <span>Excluído: {tk}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveExcludedTicker(tk)}
-                    className="ml-0.5 text-rose-500 hover:text-rose-900 rounded hover:bg-rose-200/60 cursor-pointer"
-                    title={`Restaurar ${tk}`}
-                  >
-                    <X size={12} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Resumo de Registros Filtrados e Limpar Filtros */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 pt-2 border-t border-slate-100">
-          <div className="flex items-center gap-2">
-            <Filter size={13} className="text-blue-600" />
-            <span>
-              Universo filtrado: <strong>{sortedTrades.length.toLocaleString('pt-BR')}</strong> negócios aplicados à <strong>Tabela</strong> e ao <strong>Download CSV</strong>
-              {excludedTickers.length > 0 && (
-                <span className="text-rose-600 font-bold ml-1.5">
-                  ({excludedTickers.length} outlier{excludedTickers.length > 1 ? 's' : ''} expurgado{excludedTickers.length > 1 ? 's' : ''})
-                </span>
-              )}
-            </span>
+                  <X size={12} />
+                </button>
+              </span>
+            ))}
           </div>
 
-          {(instrumentFilter !== 'TODOS' || indexerFilter !== 'TODOS' || sectorFilter !== 'TODOS' || debtorFilter !== 'TODOS' || ratingFilter !== 'TODOS' || taxFreeFilter !== 'TODOS' || search || periodFilter !== '7d' || includedTickers.length > 0 || excludedTickers.length > 0) && (
+          {hasAnyActiveFilter && (
             <button
               type="button"
-              onClick={() => {
-                setPeriodFilter('7d');
-                setInstrumentFilter('TODOS');
-                setIndexerFilter('TODOS');
-                setNoRateIndexerFilter('TODOS');
-                setSectorFilter('TODOS');
-                setDebtorFilter('TODOS');
-                setRatingFilter('TODOS');
-                setTaxFreeFilter('TODOS');
-                setSearch('');
-                setIncludedTickers([]);
-                setExcludedTickers([]);
-                setTickerInputValue('');
-                setChartTarget('market');
-              }}
-              className="text-blue-600 hover:text-blue-800 font-bold flex items-center gap-1 self-start sm:self-auto cursor-pointer"
+              onClick={resetAllFilters}
+              className="text-blue-600 hover:text-blue-800 font-bold flex items-center gap-1 cursor-pointer"
             >
-              <RefreshCw size={12} /> Limpar Todos os Filtros
+              <RefreshCw size={12} /> Limpar filtros
             </button>
           )}
         </div>
       </div>
 
-      {/* ================= GRÁFICO INTERATIVO COM CONTROLES INTEGRADOS ================= */}
+      {/* ================= GRÁFICO DE EVOLUÇÃO ================= */}
       <div id="grafico-precos-section" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
         
         {/* Cabeçalho do Gráfico — Título + Controles Integrados */}
         <div className="border-b border-slate-100 pb-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <span className="p-2 bg-blue-100 text-blue-700 rounded-xl">
                 <LineChart size={20} />
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                Evolução de Preços, Taxas &amp; Spread {periodFilter === 'ytd' ? 'em 2026 (YTD)' : periodFilter === '7d' ? 'nos 7 Dias' : periodFilter === '15d' ? 'nos 15 Dias' : periodFilter === 'ultimo' ? 'no Último Pregão' : 'nos 30 Dias'}
+                {chartTarget === 'ticker'
+                  ? `${includedTickers.length === 1 ? includedTickers[0] : selectedTicker} — Histórico de negociação`
+                  : 'Evolução no período'}
               </h2>
+              {chartTarget === 'ticker' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIncludedTickers([]);
+                    setChartTarget('market');
+                  }}
+                  className="text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                >
+                  Voltar para o mercado
+                </button>
+              )}
             </div>
             <p className="text-xs sm:text-sm text-slate-500">
-              {chartTarget === 'ticker' || includedTickers.length === 1
-                ? `Curva diária de VWAP, taxa negociada, spread over e volume do ativo ${includedTickers.length === 1 ? includedTickers[0] : selectedTicker}` 
-                : (includedTickers.length > 1
-                  ? `Média consolidada dos ativos selecionados (${includedTickers.join(', ')})${excludedTickers.length ? ` (excluindo distorções: ${excludedTickers.join(', ')})` : ''}`
-                  : (excludedTickers.length
-                    ? `Média ponderada do mercado secundário (excluindo distorções: ${excludedTickers.join(', ')})`
-                    : `Média ponderada do universo filtrado (${sortedTrades.length.toLocaleString('pt-BR')} negócios${indexerFilter !== 'TODOS' ? ` em ${indexerFilter}` : ''}${instrumentFilter !== 'TODOS' ? ` em ${instrumentFilter}` : ''})`))}
+              {chartTarget === 'ticker'
+                ? `${chartSummary?.assetMeta?.devedor || 'Emissor privado'}${chartSummary?.assetMeta?.indexador ? ` · ${chartSummary.assetMeta.indexador}` : ''}`
+                : `Média ponderada dos ${sortedTrades.length.toLocaleString('pt-BR')} negócios filtrados${chartMetric === 'spread' && indexerFilter === 'TODOS' ? ' · Referência de spread: IPCA+' : ''}`}
             </p>
           </div>
 
-          {/* Controles de Visualização Integrados ao Gráfico */}
+          {/* Controles de Visualização do Gráfico */}
           <div className="flex flex-wrap items-center gap-2.5 self-start xl:self-auto">
-            {/* Toggle Modo: Por Ativo vs Consolidado */}
+            {/* Visão: Mercado vs Ativo */}
             <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 shadow-2xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setIncludedTickers([]);
+                  setChartTarget('market');
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  chartTarget === 'market'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Mercado
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -2384,73 +2203,36 @@ const Trades: React.FC = () => {
                     setSelectedTicker(availableTickers[0].ticker);
                   }
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   chartTarget === 'ticker'
                     ? 'bg-blue-600 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
-                title="Plotar curva individual do ativo selecionado"
               >
-                <Tag size={12} /> Por Ativo
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setChartTarget('market');
-                  setIncludedTickers([]);
-                }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                  chartTarget === 'market'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-                title="Plotar média consolidada dos dados e filtros selecionados"
-              >
-                <Layers size={12} /> Consolidado
+                Ativo
               </button>
             </div>
 
-            {/* Toggle de Média Móvel */}
-            <div className="inline-flex items-center p-1 bg-amber-50 border border-amber-200/80 rounded-xl shadow-2xs">
-              <span className="text-[11px] font-bold text-amber-800 px-2 flex items-center gap-1">
-                <Sparkles size={11} className="text-amber-600" /> MM:
-              </span>
-              <button
-                type="button"
-                onClick={() => setMovingAveragePeriod(0)}
-                className={`px-2 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  movingAveragePeriod === 0
-                    ? 'bg-amber-600 text-white shadow-xs'
-                    : 'text-amber-800 hover:text-amber-950'
-                }`}
-              >
-                Sem MM
-              </button>
-              <button
-                type="button"
-                onClick={() => setMovingAveragePeriod(3)}
-                className={`px-2 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  movingAveragePeriod === 3
-                    ? 'bg-amber-600 text-white shadow-xs'
-                    : 'text-amber-800 hover:text-amber-950'
-                }`}
-              >
-                3D
-              </button>
-              <button
-                type="button"
-                onClick={() => setMovingAveragePeriod(5)}
-                className={`px-2 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  movingAveragePeriod === 5
-                    ? 'bg-amber-600 text-white shadow-xs'
-                    : 'text-amber-800 hover:text-amber-950'
-                }`}
-              >
-                5D
-              </button>
+            {/* Média Móvel discreta */}
+            <div className="inline-flex items-center p-1 bg-slate-100 border border-slate-200 rounded-xl shadow-2xs">
+              <span className="text-[11px] font-bold text-slate-500 px-2">MM:</span>
+              {([0, 3, 5] as const).map(p => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setMovingAveragePeriod(p)}
+                  className={`px-2 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    movingAveragePeriod === p
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {p === 0 ? 'Off' : `${p}d`}
+                </button>
+              ))}
             </div>
 
-            {/* Toggle de Métrica */}
+            {/* Métrica */}
             <div className="inline-flex p-1 bg-slate-100 border border-slate-200 rounded-xl shadow-2xs">
               <button
                 type="button"
@@ -2459,7 +2241,7 @@ const Trades: React.FC = () => {
                   chartMetric === 'volume' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-700 hover:text-slate-900'
                 }`}
               >
-                Volume (R$)
+                Volume
               </button>
               <button
                 type="button"
@@ -2468,7 +2250,7 @@ const Trades: React.FC = () => {
                   chartMetric === 'price' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-700 hover:text-slate-900'
                 }`}
               >
-                Preço (VWAP)
+                PU médio
               </button>
               <button
                 type="button"
@@ -2477,7 +2259,7 @@ const Trades: React.FC = () => {
                   chartMetric === 'yield' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-700 hover:text-slate-900'
                 }`}
               >
-                Taxa (%)
+                Taxa
               </button>
               <button
                 type="button"
@@ -2486,18 +2268,18 @@ const Trades: React.FC = () => {
                   chartMetric === 'spread' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-700 hover:text-slate-900'
                 }`}
               >
-                Spread (bps)
+                Spread
               </button>
             </div>
           </div>
         </div>
 
-        {/* Cards de Resumo da Série Selecionada */}
+        {/* 4 Indicadores Enxutos da Série */}
         {chartSummary && (
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
               <span className="text-[11px] font-bold uppercase text-slate-400 block mb-0.5">
-                {chartMetric === 'spread' ? 'Último Spread Over' : 'Último Preço (VWAP)'}
+                {chartMetric === 'spread' ? 'Último spread' : 'Último PU'}
               </span>
               <p className={`text-lg font-black font-mono ${chartMetric === 'spread' ? 'text-amber-600' : 'text-slate-900'}`}>
                 {chartMetric === 'spread' 
@@ -2520,44 +2302,19 @@ const Trades: React.FC = () => {
 
             <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
               <span className="text-[11px] font-bold uppercase text-slate-400 block mb-0.5">
-                Taxa Média
+                Taxa média
               </span>
               <p className="text-lg font-black text-emerald-600 font-mono">
                 {formatTaxa(chartSummary.currentYield, chartSummary.assetMeta?.indexador || indexerFilter)}
               </p>
               <span className="text-[11px] text-slate-400 block mt-0.5 font-medium">
-                {chartTarget === 'market' ? (indexerFilter === 'TODOS' ? 'Mercado Consolidado' : `Indexador: ${indexerFilter}`) : (chartSummary.assetMeta?.indexador || 'Mercado Secundário')}
+                {chartTarget === 'market' ? (indexerFilter === 'TODOS' ? 'Mercado filtrado' : indexerFilter) : (chartSummary.assetMeta?.indexador || 'Mercado secundário')}
               </span>
             </div>
 
             <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
               <span className="text-[11px] font-bold uppercase text-slate-400 block mb-0.5">
-                {chartMetric === 'spread' ? 'Faixa Spread no Período' : 'Faixa PU no Período'}
-              </span>
-              {chartMetric === 'spread' && chartSummary.minSpread !== null ? (
-                <>
-                  <p className="text-xs font-black text-slate-800 font-mono mt-0.5">
-                    Mín: <strong className="text-amber-700">{chartSummary.minSpread > 0 ? `+${chartSummary.minSpread.toFixed(1)}` : chartSummary.minSpread.toFixed(1)} bps</strong>
-                  </p>
-                  <p className="text-xs font-black text-slate-800 font-mono mt-0.5">
-                    Máx: <strong className="text-amber-700">{chartSummary.maxSpread && chartSummary.maxSpread > 0 ? `+${chartSummary.maxSpread.toFixed(1)}` : chartSummary.maxSpread?.toFixed(1)} bps</strong>
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="text-xs font-black text-slate-800 font-mono mt-0.5">
-                    Mín: <strong className="text-slate-900">{formatPU(chartSummary.minPrice)}</strong>
-                  </p>
-                  <p className="text-xs font-black text-slate-800 font-mono mt-0.5">
-                    Máx: <strong className="text-slate-900">{formatPU(chartSummary.maxPrice)}</strong>
-                  </p>
-                </>
-              )}
-            </div>
-
-            <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-              <span className="text-[11px] font-bold uppercase text-slate-400 block mb-0.5">
-                Volume no Período
+                Volume no período
               </span>
               <p className="text-lg font-black text-blue-600 font-mono">
                 {formatMoney(chartSummary.totalVol)}
@@ -2567,22 +2324,22 @@ const Trades: React.FC = () => {
               </span>
             </div>
 
-            <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 col-span-2 md:col-span-1">
+            <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
               <span className="text-[11px] font-bold uppercase text-slate-400 block mb-0.5">
-                Trades Confirmados
+                Negócios
               </span>
               <p className="text-lg font-black text-violet-600 font-mono">
                 {chartSummary.totalTrd.toLocaleString('pt-BR')}
               </p>
-              {chartSummary.assetMeta ? (
+              {chartTarget === 'ticker' && chartSummary.assetMeta ? (
                 <Link
                   to={assetPath(chartSummary.assetMeta.ticker)}
                   className="text-[11px] font-bold text-blue-600 hover:underline flex items-center gap-1 mt-0.5"
                 >
-                  <Eye size={12} /> Abrir página do ativo
+                  <Eye size={12} /> Ver ativo
                 </Link>
               ) : (
-                <span className="text-[10px] text-slate-400 mt-0.5 block">Negócios no período</span>
+                <span className="text-[10px] text-slate-400 mt-0.5 block">Total no período</span>
               )}
             </div>
           </div>
@@ -2695,821 +2452,625 @@ const Trades: React.FC = () => {
         )}
       </div>
 
-      {/* ================= TABELA DE NEGÓCIOS CRUZADA COM CADASTRO ================= */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* ================= TABELA UNIFICADA: COM TAXA / SEM TAXA (A PU) ================= */}
+      <div id="tabela-negocios-section" className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         
-        {/* Cabeçalho Superior da Tabela */}
-        <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="p-2 bg-blue-50 text-blue-700 rounded-xl">
-                <Briefcase size={18} />
-              </span>
-              <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
-                Negócios Confirmados na B3
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-500">
-              Registros detalhados com cruzamento cadastral, VWAP e taxas do mercado secundário
-            </p>
+        {/* Cabeçalho com Abas + Exportação CSV única */}
+        <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start">
+            <button
+              type="button"
+              onClick={() => setActiveTableTab('com_taxa')}
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                activeTableTab === 'com_taxa'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Com taxa ({sortedTrades.length.toLocaleString('pt-BR')})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTableTab('sem_taxa')}
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                activeTableTab === 'sem_taxa'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Sem taxa / a PU ({sortedNoRateAssets.length.toLocaleString('pt-BR')})
+            </button>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 self-start lg:self-auto">
             <span className="text-xs text-slate-500 font-medium">
-              Mostrando <strong className="text-slate-800">{paginatedTrades.length}</strong> de <strong className="text-slate-800">{sortedTrades.length.toLocaleString('pt-BR')}</strong> negócios filtrados
+              {activeTableTab === 'com_taxa'
+                ? `Mostrando ${paginatedTrades.length} de ${sortedTrades.length.toLocaleString('pt-BR')} negócios`
+                : `Mostrando ${paginatedNoRateAssets.length} de ${sortedNoRateAssets.length.toLocaleString('pt-BR')} ativos`}
             </span>
             <button
-              onClick={handleRequestTradesCSV}
-              disabled={!sortedTrades.length}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-all disabled:opacity-50"
-              title="Exportar dados filtrados da tabela para CSV"
+              type="button"
+              onClick={activeTableTab === 'com_taxa' ? handleRequestTradesCSV : handleRequestNoRateCSV}
+              disabled={activeTableTab === 'com_taxa' ? !sortedTrades.length : !sortedNoRateAssets.length}
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all disabled:opacity-50 cursor-pointer shadow-2xs"
+              title="Exportar tabela atual (com filtros aplicados) para CSV"
             >
-              <Download size={14} /> CSV
+              <Download size={14} /> Exportar CSV
             </button>
           </div>
         </div>
-        
-        {loading ? (
-          <div className="p-16 text-center space-y-3">
-            <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-sm font-bold text-slate-700">Carregando negócios e base cadastral...</p>
-            <p className="text-xs text-slate-400">Cruzando com preços e taxas da B3</p>
-          </div>
-        ) : sortedTrades.length === 0 ? (
-          <div className="p-16 text-center space-y-3">
-            <p className="text-base font-bold text-slate-800">Nenhum negócio encontrado para estes filtros.</p>
-            <p className="text-sm text-slate-500">Tente ajustar o período ou limpar a busca de texto.</p>
-            <button
-              onClick={() => {
-                setPeriodFilter('30d');
-                setInstrumentFilter('TODOS');
-                setIndexerFilter('TODOS');
-                setSectorFilter('TODOS');
-                setDebtorFilter('TODOS');
-                setRatingFilter('TODOS');
-                setTaxFreeFilter('TODOS');
-                setSearch('');
-              }}
-              className="mt-2 px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold shadow hover:bg-blue-700"
-            >
-              Ver todos os negócios dos últimos 30 dias
-            </button>
-          </div>
-        ) : (
-          <div ref={tradesTableRef} className="overflow-x-auto max-h-[380px] overflow-y-auto">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead className="sticky top-0 bg-slate-100 z-10 shadow-sm">
-                <tr className="bg-slate-100 border-b border-slate-200 text-slate-700 uppercase text-[11px] font-black tracking-wider">
-                  
-                  <th 
-                    onClick={() => handleMainSort('ticker')}
-                    className="p-4 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                    title="Clique para ordenar por Ativo / Ticker"
-                  >
-                    <div className="flex items-center gap-1.5">
-                      Ativo / Ticker
-                      {renderSortIcon(sortField === 'ticker', sortDirection)}
-                    </div>
-                  </th>
 
-                  <th className="p-4">Emissor / Devedor</th>
-                  <th className="p-4">Indexador</th>
-                  <th className="p-4">Rating</th>
-
-                  <th 
-                    onClick={() => handleMainSort('pu')}
-                    className="p-4 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                    title="Clique para ordenar por Preço Médio (VWAP)"
-                  >
-                    <div className="flex items-center justify-end gap-1.5">
-                      Preço Médio (VWAP)
-                      {renderSortIcon(sortField === 'pu', sortDirection)}
-                    </div>
-                  </th>
-
-                  <th 
-                    onClick={() => handleMainSort('taxa')}
-                    className="p-4 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                    title="Clique para ordenar por Taxa Média B3"
-                  >
-                    <div className="flex items-center justify-end gap-1.5">
-                      Taxa Média B3
-                      {renderSortIcon(sortField === 'taxa', sortDirection)}
-                    </div>
-                  </th>
-
-                  <th 
-                    onClick={() => handleMainSort('volume')}
-                    className="p-4 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                    title="Clique para ordenar por Volume Financeiro"
-                  >
-                    <div className="flex items-center justify-end gap-1.5">
-                      Volume Financeiro
-                      {renderSortIcon(sortField === 'volume', sortDirection)}
-                    </div>
-                  </th>
-
-                  <th 
-                    onClick={() => handleMainSort('trades')}
-                    className="p-4 text-center cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                    title="Clique para ordenar por Quantidade de Trades"
-                  >
-                    <div className="flex items-center justify-center gap-1.5">
-                      Trades
-                      {renderSortIcon(sortField === 'trades', sortDirection)}
-                    </div>
-                  </th>
-
-                  <th className="p-4 text-center">Liq. (DU)</th>
-                  <th 
-                    onClick={() => handleMainSort('data')}
-                    className="p-4 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                    title="Clique para ordenar por Data do Negócio"
-                  >
-                    <div className="flex items-center justify-end gap-1.5">
-                      Data
-                      {renderSortIcon(sortField === 'data', sortDirection)}
-                    </div>
-                  </th>
-                  <th className="p-4 text-center">Ações</th>
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-slate-100 font-medium">
-                {paginatedTrades.map((t, idx) => (
-                  <tr 
-                    key={`${t.ticker}-${t.data_negocio}-${idx}`}
-                    className="hover:bg-blue-50/40 transition-colors group"
-                  >
-                    {/* Ticker & Tipo */}
-                    <td className="p-4">
-                      <div className="flex items-center gap-2">
-                        {renderTipoBadge(t.tipo)}
-                        <Link 
-                          to={assetPath(t.ticker)}
-                          className="font-extrabold text-blue-600 hover:text-blue-800 hover:underline font-mono"
-                        >
-                          {t.ticker}
-                        </Link>
-                      </div>
-                      <span className="text-[11px] text-slate-400 font-mono block mt-0.5">
-                        {t.isin}
-                      </span>
-                    </td>
-
-                    {/* Emissor / Devedor */}
-                    <td className="p-4 max-w-xs">
-                      <p className="font-bold text-slate-900 line-clamp-1 group-hover:text-blue-950">
-                        {t.devedor || 'Emissor Privado'}
-                      </p>
-                      {t.setor && (
-                        <span className="text-[11px] text-slate-400 block line-clamp-1">
-                          {t.setor}
-                        </span>
-                      )}
-                    </td>
-
-                    {/* Indexador */}
-                    <td className="p-4">
-                      <span className="font-extrabold text-slate-800 block">
-                        {t.indexador || '-'}
-                      </span>
-                      {t.taxa_emissao && (
-                        <span className="text-[11px] text-slate-400">
-                          Emissão: {Number(t.taxa_emissao) > 0 ? `+${Number(t.taxa_emissao).toFixed(2)}%` : `${t.taxa_emissao}%`}
-                        </span>
-                      )}
-                    </td>
-
-                    {/* Rating */}
-                    <td className="p-4">
-                      {t.rating && t.rating !== '-' ? (
-                        <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-extrabold ${
-                          t.rating.includes('AAA') 
-                            ? 'bg-purple-100 text-purple-800 border border-purple-200' 
-                            : t.rating.includes('AA')
-                            ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                            : 'bg-slate-100 text-slate-700'
-                        }`}>
-                          {t.rating}
-                        </span>
-                      ) : (
-                        <span className="text-slate-400 text-xs">-</span>
-                      )}
-                    </td>
-
-                    {/* Preço Médio (VWAP) */}
-                    <td className="p-4 text-right">
-                      <p className="font-black text-slate-900 font-mono">
-                        {formatPU(t.preco_medio_ponderado)}
-                      </p>
-                      {t.preco_minimo && t.preco_maximo && t.preco_minimo !== t.preco_maximo && (
-                        <span className="text-[11px] text-slate-400 font-mono block">
-                          [{Number(t.preco_minimo).toFixed(0)} - {Number(t.preco_maximo).toFixed(0)}]
-                        </span>
-                      )}
-                    </td>
-
-                    {/* Taxa Média Ponderada */}
-                    <td className="p-4 text-right">
-                      <p className="font-black text-blue-700 font-mono">
-                        {formatTaxa(t.taxa_media_ponderada, t.indexador)}
-                      </p>
-                      {t.taxa_minima && t.taxa_maxima && t.taxa_minima !== t.taxa_maxima && (
-                        <span className="text-[11px] text-slate-400 font-mono block">
-                          [{Number(t.taxa_minima).toFixed(2)}% a {Number(t.taxa_maxima).toFixed(2)}%]
-                        </span>
-                      )}
-                    </td>
-
-                    {/* Volume Financeiro */}
-                    <td className="p-4 text-right">
-                      <p className="font-black text-slate-900 font-mono">
-                        {formatMoney(t.volume_financeiro)}
-                      </p>
-                      <span className="text-[11px] text-slate-400 font-mono block">
-                        {Number(t.quantidade_negociada).toLocaleString('pt-BR')} títulos
-                      </span>
-                    </td>
-
-                    {/* Quantidade de Trades */}
-                    <td className="p-4 text-center">
-                      <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-black bg-slate-100 text-slate-800 font-mono">
-                        {t.qtd_negocios}
-                      </span>
-                    </td>
-
-                    {/* Prazo de Liquidação (DU) */}
-                    <td className="p-4 text-center">
-                      <span className="text-xs font-mono font-bold text-slate-600">
-                        {t.prazo_medio_liquidacao_du !== undefined && t.prazo_medio_liquidacao_du !== '' 
-                          ? `D+${Number(t.prazo_medio_liquidacao_du).toFixed(0)}` 
-                          : 'D+0'}
-                      </span>
-                    </td>
-
-                    {/* Data */}
-                    <td className="p-4 text-right text-xs text-slate-600 font-mono">
-                      {formatDateBR(t.data_negocio)}
-                    </td>
-
-                    {/* Ação: Ver Gráfico */}
-                    <td className="p-4 text-center">
-                      <button
-                        onClick={() => handleFocusTickerChart(t.ticker)}
-                        title={`Visualizar gráfico histórico de ${t.ticker}`}
-                        className="p-1.5 bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 rounded-lg transition-all inline-flex items-center justify-center"
-                      >
-                        <LineChart size={15} />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {/* PAGINAÇÃO */}
-        {!loading && sortedTrades.length > 0 && (
-          <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="text-slate-500 font-medium">Itens por página:</span>
-              <select
-                value={pageSize}
-                onChange={e => setPageSize(Number(e.target.value))}
-                className="bg-white border border-slate-200 rounded-lg px-2 py-1 font-bold text-slate-700"
-              >
-                <option value={5}>5</option>
-                <option value={25}>25</option>
-                <option value={50}>50</option>
-                <option value={100}>100</option>
-              </select>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="text-slate-500 font-medium">
-                Página <strong>{currentPage}</strong> de <strong>{totalPages}</strong>
-              </span>
-
-              <div className="flex items-center gap-1">
+        {activeTableTab === 'com_taxa' ? (
+          <>
+            {loading ? (
+              <div className="p-16 text-center space-y-3">
+                <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
+                <p className="text-sm font-bold text-slate-700">Carregando negócios da B3...</p>
+              </div>
+            ) : sortedTrades.length === 0 ? (
+              <div className="p-16 text-center space-y-3">
+                <p className="text-base font-bold text-slate-800">Nenhum negócio encontrado com esses filtros.</p>
+                <p className="text-sm text-slate-500">Tente ampliar o período ou limpar os filtros ativos.</p>
                 <button
                   type="button"
-                  aria-label="Página anterior de negócios"
-                  onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
-                  disabled={currentPage === 1}
-                  className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  onClick={resetAllFilters}
+                  className="mt-2 px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold shadow hover:bg-blue-700 cursor-pointer"
                 >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Próxima página de negócios"
-                  onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
-                  disabled={currentPage === totalPages}
-                  className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ChevronRight size={16} />
+                  Limpar filtros
                 </button>
               </div>
-            </div>
-          </div>
-        )}
-      </div>
+            ) : (
+              <div ref={tradesTableRef} className="overflow-x-auto max-h-[440px] overflow-y-auto">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead className="sticky top-0 bg-slate-100 z-10 shadow-sm">
+                    <tr className="bg-slate-100 border-b border-slate-200 text-slate-700 uppercase text-[11px] font-black tracking-wider">
+                      <th 
+                        onClick={() => handleMainSort('ticker')}
+                        className="p-4 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          Ativo
+                          {renderSortIcon(sortField === 'ticker', sortDirection)}
+                        </div>
+                      </th>
+                      <th className="p-4">Emissor / Setor</th>
+                      <th className="p-4">Indexador</th>
+                      <th className="p-4">Rating</th>
+                      <th 
+                        onClick={() => handleMainSort('pu')}
+                        className="p-4 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      >
+                        <div className="flex items-center justify-end gap-1.5">
+                          PU médio
+                          {renderSortIcon(sortField === 'pu', sortDirection)}
+                        </div>
+                      </th>
+                      <th 
+                        onClick={() => handleMainSort('taxa')}
+                        className="p-4 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      >
+                        <div className="flex items-center justify-end gap-1.5">
+                          Taxa média
+                          {renderSortIcon(sortField === 'taxa', sortDirection)}
+                        </div>
+                      </th>
+                      <th 
+                        onClick={() => handleMainSort('volume')}
+                        className="p-4 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      >
+                        <div className="flex items-center justify-end gap-1.5">
+                          Volume
+                          {renderSortIcon(sortField === 'volume', sortDirection)}
+                        </div>
+                      </th>
+                      <th 
+                        onClick={() => handleMainSort('trades')}
+                        className="p-4 text-center cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      >
+                        <div className="flex items-center justify-center gap-1.5">
+                          Negócios
+                          {renderSortIcon(sortField === 'trades', sortDirection)}
+                        </div>
+                      </th>
+                      <th className="p-4 text-center">Liq.</th>
+                      <th 
+                        onClick={() => handleMainSort('data')}
+                        className="p-4 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      >
+                        <div className="flex items-center justify-end gap-1.5">
+                          Data
+                          {renderSortIcon(sortField === 'data', sortDirection)}
+                        </div>
+                      </th>
+                      <th className="p-4 text-center">Gráfico</th>
+                    </tr>
+                  </thead>
 
-      {/* ================= SEÇÃO DE PAPÉIS NEGOCIADOS A PU (SEM TAXA B3) ================= */}
-      <div id="papeis-sem-taxa-section" className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-        
-        {/* Cabeçalho da Seção */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2.5">
-              <span className="p-2 bg-amber-100 text-amber-800 rounded-xl">
-                <AlertCircle size={20} />
-              </span>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                Papéis Negociados a PU (Sem Taxa Declarada na B3)
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-3xl">
-              Ativos de crédito privado negociados no mercado secundário por preço unitário (PU), sem taxa indicativa registrada nos boletins de negociação da B3. Cruzamento cadastral completo com ratings, duration e indicadores de liquidez acumulada em 2026.
-            </p>
-          </div>
+                  <tbody className="divide-y divide-slate-100 font-medium">
+                    {paginatedTrades.map((t, idx) => (
+                      <tr 
+                        key={`${t.ticker}-${t.data_negocio}-${idx}`}
+                        className="hover:bg-blue-50/40 transition-colors group"
+                      >
+                        <td className="p-4">
+                          <div className="flex items-center gap-2">
+                            {renderTipoBadge(t.tipo)}
+                            <Link 
+                              to={assetPath(t.ticker)}
+                              className="font-extrabold text-blue-600 hover:text-blue-800 hover:underline font-mono"
+                            >
+                              {t.ticker}
+                            </Link>
+                          </div>
+                          <span className="text-[11px] text-slate-400 font-mono block mt-0.5">
+                            {t.isin}
+                          </span>
+                        </td>
 
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handleRequestNoRateCSV}
-              disabled={!sortedNoRateAssets.length}
-              className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition-all disabled:opacity-50 cursor-pointer"
-              title="Exportar tabela de papéis a PU para CSV"
-            >
-              <Download size={16} />
-              Exportar CSV ({sortedNoRateAssets.length})
-            </button>
-          </div>
-        </div>
+                        <td className="p-4 max-w-xs">
+                          <p className="font-bold text-slate-900 line-clamp-1 group-hover:text-blue-950">
+                            {t.devedor || 'Emissor privado'}
+                          </p>
+                          {t.setor && (
+                            <span className="text-[11px] text-slate-400 block line-clamp-1">
+                              {t.setor}
+                            </span>
+                          )}
+                        </td>
 
-        {/* 4 Cards de Resumo dessa categoria */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/60">
-            <span className="text-[11px] font-bold uppercase text-amber-800 tracking-wider block mb-1">
-              Ativos Negociados a PU
-            </span>
-            <p className="text-xl sm:text-2xl font-black text-amber-900 font-mono">
-              {noRatePayload?.total_ativos ? noRatePayload.total_ativos.toLocaleString('pt-BR') : '3.279'}
-            </p>
-            <span className="text-[11px] text-amber-700 mt-0.5 block font-medium">
-              Sem taxa indicativa B3
-            </span>
-          </div>
+                        <td className="p-4">
+                          <span className="font-extrabold text-slate-800 block">
+                            {t.indexador || '-'}
+                          </span>
+                          {t.taxa_emissao && (
+                            <span className="text-[11px] text-slate-400">
+                              Emissão: {Number(t.taxa_emissao) > 0 ? `+${Number(t.taxa_emissao).toFixed(2)}%` : `${t.taxa_emissao}%`}
+                            </span>
+                          )}
+                        </td>
 
-          <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <span className="text-[11px] font-bold uppercase text-slate-500 tracking-wider block mb-1">
-              Volume Total Acumulado
-            </span>
-            <p className="text-xl sm:text-2xl font-black text-slate-900 font-mono">
-              {formatMoney(noRatePayload?.total_volume || 229410000000)}
-            </p>
-            <span className="text-[11px] text-slate-400 mt-0.5 block font-medium">
-              Negociado em 2026
-            </span>
-          </div>
+                        <td className="p-4">
+                          {t.rating && t.rating !== '-' ? (
+                            <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-extrabold ${
+                              t.rating.includes('AAA') 
+                                ? 'bg-purple-100 text-purple-800 border border-purple-200' 
+                                : t.rating.includes('AA')
+                                ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                                : 'bg-slate-100 text-slate-700'
+                            }`}>
+                              {t.rating}
+                            </span>
+                          ) : (
+                            <span className="text-slate-400 text-xs">-</span>
+                          )}
+                        </td>
 
-          <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <span className="text-[11px] font-bold uppercase text-slate-500 tracking-wider block mb-1">
-              Trades Confirmados
-            </span>
-            <p className="text-xl sm:text-2xl font-black text-blue-600 font-mono">
-              {noRatePayload?.total_trades ? noRatePayload.total_trades.toLocaleString('pt-BR') : '1.309.288'}
-            </p>
-            <span className="text-[11px] text-slate-400 mt-0.5 block font-medium">
-              Operações a PU
-            </span>
-          </div>
+                        <td className="p-4 text-right">
+                          <p className="font-black text-slate-900 font-mono">
+                            {formatPU(t.preco_medio_ponderado)}
+                          </p>
+                          {t.preco_minimo && t.preco_maximo && t.preco_minimo !== t.preco_maximo && (
+                            <span className="text-[11px] text-slate-400 font-mono block">
+                              [{Number(t.preco_minimo).toFixed(0)} - {Number(t.preco_maximo).toFixed(0)}]
+                            </span>
+                          )}
+                        </td>
 
-          <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <span className="text-[11px] font-bold uppercase text-slate-500 tracking-wider block mb-1">
-              Regime de Negociação
-            </span>
-            <p className="text-sm sm:text-base font-black text-emerald-700 font-sans mt-1">
-              PU de Curva / Marcação
-            </p>
-            <span className="text-[11px] text-slate-400 mt-0.5 block font-medium">
-              Comum em CRIs e Debêntures
-            </span>
-          </div>
-        </div>
+                        <td className="p-4 text-right">
+                          <p className="font-black text-blue-700 font-mono">
+                            {formatTaxa(t.taxa_media_ponderada, t.indexador)}
+                          </p>
+                          {t.taxa_minima && t.taxa_maxima && t.taxa_minima !== t.taxa_maxima && (
+                            <span className="text-[11px] text-slate-400 font-mono block">
+                              [{Number(t.taxa_minima).toFixed(2)}% a {Number(t.taxa_maxima).toFixed(2)}%]
+                            </span>
+                          )}
+                        </td>
 
-        {/* Barra de Filtros e Busca de Papéis sem Taxa */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
-          {/* Busca textual */}
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-2.5 text-slate-400" size={16} />
-            <input
-              type="text"
-              value={noRateSearch}
-              onChange={e => {
-                setNoRateSearch(e.target.value);
-                setNoRatePage(1);
-              }}
-              placeholder="Buscar por Ticker, Emissor ou Setor..."
-              className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
-            />
-            {noRateSearch && (
-              <button
-                onClick={() => {
-                  setNoRateSearch('');
-                  setNoRatePage(1);
-                }}
-                className="absolute right-3 top-2.5 text-xs font-bold text-slate-400 hover:text-slate-600"
-              >
-                Limpar
-              </button>
+                        <td className="p-4 text-right">
+                          <p className="font-black text-slate-900 font-mono">
+                            {formatMoney(t.volume_financeiro)}
+                          </p>
+                          <span className="text-[11px] text-slate-400 font-mono block">
+                            {Number(t.quantidade_negociada).toLocaleString('pt-BR')} títulos
+                          </span>
+                        </td>
+
+                        <td className="p-4 text-center">
+                          <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-black bg-slate-100 text-slate-800 font-mono">
+                            {t.qtd_negocios}
+                          </span>
+                        </td>
+
+                        <td className="p-4 text-center">
+                          <span className="text-xs font-mono font-bold text-slate-600">
+                            {t.prazo_medio_liquidacao_du !== undefined && t.prazo_medio_liquidacao_du !== '' 
+                              ? `D+${Number(t.prazo_medio_liquidacao_du).toFixed(0)}` 
+                              : 'D+0'}
+                          </span>
+                        </td>
+
+                        <td className="p-4 text-right text-xs text-slate-600 font-mono">
+                          {formatDateBR(t.data_negocio)}
+                        </td>
+
+                        <td className="p-4 text-center">
+                          <button
+                            type="button"
+                            onClick={() => handleFocusTickerChart(t.ticker)}
+                            title={`Ver gráfico de ${t.ticker}`}
+                            className="p-1.5 bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 rounded-lg transition-all inline-flex items-center justify-center cursor-pointer"
+                          >
+                            <LineChart size={15} />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
-          </div>
 
-          {/* Filtros em Pílulas */}
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Filtro de Tipo */}
-            <div className="inline-flex p-1 bg-white border border-slate-200 rounded-xl">
-              {(['TODOS', 'DEB', 'CRI', 'CRA'] as const).map(t => (
-                <button
-                  key={t}
-                  onClick={() => {
-                    setNoRateTipoFilter(t);
-                    setNoRatePage(1);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                    noRateTipoFilter === t
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
+            {!loading && sortedTrades.length > 0 && (
+              <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-500 font-medium">Itens por página:</span>
+                  <select
+                    value={pageSize}
+                    onChange={e => setPageSize(Number(e.target.value))}
+                    className="bg-white border border-slate-200 rounded-lg px-2 py-1 font-bold text-slate-700"
+                  >
+                    <option value={5}>5</option>
+                    <option value={25}>25</option>
+                    <option value={50}>50</option>
+                    <option value={100}>100</option>
+                  </select>
+                </div>
 
-            {/* Filtro de Indexador */}
-            <div className="inline-flex p-1 bg-white border border-slate-200 rounded-xl">
-              {(['TODOS', 'DI+', 'IPCA', 'DI%', 'PRE'] as const).map(i => (
-                <button
-                  key={i}
-                  onClick={() => {
-                    setNoRateIndexerFilter(i);
-                    setNoRatePage(1);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                    noRateIndexerFilter === i
-                      ? 'bg-amber-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {i}
-                </button>
-              ))}
-            </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-500 font-medium">
+                    Página <strong>{currentPage}</strong> de <strong>{totalPages}</strong>
+                  </span>
 
-            {/* Filtro de Rating */}
-            <div className="inline-flex p-1 bg-white border border-slate-200 rounded-xl">
-              {(['TODOS', 'AAA', 'AA', 'SEM_RATING'] as const).map(r => (
-                <button
-                  key={r}
-                  onClick={() => {
-                    setNoRateRatingFilter(r);
-                    setNoRatePage(1);
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                    noRateRatingFilter === r
-                      ? 'bg-purple-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {r === 'SEM_RATING' ? 'Sem Rating' : r}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Tabela de Papéis a PU */}
-        <div ref={noRateTableRef} className="overflow-x-auto max-h-[380px] overflow-y-auto rounded-2xl border border-slate-200">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead className="sticky top-0 bg-slate-100 z-10 shadow-sm">
-              <tr className="bg-slate-100 text-slate-700 uppercase text-[11px] font-black border-b border-slate-200">
-                <th 
-                  className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('ticker')}
-                  title="Clique para ordenar por Ticker / Instrumento"
-                >
-                  <div className="flex items-center gap-1.5">
-                    Ticker / Tipo
-                    {renderSortIcon(noRateSortField === 'ticker' || noRateSortField === 'tipo', noRateSortDirection)}
-                  </div>
-                </th>
-
-                <th 
-                  className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('devedor')}
-                  title="Clique para ordenar por Emissor / Devedor"
-                >
-                  <div className="flex items-center gap-1.5">
-                    Emissor / Devedor &amp; Setor
-                    {renderSortIcon(noRateSortField === 'devedor' || noRateSortField === 'setor', noRateSortDirection)}
-                  </div>
-                </th>
-
-                <th 
-                  className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('indexador')}
-                  title="Clique para ordenar por Indexador e Taxa de Emissão"
-                >
-                  <div className="flex items-center gap-1.5">
-                    Indexador &amp; Emissão
-                    {renderSortIcon(noRateSortField === 'indexador' || noRateSortField === 'taxa_emissao', noRateSortDirection)}
-                  </div>
-                </th>
-
-                <th 
-                  className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('rating')}
-                  title="Clique para ordenar por Rating Oficial"
-                >
-                  <div className="flex items-center gap-1.5">
-                    Rating
-                    {renderSortIcon(noRateSortField === 'rating', noRateSortDirection)}
-                  </div>
-                </th>
-
-                <th 
-                  className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('duration', true)}
-                  title="Clique em Duration ou Venc. para ordenar por prazo ou data de vencimento"
-                >
-                  <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleNoRateSort('duration');
-                      }}
-                      className={`uppercase font-black tracking-wider hover:text-blue-700 cursor-pointer ${
-                        noRateSortField === 'duration' ? 'text-blue-700 underline underline-offset-2' : ''
-                      }`}
+                      aria-label="Página anterior de negócios"
+                      onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
+                      disabled={currentPage === 1}
+                      className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                     >
-                      Duration
+                      <ChevronLeft size={16} />
                     </button>
-                    <span className="text-slate-400">/</span>
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleNoRateSort('vencimento');
-                      }}
-                      className={`uppercase font-black tracking-wider hover:text-blue-700 cursor-pointer ${
-                        noRateSortField === 'vencimento' ? 'text-blue-700 underline underline-offset-2' : ''
-                      }`}
+                      aria-label="Próxima página de negócios"
+                      onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
+                      disabled={currentPage === totalPages}
+                      className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                     >
-                      Venc.
+                      <ChevronRight size={16} />
                     </button>
-                    {renderSortIcon(noRateSortField === 'duration' || noRateSortField === 'vencimento', noRateSortDirection)}
                   </div>
-                </th>
-
-                <th 
-                  className="p-3.5 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('pu')}
-                  title="Clique para ordenar por Preço Médio (VWAP)"
-                >
-                  <div className="flex items-center justify-end gap-1.5">
-                    Último PU (VWAP)
-                    {renderSortIcon(noRateSortField === 'pu', noRateSortDirection)}
-                  </div>
-                </th>
-
-                <th 
-                  className="p-3.5 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('volume')}
-                  title="Clique para ordenar por Volume Total Negociado"
-                >
-                  <div className="flex items-center justify-end gap-1.5">
-                    Volume Total (R$)
-                    {renderSortIcon(noRateSortField === 'volume', noRateSortDirection)}
-                  </div>
-                </th>
-
-                <th 
-                  className="p-3.5 text-center cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('trades')}
-                  title="Clique para ordenar por Quantidade de Trades"
-                >
-                  <div className="flex items-center justify-center gap-1.5">
-                    Trades
-                    {renderSortIcon(noRateSortField === 'trades', noRateSortDirection)}
-                  </div>
-                </th>
-
-                <th 
-                  className="p-3.5 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
-                  onClick={() => handleNoRateSort('pregao')}
-                  title="Clique para ordenar por Data do Último Pregão"
-                >
-                  <div className="flex items-center justify-end gap-1.5">
-                    Último Pregão
-                    {renderSortIcon(noRateSortField === 'pregao', noRateSortDirection)}
-                  </div>
-                </th>
-
-                <th className="p-3.5 text-center">Ver</th>
-              </tr>
-            </thead>
-
-            <tbody className="divide-y divide-slate-100 bg-white font-medium">
-              {paginatedNoRateAssets.map((item, idx) => (
-                <tr key={`${item.ticker}-${idx}`} className="hover:bg-amber-50/30 transition-colors group">
-                  {/* Ticker & Tipo */}
-                  <td className="p-3.5">
-                    <div className="flex items-center gap-2">
-                      {renderTipoBadge(item.tipo)}
-                      <Link 
-                        to={assetPath(item.ticker)}
-                        className="font-extrabold text-blue-600 hover:text-blue-800 hover:underline font-mono"
-                      >
-                        {item.ticker}
-                      </Link>
-                    </div>
-                    {item.incentivada === 'Sim' && (
-                      <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded mt-0.5 inline-block">
-                        Incentivada 12.431
-                      </span>
-                    )}
-                  </td>
-
-                  {/* Devedor & Setor */}
-                  <td className="p-3.5 max-w-xs">
-                    <p className="font-bold text-slate-900 line-clamp-1 group-hover:text-blue-950">
-                      {item.devedor || 'Emissor Privado'}
-                    </p>
-                    {item.setor && (
-                      <span className="text-[11px] text-slate-400 block line-clamp-1">
-                        {item.setor}
-                      </span>
-                    )}
-                  </td>
-
-                  {/* Indexador & Emissão */}
-                  <td className="p-3.5">
-                    <span className="font-extrabold text-slate-800 block">
-                      {item.indexador || '-'}
-                    </span>
-                    {item.taxa_emissao !== undefined && item.taxa_emissao !== null && item.taxa_emissao !== '' && (
-                      <span className="text-[11px] text-slate-400">
-                        Emissão: {Number(item.taxa_emissao) > 0 ? `+${Number(item.taxa_emissao).toFixed(2)}%` : `${item.taxa_emissao}%`}
-                      </span>
-                    )}
-                  </td>
-
-                  {/* Rating */}
-                  <td className="p-3.5">
-                    {item.rating && item.rating !== '-' && item.rating !== 'nan' ? (
-                      <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-extrabold ${
-                        item.rating.includes('AAA') 
-                          ? 'bg-purple-100 text-purple-800 border border-purple-200' 
-                          : item.rating.includes('AA')
-                          ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}>
-                        {item.rating}
-                      </span>
-                    ) : (
-                      <span className="text-slate-400 text-xs">-</span>
-                    )}
-                  </td>
-
-                  {/* Duration / Vencimento */}
-                  <td className="p-3.5">
-                    <span className="font-mono text-slate-800 font-bold block">
-                      {item.duration ? `${Number(item.duration).toFixed(1)}a` : '-'}
-                    </span>
-                    {item.vencimento && (
-                      <span className="text-[11px] text-slate-400 font-mono">
-                        {formatDateBR(item.vencimento)}
-                      </span>
-                    )}
-                  </td>
-
-                  {/* Preço Médio (VWAP) */}
-                  <td className="p-3.5 text-right">
-                    <p className="font-black text-slate-900 font-mono">
-                      {formatPU(item.ultimo_pu || item.vwap_medio)}
-                    </p>
-                    <span className="text-[10px] text-slate-400 block font-mono">
-                      (Negociado a PU)
-                    </span>
-                  </td>
-
-                  {/* Volume Total */}
-                  <td className="p-3.5 text-right">
-                    <p className="font-black text-slate-900 font-mono">
-                      {formatMoney(item.total_volume)}
-                    </p>
-                    {item.total_qtd && (
-                      <span className="text-[10px] text-slate-400 font-mono block">
-                        {Number(item.total_qtd).toLocaleString('pt-BR')} títulos
-                      </span>
-                    )}
-                  </td>
-
-                  {/* Trades & Pregões */}
-                  <td className="p-3.5 text-center">
-                    <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-xs font-black bg-amber-50 text-amber-900 font-mono border border-amber-200">
-                      {item.total_trades}
-                    </span>
-                    {item.pregoes_ativos && (
-                      <span className="text-[10px] text-slate-400 block mt-0.5">
-                        {item.pregoes_ativos} pregões
-                      </span>
-                    )}
-                  </td>
-
-                  {/* Último Pregão */}
-                  <td className="p-3.5 text-right text-xs text-slate-600 font-mono">
-                    {formatDateBR(item.ultimo_pregao)}
-                  </td>
-
-                  {/* Link do Ativo */}
-                  <td className="p-3.5 text-center">
-                    <Link
-                      to={assetPath(item.ticker)}
-                      title={`Ver cadastro e detalhes de ${item.ticker}`}
-                      className="p-1.5 bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 rounded-lg transition-all inline-flex items-center justify-center"
-                    >
-                      <Eye size={14} />
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-
-              {paginatedNoRateAssets.length === 0 && (
-                <tr>
-                  <td colSpan={10} className="p-8 text-center text-slate-500 font-medium">
-                    Nenhum papel sem taxa encontrado com os filtros selecionados.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Paginação da Seção de Papéis a PU */}
-        {sortedNoRateAssets.length > 0 && (
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="text-slate-500 font-medium">Itens por página:</span>
-              <select
-                value={noRatePageSize}
-                onChange={e => {
-                  setNoRatePageSize(Number(e.target.value));
-                  setNoRatePage(1);
-                }}
-                className="bg-white border border-slate-200 rounded-lg px-2 py-1 font-bold text-slate-700"
-              >
-                <option value={5}>5</option>
-                <option value={25}>25</option>
-                <option value={50}>50</option>
-                <option value={100}>100</option>
-              </select>
-              <span className="text-slate-400 ml-2">
-                Total de {sortedNoRateAssets.length.toLocaleString('pt-BR')} ativos filtrados
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="text-slate-500 font-medium">
-                Página <strong>{noRatePage}</strong> de <strong>{noRateTotalPages}</strong>
-              </span>
-
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-label="Página anterior de papéis a PU"
-                  onClick={() => setNoRatePage(p => Math.max(p - 1, 1))}
-                  disabled={noRatePage === 1}
-                  className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Próxima página de papéis a PU"
-                  onClick={() => setNoRatePage(p => Math.min(p + 1, noRateTotalPages))}
-                  disabled={noRatePage === noRateTotalPages}
-                  className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ChevronRight size={16} />
-                </button>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="space-y-4">
+            {/* Barra explicativa + 3 totais em linha */}
+            <div className="px-5 pt-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+              <p className="text-slate-600">
+                Ativos registrados na B3 apenas por preço unitário (PU), sem taxa informada no boletim.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 font-mono shrink-0">
+                <span className="text-slate-600">
+                  Ativos: <strong className="text-slate-900">{noRateFilteredSummary.totalAtivos.toLocaleString('pt-BR')}</strong>
+                </span>
+                <span className="text-slate-600">
+                  Volume 2026: <strong className="text-slate-900">{formatMoney(noRateFilteredSummary.totalVolume)}</strong>
+                </span>
+                <span className="text-slate-600">
+                  Negócios: <strong className="text-blue-600">{noRateFilteredSummary.totalTrades.toLocaleString('pt-BR')}</strong>
+                </span>
               </div>
             </div>
+
+            {/* Tabela de Papéis a PU */}
+            <div ref={noRateTableRef} className="overflow-x-auto max-h-[440px] overflow-y-auto border-t border-slate-100">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead className="sticky top-0 bg-slate-100 z-10 shadow-sm">
+                  <tr className="bg-slate-100 text-slate-700 uppercase text-[11px] font-black border-b border-slate-200">
+                    <th 
+                      className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('ticker')}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        Ativo / Tipo
+                        {renderSortIcon(noRateSortField === 'ticker' || noRateSortField === 'tipo', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th 
+                      className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('devedor')}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        Emissor / Setor
+                        {renderSortIcon(noRateSortField === 'devedor' || noRateSortField === 'setor', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th 
+                      className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('indexador')}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        Indexador / Emissão
+                        {renderSortIcon(noRateSortField === 'indexador' || noRateSortField === 'taxa_emissao', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th 
+                      className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('rating')}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        Rating
+                        {renderSortIcon(noRateSortField === 'rating', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th 
+                      className="p-3.5 cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('duration', true)}
+                      title="Clique em Duration ou Venc. para ordenar por prazo ou data de vencimento"
+                    >
+                      <div className="flex items-center gap-1.5 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleNoRateSort('duration');
+                          }}
+                          className={`uppercase font-black tracking-wider hover:text-blue-700 cursor-pointer ${
+                            noRateSortField === 'duration' ? 'text-blue-700 underline underline-offset-2' : ''
+                          }`}
+                        >
+                          Duration
+                        </button>
+                        <span className="text-slate-400">/</span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleNoRateSort('vencimento');
+                          }}
+                          className={`uppercase font-black tracking-wider hover:text-blue-700 cursor-pointer ${
+                            noRateSortField === 'vencimento' ? 'text-blue-700 underline underline-offset-2' : ''
+                          }`}
+                        >
+                          Venc.
+                        </button>
+                        {renderSortIcon(noRateSortField === 'duration' || noRateSortField === 'vencimento', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th 
+                      className="p-3.5 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('pu')}
+                    >
+                      <div className="flex items-center justify-end gap-1.5">
+                        Último PU
+                        {renderSortIcon(noRateSortField === 'pu', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th 
+                      className="p-3.5 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('volume')}
+                    >
+                      <div className="flex items-center justify-end gap-1.5">
+                        Volume 2026
+                        {renderSortIcon(noRateSortField === 'volume', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th 
+                      className="p-3.5 text-center cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('trades')}
+                    >
+                      <div className="flex items-center justify-center gap-1.5">
+                        Negócios
+                        {renderSortIcon(noRateSortField === 'trades', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th 
+                      className="p-3.5 text-right cursor-pointer hover:bg-slate-200/70 transition-colors select-none"
+                      onClick={() => handleNoRateSort('pregao')}
+                    >
+                      <div className="flex items-center justify-end gap-1.5">
+                        Último pregão
+                        {renderSortIcon(noRateSortField === 'pregao', noRateSortDirection)}
+                      </div>
+                    </th>
+
+                    <th className="p-3.5 text-center">Ativo</th>
+                  </tr>
+                </thead>
+
+                <tbody className="divide-y divide-slate-100 bg-white font-medium">
+                  {paginatedNoRateAssets.map((item, idx) => (
+                    <tr key={`${item.ticker}-${idx}`} className="hover:bg-amber-50/30 transition-colors group">
+                      <td className="p-3.5">
+                        <div className="flex items-center gap-2">
+                          {renderTipoBadge(item.tipo)}
+                          <Link 
+                            to={assetPath(item.ticker)}
+                            className="font-extrabold text-blue-600 hover:text-blue-800 hover:underline font-mono"
+                          >
+                            {item.ticker}
+                          </Link>
+                        </div>
+                        {item.incentivada === 'Sim' && (
+                          <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded mt-0.5 inline-block">
+                            Incentivada 12.431
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="p-3.5 max-w-xs">
+                        <p className="font-bold text-slate-900 line-clamp-1 group-hover:text-blue-950">
+                          {item.devedor || 'Emissor privado'}
+                        </p>
+                        {item.setor && (
+                          <span className="text-[11px] text-slate-400 block line-clamp-1">
+                            {item.setor}
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="p-3.5">
+                        <span className="font-extrabold text-slate-800 block">
+                          {item.indexador || '-'}
+                        </span>
+                        {item.taxa_emissao !== undefined && item.taxa_emissao !== null && item.taxa_emissao !== '' && (
+                          <span className="text-[11px] text-slate-400">
+                            Emissão: {Number(item.taxa_emissao) > 0 ? `+${Number(item.taxa_emissao).toFixed(2)}%` : `${item.taxa_emissao}%`}
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="p-3.5">
+                        {item.rating && item.rating !== '-' && item.rating !== 'nan' ? (
+                          <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-extrabold ${
+                            item.rating.includes('AAA') 
+                              ? 'bg-purple-100 text-purple-800 border border-purple-200' 
+                              : item.rating.includes('AA')
+                              ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                              : 'bg-slate-100 text-slate-700'
+                          }`}>
+                            {item.rating}
+                          </span>
+                        ) : (
+                          <span className="text-slate-400 text-xs">-</span>
+                        )}
+                      </td>
+
+                      <td className="p-3.5">
+                        <span className="font-mono text-slate-800 font-bold block">
+                          {item.duration ? `${Number(item.duration).toFixed(1)}a` : '-'}
+                        </span>
+                        {item.vencimento && (
+                          <span className="text-[11px] text-slate-400 font-mono">
+                            {formatDateBR(item.vencimento)}
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="p-3.5 text-right">
+                        <p className="font-black text-slate-900 font-mono">
+                          {formatPU(item.ultimo_pu || item.vwap_medio)}
+                        </p>
+                      </td>
+
+                      <td className="p-3.5 text-right">
+                        <p className="font-black text-slate-900 font-mono">
+                          {formatMoney(item.total_volume)}
+                        </p>
+                        {item.total_qtd && (
+                          <span className="text-[10px] text-slate-400 font-mono block">
+                            {Number(item.total_qtd).toLocaleString('pt-BR')} títulos
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="p-3.5 text-center">
+                        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-xs font-black bg-amber-50 text-amber-900 font-mono border border-amber-200">
+                          {item.total_trades}
+                        </span>
+                        {item.pregoes_ativos && (
+                          <span className="text-[10px] text-slate-400 block mt-0.5">
+                            {item.pregoes_ativos} pregões
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="p-3.5 text-right text-xs text-slate-600 font-mono">
+                        {formatDateBR(item.ultimo_pregao)}
+                      </td>
+
+                      <td className="p-3.5 text-center">
+                        <Link
+                          to={assetPath(item.ticker)}
+                          title={`Ver página de ${item.ticker}`}
+                          className="p-1.5 bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 rounded-lg transition-all inline-flex items-center justify-center"
+                        >
+                          <Eye size={14} />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+
+                  {paginatedNoRateAssets.length === 0 && (
+                    <tr>
+                      <td colSpan={10} className="p-10 text-center text-slate-500 font-medium">
+                        Nenhum papel sem taxa encontrado com os filtros aplicados.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {sortedNoRateAssets.length > 0 && (
+              <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-500 font-medium">Itens por página:</span>
+                  <select
+                    value={noRatePageSize}
+                    onChange={e => {
+                      setNoRatePageSize(Number(e.target.value));
+                      setNoRatePage(1);
+                    }}
+                    className="bg-white border border-slate-200 rounded-lg px-2 py-1 font-bold text-slate-700"
+                  >
+                    <option value={5}>5</option>
+                    <option value={25}>25</option>
+                    <option value={50}>50</option>
+                    <option value={100}>100</option>
+                  </select>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-500 font-medium">
+                    Página <strong>{noRatePage}</strong> de <strong>{noRateTotalPages}</strong>
+                  </span>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label="Página anterior de papéis a PU"
+                      onClick={() => setNoRatePage(p => Math.max(p - 1, 1))}
+                      disabled={noRatePage === 1}
+                      className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Próxima página de papéis a PU"
+                      onClick={() => setNoRatePage(p => Math.min(p + 1, noRateTotalPages))}
+                      disabled={noRatePage === noRateTotalPages}
+                      className="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
