@@ -1,75 +1,75 @@
 {
-  "generated_at": "2026-11-28",
+  "generated_at": "2026-11-30",
   "hub_urls": [
     {
       "loc": "https://fixdatabrasil.com.br/debentures/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
     {
       "loc": "https://fixdatabrasil.com.br/debentures-incentivadas/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
     {
       "loc": "https://fixdatabrasil.com.br/cri/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
     {
       "loc": "https://fixdatabrasil.com.br/cra/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
     {
       "loc": "https://fixdatabrasil.com.br/setores/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "weekly",
       "priority": "0.8"
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissores/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
       "loc": "https://fixdatabrasil.com.br/rankings/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
     {
       "loc": "https://fixdatabrasil.com.br/rankings/debentures-incentivadas-ipca/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
     {
       "loc": "https://fixdatabrasil.com.br/rankings/debentures-rating-aaa/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
     {
       "loc": "https://fixdatabrasil.com.br/rankings/maiores-volumes-b3/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
     {
       "loc": "https://fixdatabrasil.com.br/rankings/maiores-spreads-ntnb/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
       "loc": "https://fixdatabrasil.com.br/rankings/ofertas-publicas-cvm-160/",
-      "lastmod": "2026-11-28",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.9"
     },
@@ -81,7 +81,13 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/setores/transporte-e-logistica/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/setores/construcao-civil/",
+      "lastmod": "2027-08-25",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -104,20 +110,14 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/setores/agropecuaria/",
+      "lastmod": "2026-11-30",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/setores/ti-e-telecomunicacoes/",
       "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/setores/agropecuaria/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/setores/construcao-civil/",
-      "lastmod": "2027-08-25",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -200,13 +200,13 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/brf-s-a/",
+      "loc": "https://fixdatabrasil.com.br/emissor/rede-d-or-sao-luiz-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/rede-d-or-sao-luiz-s-a/",
+      "loc": "https://fixdatabrasil.com.br/emissor/brf-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -249,7 +249,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/creditas/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-04",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -308,12 +308,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/helbor-empreendimentos-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/light-servicos-de-eletricidade-sa/",
       "lastmod": "2026-11-25",
       "changefreq": "daily",
@@ -321,7 +315,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/rumo-s-a/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -374,6 +368,18 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/helbor-empreendimentos-s-a/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/br12/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/recanto-das-flores/",
       "lastmod": "2026-10-02",
       "changefreq": "daily",
@@ -393,7 +399,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/vli-multimodal-s-a/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -416,7 +422,13 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/base-empreendimentos-ltda/",
+      "loc": "https://fixdatabrasil.com.br/emissor/fs-florestal-s-a/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/sao-salvador-alimentos-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -453,18 +465,6 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/vero-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/fs-florestal-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/sao-salvador-alimentos-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -531,7 +531,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/boa-safra-sementes-s-a/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -554,13 +554,13 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/companhia-siderurgica-nacional/",
+      "loc": "https://fixdatabrasil.com.br/emissor/rtdr-participacoes-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/br12/",
+      "loc": "https://fixdatabrasil.com.br/emissor/companhia-siderurgica-nacional/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -638,19 +638,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/rtdr-participacoes-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/trisul-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/bmp-money-plus-sociedade-de-credito-direto-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -664,12 +652,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/central-hidreletrica-sucuri-s-a/",
       "lastmod": "2026-10-16",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/vila-sonia/",
-      "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -728,6 +710,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/carvalho-hosken-s-a-engenharia-e-construcoes/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/btg-windsor/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -759,7 +747,13 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/cocari-cooperativa-agropecuaria-e-industrial/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/vila-sonia/",
+      "lastmod": "2026-11-19",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -802,6 +796,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/ecorodovias-concessoes-e-servicos-s-a/",
       "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/xp-log/",
+      "lastmod": "2026-11-23",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -908,6 +908,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/ez-tec-empreendimentos-e-participacoes-s-a/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/usina-termeletrica-pampa-sul-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -980,12 +986,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/carvalho-hosken-s-a-engenharia-e-construcoes/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/savoie-s-a-empreendimento-imobiliario/",
       "lastmod": "2026-04-27",
       "changefreq": "daily",
@@ -999,12 +999,6 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/gt-foods/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/fw-logistica-e-fw-extrema-3-empreendimento-imobiliario-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -1034,12 +1028,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/realiza-construtora-ltda/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/frigol-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -1047,7 +1035,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/lbraga/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-04-06",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1059,7 +1047,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/cashme-solucoes-financeiras-s-a/",
-      "lastmod": "2026-11-25",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1114,12 +1102,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/companhia-de-gas-de-sao-paulo-comgas/",
       "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/xp-log/",
-      "lastmod": "2026-11-23",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1185,7 +1167,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/alibem-alimentos-s-a/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1208,12 +1190,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/calila-administracao-e-comercio-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/yduqs-participacoes-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -1226,12 +1202,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/ez-tec-empreendimentos-e-participacoes-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/ura-ceres/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -1239,7 +1209,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/moura-dubeux-engenharia-s-a/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1288,6 +1258,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/pontte/",
       "lastmod": "2026-11-17",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/mantiqueira-brasil/",
+      "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1341,19 +1317,19 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/s-a-usina-coruripe-acucar-e-alcool/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/ggl-empreendimentos-imobiliarios-spe-ltda/",
-      "lastmod": "2026-11-26",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/patriani-ii/",
       "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/uby-agroquimica-s-a/",
+      "lastmod": "2026-11-24",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1371,19 +1347,13 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/madero-industria-e-comercio-s-a/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/emcash/",
       "lastmod": "2026-08-24",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/vic-engenharia-ltda/",
-      "lastmod": "2026-11-16",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1400,12 +1370,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/araguaia-cia-indl-de-prod-alim/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/prati-donaduzzi-cia-ltda/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -1414,6 +1378,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/brasilata/",
       "lastmod": "2026-11-26",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/realiza-construtora-ltda/",
+      "lastmod": "2026-10-23",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1472,20 +1442,8 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/panorama/",
-      "lastmod": "2026-10-28",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/ms-incorporadora-s-a/",
       "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/hotel-gramado-lago-negro-spe-ltda/",
-      "lastmod": "2026-01-15",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1497,7 +1455,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/ix-tatuape/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-07-14",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1730,12 +1688,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/msb-valencia-empreendimentos-imobiliarios-ltda/",
-      "lastmod": "2026-11-11",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/tenda/",
       "lastmod": "2026-11-11",
       "changefreq": "daily",
@@ -1810,12 +1762,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/sei-jorge-tibirica-empreendimento-imobiliario-spe-ltda/",
       "lastmod": "2026-11-26",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/promontoria-imoveis-1-s-a/",
-      "lastmod": "2026-09-09",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -1994,6 +1940,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/salta/",
+      "lastmod": "2026-11-26",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/all-wert/",
       "lastmod": "2026-11-26",
       "changefreq": "daily",
@@ -2008,12 +1960,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/jk-b/",
       "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/hbr-realty-empreendimentos-imobiliarios-s-a/",
-      "lastmod": "2026-10-28",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2048,6 +1994,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/gav2-empreendimentos-e-participacoes-ltda/",
+      "lastmod": "2026-11-06",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/unidas-locadora-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -2062,6 +2014,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/original-holding-s-a/",
       "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/vic-engenharia/",
+      "lastmod": "2026-11-16",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2090,12 +2048,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/spaco-agricola-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/usina-coruripe-acucar-e-alcool-s-a/",
       "lastmod": "2026-05-29",
       "changefreq": "daily",
@@ -2115,12 +2067,6 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/ebazar-com-br-ltda/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/mantiqueira-brasil/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -2163,7 +2109,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/integrada-cooperativa-agroindustrial/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2174,7 +2120,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/cooperativa-regional-de-cafeicultores-em-guaxupe-ltda-cooxupe-331/",
+      "loc": "https://fixdatabrasil.com.br/emissor/cooperativa-regional-de-cafeicultores-em-guaxupe-ltda-cooxupe-322/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -2216,12 +2162,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/m-zacaro-empreendimentos-imobiliarios-spe-ltda/",
-      "lastmod": "2026-10-06",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/transmissora-de-energia-campinas-itatiba-spe-s-a/",
       "lastmod": "2026-08-14",
       "changefreq": "daily",
@@ -2236,6 +2176,18 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/vitacon-participacoes-s-a/",
       "lastmod": "2026-11-13",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/araguaia-cia-indl-de-prod-alim/",
+      "lastmod": "2026-11-30",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/syagri-agronegocios-comercio-representacoes-ltda/",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2295,7 +2247,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/futura-agronegocios-ltda/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2308,12 +2260,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/arpoador/",
       "lastmod": "2026-07-28",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/projeto-diamante/",
-      "lastmod": "2026-09-24",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2332,12 +2278,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/log/",
       "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/grupo-ap-agricola-2025/",
-      "lastmod": "2026-11-23",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2374,6 +2314,18 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/qi-sociedade-de-credito-direto-s-a/",
       "lastmod": "2026-09-24",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/c-vale-cooperativa-agroindustrial/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/toagro-agronegocios-ltda/",
+      "lastmod": "2026-08-19",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2433,13 +2385,19 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/trinus-sociedade-de-credito-direto-s-a/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-07-08",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/eternit-s-a/",
       "lastmod": "2026-10-30",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/base-empreendimentos-ltda/",
+      "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2504,6 +2462,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/edificatto/",
+      "lastmod": "2026-11-25",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/balassiano/",
       "lastmod": "2026-09-25",
       "changefreq": "daily",
@@ -2523,7 +2487,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/reacty/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-06-17",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2535,7 +2499,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/jhsf-boa-vista/",
-      "lastmod": "2026-02-18",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2546,8 +2510,20 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/panorama/",
+      "lastmod": "2026-10-28",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/peugeot/",
       "lastmod": "2026-11-09",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/joaquim-vila-madalena/",
+      "lastmod": "2026-09-23",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2606,26 +2582,14 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/realiza-empreendimento-goiania-i-spe-ltda/",
-      "lastmod": "2026-11-26",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/uniao-do-lago/",
       "lastmod": "2026-02-10",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/marini/",
-      "lastmod": "2026-09-17",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/melchioretto/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-05",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2636,14 +2600,8 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/riopark/",
-      "lastmod": "2026-09-17",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/kahakai-beach-house-spe-ltda/",
-      "lastmod": "2026-11-19",
+      "loc": "https://fixdatabrasil.com.br/emissor/planova-planejamento-e-construcoes-s-a/",
+      "lastmod": "2026-11-18",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -2697,6 +2655,12 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/srbt-subholding-s-a/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/igua-rio-de-janeiro-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -2756,31 +2720,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/autopista-litoral-sul/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/holding-do-araguaia-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/brk-ambiental-regiao-metropolitana-de-maceio-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/igua-rio-de-janeiro-s-a/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/ute-gna-i-geracao-de-energia-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -2794,12 +2734,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/yuny-incorporadora-holding-s-a/",
       "lastmod": "2026-11-25",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/xplg-rbr/",
-      "lastmod": "2026-10-20",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -3098,12 +3032,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/js-rural-sociedade-unipessoal-limitada/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/xp-investimentos-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -3124,6 +3052,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/hglg/",
       "lastmod": "2026-10-28",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/tap-arp-empreendimentos-imobiliarios-e-participacoes-ltda/",
+      "lastmod": "2026-11-11",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -3266,12 +3200,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/trophy-i/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/winity-s-a/",
       "lastmod": "2026-11-17",
       "changefreq": "daily",
@@ -3358,6 +3286,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/ilmo-da-cunha-agrone/",
       "lastmod": "2026-10-14",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/promontoria-imoveis/",
+      "lastmod": "2026-06-26",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -3482,6 +3416,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/calila-administracao-e-comercio-s-a/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/companhia-aguas-de-itapema/",
       "lastmod": "2026-11-26",
       "changefreq": "daily",
@@ -3501,7 +3441,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/gs-souto/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-18",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -3513,7 +3453,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/pluma/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -3597,7 +3537,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/mrv-flex-2t26/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-25",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -3632,7 +3572,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/promontoria-imoveis-5-s-a/",
+      "loc": "https://fixdatabrasil.com.br/emissor/promontoria-imovei-5/",
       "lastmod": "2026-08-20",
       "changefreq": "daily",
       "priority": "0.85"
@@ -3670,6 +3610,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/pacaembu-construtora-s-a/",
       "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/eqi/",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -3860,7 +3806,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/econ-holding-s-a/",
+      "loc": "https://fixdatabrasil.com.br/emissor/br-partners-banco-de-investimento-s-a/",
       "lastmod": "2026-11-24",
       "changefreq": "daily",
       "priority": "0.85"
@@ -4070,8 +4016,14 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/guerini-planejamento/",
+      "loc": "https://fixdatabrasil.com.br/emissor/guerini-planejamentos-ltda/",
       "lastmod": "2026-10-21",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/fw-logistica-e-fw-extrema-3-empreendimento-imobiliario-s-a/",
+      "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -4196,14 +4148,14 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/ez-tec-empreend-e-participacoes-s-a/",
-      "lastmod": "2026-11-27",
+      "loc": "https://fixdatabrasil.com.br/emissor/tf-57-empreendimento/",
+      "lastmod": "2026-10-20",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/tf-57-empreendimento/",
-      "lastmod": "2026-10-20",
+      "loc": "https://fixdatabrasil.com.br/emissor/hbr-multi-ativos/",
+      "lastmod": "2026-10-28",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -4274,7 +4226,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/maua-alianza/",
+      "loc": "https://fixdatabrasil.com.br/emissor/corp-maua-capital/",
       "lastmod": "2026-06-23",
       "changefreq": "daily",
       "priority": "0.85"
@@ -4359,6 +4311,12 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/leo-madeiras-maquinas-e-ferragens-s-a/",
+      "lastmod": "2026-11-26",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/buzios-design-empreendimento-hoteleiro-spe-ltda/",
       "lastmod": "2026-11-26",
       "changefreq": "daily",
       "priority": "0.85"
@@ -4466,7 +4424,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/fortis-comercio-de-alimentos-ltda/",
+      "loc": "https://fixdatabrasil.com.br/emissor/aura-campo-belo/",
       "lastmod": "2026-11-17",
       "changefreq": "daily",
       "priority": "0.85"
@@ -4484,7 +4442,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/pivo-desenvolvimento-imobiliario-ltda/",
+      "loc": "https://fixdatabrasil.com.br/emissor/pivo/",
       "lastmod": "2026-09-30",
       "changefreq": "daily",
       "priority": "0.85"
@@ -4598,12 +4556,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/grupo-conceito/",
-      "lastmod": "2026-11-25",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/mercado-livre/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -4640,6 +4592,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/spaco-agricola-s-a/",
+      "lastmod": "2026-11-19",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/abmais/",
       "lastmod": "2026-11-23",
       "changefreq": "daily",
@@ -4671,7 +4629,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/planta/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-18",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -4773,7 +4731,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/jequitiba/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -4808,12 +4766,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/intecom-servicos-de-logistica-ltda/",
-      "lastmod": "2026-03-18",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/edf-oiti-transmissora-s-a/",
       "lastmod": "2026-11-18",
       "changefreq": "daily",
@@ -4821,7 +4773,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/leroy/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -5036,7 +4988,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/br-partners-outlet-brasilia-s-a/",
+      "loc": "https://fixdatabrasil.com.br/emissor/outlet-brasilia/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -5060,12 +5012,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/cahima/",
-      "lastmod": "2026-08-19",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/mrv-pro-soluto-vi/",
       "lastmod": "2026-11-24",
       "changefreq": "daily",
@@ -5085,7 +5031,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/nb-maquinas/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -5247,7 +5193,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/makasi/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-05-14",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -5320,6 +5266,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/urbanes/",
       "lastmod": "2026-11-25",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/helbor-viii/",
+      "lastmod": "2026-11-26",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -5438,7 +5390,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/pernambuco-empreendimentos-e-participacoes-my-beach-spe-ltda/",
+      "loc": "https://fixdatabrasil.com.br/emissor/pernambuco-v/",
       "lastmod": "2026-11-26",
       "changefreq": "daily",
       "priority": "0.85"
@@ -5540,7 +5492,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/ime-instituto-metr-892/",
+      "loc": "https://fixdatabrasil.com.br/emissor/ime-instituto-metr-884/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -5566,18 +5518,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/urba-iv/",
       "lastmod": "2026-11-16",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/br12-iii/",
-      "lastmod": "2026-11-05",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/gav2-empreendimentos-e-participacoes-ltda/",
-      "lastmod": "2026-11-06",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -5608,6 +5548,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/central-fotovoltaica-sao-pedro-ii-s-a/",
       "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/ourofertil-nordeste-ltda/",
+      "lastmod": "2026-09-04",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -5690,12 +5636,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/salta/",
-      "lastmod": "2026-11-26",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/central-fotovoltaica-sao-pedro-iv-s-a/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -5710,6 +5650,18 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/vca-vila-do-marques-2-empreendimentos-imobiliarios-spe-ltda/",
       "lastmod": "2026-07-23",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/edificio-concetto/",
+      "lastmod": "2026-10-26",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/hinove-agrociencia-s-a/",
+      "lastmod": "2026-11-05",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -5948,6 +5900,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/projeto-diamante/",
+      "lastmod": "2026-09-24",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/sancan/",
       "lastmod": "2026-11-17",
       "changefreq": "daily",
@@ -6056,12 +6014,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/avanti-agro/",
-      "lastmod": "2026-11-23",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/vitacon-meri/",
       "lastmod": "2026-10-15",
       "changefreq": "daily",
@@ -6080,20 +6032,20 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/tdi-1-desenvolvimento-imobiliario-spe-ltda/",
+      "lastmod": "2026-11-26",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/abecker-empreendimentos-imobiliarios-ltda/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/syagri-agronegocios-comercio-representacoes-ltda/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/guanabara/",
-      "lastmod": "2026-10-26",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -6165,13 +6117,13 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/impacto/",
-      "lastmod": "2026-11-13",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/projeto-perto/",
-      "lastmod": "2026-11-24",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -6220,12 +6172,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/ventos-de-sao-joao-xxiii-energias-renovaveis-s-a/",
       "lastmod": "2026-11-25",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/c-vale-cooperativa-agroindustrial/",
-      "lastmod": "2026-11-26",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -6321,7 +6267,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/parana-equipamentos-sa/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -6386,6 +6332,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/vicente-bissoni-neto/",
+      "lastmod": "2026-11-13",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/reiter-transportes-e-logistica-ltda/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -6393,6 +6345,12 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/estapar/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/spe-casas-faicalvill/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
@@ -6428,20 +6386,26 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/cafe-brasil/",
+      "lastmod": "2026-11-19",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/colinas-do-park-empr/",
       "lastmod": "2026-05-08",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/toagro-agronegocios-ltda/",
-      "lastmod": "2026-08-19",
+      "loc": "https://fixdatabrasil.com.br/emissor/az-quest/",
+      "lastmod": "2026-08-17",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/az-quest/",
-      "lastmod": "2026-08-17",
+      "loc": "https://fixdatabrasil.com.br/emissor/avivar-alimentos-s-a/",
+      "lastmod": "2026-01-09",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -6542,12 +6506,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/realiza-empreendimento-anapolis-vii-spe-ltda-realiza-empreendimento-anapolis-x-spe-ltda-c5e9de/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/tecsoil-automacao-e/",
       "lastmod": "2026-01-09",
       "changefreq": "daily",
@@ -6561,7 +6519,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/primato/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -6608,18 +6566,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/grupo-rumo-agro/",
-      "lastmod": "2026-11-23",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/cooperativa-copagril/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/usa/",
       "lastmod": "2026-05-27",
       "changefreq": "daily",
@@ -6627,7 +6573,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/granfos/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -6663,7 +6609,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/ouro-safra-ii/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -6878,6 +6824,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/hbr-realty-emprend/",
+      "lastmod": "2026-03-20",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/maison-visconde-empr/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -6956,6 +6908,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/lc-tocantins-energias-renovaveis-s-a/",
+      "lastmod": "2026-08-31",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/corp-seara-jbs/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -6963,7 +6921,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/skr/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-10-02",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7106,6 +7064,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/aguas-do-rio-negro-ii-empreendimentos-imobiliarios-spe-ltda/",
+      "lastmod": "2026-05-14",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/toledo-ferrari-const/",
       "lastmod": "2026-10-30",
       "changefreq": "daily",
@@ -7114,12 +7078,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/topp-11/",
       "lastmod": "2026-10-29",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/uby-agroquimica-s-a/",
-      "lastmod": "2026-11-24",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7136,14 +7094,14 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/projeto-baltimore/",
+      "loc": "https://fixdatabrasil.com.br/emissor/hco-opps-aero-ii-fun/",
       "lastmod": "2026-11-16",
       "changefreq": "daily",
       "priority": "0.85"
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/cooperativa-agricola-mista-general-osorio-cotriba/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7244,18 +7202,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/pio-ditolvo-empreendimento-imobiliario-spe-ltda/",
-      "lastmod": "2026-11-25",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/br12-iv/",
-      "lastmod": "2026-11-12",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/corp-seara-jbs-ii/",
       "lastmod": "2026-11-27",
       "changefreq": "daily",
@@ -7294,12 +7240,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/omni-vila-romana-emp/",
       "lastmod": "2026-10-16",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/vila-mariana-empreendimentos-imobiliarios-spe-ltda/",
-      "lastmod": "2026-06-18",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7400,6 +7340,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/conx-empreendimentos-imobiliarios-ltda/",
+      "lastmod": "2026-09-01",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/tallin-residence-ltd/",
       "lastmod": "2026-02-05",
       "changefreq": "daily",
@@ -7466,6 +7412,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/conceito-agricola-representacoes-e-comercio-de-produtos-agropecuarios-ltda/",
+      "lastmod": "2026-11-30",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/quatto-atlantis/",
       "lastmod": "2026-09-04",
       "changefreq": "daily",
@@ -7498,12 +7450,6 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/rogga-s-a-construtora-e-incorporadora/",
       "lastmod": "2026-11-03",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/edificatto/",
-      "lastmod": "2026-11-25",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7581,13 +7527,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/coruripe/",
-      "lastmod": "2026-11-27",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/spe-franco-ribeiro-empreendimentos-imobiliarios-ltda/",
-      "lastmod": "2026-09-11",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7630,6 +7570,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/onconclinicas-do-brasil-ervicos-medicos-s-a/",
       "lastmod": "2026-06-23",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/grupo-ap-agricola-2025/",
+      "lastmod": "2026-11-18",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7695,7 +7641,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/standard-eletronica-sa/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-25",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7778,12 +7724,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/br12-ii/",
-      "lastmod": "2026-11-26",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/manganeli-agro-ltda/",
       "lastmod": "2026-10-28",
       "changefreq": "daily",
@@ -7809,7 +7749,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/pieta/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7834,6 +7774,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/suhai-seguradora-s-a/",
       "lastmod": "2026-11-23",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/genial-holding-ltda/",
+      "lastmod": "2026-11-27",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -7928,7 +7874,7 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/hre-log-participacoes-s-a/",
+      "loc": "https://fixdatabrasil.com.br/emissor/hre-lop-participacoe/",
       "lastmod": "2026-03-24",
       "changefreq": "daily",
       "priority": "0.85"
@@ -8132,6 +8078,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/spot/",
+      "lastmod": "2026-06-29",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/itl-bio-s-a/",
       "lastmod": "2026-09-11",
       "changefreq": "daily",
@@ -8157,7 +8109,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/nadiana/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -8187,7 +8139,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/porto5-investimentos/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-04-10",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -8241,7 +8193,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/bit-l7/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-08-19",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -8384,12 +8336,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/salas-x-imag-ltda/",
-      "lastmod": "2026-11-23",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/zs-urbanismo/",
       "lastmod": "2026-07-30",
       "changefreq": "daily",
@@ -8398,6 +8344,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/cpr-8-santa-barbara-d-oeste-empreendimento-imobiliario-spe-ltda/",
       "lastmod": "2026-07-29",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/msb-valencia-empreendimentos-imobiliarios-ltda/",
+      "lastmod": "2026-11-06",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -8606,6 +8558,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/spe-garden-incorporacao-002-ltda/",
+      "lastmod": "2026-11-19",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/vanvera/",
       "lastmod": "2026-06-29",
       "changefreq": "daily",
@@ -8648,6 +8606,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/ampla-energia-e-servicos-s-a/",
+      "lastmod": "2026-11-27",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/jpp-iben-2/",
       "lastmod": "2026-07-29",
       "changefreq": "daily",
@@ -8679,7 +8643,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/artesanal/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -8834,6 +8798,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/hotel-gramado-lago/",
+      "lastmod": "2026-01-14",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/pulv-libra/",
       "lastmod": "2026-11-11",
       "changefreq": "daily",
@@ -8858,6 +8828,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/vic-ii/",
+      "lastmod": "2026-09-04",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/fortaleza-de-santa-t/",
       "lastmod": "2026-02-12",
       "changefreq": "daily",
@@ -8878,6 +8854,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/dialogo-engenharia-e-construcao-s-a/",
       "lastmod": "2026-09-04",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/marini/",
+      "lastmod": "2026-09-17",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -8908,6 +8890,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/terroir-tropical/",
       "lastmod": "2026-08-03",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/l-b-construcoes-e-incorporacoes-ltda/",
+      "lastmod": "2026-11-17",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -9075,7 +9063,7 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/joao-moura/",
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-07-28",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -9088,6 +9076,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/maiojama-empreendime/",
       "lastmod": "2026-05-18",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/casa-do-cafe-comercio-e-representacoes-de-produtos-agricolas-ltda/",
+      "lastmod": "2026-11-30",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -9110,6 +9104,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/riopark/",
+      "lastmod": "2026-03-31",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/estr-balassiano/",
       "lastmod": "2026-03-10",
       "changefreq": "daily",
@@ -9118,6 +9118,12 @@
     {
       "loc": "https://fixdatabrasil.com.br/emissor/bioenergetica-aroeir/",
       "lastmod": "2026-05-21",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/produtor-rural/",
+      "lastmod": "2026-01-02",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -9146,8 +9152,14 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/agropecuaria-maggi-ltda/",
-      "lastmod": "2026-10-27",
+      "loc": "https://fixdatabrasil.com.br/emissor/cincinato-08-spe-empreendimento-imobiliario-ltda/",
+      "lastmod": "2026-05-05",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/itaminas-comercio-de-minerios-s-a/",
+      "lastmod": "2026-09-14",
       "changefreq": "daily",
       "priority": "0.85"
     },
@@ -9174,29 +9186,17 @@
       "lastmod": "2026-06-24",
       "changefreq": "daily",
       "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/oxxo/",
-      "lastmod": "2026-02-04",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/avantiagro-comercial-agricola-ltda/",
-      "lastmod": "2026-10-20",
-      "changefreq": "daily",
-      "priority": "0.85"
     }
   ],
   "sector_slugs": {
     "Energia Elétrica": "energia-eletrica",
     "Transporte e Logística": "transporte-e-logistica",
+    "Construção Civil": "construcao-civil",
     "Saneamento": "saneamento",
     "Financeiro": "financeiro",
     "Empreendimentos e Participações": "empreendimentos-e-participacoes",
-    "TI e Telecomunicações": "ti-e-telecomunicacoes",
     "Agropecuária": "agropecuaria",
-    "Construção Civil": "construcao-civil",
+    "TI e Telecomunicações": "ti-e-telecomunicacoes",
     "Bioenergia": "bioenergia",
     "Serviços Imobiliários": "servicos-imobiliarios",
     "Petróleo e Gás": "petroleo-e-gas",
@@ -9218,12 +9218,12 @@
       "name": "MARFRIG GLOBAL FOODS SA",
       "lastmod": "2026-11-27"
     },
-    "brf-s-a": {
-      "name": "BRF S.A.",
-      "lastmod": "2026-11-27"
-    },
     "rede-d-or-sao-luiz-s-a": {
       "name": "REDE D'OR SÃO LUIZ S.A.",
+      "lastmod": "2026-11-27"
+    },
+    "brf-s-a": {
+      "name": "BRF S.A.",
       "lastmod": "2026-11-27"
     },
     "energisa-mato-grosso-distribuidora-de-energia-s-a": {
@@ -9252,7 +9252,7 @@
     },
     "creditas": {
       "name": "CREDITAS",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-04"
     },
     "energisa-sa": {
       "name": "ENERGISA SA",
@@ -9290,17 +9290,13 @@
       "name": "BTG PACTUAL COMMODITIES SERTRADING S.A.",
       "lastmod": "2026-11-27"
     },
-    "helbor-empreendimentos-s-a": {
-      "name": "HELBOR EMPREENDIMENTOS S/A",
-      "lastmod": "2026-11-27"
-    },
     "light-servicos-de-eletricidade-sa": {
       "name": "LIGHT SERVIÇOS DE ELETRICIDADE SA",
       "lastmod": "2026-11-25"
     },
     "rumo-s-a": {
       "name": "RUMO S.A.",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "rumo-malha-paulista-s-a": {
       "name": "RUMO MALHA PAULISTA S.A.",
@@ -9334,6 +9330,14 @@
       "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
       "lastmod": "2026-11-27"
     },
+    "helbor-empreendimentos-s-a": {
+      "name": "HELBOR EMPREENDIMENTOS S/A",
+      "lastmod": "2026-11-27"
+    },
+    "br12": {
+      "name": "BR12",
+      "lastmod": "2026-11-27"
+    },
     "recanto-das-flores": {
       "name": "RECANTO DAS FLORES",
       "lastmod": "2026-10-02"
@@ -9348,7 +9352,7 @@
     },
     "vli-multimodal-s-a": {
       "name": "VLI MULTIMODAL S.A",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "brava-energia-s-a": {
       "name": "BRAVA ENERGIA S.A.",
@@ -9362,8 +9366,12 @@
       "name": "CURY CONSTRUTORA E INCORPORADORA S.A.",
       "lastmod": "2026-11-27"
     },
-    "base-empreendimentos-ltda": {
-      "name": "BASE EMPREENDIMENTOS LTDA",
+    "fs-florestal-s-a": {
+      "name": "FS FLORESTAL S.A.",
+      "lastmod": "2026-11-27"
+    },
+    "sao-salvador-alimentos-s-a": {
+      "name": "SÃO SALVADOR ALIMENTOS S.A.",
       "lastmod": "2026-11-27"
     },
     "equatorial-goias-distribuidora-de-energia-s-a": {
@@ -9388,14 +9396,6 @@
     },
     "vero-s-a": {
       "name": "VERO S.A.",
-      "lastmod": "2026-11-27"
-    },
-    "fs-florestal-s-a": {
-      "name": "FS FLORESTAL S.A.",
-      "lastmod": "2026-11-27"
-    },
-    "sao-salvador-alimentos-s-a": {
-      "name": "SÃO SALVADOR ALIMENTOS S.A.",
       "lastmod": "2026-11-27"
     },
     "wimo-v": {
@@ -9440,7 +9440,7 @@
     },
     "boa-safra-sementes-s-a": {
       "name": "BOA SAFRA SEMENTES S.A",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "usinas-itamarati-s-a": {
       "name": "USINAS ITAMARATI S.A.",
@@ -9454,12 +9454,12 @@
       "name": "CEREAL COMÉRCIO EXPORTAÇÃO E REPRESENTAÇÃO AGROPECUÁRIA S.A.",
       "lastmod": "2026-11-27"
     },
-    "companhia-siderurgica-nacional": {
-      "name": "COMPANHIA SIDERÚRGICA NACIONAL",
+    "rtdr-participacoes-s-a": {
+      "name": "RTDR PARTICIPAÇÕES S.A.",
       "lastmod": "2026-11-27"
     },
-    "br12": {
-      "name": "BR12",
+    "companhia-siderurgica-nacional": {
+      "name": "COMPANHIA SIDERÚRGICA NACIONAL",
       "lastmod": "2026-11-27"
     },
     "cia-de-eletricidade-do-estado-da-bahia-coelba": {
@@ -9510,16 +9510,8 @@
       "name": "KANASTRA SEC 03E",
       "lastmod": "2026-11-27"
     },
-    "rtdr-participacoes-s-a": {
-      "name": "RTDR PARTICIPAÇÕES S.A.",
-      "lastmod": "2026-11-27"
-    },
     "trisul-s-a": {
       "name": "TRISUL S/A",
-      "lastmod": "2026-11-27"
-    },
-    "bmp-money-plus-sociedade-de-credito-direto-s-a": {
-      "name": "BMP MONEY PLUS SOCIEDADE DE CRÉDITO DIRETO S/A",
       "lastmod": "2026-11-27"
     },
     "trinity-nordeste-participacoes-e-administracao-de-bens-s-a": {
@@ -9529,10 +9521,6 @@
     "central-hidreletrica-sucuri-s-a": {
       "name": "CENTRAL HIDRELETRICA SUCURI S.A.",
       "lastmod": "2026-10-16"
-    },
-    "vila-sonia": {
-      "name": "VILA SONIA",
-      "lastmod": "2026-11-27"
     },
     "prio-forte-s-a": {
       "name": "PRIO FORTE S.A.",
@@ -9570,6 +9558,10 @@
       "name": "JF CITRUS AGROPECUÁRIA S.A.",
       "lastmod": "2026-11-27"
     },
+    "carvalho-hosken-s-a-engenharia-e-construcoes": {
+      "name": "CARVALHO HOSKEN S/A ENGENHARIA E CONSTRUCOES",
+      "lastmod": "2026-11-27"
+    },
     "btg-windsor": {
       "name": "BTG WINDSOR",
       "lastmod": "2026-11-27"
@@ -9592,7 +9584,11 @@
     },
     "cocari-cooperativa-agropecuaria-e-industrial": {
       "name": "COCARI - COOPERATIVA AGROPECUARIA E INDUSTRIAL",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
+    },
+    "vila-sonia": {
+      "name": "VILA SONIA",
+      "lastmod": "2026-11-19"
     },
     "copel-geracao-e-transmissao-s-a": {
       "name": "COPEL GERAÇÃO E TRANSMISSÃO S/A",
@@ -9621,6 +9617,10 @@
     "ecorodovias-concessoes-e-servicos-s-a": {
       "name": "ECORODOVIAS CONCESSÕES E SERVIÇOS S/A",
       "lastmod": "2026-11-27"
+    },
+    "xp-log": {
+      "name": "XP LOG",
+      "lastmod": "2026-11-23"
     },
     "origem-energia-s-a": {
       "name": "ORIGEM ENERGIA S.A.",
@@ -9690,6 +9690,10 @@
       "name": "ALARES INTERNET PARTICIPAÇÕES S/A",
       "lastmod": "2026-11-27"
     },
+    "ez-tec-empreendimentos-e-participacoes-s-a": {
+      "name": "EZ TEC EMPREENDIMENTOS E PARTICIPAÇÕES S.A.",
+      "lastmod": "2026-11-27"
+    },
     "usina-termeletrica-pampa-sul-s-a": {
       "name": "USINA TERMELÉTRICA PAMPA SUL S.A.",
       "lastmod": "2026-11-27"
@@ -9738,10 +9742,6 @@
       "name": "UNIDAS LOCAÇÕES E SERVIÇOS S.A.",
       "lastmod": "2026-11-27"
     },
-    "carvalho-hosken-s-a-engenharia-e-construcoes": {
-      "name": "CARVALHO HOSKEN S/A ENGENHARIA E CONSTRUCOES",
-      "lastmod": "2026-11-27"
-    },
     "savoie-s-a-empreendimento-imobiliario": {
       "name": "SAVOIE S.A. EMPREENDIMENTO IMOBILIÁRIO",
       "lastmod": "2026-04-27"
@@ -9752,10 +9752,6 @@
     },
     "gt-foods": {
       "name": "GT FOODS",
-      "lastmod": "2026-11-27"
-    },
-    "fw-logistica-e-fw-extrema-3-empreendimento-imobiliario-s-a": {
-      "name": "FW LOGÍSTICA E FW EXTREMA 3 EMPREENDIMENTO IMOBILIÁRIO S.A.",
       "lastmod": "2026-11-27"
     },
     "iguatemi-s-a": {
@@ -9774,17 +9770,13 @@
       "name": "URBA DESENVOLVIMENTO URBANO S.A.",
       "lastmod": "2026-11-26"
     },
-    "realiza-construtora-ltda": {
-      "name": "REALIZA CONSTRUTORA LTDA",
-      "lastmod": "2026-11-27"
-    },
     "frigol-s-a": {
       "name": "FRIGOL S.A.",
       "lastmod": "2026-11-27"
     },
     "lbraga": {
       "name": "LBRAGA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-04-06"
     },
     "usina-caete-s-a": {
       "name": "USINA CAETÉ S.A.",
@@ -9792,7 +9784,7 @@
     },
     "cashme-solucoes-financeiras-s-a": {
       "name": "CASHME SOLUCOES FINANCEIRAS S.A.",
-      "lastmod": "2026-11-25"
+      "lastmod": "2026-11-30"
     },
     "patriani-iv": {
       "name": "PATRIANI IV",
@@ -9829,10 +9821,6 @@
     "companhia-de-gas-de-sao-paulo-comgas": {
       "name": "COMPANHIA DE GÁS DE SÃO PAULO - COMGÁS",
       "lastmod": "2026-11-27"
-    },
-    "xp-log": {
-      "name": "XP LOG",
-      "lastmod": "2026-11-23"
     },
     "acucareira-quata-s-a": {
       "name": "AÇUCAREIRA QUATÁ S.A.",
@@ -9876,7 +9864,7 @@
     },
     "alibem-alimentos-s-a": {
       "name": "ALIBEM ALIMENTOS S.A.",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "usina-batatais-s-a-acucar-e-alcool": {
       "name": "USINA BATATAIS S/A ACUCAR E ALCOOL",
@@ -9890,10 +9878,6 @@
       "name": "NATURA COSMÉTICOS S.A.",
       "lastmod": "2026-11-27"
     },
-    "calila-administracao-e-comercio-s-a": {
-      "name": "CALILA ADMINISTRAÇÃO E COMÉRCIO S.A.",
-      "lastmod": "2026-11-27"
-    },
     "yduqs-participacoes-s-a": {
       "name": "YDUQS PARTICIPACOES S.A.",
       "lastmod": "2026-11-27"
@@ -9902,17 +9886,13 @@
       "name": "ALIANSCE SONAE SHOPPING CENTERS S.A.",
       "lastmod": "2026-11-27"
     },
-    "ez-tec-empreendimentos-e-participacoes-s-a": {
-      "name": "EZ TEC EMPREENDIMENTOS E PARTICIPAÇÕES S.A.",
-      "lastmod": "2026-11-27"
-    },
     "ura-ceres": {
       "name": "URA CERES",
       "lastmod": "2026-11-27"
     },
     "moura-dubeux-engenharia-s-a": {
       "name": "MOURA DUBEUX ENGENHARIA S/A",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "emocoes": {
       "name": "EMOÇOES",
@@ -9945,6 +9925,10 @@
     "pontte": {
       "name": "PONTTE",
       "lastmod": "2026-11-17"
+    },
+    "mantiqueira-brasil": {
+      "name": "MANTIQUEIRA BRASIL",
+      "lastmod": "2026-11-27"
     },
     "acp-bioenergia-ltda": {
       "name": "ACP BIOENERGIA LTDA",
@@ -9980,15 +9964,15 @@
     },
     "s-a-usina-coruripe-acucar-e-alcool": {
       "name": "S A USINA CORURIPE ACUCAR E ALCOOL",
-      "lastmod": "2026-11-27"
-    },
-    "ggl-empreendimentos-imobiliarios-spe-ltda": {
-      "name": "GGL EMPREENDIMENTOS IMOBILIÁRIOS SPE LTDA",
-      "lastmod": "2026-11-26"
+      "lastmod": "2026-11-30"
     },
     "patriani-ii": {
       "name": "PATRIANI II",
       "lastmod": "2026-11-27"
+    },
+    "uby-agroquimica-s-a": {
+      "name": "UBY AGROQUIMICA S.A",
+      "lastmod": "2026-11-24"
     },
     "sao-benedito-s-a": {
       "name": "SÃO BENEDITO S.A.",
@@ -10000,15 +9984,11 @@
     },
     "madero-industria-e-comercio-s-a": {
       "name": "MADERO INDÚSTRIA E COMÉRCIO S.A.",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "emcash": {
       "name": "EMCASH",
       "lastmod": "2026-08-24"
-    },
-    "vic-engenharia-ltda": {
-      "name": "VIC ENGENHARIA LTDA",
-      "lastmod": "2026-11-16"
     },
     "eucatex-s-a-industria-e-comercio": {
       "name": "EUCATEX S.A. INDUSTRIA E COMERCIO",
@@ -10018,10 +9998,6 @@
       "name": "WIMO II",
       "lastmod": "2026-11-24"
     },
-    "araguaia-cia-indl-de-prod-alim": {
-      "name": "ARAGUAIA CIA INDL DE PROD ALIM",
-      "lastmod": "2026-11-27"
-    },
     "prati-donaduzzi-cia-ltda": {
       "name": "PRATI, DONADUZZI & CIA LTDA.",
       "lastmod": "2026-11-27"
@@ -10029,6 +10005,10 @@
     "brasilata": {
       "name": "BRASILATA",
       "lastmod": "2026-11-26"
+    },
+    "realiza-construtora-ltda": {
+      "name": "REALIZA CONSTRUTORA LTDA",
+      "lastmod": "2026-10-23"
     },
     "zabo": {
       "name": "ZABO",
@@ -10066,17 +10046,9 @@
       "name": "EMCASH II",
       "lastmod": "2026-11-05"
     },
-    "panorama": {
-      "name": "PANORAMA",
-      "lastmod": "2026-10-28"
-    },
     "ms-incorporadora-s-a": {
       "name": "MS INCORPORADORA S.A.",
       "lastmod": "2026-11-27"
-    },
-    "hotel-gramado-lago-negro-spe-ltda": {
-      "name": "HOTEL GRAMADO LAGO NEGRO SPE LTDA",
-      "lastmod": "2026-01-15"
     },
     "aikon": {
       "name": "AIKON",
@@ -10084,7 +10056,7 @@
     },
     "ix-tatuape": {
       "name": "IX TATUAPE",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-07-14"
     },
     "bcp-s-a": {
       "name": "BCP S/A",
@@ -10238,10 +10210,6 @@
       "name": "ÁGUAS DE TERESINA SANEAMENTO SPE S.A.",
       "lastmod": "2026-11-27"
     },
-    "msb-valencia-empreendimentos-imobiliarios-ltda": {
-      "name": "MSB VALÊNCIA EMPREENDIMENTOS IMOBILIÁRIOS LTDA",
-      "lastmod": "2026-11-11"
-    },
     "tenda": {
       "name": "TENDA",
       "lastmod": "2026-11-11"
@@ -10293,10 +10261,6 @@
     "sei-jorge-tibirica-empreendimento-imobiliario-spe-ltda": {
       "name": "SEI JORGE TIBIRIÇA EMPREENDIMENTO IMOBILIÁRIO SPE LTDA",
       "lastmod": "2026-11-26"
-    },
-    "promontoria-imoveis-1-s-a": {
-      "name": "PROMONTORIA IMÓVEIS 1 S.A.",
-      "lastmod": "2026-09-09"
     },
     "pedra-agroindustrial-s-a": {
       "name": "PEDRA AGROINDUSTRIAL S.A.",
@@ -10414,6 +10378,10 @@
       "name": "BILD",
       "lastmod": "2026-11-27"
     },
+    "salta": {
+      "name": "SALTA",
+      "lastmod": "2026-11-26"
+    },
     "all-wert": {
       "name": "ALL WERT",
       "lastmod": "2026-11-26"
@@ -10425,10 +10393,6 @@
     "jk-b": {
       "name": "JK B",
       "lastmod": "2026-11-27"
-    },
-    "hbr-realty-empreendimentos-imobiliarios-s-a": {
-      "name": "HBR REALTY EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
-      "lastmod": "2026-10-28"
     },
     "rio-amambai": {
       "name": "RIO AMAMBAI",
@@ -10450,6 +10414,10 @@
       "name": "MULTIPLAN EMPREENDIMENTOS IMOBILIÁRIOS S.A.",
       "lastmod": "2026-11-27"
     },
+    "gav2-empreendimentos-e-participacoes-ltda": {
+      "name": "GAV2 EMPREENDIMENTOS E PARTICIPAÇÕES LTDA",
+      "lastmod": "2026-11-06"
+    },
     "unidas-locadora-s-a": {
       "name": "UNIDAS LOCADORA S.A.",
       "lastmod": "2026-11-27"
@@ -10461,6 +10429,10 @@
     "original-holding-s-a": {
       "name": "ORIGINAL HOLDING S.A.",
       "lastmod": "2026-11-27"
+    },
+    "vic-engenharia": {
+      "name": "VIC ENGENHARIA",
+      "lastmod": "2026-11-16"
     },
     "banco-votorantim-s-a": {
       "name": "BANCO VOTORANTIM S.A.",
@@ -10478,10 +10450,6 @@
       "name": "TRAVESSIA 40E",
       "lastmod": "2026-11-27"
     },
-    "spaco-agricola-s-a": {
-      "name": "SPAÇO AGRÍCOLA S.A",
-      "lastmod": "2026-11-27"
-    },
     "usina-coruripe-acucar-e-alcool-s-a": {
       "name": "USINA CORURIPE AÇÚCAR E ÁLCOOL S.A",
       "lastmod": "2026-05-29"
@@ -10496,10 +10464,6 @@
     },
     "ebazar-com-br-ltda": {
       "name": "EBAZAR.COM.BR. LTDA.",
-      "lastmod": "2026-11-27"
-    },
-    "mantiqueira-brasil": {
-      "name": "MANTIQUEIRA BRASIL",
       "lastmod": "2026-11-27"
     },
     "ache": {
@@ -10528,13 +10492,13 @@
     },
     "integrada-cooperativa-agroindustrial": {
       "name": "INTEGRADA COOPERATIVA AGROINDUSTRIAL",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "combio-energia-s-a": {
       "name": "COMBIO ENERGIA S.A.",
       "lastmod": "2026-11-26"
     },
-    "cooperativa-regional-de-cafeicultores-em-guaxupe-ltda-cooxupe-331": {
+    "cooperativa-regional-de-cafeicultores-em-guaxupe-ltda-cooxupe-322": {
       "name": "COOPERATIVA REGIONAL DE CAFEICULTORES EM GUAXUPÉ LTDA – COOXUPÉ",
       "lastmod": "2026-11-27"
     },
@@ -10562,10 +10526,6 @@
       "name": "EBM INCORPORAÇÕES S.A.",
       "lastmod": "2026-09-22"
     },
-    "m-zacaro-empreendimentos-imobiliarios-spe-ltda": {
-      "name": "M. ZACARO EMPREENDIMENTOS IMOBILIÁRIOS SPE LTDA.",
-      "lastmod": "2026-10-06"
-    },
     "transmissora-de-energia-campinas-itatiba-spe-s-a": {
       "name": "TRANSMISSORA DE ENERGIA CAMPINAS-ITATIBA SPE S.A.",
       "lastmod": "2026-08-14"
@@ -10577,6 +10537,14 @@
     "vitacon-participacoes-s-a": {
       "name": "VITACON PARTICIPAÇÕES S.A.",
       "lastmod": "2026-11-13"
+    },
+    "araguaia-cia-indl-de-prod-alim": {
+      "name": "ARAGUAIA CIA INDL DE PROD ALIM",
+      "lastmod": "2026-11-30"
+    },
+    "syagri-agronegocios-comercio-representacoes-ltda": {
+      "name": "SYAGRI AGRONEGÓCIOS COMÉRCIO & REPRESENTAÇÕES LTDA",
+      "lastmod": "2026-11-30"
     },
     "jb-alcoolquimica": {
       "name": "JB ALCOOLQUÍMICA",
@@ -10616,7 +10584,7 @@
     },
     "futura-agronegocios-ltda": {
       "name": "FUTURA AGRONEGÓCIOS LTDA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "equatorial-transmissora-3-spe-s-a": {
       "name": "EQUATORIAL TRANSMISSORA 3 SPE S.A",
@@ -10625,10 +10593,6 @@
     "arpoador": {
       "name": "ARPOADOR",
       "lastmod": "2026-07-28"
-    },
-    "projeto-diamante": {
-      "name": "PROJETO DIAMANTE",
-      "lastmod": "2026-09-24"
     },
     "braskem-s-a": {
       "name": "BRASKEM S.A.",
@@ -10641,10 +10605,6 @@
     "log": {
       "name": "LOG",
       "lastmod": "2026-11-27"
-    },
-    "grupo-ap-agricola-2025": {
-      "name": "GRUPO AP AGRÍCOLA - 2025",
-      "lastmod": "2026-11-23"
     },
     "rodobens-s-a": {
       "name": "RODOBENS S.A.",
@@ -10669,6 +10629,14 @@
     "qi-sociedade-de-credito-direto-s-a": {
       "name": "QI SOCIEDADE DE CRÉDITO DIRETO S.A.",
       "lastmod": "2026-09-24"
+    },
+    "c-vale-cooperativa-agroindustrial": {
+      "name": "C.VALE - COOPERATIVA AGROINDUSTRIAL",
+      "lastmod": "2026-11-27"
+    },
+    "toagro-agronegocios-ltda": {
+      "name": "TOAGRO AGRONEGÓCIOS LTDA",
+      "lastmod": "2026-08-19"
     },
     "plaenge-participacoes-s-a": {
       "name": "PLAENGE PARTICIPACOES S.A.",
@@ -10708,11 +10676,15 @@
     },
     "trinus-sociedade-de-credito-direto-s-a": {
       "name": "TRINUS SOCIEDADE DE CRÉDITO DIRETO S.A.",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-07-08"
     },
     "eternit-s-a": {
       "name": "ETERNIT S.A.",
       "lastmod": "2026-10-30"
+    },
+    "base-empreendimentos-ltda": {
+      "name": "BASE EMPREENDIMENTOS LTDA",
+      "lastmod": "2026-11-27"
     },
     "corp-vilas-boas": {
       "name": "CORP VILAS BOAS",
@@ -10754,6 +10726,10 @@
       "name": "TERIVA URBANISMO S.A.",
       "lastmod": "2026-09-18"
     },
+    "edificatto": {
+      "name": "EDIFICATTO",
+      "lastmod": "2026-11-25"
+    },
     "balassiano": {
       "name": "BALASSIANO",
       "lastmod": "2026-09-25"
@@ -10768,7 +10744,7 @@
     },
     "reacty": {
       "name": "REACTY",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-06-17"
     },
     "proj-14-e-15-empreen": {
       "name": "PROJ 14 E 15 EMPREEN",
@@ -10776,15 +10752,23 @@
     },
     "jhsf-boa-vista": {
       "name": "JHSF BOA VISTA",
-      "lastmod": "2026-02-18"
+      "lastmod": "2026-11-30"
     },
     "cpsec-18e": {
       "name": "CPSEC 18E",
       "lastmod": "2026-07-31"
     },
+    "panorama": {
+      "name": "PANORAMA",
+      "lastmod": "2026-10-28"
+    },
     "peugeot": {
       "name": "PEUGEOT",
       "lastmod": "2026-11-09"
+    },
+    "joaquim-vila-madalena": {
+      "name": "JOAQUIM VILA MADALENA",
+      "lastmod": "2026-09-23"
     },
     "brasol-sistemas-de-e": {
       "name": "BRASOL SISTEMAS DE E",
@@ -10822,33 +10806,21 @@
       "name": "AXS ENERGIA UNIDADE 01 S.A",
       "lastmod": "2026-11-05"
     },
-    "realiza-empreendimento-goiania-i-spe-ltda": {
-      "name": "REALIZA EMPREENDIMENTO GOIÂNIA I SPE LTDA",
-      "lastmod": "2026-11-26"
-    },
     "uniao-do-lago": {
       "name": "UNIÃO DO LAGO",
       "lastmod": "2026-02-10"
     },
-    "marini": {
-      "name": "MARINI",
-      "lastmod": "2026-09-17"
-    },
     "melchioretto": {
       "name": "MELCHIORETTO",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-05"
     },
     "villa-treviso": {
       "name": "VILLA TREVISO",
       "lastmod": "2026-11-17"
     },
-    "riopark": {
-      "name": "RIOPARK",
-      "lastmod": "2026-09-17"
-    },
-    "kahakai-beach-house-spe-ltda": {
-      "name": "KAHAKAI BEACH HOUSE SPE LTDA",
-      "lastmod": "2026-11-19"
+    "planova-planejamento-e-construcoes-s-a": {
+      "name": "PLANOVA PLANEJAMENTO E CONSTRUÇÕES S.A.",
+      "lastmod": "2026-11-18"
     },
     "seed-ii": {
       "name": "SEED II",
@@ -10884,6 +10856,10 @@
     },
     "srbt-subholding-s-a": {
       "name": "SRBT SUBHOLDING S.A.",
+      "lastmod": "2026-11-27"
+    },
+    "igua-rio-de-janeiro-s-a": {
+      "name": "IGUÁ RIO DE JANEIRO S.A.",
       "lastmod": "2026-11-27"
     },
     "concessionaria-da-rodovia-ms-306-s-a": {
@@ -10922,24 +10898,8 @@
       "name": "CONCESSIONÁRIA DAS LINHAS 8 E 9 DO SISTEMA DE TRENS METROPOLITANOS DE SÃO PAULO S.A.",
       "lastmod": "2026-11-27"
     },
-    "autopista-litoral-sul": {
-      "name": "AUTOPISTA LITORAL SUL",
-      "lastmod": "2026-11-27"
-    },
     "holding-do-araguaia-s-a": {
       "name": "HOLDING DO ARAGUAIA S.A.",
-      "lastmod": "2026-11-27"
-    },
-    "brk-ambiental-regiao-metropolitana-de-maceio-s-a": {
-      "name": "BRK AMBIENTAL - REGIÃO METROPOLITANA DE MACEIÓ S.A.",
-      "lastmod": "2026-11-27"
-    },
-    "igua-rio-de-janeiro-s-a": {
-      "name": "IGUÁ RIO DE JANEIRO S.A.",
-      "lastmod": "2026-11-27"
-    },
-    "ute-gna-i-geracao-de-energia-s-a": {
-      "name": "UTE GNA I GERACAO DE ENERGIA S.A.",
       "lastmod": "2026-11-27"
     },
     "bgr-b32-fundo-de-inv": {
@@ -10949,10 +10909,6 @@
     "yuny-incorporadora-holding-s-a": {
       "name": "YUNY INCORPORADORA HOLDING S.A.",
       "lastmod": "2026-11-25"
-    },
-    "xplg-rbr": {
-      "name": "XPLG RBR",
-      "lastmod": "2026-10-20"
     },
     "via-brasil-br-163-concessionaria-de-rodovias-s-a": {
       "name": "VIA BRASIL BR 163 CONCESSIONARIA DE RODOVIAS S.A.",
@@ -11150,10 +11106,6 @@
       "name": "RISCO",
       "lastmod": "2026-11-27"
     },
-    "js-rural-sociedade-unipessoal-limitada": {
-      "name": "JS RURAL SOCIEDADE UNIPESSOAL LIMITADA",
-      "lastmod": "2026-11-27"
-    },
     "xp-investimentos-s-a": {
       "name": "XP INVESTIMENTOS S/A",
       "lastmod": "2026-11-27"
@@ -11169,6 +11121,10 @@
     "hglg": {
       "name": "HGLG",
       "lastmod": "2026-10-28"
+    },
+    "tap-arp-empreendimentos-imobiliarios-e-participacoes-ltda": {
+      "name": "TAP ARP EMPREENDIMENTOS IMOBILIÁRIOS E PARTICIPAÇÕES LTDA",
+      "lastmod": "2026-11-11"
     },
     "brasbunker-participacoes-s-a": {
       "name": "BRASBUNKER PARTICIPACOES S.A.",
@@ -11262,10 +11218,6 @@
       "name": "FL PLAZA EVOLUTION",
       "lastmod": "2026-06-25"
     },
-    "trophy-i": {
-      "name": "TROPHY I",
-      "lastmod": "2026-11-27"
-    },
     "winity-s-a": {
       "name": "WINITY S.A.",
       "lastmod": "2026-11-17"
@@ -11325,6 +11277,10 @@
     "ilmo-da-cunha-agrone": {
       "name": "ILMO DA CUNHA AGRONE",
       "lastmod": "2026-10-14"
+    },
+    "promontoria-imoveis": {
+      "name": "PROMONTORIA IMÓVEIS",
+      "lastmod": "2026-06-26"
     },
     "shopping-sinop": {
       "name": "SHOPPING SINOP",
@@ -11406,6 +11362,10 @@
       "name": "SKR MAESTRO CARDIM",
       "lastmod": "2026-11-27"
     },
+    "calila-administracao-e-comercio-s-a": {
+      "name": "CALILA ADMINISTRAÇÃO E COMÉRCIO S.A.",
+      "lastmod": "2026-11-27"
+    },
     "companhia-aguas-de-itapema": {
       "name": "COMPANHIA AGUAS DE ITAPEMA",
       "lastmod": "2026-11-26"
@@ -11420,7 +11380,7 @@
     },
     "gs-souto": {
       "name": "GS SOUTO",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-18"
     },
     "nardini-agroindustrial-ltda": {
       "name": "NARDINI AGROINDUSTRIAL LTDA.",
@@ -11428,7 +11388,7 @@
     },
     "pluma": {
       "name": "PLUMA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "fgr-incorporacoes-s-a": {
       "name": "FGR INCORPORAÇÕES S.A.",
@@ -11484,7 +11444,7 @@
     },
     "mrv-flex-2t26": {
       "name": "MRV FLEX 2T26",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-25"
     },
     "pirapitinga-ltda": {
       "name": "PIRAPITINGA LTDA",
@@ -11506,8 +11466,8 @@
       "name": "COTRIBÁ",
       "lastmod": "2026-11-03"
     },
-    "promontoria-imoveis-5-s-a": {
-      "name": "PROMONTORIA IMÓVEIS 5 S.A.",
+    "promontoria-imovei-5": {
+      "name": "PROMONTORIA IMOVEI 5",
       "lastmod": "2026-08-20"
     },
     "autopista-planalto-sul-sa": {
@@ -11533,6 +11493,10 @@
     "pacaembu-construtora-s-a": {
       "name": "PACAEMBU CONSTRUTORA S.A.",
       "lastmod": "2026-11-27"
+    },
+    "eqi": {
+      "name": "EQI",
+      "lastmod": "2026-11-30"
     },
     "estacio": {
       "name": "ESTACIO",
@@ -11658,8 +11622,8 @@
       "name": "SDIL",
       "lastmod": "2026-10-22"
     },
-    "econ-holding-s-a": {
-      "name": "ECON HOLDING S.A.",
+    "br-partners-banco-de-investimento-s-a": {
+      "name": "BR PARTNERS BANCO DE INVESTIMENTO S.A.",
       "lastmod": "2026-11-24"
     },
     "mega-moda": {
@@ -11775,7 +11739,7 @@
       "lastmod": "2026-08-19"
     },
     "tsc-jaragua-do-sul-garden-shopping-s-a": {
-      "name": "TSC JARAGUÁ DO SUL GARDEN SHOPPING S/A",
+      "name": "TSC JARAGUÁ DO SUL GARDEN SHOPPING S.A.",
       "lastmod": "2026-09-11"
     },
     "brk-ambiental-uruguaiana-s-a": {
@@ -11798,9 +11762,13 @@
       "name": "FUNDO DE INVESTIMENTO IMOBILIÁRIO - FII UBS",
       "lastmod": "2026-09-04"
     },
-    "guerini-planejamento": {
-      "name": "GUERINI PLANEJAMENTO",
+    "guerini-planejamentos-ltda": {
+      "name": "GUERINI PLANEJAMENTOS LTDA.",
       "lastmod": "2026-10-21"
+    },
+    "fw-logistica-e-fw-extrema-3-empreendimento-imobiliario-s-a": {
+      "name": "FW LOGÍSTICA E FW EXTREMA 3 EMPREENDIMENTO IMOBILIÁRIO S.A.",
+      "lastmod": "2026-11-27"
     },
     "sx-084-sx-081-sx-0": {
       "name": "SX 084, SX 081, SX 0",
@@ -11882,13 +11850,13 @@
       "name": "SK MARTINIANO",
       "lastmod": "2026-11-18"
     },
-    "ez-tec-empreend-e-participacoes-s-a": {
-      "name": "EZ TEC EMPREEND. E PARTICIPAÇÕES S/A",
-      "lastmod": "2026-11-27"
-    },
     "tf-57-empreendimento": {
       "name": "TF 57 EMPREENDIMENTO",
       "lastmod": "2026-10-20"
+    },
+    "hbr-multi-ativos": {
+      "name": "HBR MULTI ATIVOS",
+      "lastmod": "2026-10-28"
     },
     "itau-ii": {
       "name": "ITAU II",
@@ -11934,8 +11902,8 @@
       "name": "PÔR DO SOL URBANIZAÇ",
       "lastmod": "2026-11-24"
     },
-    "maua-alianza": {
-      "name": "MAUA ALIANZA",
+    "corp-maua-capital": {
+      "name": "CORP MAUÁ CAPITAL",
       "lastmod": "2026-06-23"
     },
     "faro-energy-projetos-solares-holding-iv-s-a": {
@@ -11992,6 +11960,10 @@
     },
     "leo-madeiras-maquinas-e-ferragens-s-a": {
       "name": "LEO MADEIRAS, MÁQUINAS E FERRAGENS S.A.",
+      "lastmod": "2026-11-26"
+    },
+    "buzios-design-empreendimento-hoteleiro-spe-ltda": {
+      "name": "BÚZIOS DESIGN EMPREENDIMENTO HOTELEIRO SPE LTDA.",
       "lastmod": "2026-11-26"
     },
     "yuny-brigadeiro": {
@@ -12062,8 +12034,8 @@
       "name": "EDP TRANSMISSÃO SP-MG S.A.",
       "lastmod": "2026-11-27"
     },
-    "fortis-comercio-de-alimentos-ltda": {
-      "name": "FORTIS COMÉRCIO DE ALIMENTOS LTDA",
+    "aura-campo-belo": {
+      "name": "AURA CAMPO BELO",
       "lastmod": "2026-11-17"
     },
     "gav-jeri": {
@@ -12074,8 +12046,8 @@
       "name": "CONCESSIONARIA PONTE RIO-NITERÓI S.A. - ECOPONTE",
       "lastmod": "2026-11-26"
     },
-    "pivo-desenvolvimento-imobiliario-ltda": {
-      "name": "PIVÔ DESENVOLVIMENTO IMOBILIÁRIO LTDA",
+    "pivo": {
+      "name": "PIVÔ",
       "lastmod": "2026-09-30"
     },
     "aguas-do-paraiba-s-a": {
@@ -12150,10 +12122,6 @@
       "name": "MMC URBAN",
       "lastmod": "2026-08-05"
     },
-    "grupo-conceito": {
-      "name": "GRUPO CONCEITO",
-      "lastmod": "2026-11-25"
-    },
     "mercado-livre": {
       "name": "MERCADO LIVRE",
       "lastmod": "2026-11-27"
@@ -12178,6 +12146,10 @@
       "name": "CONCESSIONARIA ROTA DO ATLANTICO S.A.",
       "lastmod": "2026-11-25"
     },
+    "spaco-agricola-s-a": {
+      "name": "SPAÇO AGRÍCOLA S.A",
+      "lastmod": "2026-11-19"
+    },
     "abmais": {
       "name": "ABMAIS",
       "lastmod": "2026-11-23"
@@ -12200,7 +12172,7 @@
     },
     "planta": {
       "name": "PLANTA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-18"
     },
     "saga-malls": {
       "name": "SAGA MALLS",
@@ -12268,7 +12240,7 @@
     },
     "jequitiba": {
       "name": "JEQUITIBA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "xpin-ii": {
       "name": "XPIN II",
@@ -12290,17 +12262,13 @@
       "name": "AXS ENERGIA UNIDADE 09 S.A",
       "lastmod": "2026-09-17"
     },
-    "intecom-servicos-de-logistica-ltda": {
-      "name": "INTECOM SERVIÇOS DE LOGÍSTICA LTDA",
-      "lastmod": "2026-03-18"
-    },
     "edf-oiti-transmissora-s-a": {
       "name": "EDF OITI TRANSMISSORA S.A.",
       "lastmod": "2026-11-18"
     },
     "leroy": {
       "name": "LEROY",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "tibagi-energia-spe-s-a": {
       "name": "TIBAGI ENERGIA SPE S/A",
@@ -12442,8 +12410,8 @@
       "name": "PIRAPORA SOLAR HOLDING S.A.",
       "lastmod": "2026-11-27"
     },
-    "br-partners-outlet-brasilia-s-a": {
-      "name": "BR PARTNERS OUTLET BRASÍLIA S.A.",
+    "outlet-brasilia": {
+      "name": "OUTLET BRASILIA",
       "lastmod": "2026-11-27"
     },
     "cajamar": {
@@ -12457,10 +12425,6 @@
     "rni-negocios-imobili": {
       "name": "RNI NEGÓCIOS IMOBILI",
       "lastmod": "2026-10-27"
-    },
-    "cahima": {
-      "name": "CAHIMA",
-      "lastmod": "2026-08-19"
     },
     "mrv-pro-soluto-vi": {
       "name": "MRV PRO SOLUTO VI",
@@ -12476,7 +12440,7 @@
     },
     "nb-maquinas": {
       "name": "NB MAQUINAS",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "distribuidora-equado": {
       "name": "DISTRIBUIDORA EQUADO",
@@ -12584,7 +12548,7 @@
     },
     "makasi": {
       "name": "MAKASI",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-05-14"
     },
     "fulwood-s-a": {
       "name": "FULWOOD S.A.",
@@ -12633,6 +12597,10 @@
     "urbanes": {
       "name": "URBANES",
       "lastmod": "2026-11-25"
+    },
+    "helbor-viii": {
+      "name": "HELBOR VIII",
+      "lastmod": "2026-11-26"
     },
     "phv-spe-slq-402": {
       "name": "PHV SPE SLQ 402",
@@ -12710,8 +12678,8 @@
       "name": "GR GROUP",
       "lastmod": "2026-05-20"
     },
-    "pernambuco-empreendimentos-e-participacoes-my-beach-spe-ltda": {
-      "name": "PERNAMBUCO EMPREENDIMENTOS E PARTICIPAÇÕES MY BEACH SPE LTDA",
+    "pernambuco-v": {
+      "name": "PERNAMBUCO V",
       "lastmod": "2026-11-26"
     },
     "emocoes-incorporadora-ltda": {
@@ -12778,7 +12746,7 @@
       "name": "PRIMA EMPREENDIMENTOS INOVADORES S.A.",
       "lastmod": "2026-11-23"
     },
-    "ime-instituto-metr-892": {
+    "ime-instituto-metr-884": {
       "name": "IME – INSTITUTO METR",
       "lastmod": "2026-11-27"
     },
@@ -12797,14 +12765,6 @@
     "urba-iv": {
       "name": "URBA IV",
       "lastmod": "2026-11-16"
-    },
-    "br12-iii": {
-      "name": "BR12 III",
-      "lastmod": "2026-11-05"
-    },
-    "gav2-empreendimentos-e-participacoes-ltda": {
-      "name": "GAV2 EMPREENDIMENTOS E PARTICIPAÇÕES LTDA",
-      "lastmod": "2026-11-06"
     },
     "companhia-do-metropolitano-de-sao-paulo-metro": {
       "name": "COMPANHIA DO METROPOLITANO DE SÃO PAULO - METRÔ",
@@ -12825,6 +12785,10 @@
     "central-fotovoltaica-sao-pedro-ii-s-a": {
       "name": "CENTRAL FOTOVOLTAICA SAO PEDRO II S/A",
       "lastmod": "2026-11-27"
+    },
+    "ourofertil-nordeste-ltda": {
+      "name": "OUROFERTIL NORDESTE LTDA",
+      "lastmod": "2026-09-04"
     },
     "pulv-bravo-log": {
       "name": "PULV BRAVO LOG",
@@ -12878,10 +12842,6 @@
       "name": "ESTR ARENA MRV II",
       "lastmod": "2026-11-27"
     },
-    "salta": {
-      "name": "SALTA",
-      "lastmod": "2026-11-26"
-    },
     "central-fotovoltaica-sao-pedro-iv-s-a": {
       "name": "CENTRAL FOTOVOLTAICA SAO PEDRO IV S/A",
       "lastmod": "2026-11-27"
@@ -12893,6 +12853,14 @@
     "vca-vila-do-marques-2-empreendimentos-imobiliarios-spe-ltda": {
       "name": "VCA VILA DO MARQUES 2 EMPREENDIMENTOS IMOBILIARIOS SPE LTDA",
       "lastmod": "2026-07-23"
+    },
+    "edificio-concetto": {
+      "name": "EDIFÍCIO CONCETTO",
+      "lastmod": "2026-10-26"
+    },
+    "hinove-agrociencia-s-a": {
+      "name": "HINOVE AGROCIENCIA S.A.",
+      "lastmod": "2026-11-05"
     },
     "true-242e": {
       "name": "TRUE 242E",
@@ -13050,6 +13018,10 @@
       "name": "VINÍCOLA SALTON S.A.",
       "lastmod": "2026-11-24"
     },
+    "projeto-diamante": {
+      "name": "PROJETO DIAMANTE",
+      "lastmod": "2026-09-24"
+    },
     "sancan": {
       "name": "SANCAN",
       "lastmod": "2026-11-17"
@@ -13122,10 +13094,6 @@
       "name": "ESTR MULTI TRANS",
       "lastmod": "2026-11-26"
     },
-    "avanti-agro": {
-      "name": "AVANTI AGRO",
-      "lastmod": "2026-11-23"
-    },
     "vitacon-meri": {
       "name": "VITACON MERI",
       "lastmod": "2026-10-15"
@@ -13138,17 +13106,17 @@
       "name": "ESTR MAYFAIR",
       "lastmod": "2026-10-16"
     },
+    "tdi-1-desenvolvimento-imobiliario-spe-ltda": {
+      "name": "TDI-1 DESENVOLVIMENTO IMOBILIÁRIO SPE LTDA.",
+      "lastmod": "2026-11-26"
+    },
     "abecker-empreendimentos-imobiliarios-ltda": {
       "name": "ABECKER EMPREENDIMENTOS IMOBILIÁRIOS LTDA",
       "lastmod": "2026-11-27"
     },
-    "syagri-agronegocios-comercio-representacoes-ltda": {
-      "name": "SYAGRI AGRONEGÓCIOS COMÉRCIO & REPRESENTAÇÕES LTDA",
-      "lastmod": "2026-11-27"
-    },
     "guanabara": {
       "name": "GUANABARA",
-      "lastmod": "2026-10-26"
+      "lastmod": "2026-11-30"
     },
     "localfrio": {
       "name": "LOCALFRIO",
@@ -13196,11 +13164,11 @@
     },
     "impacto": {
       "name": "IMPACTO",
-      "lastmod": "2026-11-13"
+      "lastmod": "2026-11-30"
     },
     "projeto-perto": {
       "name": "PROJETO PERTO",
-      "lastmod": "2026-11-24"
+      "lastmod": "2026-11-30"
     },
     "saneamento-de-goias-sa": {
       "name": "SANEAMENTO DE GOIAS SA",
@@ -13233,10 +13201,6 @@
     "ventos-de-sao-joao-xxiii-energias-renovaveis-s-a": {
       "name": "VENTOS DE SAO JOAO XXIII ENERGIAS RENOVAVEIS S.A.",
       "lastmod": "2026-11-25"
-    },
-    "c-vale-cooperativa-agroindustrial": {
-      "name": "C.VALE - COOPERATIVA AGROINDUSTRIAL",
-      "lastmod": "2026-11-26"
     },
     "duratex-sa": {
       "name": "DURATEX SA",
@@ -13300,7 +13264,7 @@
     },
     "parana-equipamentos-sa": {
       "name": "PARANA EQUIPAMENTOS SA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "corp-patrimar-iv": {
       "name": "CORP PATRIMAR IV",
@@ -13342,12 +13306,20 @@
       "name": "USINA SAO JOSE S/A",
       "lastmod": "2026-09-28"
     },
+    "vicente-bissoni-neto": {
+      "name": "VICENTE BISSONI NETO",
+      "lastmod": "2026-11-13"
+    },
     "reiter-transportes-e-logistica-ltda": {
       "name": "REITER TRANSPORTES E LOGISTICA LTDA",
       "lastmod": "2026-11-27"
     },
     "estapar": {
       "name": "ESTAPAR",
+      "lastmod": "2026-11-27"
+    },
+    "spe-casas-faicalvill": {
+      "name": "SPE CASAS FAICALVILL",
       "lastmod": "2026-11-27"
     },
     "estr-trinity-ii": {
@@ -13370,17 +13342,21 @@
       "name": "UNIFIQUE TELECOMUNICAÇÕES S.A.",
       "lastmod": "2026-11-27"
     },
+    "cafe-brasil": {
+      "name": "CAFÉ BRASIL",
+      "lastmod": "2026-11-19"
+    },
     "colinas-do-park-empr": {
       "name": "COLINAS DO PARK EMPR",
       "lastmod": "2026-05-08"
     },
-    "toagro-agronegocios-ltda": {
-      "name": "TOAGRO AGRONEGÓCIOS LTDA",
-      "lastmod": "2026-08-19"
-    },
     "az-quest": {
       "name": "AZ QUEST",
       "lastmod": "2026-08-17"
+    },
+    "avivar-alimentos-s-a": {
+      "name": "AVIVAR ALIMENTOS S.A.",
+      "lastmod": "2026-01-09"
     },
     "beta-produtora-de-energia-spe-s-a": {
       "name": "BETA PRODUTORA DE ENERGIA SPE S.A.",
@@ -13446,10 +13422,6 @@
       "name": "FLORATA",
       "lastmod": "2026-02-10"
     },
-    "realiza-empreendimento-anapolis-vii-spe-ltda-realiza-empreendimento-anapolis-x-spe-ltda-c5e9de": {
-      "name": "REALIZA EMPREENDIMENTO ANÁPOLIS VII SPE LTDA, REALIZA EMPREENDIMENTO ANÁPOLIS X SPE LTDA, RESIDENCIAL REALIZA EMPREENDIMENTO UBERLÂNDIA I SPE - LTDA, RESIDENCIAL REALIZA EMPREENDIMENTO UBERLÂNDIA II SPE - LTDA, RESIDENCIAL REALIZA EMPREENDIMENTO UBERLÂNDIA III SPE - LTDA",
-      "lastmod": "2026-11-27"
-    },
     "tecsoil-automacao-e": {
       "name": "TECSOIL AUTOMAÇÃO E",
       "lastmod": "2026-01-09"
@@ -13460,7 +13432,7 @@
     },
     "primato": {
       "name": "PRIMATO",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "spe-city-29-emp": {
       "name": "SPE CITY 29 EMP.",
@@ -13490,21 +13462,13 @@
       "name": "CORP RZK II",
       "lastmod": "2026-11-16"
     },
-    "grupo-rumo-agro": {
-      "name": "GRUPO RUMO AGRO",
-      "lastmod": "2026-11-23"
-    },
-    "cooperativa-copagril": {
-      "name": "COOPERATIVA COPAGRIL",
-      "lastmod": "2026-11-27"
-    },
     "usa": {
       "name": "USA",
       "lastmod": "2026-05-27"
     },
     "granfos": {
       "name": "GRANFOS",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "axis-solar-xi-empreendimentos-e-participacoes-s-a": {
       "name": "AXIS SOLAR XI EMPREENDIMENTOS E PARTICIPACOES S.A.",
@@ -13528,7 +13492,7 @@
     },
     "ouro-safra-ii": {
       "name": "OURO SAFRA II",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "claritas": {
       "name": "CLARITAS",
@@ -13670,6 +13634,10 @@
       "name": "SPOT PERSA",
       "lastmod": "2026-11-25"
     },
+    "hbr-realty-emprend": {
+      "name": "HBR REALTY EMPREND.",
+      "lastmod": "2026-03-20"
+    },
     "maison-visconde-empr": {
       "name": "MAISON VISCONDE EMPR",
       "lastmod": "2026-11-27"
@@ -13722,13 +13690,17 @@
       "name": "T2 EMPREENDIMENTOS",
       "lastmod": "2026-07-01"
     },
+    "lc-tocantins-energias-renovaveis-s-a": {
+      "name": "LC TOCANTINS ENERGIAS RENOVÁVEIS S.A.",
+      "lastmod": "2026-08-31"
+    },
     "corp-seara-jbs": {
       "name": "CORP SEARA (JBS)",
       "lastmod": "2026-11-27"
     },
     "skr": {
       "name": "SKR",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-10-02"
     },
     "estr-daxia": {
       "name": "ESTR DAXIA",
@@ -13822,6 +13794,10 @@
       "name": "GENIAL ENERGIA RENOVAVEL S.A.",
       "lastmod": "2026-11-27"
     },
+    "aguas-do-rio-negro-ii-empreendimentos-imobiliarios-spe-ltda": {
+      "name": "ÁGUAS DO RIO NEGRO II EMPREENDIMENTOS IMOBILIÁRIOS SPE LTDA.",
+      "lastmod": "2026-05-14"
+    },
     "toledo-ferrari-const": {
       "name": "TOLEDO FERRARI CONST",
       "lastmod": "2026-10-30"
@@ -13829,10 +13805,6 @@
     "topp-11": {
       "name": "TOPP 11",
       "lastmod": "2026-10-29"
-    },
-    "uby-agroquimica-s-a": {
-      "name": "UBY AGROQUIMICA S.A",
-      "lastmod": "2026-11-24"
     },
     "equatorial-transmissora-5-spe-s-a": {
       "name": "EQUATORIAL TRANSMISSORA 5 SPE S.A.",
@@ -13842,13 +13814,13 @@
       "name": "BRF SALVADOR LOCACAO",
       "lastmod": "2026-11-27"
     },
-    "projeto-baltimore": {
-      "name": "PROJETO BALTIMORE",
+    "hco-opps-aero-ii-fun": {
+      "name": "HCO OPPS AERO II FUN",
       "lastmod": "2026-11-16"
     },
     "cooperativa-agricola-mista-general-osorio-cotriba": {
       "name": "COOPERATIVA AGRÍCOLA MISTA GENERAL OSÓRIO (COTRIBÁ)",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "granja-faria-s-a": {
       "name": "GRANJA FARIA S.A.",
@@ -13914,14 +13886,6 @@
       "name": "SINAL 2 (VETOR)",
       "lastmod": "2026-11-27"
     },
-    "pio-ditolvo-empreendimento-imobiliario-spe-ltda": {
-      "name": "PIO DITOLVO EMPREENDIMENTO IMOBILIÁRIO SPE LTDA",
-      "lastmod": "2026-11-25"
-    },
-    "br12-iv": {
-      "name": "BR12 IV",
-      "lastmod": "2026-11-12"
-    },
     "corp-seara-jbs-ii": {
       "name": "CORP SEARA (JBS) II",
       "lastmod": "2026-11-27"
@@ -13949,10 +13913,6 @@
     "omni-vila-romana-emp": {
       "name": "OMNI VILA ROMANA EMP",
       "lastmod": "2026-10-16"
-    },
-    "vila-mariana-empreendimentos-imobiliarios-spe-ltda": {
-      "name": "VILA MARIANA EMPREENDIMENTOS IMOBILIÁRIOS SPE LTDA",
-      "lastmod": "2026-06-18"
     },
     "estr-agrion": {
       "name": "ESTR AGRION",
@@ -14018,6 +13978,10 @@
       "name": "SUPERBAC",
       "lastmod": "2026-10-01"
     },
+    "conx-empreendimentos-imobiliarios-ltda": {
+      "name": "CONX EMPREENDIMENTOS IMOBILIÁRIOS LTDA.",
+      "lastmod": "2026-09-01"
+    },
     "tallin-residence-ltd": {
       "name": "TALLIN RESIDENCE LTD",
       "lastmod": "2026-02-05"
@@ -14062,6 +14026,10 @@
       "name": "HM 58 EMPREENDIMENTO",
       "lastmod": "2026-09-16"
     },
+    "conceito-agricola-representacoes-e-comercio-de-produtos-agropecuarios-ltda": {
+      "name": "CONCEITO AGRÍCOLA REPRESENTAÇÕES E COMÉRCIO DE PRODUTOS AGROPECUÁRIOS LTDA",
+      "lastmod": "2026-11-30"
+    },
     "quatto-atlantis": {
       "name": "QUATTO ATLANTIS",
       "lastmod": "2026-09-04"
@@ -14085,10 +14053,6 @@
     "rogga-s-a-construtora-e-incorporadora": {
       "name": "ROGGA S.A CONSTRUTORA E INCORPORADORA",
       "lastmod": "2026-11-03"
-    },
-    "edificatto": {
-      "name": "EDIFICATTO",
-      "lastmod": "2026-11-25"
     },
     "montrecon-unlimited": {
       "name": "MONTRECON UNLIMITED",
@@ -14140,11 +14104,7 @@
     },
     "coruripe": {
       "name": "CORURIPE",
-      "lastmod": "2026-11-27"
-    },
-    "spe-franco-ribeiro-empreendimentos-imobiliarios-ltda": {
-      "name": "SPE FRANCO RIBEIRO EMPREENDIMENTOS IMOBILIÁRIOS LTDA",
-      "lastmod": "2026-09-11"
+      "lastmod": "2026-11-30"
     },
     "rio-claro-ii": {
       "name": "RIO CLARO II",
@@ -14173,6 +14133,10 @@
     "onconclinicas-do-brasil-ervicos-medicos-s-a": {
       "name": "ONCONCLÍNICAS DO BRASIL ERVIÇOS MÉDICOS S.A.",
       "lastmod": "2026-06-23"
+    },
+    "grupo-ap-agricola-2025": {
+      "name": "GRUPO AP AGRÍCOLA - 2025",
+      "lastmod": "2026-11-18"
     },
     "hot-beach-suites": {
       "name": "HOT BEACH SUÍTES",
@@ -14216,7 +14180,7 @@
     },
     "standard-eletronica-sa": {
       "name": "STANDARD ELETRONICA SA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-25"
     },
     "corp-mogno-mglg-ii": {
       "name": "CORP MOGNO MGLG II",
@@ -14270,10 +14234,6 @@
       "name": "OR3",
       "lastmod": "2026-11-13"
     },
-    "br12-ii": {
-      "name": "BR12 II",
-      "lastmod": "2026-11-26"
-    },
     "manganeli-agro-ltda": {
       "name": "MANGANELI AGRO LTDA",
       "lastmod": "2026-10-28"
@@ -14292,7 +14252,7 @@
     },
     "pieta": {
       "name": "PIETÁ",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "manzanillo-empreendi": {
       "name": "MANZANILLO EMPREENDI",
@@ -14309,6 +14269,10 @@
     "suhai-seguradora-s-a": {
       "name": "SUHAI SEGURADORA S.A.",
       "lastmod": "2026-11-23"
+    },
+    "genial-holding-ltda": {
+      "name": "GENIAL HOLDING LTDA.",
+      "lastmod": "2026-11-27"
     },
     "terra-santa-agro-s-a": {
       "name": "TERRA SANTA AGRO S.A.",
@@ -14370,8 +14334,8 @@
       "name": "LEST – LINHAS DE ENERGIA DO SERTAO TRANSMISSORA S/A",
       "lastmod": "2026-04-01"
     },
-    "hre-log-participacoes-s-a": {
-      "name": "HRE LOG PARTICIPAÇÕES S.A.",
+    "hre-lop-participacoe": {
+      "name": "HRE LOP PARTICIPAÇÕE",
       "lastmod": "2026-03-24"
     },
     "cpsec-19e": {
@@ -14506,6 +14470,10 @@
       "name": "RIACHUELO",
       "lastmod": "2026-01-23"
     },
+    "spot": {
+      "name": "SPOT",
+      "lastmod": "2026-06-29"
+    },
     "itl-bio-s-a": {
       "name": "ITL BIO S.A.",
       "lastmod": "2026-09-11"
@@ -14524,7 +14492,7 @@
     },
     "nadiana": {
       "name": "NADIANA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "bari-27e": {
       "name": "BARI 27E",
@@ -14544,7 +14512,7 @@
     },
     "porto5-investimentos": {
       "name": "PORTO5 INVESTIMENTOS",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-04-10"
     },
     "sansao-e-florindo": {
       "name": "SANSÃO E FLORINDO",
@@ -14580,7 +14548,7 @@
     },
     "bit-l7": {
       "name": "BIT L7",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-08-19"
     },
     "visconde-de-piraja-6": {
       "name": "VISCONDE DE PIRAJÁ 6",
@@ -14674,10 +14642,6 @@
       "name": "AMBEV S.A.",
       "lastmod": "2026-11-16"
     },
-    "salas-x-imag-ltda": {
-      "name": "SALAS X IMAG LTDA",
-      "lastmod": "2026-11-23"
-    },
     "zs-urbanismo": {
       "name": "ZS URBANISMO",
       "lastmod": "2026-07-30"
@@ -14685,6 +14649,10 @@
     "cpr-8-santa-barbara-d-oeste-empreendimento-imobiliario-spe-ltda": {
       "name": "CPR 8 SANTA BÁRBARA D’OESTE EMPREENDIMENTO IMOBILIÁRIO SPE LTDA.",
       "lastmod": "2026-07-29"
+    },
+    "msb-valencia-empreendimentos-imobiliarios-ltda": {
+      "name": "MSB VALÊNCIA EMPREENDIMENTOS IMOBILIÁRIOS LTDA",
+      "lastmod": "2026-11-06"
     },
     "elleven": {
       "name": "ELLEVEN",
@@ -14822,6 +14790,10 @@
       "name": "ESTR GRAN TORINO",
       "lastmod": "2026-11-25"
     },
+    "spe-garden-incorporacao-002-ltda": {
+      "name": "SPE GARDEN INCORPORAÇÃO 002 LTDA.",
+      "lastmod": "2026-11-19"
+    },
     "vanvera": {
       "name": "VANVERA",
       "lastmod": "2026-06-29"
@@ -14850,6 +14822,10 @@
       "name": "DACALDA - AÇÚCAR E ÁLCOOL LTDA.",
       "lastmod": "2026-08-10"
     },
+    "ampla-energia-e-servicos-s-a": {
+      "name": "AMPLA ENERGIA E SERVIÇOS S.A.",
+      "lastmod": "2026-11-27"
+    },
     "jpp-iben-2": {
       "name": "JPP IBEN 2",
       "lastmod": "2026-07-29"
@@ -14872,7 +14848,7 @@
     },
     "artesanal": {
       "name": "ARTESANAL",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-11-30"
     },
     "ag7-partners-partici": {
       "name": "AG7 PARTNERS PARTICI",
@@ -14974,6 +14950,10 @@
       "name": "PIVOT EQUIPAMENTOS AGRÍCOLAS E IRRIGAÇÃO S.A.",
       "lastmod": "2026-08-10"
     },
+    "hotel-gramado-lago": {
+      "name": "HOTEL GRAMADO LAGO",
+      "lastmod": "2026-01-14"
+    },
     "pulv-libra": {
       "name": "PULV LIBRA",
       "lastmod": "2026-11-11"
@@ -14990,6 +14970,10 @@
       "name": "SIGNA",
       "lastmod": "2026-11-16"
     },
+    "vic-ii": {
+      "name": "VIC II",
+      "lastmod": "2026-09-04"
+    },
     "fortaleza-de-santa-t": {
       "name": "FORTALEZA DE SANTA T",
       "lastmod": "2026-02-12"
@@ -15005,6 +14989,10 @@
     "dialogo-engenharia-e-construcao-s-a": {
       "name": "DIÁLOGO ENGENHARIA E CONSTRUÇÃO S.A.",
       "lastmod": "2026-09-04"
+    },
+    "marini": {
+      "name": "MARINI",
+      "lastmod": "2026-09-17"
     },
     "bsdem": {
       "name": "BSDEM",
@@ -15025,6 +15013,10 @@
     "terroir-tropical": {
       "name": "TERROIR TROPICAL",
       "lastmod": "2026-08-03"
+    },
+    "l-b-construcoes-e-incorporacoes-ltda": {
+      "name": "L B CONSTRUÇÕES E INCORPORAÇÕES LTDA.",
+      "lastmod": "2026-11-17"
     },
     "corp-guerini": {
       "name": "CORP GUERINI",
@@ -15136,7 +15128,7 @@
     },
     "joao-moura": {
       "name": "JOAO MOURA",
-      "lastmod": "2026-11-27"
+      "lastmod": "2026-07-28"
     },
     "cpsec-14e": {
       "name": "CPSEC 14E",
@@ -15145,6 +15137,10 @@
     "maiojama-empreendime": {
       "name": "MAIOJAMA EMPREENDIME",
       "lastmod": "2026-05-18"
+    },
+    "casa-do-cafe-comercio-e-representacoes-de-produtos-agricolas-ltda": {
+      "name": "CASA DO CAFÉ COMÉRCIO E REPRESENTAÇÕES DE PRODUTOS AGRÍCOLAS LTDA",
+      "lastmod": "2026-11-30"
     },
     "bauten-cabo-branco-mar-ltda-e-bauten-reserva-da-mata-ltda": {
       "name": "BAUTEN CABO BRANCO MAR LTDA. E BAUTEN RESERVA DA MATA LTDA.",
@@ -15158,6 +15154,10 @@
       "name": "TIMBRO",
       "lastmod": "2026-10-09"
     },
+    "riopark": {
+      "name": "RIOPARK",
+      "lastmod": "2026-03-31"
+    },
     "estr-balassiano": {
       "name": "ESTR BALASSIANO",
       "lastmod": "2026-03-10"
@@ -15165,6 +15165,10 @@
     "bioenergetica-aroeir": {
       "name": "BIOENERGÉTICA AROEIR",
       "lastmod": "2026-05-21"
+    },
+    "produtor-rural": {
+      "name": "PRODUTOR RURAL",
+      "lastmod": "2026-01-02"
     },
     "impacto-bioenergia": {
       "name": "IMPACTO BIOENERGIA",
@@ -15182,9 +15186,13 @@
       "name": "CENCOSUD",
       "lastmod": "2026-11-10"
     },
-    "agropecuaria-maggi-ltda": {
-      "name": "AGROPECUÁRIA MAGGI LTDA.",
-      "lastmod": "2026-10-27"
+    "cincinato-08-spe-empreendimento-imobiliario-ltda": {
+      "name": "CINCINATO 08 SPE EMPREENDIMENTO IMOBILIÁRIO LTDA.",
+      "lastmod": "2026-05-05"
+    },
+    "itaminas-comercio-de-minerios-s-a": {
+      "name": "ITAMINAS COMÉRCIO DE MINÉRIOS S.A.",
+      "lastmod": "2026-09-14"
     },
     "reserva-alpha-dom-pe": {
       "name": "RESERVA ALPHA DOM PE",
@@ -15201,14 +15209,6 @@
     "summer-park": {
       "name": "SUMMER PARK",
       "lastmod": "2026-06-24"
-    },
-    "oxxo": {
-      "name": "OXXO",
-      "lastmod": "2026-02-04"
-    },
-    "avantiagro-comercial-agricola-ltda": {
-      "name": "AVANTIAGRO COMERCIAL AGRÍCOLA LTDA",
-      "lastmod": "2026-10-20"
     }
   }
 }
