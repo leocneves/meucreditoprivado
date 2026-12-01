@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-11-30 21:24:57",
+  "atualizado_em": "2026-11-30 22:17:41",
   "datas": [
     "2026-01-02",
     "2026-01-05",
@@ -225,7 +225,8 @@
     "2026-11-24",
     "2026-11-25",
     "2026-11-26",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-11-30"
   ],
   "series": {
     "TODOS": [
@@ -2477,6 +2478,16 @@
         "trades": 17688,
         "price": 101.62,
         "yield": 11.92,
+        "spread_bps": null
+      },
+      {
+        "date": "2026-11-30",
+        "datePretty": "30/11",
+        "volume": 4943.57,
+        "volumeRaw": 4943569240.4,
+        "trades": 16233,
+        "price": 93.82,
+        "yield": 13.24,
         "spread_bps": null
       }
     ],
@@ -4730,6 +4741,16 @@
         "price": 83.48,
         "yield": 13.26,
         "spread_bps": 132.4
+      },
+      {
+        "date": "2026-11-30",
+        "datePretty": "30/11",
+        "volume": 2463.96,
+        "volumeRaw": 2463960837.7,
+        "trades": 10857,
+        "price": 108.57,
+        "yield": 15.56,
+        "spread_bps": 144.1
       }
     ],
     "CDI+": [
@@ -6982,6 +7003,16 @@
         "price": 909.18,
         "yield": 1.84,
         "spread_bps": 169.7
+      },
+      {
+        "date": "2026-11-30",
+        "datePretty": "30/11",
+        "volume": 2072.02,
+        "volumeRaw": 2072024735.64,
+        "trades": 1810,
+        "price": 255.55,
+        "yield": 6.25,
+        "spread_bps": 430.6
       }
     ],
     "CDI%": [
@@ -9234,6 +9265,16 @@
         "price": 1020.81,
         "yield": 94.85,
         "spread_bps": 480.9
+      },
+      {
+        "date": "2026-11-30",
+        "datePretty": "30/11",
+        "volume": 104.66,
+        "volumeRaw": 104663924.19999999,
+        "trades": 1395,
+        "price": 897.32,
+        "yield": 104.67,
+        "spread_bps": 428.6
       }
     ],
     "PRE": [
@@ -9735,7 +9776,7 @@
         "trades": 3084,
         "price": 1004.14,
         "yield": 14.79,
-        "spread_bps": 79.9
+        "spread_bps": 80.1
       },
       {
         "date": "2026-03-17",
@@ -9805,7 +9846,7 @@
         "trades": 2861,
         "price": 926.13,
         "yield": 15.79,
-        "spread_bps": 141.3
+        "spread_bps": 140.9
       },
       {
         "date": "2026-03-26",
@@ -9825,7 +9866,7 @@
         "trades": 2574,
         "price": 767.8,
         "yield": 15.8,
-        "spread_bps": 109.0
+        "spread_bps": 109.1
       },
       {
         "date": "2026-03-30",
@@ -9895,7 +9936,7 @@
         "trades": 2224,
         "price": 92.89,
         "yield": 15.43,
-        "spread_bps": 87.4
+        "spread_bps": 87.3
       },
       {
         "date": "2026-04-09",
@@ -10055,7 +10096,7 @@
         "trades": 2396,
         "price": 534.31,
         "yield": 16.54,
-        "spread_bps": 213.7
+        "spread_bps": 213.8
       },
       {
         "date": "2026-05-05",
@@ -10105,7 +10146,7 @@
         "trades": 2166,
         "price": 290.1,
         "yield": 14.98,
-        "spread_bps": 88.2
+        "spread_bps": 88.3
       },
       {
         "date": "2026-05-12",
@@ -10145,7 +10186,7 @@
         "trades": 2758,
         "price": 15.86,
         "yield": 15.19,
-        "spread_bps": 72.8
+        "spread_bps": 72.9
       },
       {
         "date": "2026-05-18",
@@ -10205,7 +10246,7 @@
         "trades": 2230,
         "price": 202.82,
         "yield": 15.64,
-        "spread_bps": 151.8
+        "spread_bps": 151.7
       },
       {
         "date": "2026-05-26",
@@ -10285,7 +10326,7 @@
         "trades": 2512,
         "price": 219.46,
         "yield": 15.59,
-        "spread_bps": 70.0
+        "spread_bps": 70.1
       },
       {
         "date": "2026-06-08",
@@ -10315,7 +10356,7 @@
         "trades": 1908,
         "price": 468.68,
         "yield": 15.69,
-        "spread_bps": 9.8
+        "spread_bps": 10.0
       },
       {
         "date": "2026-06-11",
@@ -10365,7 +10406,7 @@
         "trades": 2210,
         "price": 157.34,
         "yield": 16.15,
-        "spread_bps": 130.8
+        "spread_bps": 130.9
       },
       {
         "date": "2026-06-18",
@@ -10425,7 +10466,7 @@
         "trades": 2023,
         "price": 146.24,
         "yield": 14.7,
-        "spread_bps": 15.2
+        "spread_bps": 15.1
       },
       {
         "date": "2026-06-26",
@@ -10455,7 +10496,7 @@
         "trades": 2187,
         "price": 73.13,
         "yield": 14.53,
-        "spread_bps": 22.5
+        "spread_bps": 22.4
       },
       {
         "date": "2026-07-01",
@@ -10485,7 +10526,7 @@
         "trades": 1847,
         "price": 215.33,
         "yield": 14.3,
-        "spread_bps": -21.9
+        "spread_bps": -22.0
       },
       {
         "date": "2026-07-06",
@@ -10495,7 +10536,7 @@
         "trades": 1820,
         "price": 259.03,
         "yield": 14.33,
-        "spread_bps": -11.3
+        "spread_bps": -11.4
       },
       {
         "date": "2026-07-07",
@@ -10525,7 +10566,7 @@
         "trades": 1676,
         "price": 87.45,
         "yield": 15.25,
-        "spread_bps": 69.3
+        "spread_bps": 69.2
       },
       {
         "date": "2026-07-10",
@@ -10555,7 +10596,7 @@
         "trades": 2060,
         "price": 198.43,
         "yield": 15.38,
-        "spread_bps": 94.5
+        "spread_bps": 94.4
       },
       {
         "date": "2026-07-15",
@@ -10575,7 +10616,7 @@
         "trades": 2781,
         "price": 263.97,
         "yield": 15.89,
-        "spread_bps": 119.9
+        "spread_bps": 120.4
       },
       {
         "date": "2026-07-17",
@@ -10605,7 +10646,7 @@
         "trades": 2323,
         "price": 381.88,
         "yield": 16.47,
-        "spread_bps": 153.1
+        "spread_bps": 153.2
       },
       {
         "date": "2026-07-22",
@@ -10625,7 +10666,7 @@
         "trades": 1895,
         "price": 389.76,
         "yield": 16.39,
-        "spread_bps": 124.1
+        "spread_bps": 124.2
       },
       {
         "date": "2026-07-24",
@@ -10655,7 +10696,7 @@
         "trades": 2099,
         "price": 220.46,
         "yield": 16.32,
-        "spread_bps": 166.3
+        "spread_bps": 166.4
       },
       {
         "date": "2026-07-29",
@@ -10675,7 +10716,7 @@
         "trades": 2281,
         "price": 35.89,
         "yield": 17.73,
-        "spread_bps": 108.8
+        "spread_bps": 108.9
       },
       {
         "date": "2026-07-31",
@@ -10685,7 +10726,7 @@
         "trades": 1561,
         "price": 213.78,
         "yield": 16.62,
-        "spread_bps": 173.8
+        "spread_bps": 173.9
       },
       {
         "date": "2026-08-03",
@@ -10715,7 +10756,7 @@
         "trades": 2362,
         "price": 331.14,
         "yield": 16.09,
-        "spread_bps": 115.5
+        "spread_bps": 115.6
       },
       {
         "date": "2026-08-07",
@@ -10725,7 +10766,7 @@
         "trades": 2417,
         "price": 245.99,
         "yield": 15.58,
-        "spread_bps": 107.1
+        "spread_bps": 107.2
       },
       {
         "date": "2026-08-10",
@@ -10735,7 +10776,7 @@
         "trades": 2525,
         "price": 320.34,
         "yield": 24.62,
-        "spread_bps": 143.6
+        "spread_bps": 143.7
       },
       {
         "date": "2026-08-11",
@@ -10745,7 +10786,7 @@
         "trades": 2447,
         "price": 450.73,
         "yield": 26.25,
-        "spread_bps": 113.4
+        "spread_bps": 113.5
       },
       {
         "date": "2026-08-12",
@@ -10755,7 +10796,7 @@
         "trades": 2343,
         "price": 570.5,
         "yield": 16.61,
-        "spread_bps": 178.9
+        "spread_bps": 179.0
       },
       {
         "date": "2026-08-13",
@@ -10825,7 +10866,7 @@
         "trades": 2475,
         "price": 10.17,
         "yield": 16.13,
-        "spread_bps": 123.8
+        "spread_bps": 123.9
       },
       {
         "date": "2026-08-24",
@@ -10905,7 +10946,7 @@
         "trades": 2649,
         "price": 724.62,
         "yield": 15.86,
-        "spread_bps": 126.4
+        "spread_bps": 126.0
       },
       {
         "date": "2026-09-03",
@@ -10915,7 +10956,7 @@
         "trades": 2443,
         "price": 198.0,
         "yield": 15.52,
-        "spread_bps": 110.8
+        "spread_bps": 110.6
       },
       {
         "date": "2026-09-04",
@@ -10945,7 +10986,7 @@
         "trades": 2076,
         "price": 677.5,
         "yield": 15.65,
-        "spread_bps": 129.6
+        "spread_bps": 129.7
       },
       {
         "date": "2026-09-10",
@@ -11015,7 +11056,7 @@
         "trades": 2929,
         "price": 650.6,
         "yield": 16.09,
-        "spread_bps": 134.2
+        "spread_bps": 134.3
       },
       {
         "date": "2026-09-21",
@@ -11035,7 +11076,7 @@
         "trades": 2878,
         "price": 391.33,
         "yield": 15.93,
-        "spread_bps": 159.6
+        "spread_bps": 159.7
       },
       {
         "date": "2026-09-23",
@@ -11045,7 +11086,7 @@
         "trades": 2863,
         "price": 6.71,
         "yield": 16.66,
-        "spread_bps": 147.0
+        "spread_bps": 147.1
       },
       {
         "date": "2026-09-24",
@@ -11105,7 +11146,7 @@
         "trades": 2357,
         "price": 629.97,
         "yield": 16.29,
-        "spread_bps": 175.4
+        "spread_bps": 175.2
       },
       {
         "date": "2026-10-02",
@@ -11205,7 +11246,7 @@
         "trades": 3512,
         "price": 881.56,
         "yield": 15.59,
-        "spread_bps": 231.9
+        "spread_bps": 232.0
       },
       {
         "date": "2026-10-19",
@@ -11245,7 +11286,7 @@
         "trades": 2664,
         "price": 937.48,
         "yield": 13.94,
-        "spread_bps": 91.9
+        "spread_bps": 91.8
       },
       {
         "date": "2026-10-23",
@@ -11265,7 +11306,7 @@
         "trades": 1103,
         "price": 853.86,
         "yield": 15.47,
-        "spread_bps": -1.0
+        "spread_bps": -0.9
       },
       {
         "date": "2026-10-27",
@@ -11275,7 +11316,7 @@
         "trades": 2384,
         "price": 909.28,
         "yield": 15.75,
-        "spread_bps": 49.8
+        "spread_bps": 49.9
       },
       {
         "date": "2026-10-28",
@@ -11285,7 +11326,7 @@
         "trades": 2305,
         "price": 882.91,
         "yield": 15.61,
-        "spread_bps": 26.1
+        "spread_bps": 26.2
       },
       {
         "date": "2026-10-29",
@@ -11295,7 +11336,7 @@
         "trades": 2287,
         "price": 674.66,
         "yield": 16.12,
-        "spread_bps": 62.1
+        "spread_bps": 61.9
       },
       {
         "date": "2026-10-30",
@@ -11305,7 +11346,7 @@
         "trades": 2343,
         "price": 642.02,
         "yield": 16.05,
-        "spread_bps": 46.1
+        "spread_bps": 46.0
       },
       {
         "date": "2026-11-03",
@@ -11375,7 +11416,7 @@
         "trades": 2236,
         "price": 757.62,
         "yield": 17.05,
-        "spread_bps": 164.7
+        "spread_bps": 164.8
       },
       {
         "date": "2026-11-12",
@@ -11485,7 +11526,17 @@
         "trades": 2273,
         "price": 25.37,
         "yield": 16.38,
-        "spread_bps": 193.2
+        "spread_bps": 193.1
+      },
+      {
+        "date": "2026-11-30",
+        "datePretty": "30/11",
+        "volume": 94.98,
+        "volumeRaw": 94978836.52,
+        "trades": 1976,
+        "price": 8.87,
+        "yield": 16.87,
+        "spread_bps": 200.6
       }
     ]
   }
