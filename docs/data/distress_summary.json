@@ -1,29 +1,8 @@
 {
-  "total_empresas_rj": 25,
-  "total_ativos_rj": 135,
-  "volume_total_rj": 65031489235.72,
+  "total_empresas_rj": 17,
+  "total_ativos_rj": 93,
+  "volume_total_rj": 37688221605.08,
   "top_casos": [
-    {
-      "cnpj": "00776574000660",
-      "razao_social": "AMERICANAS S.A.",
-      "tipo_evento": "Encerramento da Recuperação Judicial",
-      "data_evento": "2026-10-19",
-      "volume_emitido": 14538274980.0,
-      "qtd_ativos": 14,
-      "tickers": [
-        "AMERB2",
-        "AMERD2",
-        "AMERE2",
-        "AMERF2",
-        "AMERG2",
-        "BTOW15",
-        "LAME19",
-        "LAMEA2",
-        "LAMEA3",
-        "LAMEA4"
-      ],
-      "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1578480&numSequencia=1103186&numVersao=1"
-    },
     {
       "cnpj": "33041260065290",
       "razao_social": "GRUPO CASAS BAHIA S.A.",
@@ -44,27 +23,6 @@
         "BHIAC0"
       ],
       "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579129&numSequencia=1103835&numVersao=1"
-    },
-    {
-      "cnpj": "22606673000122",
-      "razao_social": "NSP INVESTIMENTOS S.A.",
-      "tipo_evento": "Recuperação Judicial",
-      "data_evento": null,
-      "volume_emitido": 8222150185.0,
-      "qtd_ativos": 17,
-      "tickers": [
-        "OSPI12",
-        "OSPI22",
-        "OSPI32",
-        "OSPI42",
-        "OSPI52",
-        "OSPI62",
-        "OSPI72",
-        "OSPI82",
-        "OSPI92",
-        "OSPIA2"
-      ],
-      "link_documento": NaN
     },
     {
       "cnpj": "76535764000143",
@@ -145,35 +103,6 @@
       "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1471356&numSequencia=996062&numVersao=1"
     },
     {
-      "cnpj": "14811848000105",
-      "razao_social": "OAS S.A.",
-      "tipo_evento": "Recuperação Judicial",
-      "data_evento": null,
-      "volume_emitido": 2049842465.6399999,
-      "qtd_ativos": 5,
-      "tickers": [
-        "13A0035641",
-        "OAEP18",
-        "OAEP28",
-        "OAEPA1",
-        "OAEPA2"
-      ],
-      "link_documento": NaN
-    },
-    {
-      "cnpj": "05144757000172",
-      "razao_social": "NOVONOR S.A.",
-      "tipo_evento": "Recuperação Judicial",
-      "data_evento": null,
-      "volume_emitido": 1940000000.0,
-      "qtd_ativos": 2,
-      "tickers": [
-        "ODCT11",
-        "ODCT21"
-      ],
-      "link_documento": NaN
-    },
-    {
       "cnpj": "21240146000184",
       "razao_social": "AGROGALAXY PARTICIPAÇÕES S.A.",
       "tipo_evento": "Discutir e deliberar sobre: (i) nos termos do Artigo 21º, (xvi) e (xxxiv) do Estatuto Social da Companhia, a outorga, pela Companhia e pela Rural Brasil Ltda - Em Recuperação Judicial (CNPJ nº 14.947.||e (ii) a autorização aos membros da Administração da Companhia e da Rural Brasil a adotar todas as providências necessárias para (a) discutir, negociar e definir os termos e condições da Alienação Fid",
@@ -252,7 +181,57 @@
         "RIOS21"
       ],
       "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1585914&numSequencia=1110620&numVersao=1"
+    },
+    {
+      "cnpj": "33035536000100",
+      "razao_social": "JOAO FORTES ENGENHARIA S.A.",
+      "tipo_evento": "Recuperação Judicial",
+      "data_evento": "2021-05-19",
+      "volume_emitido": 337001350.43,
+      "qtd_ativos": 3,
+      "tickers": [
+        "23L1952070",
+        "25L2736419",
+        "JFEN13"
+      ],
+      "link_documento": NaN
+    },
+    {
+      "cnpj": "00959458000172",
+      "razao_social": "BLUE BIRD PARTICIPAÇÕES LTDA. EM RECUPERAÇÃO JUDICIAL",
+      "tipo_evento": "Recuperação Judicial",
+      "data_evento": null,
+      "volume_emitido": 130000000.0,
+      "qtd_ativos": 1,
+      "tickers": [
+        "BLBP12"
+      ],
+      "link_documento": NaN
+    },
+    {
+      "cnpj": "08613550000198",
+      "razao_social": "NEXPE PARTICIPAÇÕES S.A.",
+      "tipo_evento": "Pedido de encerramento da recuperação judicial em curso.",
+      "data_evento": "2026-09-29",
+      "volume_emitido": 120000000.0,
+      "qtd_ativos": 1,
+      "tickers": [
+        "BBRK11"
+      ],
+      "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1572577&numSequencia=1097283&numVersao=1"
+    },
+    {
+      "cnpj": "02373517000151",
+      "razao_social": "LIBRA TERMINAL RIO S.A.",
+      "tipo_evento": "Recuperação Judicial",
+      "data_evento": "2020-05-08",
+      "volume_emitido": 72000000.0,
+      "qtd_ativos": 1,
+      "tickers": [
+        "24L3217852"
+      ],
+      "link_documento": NaN
     }
   ],
-  "atualizado_em": "2026-12-03 09:05:03"
+  "atualizado_em": "2026-12-03 20:35:48"
 }
