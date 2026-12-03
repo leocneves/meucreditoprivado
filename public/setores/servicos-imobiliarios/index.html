@@ -831,12 +831,25 @@
                 }
               }
             } catch (e) {}
-            if (!did) {
+            var sid = '';
+            try {
+              var phRaw = window.localStorage && window.localStorage.getItem('ph_' + PH_KEY + '_posthog');
+              if (phRaw) {
+                var phObj = JSON.parse(phRaw);
+                if (!did && phObj && phObj.distinct_id) did = String(phObj.distinct_id);
+                if (phObj && Array.isArray(phObj.$sesid) && phObj.$sesid[1]) {
+                  sid = String(phObj.$sesid[1]);
+                }
+              }
+            } catch (e) {}
+            if (!sid) {
               try {
-                var phRaw = window.localStorage && window.localStorage.getItem('ph_' + PH_KEY + '_posthog');
-                if (phRaw) {
-                  var phObj = JSON.parse(phRaw);
-                  if (phObj && phObj.distinct_id) did = String(phObj.distinct_id);
+                sid = (window.sessionStorage && window.sessionStorage.getItem('fixdata_ph_sid')) || '';
+                if (!sid) {
+                  sid = (window.crypto && typeof window.crypto.randomUUID === 'function')
+                    ? window.crypto.randomUUID()
+                    : ('s-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
+                  if (window.sessionStorage) window.sessionStorage.setItem('fixdata_ph_sid', sid);
                 }
               } catch (e) {}
             }
@@ -857,14 +870,27 @@
             if (document.referrer) {
               try { refDomain = new URL(document.referrer).hostname || ''; } catch (e) {}
             }
+            var ua = '';
+            var lang;
+            try {
+              if (typeof navigator !== 'undefined') {
+                ua = navigator.userAgent || '';
+                lang = navigator.language || undefined;
+              }
+            } catch (e) {}
             var props = {
               $current_url: window.location.href,
               $pathname: window.location.pathname,
               $host: window.location.host,
               $referrer: document.referrer || '',
               $referring_domain: refDomain,
+              $raw_user_agent: ua,
+              $browser_language: lang,
               $screen_width: window.screen ? window.screen.width : undefined,
               $screen_height: window.screen ? window.screen.height : undefined,
+              $viewport_width: typeof window.innerWidth === 'number' ? window.innerWidth : undefined,
+              $viewport_height: typeof window.innerHeight === 'number' ? window.innerHeight : undefined,
+              $session_id: sid || undefined,
               $lib: 'fixdata-static-beacon',
               $process_person_profile: !!loggedUid,
               page_type: "static_hub"
