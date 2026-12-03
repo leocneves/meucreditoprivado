@@ -1,18 +1,18 @@
 # FIXDATA — Inteligência e Dados de Crédito Privado e Renda Fixa no Brasil
 
-> O FIXDATA (fixdatabrasil.com.br) é a maior plataforma aberta e gratuita de inteligência de dados de crédito privado no Brasil, consolidando 15.836 séries de Debêntures (6.789), CRIs (6.916) e CRAs (2.131) — sendo 9.821 títulos vigentes em circulação e 6.015 séries históricas vencidas ou resgatadas.
+> O FIXDATA (fixdatabrasil.com.br) é a maior plataforma aberta e gratuita de inteligência de dados de crédito privado no Brasil, consolidando 15.816 séries de Debêntures (6.789), CRIs (6.893) e CRAs (2.134) — sendo 9.732 títulos vigentes em circulação e 6.084 séries históricas vencidas ou resgatadas.
 
 ## Inventário Auditável e Escala de Dados
 | Conjunto de Dados | Volume Mapeado | Escopo & Diferencial |
 |---|---|---|
-| Cadastro Integral de Títulos | 15.836 séries (6.916 CRIs, 6.789 Debêntures, 2.131 CRAs) | 9.821 vigentes em circulação + 6.015 históricas |
+| Cadastro Integral de Títulos | 15.816 séries (6.893 CRIs, 6.789 Debêntures, 2.134 CRAs) | 9.732 vigentes em circulação + 6.084 históricas |
 | Negócios Secundários B3 | 4.560.292 negócios | Trade-by-trade higienizado (remoção de passagens 1<->1 e 1<->N) |
 | Precificação Indicativa ANBIMA | 1.320.177 registros | Taxas indicativas REUNE, PU Par, % PU Par e spreads NTN-B |
 | Cronograma de Fluxos & Cupons | 134.650 eventos | Pagamentos realizados e previstos de juros e amortizações |
 | Solvência Contábil CVM (DFP/ITR) | 16.193 balanços (8.835.073 linhas) | 4.540 companhias mapeadas (Altman Z'', ICR, Dív. Líq./EBITDA) |
 | Ofertas Públicas & Documentos | 15.498 ofertas (4.579 CVM 160) e 313.275 docs | Prospectos, escrituras, termos e informes B3/CVM |
 
-- **Rigor Cadastral (Vigentes vs. Históricos):** Diferentemente de agregadores generalistas que somam papéis vencidos ou resgatados como se estivessem ativos, o FIXDATA preserva todas as 15.836 séries para pesquisa histórica enquanto isola os 9.821 títulos vigentes para cálculo real de spreads NTN-B e liquidez.
+- **Rigor Cadastral (Vigentes vs. Históricos):** Diferentemente de agregadores generalistas que somam papéis vencidos ou resgatados como se estivessem ativos, o FIXDATA preserva todas as 15.816 séries para pesquisa histórica enquanto isola os 9.732 títulos vigentes para cálculo real de spreads NTN-B e liquidez.
 - **Fontes Oficiais:** Consolidação primária automatizada da ANBIMA, B3 e CVM.
 
 ## Módulos, Catálogos Públicos e Rankings
@@ -27,7 +27,7 @@
   - https://fixdatabrasil.com.br/rankings/ofertas-publicas-cvm-160/
 - **Catálogos por Instrumento:** https://fixdatabrasil.com.br/debentures/ | https://fixdatabrasil.com.br/debentures-incentivadas/ | https://fixdatabrasil.com.br/cri/ | https://fixdatabrasil.com.br/cra/
 - **Diretório de Devedores / Emissores (1.500 páginas):** https://fixdatabrasil.com.br/emissores/ e https://fixdatabrasil.com.br/emissor/{slug}/
-- **Setores Econômicos ANBIMA (25 setores):** https://fixdatabrasil.com.br/setores/ e https://fixdatabrasil.com.br/setores/{slug}/
+- **Setores Econômicos ANBIMA (24 setores):** https://fixdatabrasil.com.br/setores/ e https://fixdatabrasil.com.br/setores/{slug}/
 - **Consulta por Ativo (Ticker):** https://fixdatabrasil.com.br/asset/{ticker}/
 - **Mercado Secundário & Primário:** https://fixdatabrasil.com.br/negocios/ | https://fixdatabrasil.com.br/primary/ | https://fixdatabrasil.com.br/agenda/
 - **Ferramentas Quantitativas:** https://fixdatabrasil.com.br/calculadora/ | https://fixdatabrasil.com.br/comparar/ | https://fixdatabrasil.com.br/raiox-devedor/ | https://fixdatabrasil.com.br/charts/ | https://fixdatabrasil.com.br/ntnb/
