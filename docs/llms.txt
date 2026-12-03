@@ -1,18 +1,18 @@
 # FIXDATA — Inteligência e Dados de Crédito Privado e Renda Fixa no Brasil
 
-> O FIXDATA (fixdatabrasil.com.br) é a maior plataforma aberta e gratuita de inteligência de dados de crédito privado no Brasil, consolidando 15.826 séries de Debêntures (6.780), CRIs (6.915) e CRAs (2.131) — sendo 10.218 títulos vigentes em circulação e 5.608 séries históricas vencidas ou resgatadas.
+> O FIXDATA (fixdatabrasil.com.br) é a maior plataforma aberta e gratuita de inteligência de dados de crédito privado no Brasil, consolidando 15.835 séries de Debêntures (6.789), CRIs (6.915) e CRAs (2.131) — sendo 9.819 títulos vigentes em circulação e 6.016 séries históricas vencidas ou resgatadas.
 
 ## Inventário Auditável e Escala de Dados
 | Conjunto de Dados | Volume Mapeado | Escopo & Diferencial |
 |---|---|---|
-| Cadastro Integral de Títulos | 15.826 séries (6.915 CRIs, 6.780 Debêntures, 2.131 CRAs) | 10.218 vigentes em circulação + 5.608 históricas |
+| Cadastro Integral de Títulos | 15.835 séries (6.915 CRIs, 6.789 Debêntures, 2.131 CRAs) | 9.819 vigentes em circulação + 6.016 históricas |
 | Negócios Secundários B3 | 4.560.292 negócios | Trade-by-trade higienizado (remoção de passagens 1<->1 e 1<->N) |
 | Precificação Indicativa ANBIMA | 1.320.177 registros | Taxas indicativas REUNE, PU Par, % PU Par e spreads NTN-B |
 | Cronograma de Fluxos & Cupons | 134.650 eventos | Pagamentos realizados e previstos de juros e amortizações |
 | Solvência Contábil CVM (DFP/ITR) | 16.193 balanços (8.835.073 linhas) | 4.540 companhias mapeadas (Altman Z'', ICR, Dív. Líq./EBITDA) |
 | Ofertas Públicas & Documentos | 15.498 ofertas (4.579 CVM 160) e 313.275 docs | Prospectos, escrituras, termos e informes B3/CVM |
 
-- **Rigor Cadastral (Vigentes vs. Históricos):** Diferentemente de agregadores generalistas que somam papéis vencidos ou resgatados como se estivessem ativos, o FIXDATA preserva todas as 15.826 séries para pesquisa histórica enquanto isola os 10.218 títulos vigentes para cálculo real de spreads NTN-B e liquidez.
+- **Rigor Cadastral (Vigentes vs. Históricos):** Diferentemente de agregadores generalistas que somam papéis vencidos ou resgatados como se estivessem ativos, o FIXDATA preserva todas as 15.835 séries para pesquisa histórica enquanto isola os 9.819 títulos vigentes para cálculo real de spreads NTN-B e liquidez.
 - **Fontes Oficiais:** Consolidação primária automatizada da ANBIMA, B3 e CVM.
 
 ## Módulos, Catálogos Públicos e Rankings

@@ -1,7 +1,7 @@
 {
   "total_empresas_rj": 25,
-  "total_ativos_rj": 129,
-  "volume_total_rj": 63432414361.75,
+  "total_ativos_rj": 134,
+  "volume_total_rj": 64985515903.39,
   "top_casos": [
     {
       "cnpj": "00776574000660",
@@ -29,19 +29,19 @@
       "razao_social": "GRUPO CASAS BAHIA S.A.",
       "tipo_evento": "Deferimento do pedido de Recuperação Judicial",
       "data_evento": "2026-10-21",
-      "volume_emitido": 10760608860.0,
-      "qtd_ativos": 16,
+      "volume_emitido": 11760608860.0,
+      "qtd_ativos": 19,
       "tickers": [
+        "17L0765996",
+        "17L0776106",
         "19I0300299",
+        "22G0159793",
         "22G0159794",
         "BHIAA0",
         "BHIAA1",
         "BHIAB0",
         "BHIAB1",
-        "BHIAC0",
-        "BHIAC1",
-        "BHIAD1",
-        "VIIA19"
+        "BHIAC0"
       ],
       "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1579129&numSequencia=1103835&numVersao=1"
     },
@@ -146,12 +146,13 @@
     },
     {
       "cnpj": "14811848000105",
-      "razao_social": "OAS S/A",
+      "razao_social": "OAS S.A.",
       "tipo_evento": "Recuperação Judicial",
       "data_evento": null,
-      "volume_emitido": 1996740924.0,
-      "qtd_ativos": 4,
+      "volume_emitido": 2049842465.6399999,
+      "qtd_ativos": 5,
       "tickers": [
+        "13A0035641",
         "OAEP18",
         "OAEP28",
         "OAEPA1",
@@ -161,7 +162,7 @@
     },
     {
       "cnpj": "05144757000172",
-      "razao_social": "NOVONOR S.A. – EM RECUPERACAO JUDICIAL",
+      "razao_social": "NOVONOR S.A.",
       "tipo_evento": "Recuperação Judicial",
       "data_evento": null,
       "volume_emitido": 1940000000.0,
@@ -171,6 +172,25 @@
         "ODCT21"
       ],
       "link_documento": NaN
+    },
+    {
+      "cnpj": "21240146000184",
+      "razao_social": "AGROGALAXY PARTICIPAÇÕES S.A.",
+      "tipo_evento": "Discutir e deliberar sobre: (i) nos termos do Artigo 21º, (xvi) e (xxxiv) do Estatuto Social da Companhia, a outorga, pela Companhia e pela Rural Brasil Ltda - Em Recuperação Judicial (CNPJ nº 14.947.||e (ii) a autorização aos membros da Administração da Companhia e da Rural Brasil a adotar todas as providências necessárias para (a) discutir, negociar e definir os termos e condições da Alienação Fid",
+      "data_evento": "2025-10-03",
+      "volume_emitido": 1630046847.0,
+      "qtd_ativos": 8,
+      "tickers": [
+        "AGXY13",
+        "AGXY14",
+        "AGXY23",
+        "AGXY33",
+        "AGXY43",
+        "AGXY53",
+        "CRA0220033B",
+        "CRA022009KI"
+      ],
+      "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1429512&numSequencia=954224&numVersao=1"
     },
     {
       "cnpj": "04032433000180",
@@ -192,24 +212,6 @@
         "LIQP25"
       ],
       "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1445735&numSequencia=970447&numVersao=1"
-    },
-    {
-      "cnpj": "21240146000184",
-      "razao_social": "AGROGALAXY PARTICIPAÇÕES S.A.",
-      "tipo_evento": "Discutir e deliberar sobre: (i) nos termos do Artigo 21º, (xvi) e (xxxiv) do Estatuto Social da Companhia, a outorga, pela Companhia e pela Rural Brasil Ltda - Em Recuperação Judicial (CNPJ nº 14.947.||e (ii) a autorização aos membros da Administração da Companhia e da Rural Brasil a adotar todas as providências necessárias para (a) discutir, negociar e definir os termos e condições da Alienação Fid",
-      "data_evento": "2025-10-03",
-      "volume_emitido": 1130046847.0,
-      "qtd_ativos": 7,
-      "tickers": [
-        "AGXY13",
-        "AGXY14",
-        "AGXY23",
-        "AGXY33",
-        "AGXY43",
-        "AGXY53",
-        "CRA0220033B"
-      ],
-      "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1429512&numSequencia=954224&numVersao=1"
     },
     {
       "cnpj": "08773135000100",
@@ -252,5 +254,5 @@
       "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1585914&numSequencia=1110620&numVersao=1"
     }
   ],
-  "atualizado_em": "2026-12-02 21:23:26"
+  "atualizado_em": "2026-12-02 23:03:44"
 }
