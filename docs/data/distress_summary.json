@@ -1,7 +1,7 @@
 {
   "total_empresas_rj": 17,
-  "total_ativos_rj": 93,
-  "volume_total_rj": 37688221605.08,
+  "total_ativos_rj": 92,
+  "volume_total_rj": 37642248276.11,
   "top_casos": [
     {
       "cnpj": "33041260065290",
@@ -126,10 +126,9 @@
       "razao_social": "CONTAX PARTICIPAÇÕES S.A.",
       "tipo_evento": "Aditamento do Plano de Recuperação Judicial",
       "data_evento": "2025-11-14",
-      "volume_emitido": 1487601047.65,
-      "qtd_ativos": 13,
+      "volume_emitido": 1441627717.0,
+      "qtd_ativos": 12,
       "tickers": [
-        "14I0103933",
         "ATMP-DCA54",
         "ATMP-DCA71",
         "ATMP17",
@@ -138,7 +137,8 @@
         "CTAP13",
         "CTAP21",
         "LIQP15",
-        "LIQP16"
+        "LIQP16",
+        "LIQP25"
       ],
       "link_documento": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1445735&numSequencia=970447&numVersao=1"
     },
@@ -187,7 +187,7 @@
       "razao_social": "JOAO FORTES ENGENHARIA S.A.",
       "tipo_evento": "Recuperação Judicial",
       "data_evento": "2021-05-19",
-      "volume_emitido": 337001350.43,
+      "volume_emitido": 337001352.11,
       "qtd_ativos": 3,
       "tickers": [
         "23L1952070",
@@ -233,5 +233,5 @@
       "link_documento": NaN
     }
   ],
-  "atualizado_em": "2026-12-03 21:23:11"
+  "atualizado_em": "2026-12-04 19:20:44"
 }
