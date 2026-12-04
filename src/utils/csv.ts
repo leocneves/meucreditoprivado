@@ -60,6 +60,8 @@ export interface Asset {
   flag_vencido?: number | string;
   flag_resgatado?: number | string;
   flag_b3?: number | string;
+  data_resgate?: string;
+  fonte_resgate?: string;
   publico_alvo?: string;
   periodicidade_cupom?: string;
   data_proximo_cupom?: string;

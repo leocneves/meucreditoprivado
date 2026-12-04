@@ -1013,10 +1013,24 @@ def generate_asset_html(row):
     if not asset_prices and isin and isin != '-':
         asset_prices = (PRICES_MAP.get(isin.upper()) or {}).get('all', [])
 
+    is_resgatado_asset = str(row.get('flag_resgatado', '')).strip() in ('1', '1.0') or status_raw == 'Resgatado'
+    data_resgate_raw = str(row.get('data_resgate', '') or '').strip()
+    if data_resgate_raw.lower() in ('nan', 'none', 'null', '-', ''):
+        data_resgate_raw = ''
+    fonte_resgate_raw = str(row.get('fonte_resgate', '') or '').strip()
+    if fonte_resgate_raw.lower() in ('nan', 'none', 'null', '-', ''):
+        fonte_resgate_raw = ''
+
     payment_info = PAYMENTS_MAP.get(ticker.upper()) or {}
     asset_payments = payment_info.get('events', [])
     if not asset_payments and isin and isin != '-':
         asset_payments = (PAYMENTS_MAP.get(isin.upper()) or {}).get('events', [])
+    if is_resgatado_asset and asset_payments:
+        today_iso_ssr = datetime.now().strftime('%Y-%m-%d')
+        asset_payments = [
+            ev for ev in asset_payments
+            if not (str(ev.get('status', '')) == 'Previsto' and str(ev.get('data_evento', '')) >= today_iso_ssr)
+        ]
 
     asset_docs = DOCS_MAP.get(ticker.upper(), [])
     if not asset_docs and isin and isin != '-':
@@ -1123,11 +1137,22 @@ def generate_asset_html(row):
         </div>
         """
 
-    pay_info = PAYMENTS_MAP.get(ticker.upper())
+    resgate_banner_html = ""
+    if is_resgatado_asset:
+        dt_r_fmt = f"{data_resgate_raw[8:10]}/{data_resgate_raw[5:7]}/{data_resgate_raw[:4]}" if len(data_resgate_raw) >= 10 and '-' in data_resgate_raw else data_resgate_raw
+        dt_txt = f" em {esc(dt_r_fmt)}" if dt_r_fmt else ""
+        ft_txt = f" (Fonte: {esc(fonte_resgate_raw)})" if fonte_resgate_raw else ""
+        resgate_banner_html = f"""
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-black text-[11px] uppercase tracking-wide mr-2">Resgate Antecipado Confirmado</span>
+            <span>Liquidação antecipada confirmada{dt_txt}{ft_txt}. Pagamentos futuros foram encerrados e removidos da agenda.</span>
+          </div>"""
+
+    pay_events_for_html = asset_payments
     payments_section_html = ""
-    if pay_info and pay_info.get('events'):
+    if pay_events_for_html:
         pay_rows = ""
-        for ev in pay_info['events'][:8]:
+        for ev in pay_events_for_html[:8]:
             dt = str(ev.get('data_evento', ''))
             dt_fmt = f"{dt.split('-')[2]}/{dt.split('-')[1]}/{dt.split('-')[0]}" if '-' in dt else dt
             tipo_ev = str(ev.get('tipo_evento', 'Pagamento'))
@@ -1151,7 +1176,7 @@ def generate_asset_html(row):
               <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Cronograma & Fluxo de Pagamentos</span>
               <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Agenda de Cupons e Amortizações ({ticker})</h2>
             </div>
-            <span class="text-xs text-slate-500 font-medium">{pay_info['total_events']} eventos registrados</span>
+            <span class="text-xs text-slate-500 font-medium">{len(pay_events_for_html)} eventos registrados</span>
           </div>
           <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-slate-200">
             <table class="w-full text-left text-xs text-slate-600">
@@ -1412,6 +1437,7 @@ def generate_asset_html(row):
         </div>
 
         <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+          {resgate_banner_html}
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div class="space-y-1">
               <span class="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">{isin}</span>

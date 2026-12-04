@@ -825,7 +825,41 @@ const AssetPage: React.FC = () => {
       </div>
 
       {/* ================= HERO CARD PRINCIPAL DO ATIVO ================= */}
+      {(() => {
+        const isResgatado = String(asset.flag_resgatado) === '1' || asset.status_ativo === 'Resgatado';
+        const isVencido = !isResgatado && (String(asset.flag_vencido) === '1' || asset.status_ativo === 'Vencido');
+        const dtResgFmt = asset.data_resgate && String(asset.data_resgate).trim() && String(asset.data_resgate).toLowerCase() !== 'nan'
+          ? formatDatePretty(asset.data_resgate)
+          : '';
+        const ftResg = asset.fonte_resgate && String(asset.fonte_resgate).trim() && String(asset.fonte_resgate).toLowerCase() !== 'nan'
+          ? String(asset.fonte_resgate).trim()
+          : '';
+        return (
       <div className="bg-white rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm space-y-5 sm:space-y-6">
+        {isResgatado && (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 sm:p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
+            <div className="flex items-start sm:items-center gap-2.5">
+              <AlertTriangle size={18} className="text-amber-600 shrink-0 mt-0.5 sm:mt-0" />
+              <div className="text-xs sm:text-sm leading-snug">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-black text-[11px] uppercase tracking-wide mr-2">
+                  Resgate Antecipado Confirmado
+                </span>
+                <span>
+                  Liquidação antecipada confirmada{dtResgFmt ? ` em ${dtResgFmt}` : ''}{ftResg ? ` (Fonte: ${ftResg})` : ''}. Pagamentos futuros foram encerrados e removidos da agenda.
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+        {isVencido && (
+          <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm">
+            <Clock size={16} className="text-slate-500 shrink-0" />
+            <span>
+              <strong className="uppercase text-[11px] tracking-wide mr-1.5 text-slate-800">Título Vencido:</strong>
+              Prazo contratual encerrado em {formatDatePretty(asset.vencimento)}.
+            </span>
+          </div>
+        )}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* IDENTIFICAÇÃO DO ATIVO (SEM TAGS POLUINDO O TOPO DO TICKER) */}
           <div className="space-y-1 min-w-0">
@@ -1047,6 +1081,8 @@ const AssetPage: React.FC = () => {
           </div>
         </div>
       </div>
+        );
+      })()}
 
       {/* ================= ESPECIFICAÇÕES TÉCNICAS DO PAPEL ================= */}
       <div className="bg-slate-900 text-white p-4 sm:p-8 rounded-3xl shadow-xl space-y-5 sm:space-y-6 border border-slate-800">
@@ -1476,7 +1512,12 @@ const AssetPage: React.FC = () => {
               Nenhum evento de pagamento registrado para este ativo até o momento.
             </div>
           ) : (() => {
+            const isResgatadoAsset = String(asset.flag_resgatado) === '1' || asset.status_ativo === 'Resgatado';
+            const todayIso = new Date().toISOString().slice(0, 10);
             const filteredEvents = paymentEvents.filter(ev => {
+              if (isResgatadoAsset && (ev.status || '') === 'Previsto' && String(ev.data_evento || '') >= todayIso) {
+                return false;
+              }
               if (filterType === 'JUROS') {
                 return (ev.tipo_evento || '').toLowerCase().includes('juros') || (ev.tipo_evento || '').toLowerCase().includes('cupom');
               }
@@ -1489,8 +1530,21 @@ const AssetPage: React.FC = () => {
               return true;
             });
 
+            if (isResgatadoAsset && filteredEvents.length === 0) {
+              return (
+                <div className="p-6 text-center bg-amber-50/70 rounded-xl border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium">
+                  Eventos futuros encerrados devido ao resgate antecipado confirmado deste título.
+                </div>
+              );
+            }
+
             return (
               <>
+                {isResgatadoAsset && (
+                  <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-900 text-xs font-medium">
+                    Eventos futuros encerrados devido ao resgate antecipado — histórico liquidado preservado abaixo.
+                  </div>
+                )}
                 {/* Card-View Mobile */}
                 <div className="sm:hidden space-y-2.5 max-h-96 overflow-y-auto pr-0.5">
                   {filteredEvents.map((ev, idx) => {
