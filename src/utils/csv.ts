@@ -5,6 +5,7 @@ export interface Asset {
   ticker: string;
   tipo?: string;
   issuer?: string;
+  cd_cvm?: string;
   indexador?: string;
   taxa_emissao?: string;
   taxa_mercado?: string;
@@ -292,6 +293,9 @@ export interface NtnbRecord {
 export interface Emitter {
   cnpj: string;
   cnpj_formatado?: string;
+  raiz_cnpj?: string;
+  cd_cvm?: string;
+  aliases?: string;
   razao_social: string;
   nome_fantasia?: string;
   setor?: string;
@@ -302,6 +306,7 @@ export interface Emitter {
   municipio?: string;
   uf?: string;
   tipo_emissor?: string;
+  fonte_principal?: string;
   descricao?: string;
 }
 

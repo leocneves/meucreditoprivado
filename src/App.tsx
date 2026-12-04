@@ -3,23 +3,23 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import AssetPage from './pages/Asset';
-import Charts from './pages/Charts';
-import NtnbDashboard from './pages/NtnbDashboard';
-import Primary from './pages/Primary';
-import Contact from './pages/Contact';
-import Trades from './pages/Trades';
-import DebtorRadar from './pages/DebtorRadar';
-import CalculatorPage from './pages/Calculator';
-import AgendaPage from './pages/Agenda';
-import ComparatorPage from './pages/Comparator';
-import MethodologyPage from './pages/Methodology';
-import AboutPage from './pages/About';
-import TermsPage from './pages/Terms';
-import PrivacyPage from './pages/Privacy';
+const Charts = React.lazy(() => import('./pages/Charts'));
+const NtnbDashboard = React.lazy(() => import('./pages/NtnbDashboard'));
+const Primary = React.lazy(() => import('./pages/Primary'));
+const Contact = React.lazy(() => import('./pages/Contact'));
+const Trades = React.lazy(() => import('./pages/Trades'));
+const DebtorRadar = React.lazy(() => import('./pages/DebtorRadar'));
+const CalculatorPage = React.lazy(() => import('./pages/Calculator'));
+const AgendaPage = React.lazy(() => import('./pages/Agenda'));
+const ComparatorPage = React.lazy(() => import('./pages/Comparator'));
+const MethodologyPage = React.lazy(() => import('./pages/Methodology'));
+const AboutPage = React.lazy(() => import('./pages/About'));
+const TermsPage = React.lazy(() => import('./pages/Terms'));
+const PrivacyPage = React.lazy(() => import('./pages/Privacy'));
 import { 
   LayoutDashboard, LineChart, Files, Tag, Menu, X, Landmark, Coffee, 
   ArrowLeftRight, Building2, Calculator, LogOut, User as UserIcon, 
-  ChevronDown, TrendingUp, Sparkles, Calendar, Scale 
+  ChevronDown, TrendingUp, Sparkles, Calendar, Scale, MoreHorizontal 
 } from 'lucide-react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LeadGate } from './components/LeadGate';
@@ -45,6 +45,7 @@ const Navbar = () => {
   const [mobileExpandedGroup, setMobileExpandedGroup] = React.useState<string | null>(null);
   const navContainerRef = React.useRef<HTMLDivElement | null>(null);
   const timeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+  const hoverOpenedAtRef = React.useRef<{ id: string; ts: number } | null>(null);
   const { user, loginWithGoogle, logout, isConfigured } = useAuth();
 
   const navGroups: NavGroup[] = [
@@ -138,6 +139,9 @@ const Navbar = () => {
 
   const handleMouseEnter = (id: string) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    if (openDropdown !== id) {
+      hoverOpenedAtRef.current = { id, ts: Date.now() };
+    }
     setOpenDropdown(id);
   };
 
@@ -254,7 +258,15 @@ const Navbar = () => {
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenDropdown(isOpenMenu ? null : group.id)}
+                    onClick={() => {
+                      const openedViaHoverRecently =
+                        hoverOpenedAtRef.current?.id === group.id &&
+                        Date.now() - hoverOpenedAtRef.current.ts < 500;
+                      if (openedViaHoverRecently && isOpenMenu) {
+                        return;
+                      }
+                      setOpenDropdown(isOpenMenu ? null : group.id);
+                    }}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-xs lg:text-sm whitespace-nowrap transition-all cursor-pointer ${
                       active || isOpenMenu
                         ? 'bg-blue-50 text-blue-600 shadow-xs'
@@ -524,6 +536,117 @@ const Navbar = () => {
   );
 };
 
+const MobileBottomNav: React.FC = () => {
+  const location = useLocation();
+  const [moreOpen, setMoreOpen] = React.useState(false);
+
+  const isActive = (path: string) => {
+    const cur = location.pathname.replace(/\/+$/, '') || '/';
+    const tgt = path.replace(/\/+$/, '') || '/';
+    if (tgt === '/') return cur === '/';
+    return cur === tgt || cur.startsWith(tgt + '/');
+  };
+
+  React.useEffect(() => {
+    setMoreOpen(false);
+  }, [location.pathname]);
+
+  const primaryTabs = [
+    { path: '/', label: 'Início', icon: <LayoutDashboard size={19} /> },
+    { path: '/negocios/', label: 'Negócios', icon: <ArrowLeftRight size={19} /> },
+    { path: '/raiox-devedor/', label: 'Raio-X', icon: <Building2 size={19} /> },
+    { path: '/calculadora/', label: 'Calc.', icon: <Calculator size={19} /> },
+  ];
+
+  const moreLinks = [
+    { path: '/charts/', label: 'Dashboard Secundário', icon: <LineChart size={17} className="text-emerald-600" /> },
+    { path: '/primary/', label: 'Mercado Primário CVM 160', icon: <Tag size={17} className="text-purple-600" /> },
+    { path: '/comparar/', label: 'Comparador de Ativos', icon: <Scale size={17} className="text-amber-500" /> },
+    { path: '/agenda/', label: 'Agenda de Pagamentos', icon: <Calendar size={17} className="text-cyan-600" /> },
+    { path: '/ntnb/', label: 'Curva NTN-B & Spreads', icon: <Landmark size={17} className="text-amber-600" /> },
+    { path: '/sobre/', label: 'Sobre o FIXDATA', icon: <Files size={17} className="text-slate-500" /> },
+    { path: '/contact/', label: 'Contato & Apoio', icon: <Coffee size={17} className="text-amber-600" /> },
+  ];
+
+  return (
+    <>
+      {moreOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-[94] bg-slate-900/40 backdrop-blur-2xs"
+          onClick={() => setMoreOpen(false)}
+        >
+          <div
+            className="absolute bottom-16 inset-x-0 bg-white rounded-t-2xl border-t border-slate-200 shadow-2xl p-4 pb-5 space-y-1.5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-2 mb-1 border-b border-slate-100">
+              <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Mais Ferramentas</span>
+              <button
+                type="button"
+                onClick={() => setMoreOpen(false)}
+                className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+                aria-label="Fechar menu"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-1 max-h-[55vh] overflow-y-auto">
+              {moreLinks.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMoreOpen(false)}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition ${
+                    isActive(item.path)
+                      ? 'bg-blue-50 text-blue-700'
+                      : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <nav
+        aria-label="Navegação rápida mobile"
+        className="md:hidden fixed bottom-0 inset-x-0 z-[95] bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-5 h-15">
+          {primaryTabs.map((tab) => {
+            const active = isActive(tab.path);
+            return (
+              <Link
+                key={tab.path}
+                to={tab.path}
+                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition ${
+                  active ? 'text-blue-600' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMoreOpen((v) => !v)}
+            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition cursor-pointer ${
+              moreOpen ? 'text-blue-600' : 'text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <MoreHorizontal size={19} />
+            <span>Mais</span>
+          </button>
+        </div>
+      </nav>
+    </>
+  );
+};
+
 const App: React.FC = () => {
   return (
     <AuthProvider>
@@ -531,6 +654,7 @@ const App: React.FC = () => {
         <div className="min-h-screen flex flex-col font-sans">
           <Navbar />
           <main className="flex-1">
+            <React.Suspense fallback={<div className="py-24 text-center text-sm text-slate-500 font-medium">Carregando...</div>}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route
@@ -617,8 +741,10 @@ const App: React.FC = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/apoiar" element={<Contact />} />
             </Routes>
+            </React.Suspense>
           </main>
-          <footer className="bg-white border-t border-slate-200 py-10 mt-20">
+          <MobileBottomNav />
+          <footer className="bg-white border-t border-slate-200 pt-10 pb-24 md:pb-10 mt-20">
             <div className="container mx-auto px-4 text-center space-y-3">
               <div className="flex items-center justify-center gap-3 sm:gap-5 text-xs font-semibold text-slate-600 mb-2 flex-wrap">
                 <a href="/debentures/" className="hover:text-blue-600 transition">Debêntures</a>

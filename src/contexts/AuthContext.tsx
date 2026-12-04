@@ -2,6 +2,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
   type User,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
   onAuthStateChanged
 } from 'firebase/auth';
@@ -50,6 +52,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setLoading(false);
       return;
     }
+
+    getRedirectResult(auth)
+      .then(async (result) => {
+        const loggedUser = result?.user;
+        if (!loggedUser) return;
+        let origin = 'mobile_redirect';
+        try {
+          origin = sessionStorage.getItem('fixdata_login_origin') || 'mobile_redirect';
+          sessionStorage.removeItem('fixdata_login_origin');
+        } catch (_) {}
+        syncAuthCache(loggedUser);
+        await recordUserLead(loggedUser, origin);
+        const isAdmin = checkAndHandleAdmin(loggedUser);
+        if (!isAdmin) {
+          syncPostHogDistinctId(loggedUser.uid);
+          posthog.identify(loggedUser.uid, {
+            email: loggedUser.email,
+            name: loggedUser.displayName,
+            origin
+          });
+          posthog.capture('user_logged_in', { origin });
+        }
+      })
+      .catch((error) => {
+        console.error('Erro no retorno de redirect Google:', error);
+      });
 
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       syncAuthCache(currentUser);
@@ -100,7 +128,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return loggedUser;
     } catch (error: any) {
-      if (error?.code !== 'auth/popup-closed-by-user') {
+      const code = error?.code || '';
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/cancelled-popup-request' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        try {
+          sessionStorage.setItem('fixdata_login_origin', origin);
+          await signInWithRedirect(auth, googleProvider);
+          return null;
+        } catch (redirErr) {
+          console.error('Erro no redirect Google:', redirErr);
+          alert('Não foi possível abrir o login Google neste navegador. Tente abrir o site no Chrome ou Safari.');
+          return null;
+        }
+      }
+      if (code !== 'auth/popup-closed-by-user') {
         console.error('Erro ao fazer login com Google:', error);
       }
       return null;

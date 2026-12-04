@@ -40,7 +40,12 @@ import {
   X,
   ArrowRight,
   Send,
-  Download
+  Download,
+  ArrowLeftRight,
+  Calculator,
+  Scale,
+  Tag,
+  Landmark
 } from 'lucide-react';
 
 /* ================= TIPOS DE FLUXO & COBERTURA ================= */
@@ -157,6 +162,16 @@ const Home: React.FC = () => {
   const [cashflowPeriodMode, setCashflowPeriodMode] = useState<'YEARLY' | 'MONTHLY'>('YEARLY');
   const [showPrimaryModal, setShowPrimaryModal] = useState(false);
   const [showTelegramBanner, setShowTelegramBanner] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     try {
@@ -511,9 +526,32 @@ const Home: React.FC = () => {
           <SearchBar assets={assets} />
         </div>
 
+        {/* Faixa compacta de acesso rápido às 8 ferramentas */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1">
+          {[
+            { to: '/negocios/', label: 'Negócios B3', icon: <ArrowLeftRight size={14} className="text-blue-600 shrink-0" /> },
+            { to: '/raiox-devedor/', label: 'Raio-X CVM', icon: <Building2 size={14} className="text-indigo-600 shrink-0" /> },
+            { to: '/charts/', label: 'Spreads', icon: <BarChart3 size={14} className="text-emerald-600 shrink-0" /> },
+            { to: '/calculadora/', label: 'Calculadora', icon: <Calculator size={14} className="text-teal-600 shrink-0" /> },
+            { to: '/primary/', label: 'Primário', icon: <Tag size={14} className="text-purple-600 shrink-0" /> },
+            { to: '/comparar/', label: 'Comparador', icon: <Scale size={14} className="text-amber-500 shrink-0" /> },
+            { to: '/agenda/', label: 'Agenda', icon: <CalendarDays size={14} className="text-cyan-600 shrink-0" /> },
+            { to: '/ntnb/', label: 'Curva NTN-B', icon: <Landmark size={14} className="text-amber-600 shrink-0" /> },
+          ].map((tool) => (
+            <Link
+              key={tool.to}
+              to={tool.to}
+              className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 text-xs font-bold text-slate-700 hover:text-blue-700 shadow-2xs transition whitespace-nowrap"
+            >
+              {tool.icon}
+              <span>{tool.label}</span>
+            </Link>
+          ))}
+        </div>
+
         {/* Banner Canal Telegram */}
         {showTelegramBanner && (
-          <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-3.5 sm:p-4 border border-blue-900/60 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left animate-in fade-in duration-300">
+          <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-3 sm:p-4 border border-blue-900/60 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-left animate-in fade-in duration-300">
             <div className="flex items-start sm:items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center shrink-0 text-blue-400 mt-0.5 sm:mt-0">
                 <Send size={17} />
@@ -554,97 +592,97 @@ const Home: React.FC = () => {
       {/* ================= KPI CARDS (METRICAS PRINCIPAIS EM 2 FILEIRAS) ================= */}
       <section className="container mx-auto px-4 space-y-4">
         {/* Fileira 1: Universo de Ativos & Volume (4 cards) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
-                <Layers size={22} />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="p-2 sm:p-2.5 bg-blue-50 text-blue-600 rounded-xl shrink-0">
+                <Layers size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Universo Mapeado</p>
-                <p className="text-xl md:text-2xl font-extrabold text-slate-900">{totalAssets.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-slate-400 font-medium mt-0.5">Emissões cadastradas</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
-                <CalendarDays size={22} />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Títulos em Circulação</p>
-                <p className="text-xl md:text-2xl font-extrabold text-slate-900">{ativosVivos.length.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-emerald-600 font-semibold mt-0.5">Títulos vigentes</p>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Universo Mapeado</p>
+                <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{totalAssets.toLocaleString('pt-BR')}</p>
+                <p className="text-[10px] text-slate-400 font-medium mt-0.5 truncate">Emissões cadastradas</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
-                <TrendingUp size={22} />
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="p-2 sm:p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0">
+                <CalendarDays size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Negociados na B3</p>
-                <p className="text-xl md:text-2xl font-extrabold text-indigo-600">{ativosVivosB3.length.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-indigo-600 font-semibold mt-0.5">Com liquidez secundária</p>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Títulos em Circulação</p>
+                <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{ativosVivos.length.toLocaleString('pt-BR')}</p>
+                <p className="text-[10px] text-emerald-600 font-semibold mt-0.5 truncate">Títulos vigentes</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-purple-50 text-purple-600 rounded-xl">
-                <Coins size={22} />
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="p-2 sm:p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0">
+                <TrendingUp size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Volume em Circulação</p>
-                <p className="text-xl md:text-2xl font-extrabold text-slate-900">R$ 2,00 tri</p>
-                <p className="text-[10px] text-slate-400 font-medium mt-0.5">R$ {(volumeTotalVivos / 1e9).toFixed(0)} bi de estoque vivo</p>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Negociados na B3</p>
+                <p className="text-base sm:text-xl md:text-2xl font-extrabold text-indigo-600 whitespace-nowrap tabular-nums">{ativosVivosB3.length.toLocaleString('pt-BR')}</p>
+                <p className="text-[10px] text-indigo-600 font-semibold mt-0.5 truncate">Com liquidez secundária</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="p-2 sm:p-2.5 bg-purple-50 text-purple-600 rounded-xl shrink-0">
+                <Coins size={20} className="sm:w-[22px] sm:h-[22px]" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Volume em Circulação</p>
+                <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">R$ 2,00 tri</p>
+                <p className="text-[10px] text-slate-400 font-medium mt-0.5 truncate">R$ {(volumeTotalVivos / 1e9).toFixed(0)} bi de estoque vivo</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Fileira 2: Métricas Analíticas & Cobertura (3 cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
-                <BarChart3 size={22} />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="p-2 sm:p-2.5 bg-amber-50 text-amber-600 rounded-xl shrink-0">
+                <BarChart3 size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Duration Média</p>
-                <p className="text-xl md:text-2xl font-extrabold text-slate-900">{durationMedia.toFixed(2)} anos</p>
-                <p className="text-[10px] text-amber-600 font-semibold mt-0.5">Prazo médio ponderado</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-sky-50 text-sky-600 rounded-xl">
-                <Building2 size={22} />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Companhias Emissoras</p>
-                <p className="text-xl md:text-2xl font-extrabold text-slate-900">{totalEmissores.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-sky-600 font-semibold mt-0.5">Devedores mapeados</p>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Duration Média</p>
+                <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{durationMedia.toFixed(2)} anos</p>
+                <p className="text-[10px] text-amber-600 font-semibold mt-0.5 truncate">Prazo médio ponderado</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-purple-50 text-purple-600 rounded-xl">
-                <FileCheck size={22} />
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="p-2 sm:p-2.5 bg-sky-50 text-sky-600 rounded-xl shrink-0">
+                <Building2 size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Documentos CVM</p>
-                <p className="text-xl md:text-2xl font-extrabold text-slate-900">{totalDocs.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-purple-600 font-semibold mt-0.5">Informes e relatórios</p>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Companhias Emissoras</p>
+                <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{totalEmissores.toLocaleString('pt-BR')}</p>
+                <p className="text-[10px] text-sky-600 font-semibold mt-0.5 truncate">Devedores mapeados</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="p-2 sm:p-2.5 bg-purple-50 text-purple-600 rounded-xl shrink-0">
+                <FileCheck size={20} className="sm:w-[22px] sm:h-[22px]" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Documentos CVM</p>
+                <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{totalDocs.toLocaleString('pt-BR')}</p>
+                <p className="text-[10px] text-purple-600 font-semibold mt-0.5 truncate">Informes e relatórios</p>
               </div>
             </div>
           </div>
@@ -666,7 +704,7 @@ const Home: React.FC = () => {
             </div>
 
             <Link
-              to="/charts"
+              to="/charts/"
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition shadow-sm"
             >
               Abrir Dashboard Completo
@@ -842,7 +880,7 @@ const Home: React.FC = () => {
       {/* ================= GRÁFICO 4: MATURITY & CASHFLOW WALL (CRONOGRAMA DE AMORTIZAÇÕES E CUPONS) ================= */}
       {!loading && (
         <section className="container mx-auto px-4">
-          <div className="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div className="bg-white p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 sm:space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
@@ -864,7 +902,7 @@ const Home: React.FC = () => {
                   </button>
 
                   {/* Popover Tooltip no Hover */}
-                  <div className="absolute right-0 top-full mt-2 w-80 md:w-96 bg-slate-900 text-white rounded-xl shadow-2xl p-4 text-xs z-50 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 border border-slate-700">
+                  <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-[min(20rem,calc(100vw-2rem))] md:w-96 bg-slate-900 text-white rounded-xl shadow-2xl p-4 text-xs z-50 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 border border-slate-700">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-2 mb-2.5">
                       <span className="font-bold text-slate-100 flex items-center gap-1.5">
                         <ShieldCheck size={16} className="text-emerald-400" />
@@ -1002,21 +1040,36 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            <div className="h-72 w-full">
+            <div className="h-60 sm:h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={maturityWall} margin={{ top: 20, right: 35, left: 10, bottom: cashflowPeriodMode === 'MONTHLY' ? 18 : 5 }}>
+                <ComposedChart
+                  data={maturityWall}
+                  margin={
+                    isMobile
+                      ? { top: 12, right: 8, left: -8, bottom: 16 }
+                      : { top: 20, right: 35, left: 10, bottom: cashflowPeriodMode === 'MONTHLY' ? 18 : 5 }
+                  }
+                >
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                   <XAxis
                     dataKey={cashflowPeriodMode === 'MONTHLY' ? 'label' : 'ano'}
                     stroke="#64748b"
-                    fontSize={cashflowPeriodMode === 'MONTHLY' ? 10 : 11}
+                    fontSize={isMobile ? 9 : (cashflowPeriodMode === 'MONTHLY' ? 10 : 11)}
                     tickLine={false}
-                    interval={0}
-                    angle={cashflowPeriodMode === 'MONTHLY' ? -35 : (cashflowPeriodMode === 'YEARLY' ? -45 : 0)}
-                    textAnchor={cashflowPeriodMode === 'MONTHLY' || cashflowPeriodMode === 'YEARLY' ? 'end' : 'middle'}
-                    height={cashflowPeriodMode === 'MONTHLY' ? 45 : 35}
+                    interval={isMobile ? 'preserveStartEnd' : 0}
+                    minTickGap={isMobile ? 22 : 5}
+                    angle={isMobile ? -35 : (cashflowPeriodMode === 'MONTHLY' ? -35 : -45)}
+                    textAnchor={isMobile || cashflowPeriodMode === 'MONTHLY' || cashflowPeriodMode === 'YEARLY' ? 'end' : 'middle'}
+                    height={isMobile ? 38 : (cashflowPeriodMode === 'MONTHLY' ? 45 : 35)}
                   />
-                  <YAxis yAxisId="left" stroke="#64748b" fontSize={12} tickLine={false} unit=" bi" />
+                  <YAxis
+                    yAxisId="left"
+                    stroke="#64748b"
+                    fontSize={isMobile ? 10 : 12}
+                    width={isMobile ? 46 : 60}
+                    tickLine={false}
+                    unit=" bi"
+                  />
                   <YAxis
                     yAxisId="right"
                     orientation="right"
@@ -1024,6 +1077,7 @@ const Home: React.FC = () => {
                     fontSize={12}
                     tickLine={false}
                     unit=" bi"
+                    hide={isMobile}
                   />
                   <RechartsTooltip
                     cursor={{ fill: '#f8fafc' }}
@@ -1116,7 +1170,7 @@ const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
             {/* TOP SPREADS NO MERCADO SECUNDÁRIO (OPORTUNIDADES DE RETORNO) */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                   <Flame size={20} className="text-amber-500" />
@@ -1157,7 +1211,7 @@ const Home: React.FC = () => {
                               {norm}
                             </span>
                           </td>
-                          <td className="p-2.5 text-slate-600 font-mono text-xs">{a.vencimento || '-'}</td>
+                          <td className="p-2.5 text-slate-600 font-mono text-xs whitespace-nowrap tabular-nums">{a.vencimento || '-'}</td>
                           <td className="p-2.5 text-right font-bold text-emerald-600">
                             +{spread.toFixed(2)}%
                           </td>
@@ -1239,7 +1293,7 @@ const Home: React.FC = () => {
               </div>
 
               <Link
-                to="/charts"
+                to="/charts/"
                 className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition shadow-lg flex items-center gap-1.5"
               >
                 <span>Filtrar no Dashboard</span>
@@ -1439,7 +1493,7 @@ const Home: React.FC = () => {
 
       <div className="container mx-auto px-4 flex justify-center">
         <Link
-          to="/charts"
+          to="/charts/"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-semibold shadow-xs transition"
         >
           <Download size={16} />
@@ -1477,7 +1531,7 @@ const Home: React.FC = () => {
 
             <div className="flex items-center gap-2.5 pt-1">
               <Link
-                to="/primary"
+                to="/primary/"
                 onClick={handleClosePrimaryModal}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition"
               >

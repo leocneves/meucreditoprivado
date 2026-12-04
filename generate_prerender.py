@@ -146,7 +146,7 @@ def get_emitters_map():
         return {}
     
     try:
-        df_e = pd.read_csv(emitters_file)
+        df_e = pd.read_csv(emitters_file, dtype={'cnpj': str, 'raiz_cnpj': str, 'cd_cvm': str})
         e_dict = {}
         for _, row in df_e.iterrows():
             cnpj_14 = clean_cnpj14(row.get('cnpj', ''))
@@ -156,9 +156,16 @@ def get_emitters_map():
             nf = nf_raw.lower()
             setor_str = str(row.get('setor', '')).strip()
             tipo_emissor_str = str(row.get('tipo_emissor', '')).strip()
+            cd_cvm_val = str(row.get('cd_cvm', '')).split('.')[0].strip() if pd.notna(row.get('cd_cvm')) else ''
+            if cd_cvm_val.lower() in ('nan', 'none', '0'):
+                cd_cvm_val = ''
+            aliases_val = str(row.get('aliases', '')).strip() if pd.notna(row.get('aliases')) else ''
             item = {
                 'cnpj': cnpj_14 or str(row.get('cnpj', '')).strip(),
                 'cnpj_formatado': str(row.get('cnpj_formatado', '')).strip(),
+                'raiz_cnpj': cnpj_14[:8] if cnpj_14 else '',
+                'cd_cvm': cd_cvm_val,
+                'aliases': aliases_val,
                 'razao_social': rs_raw,
                 'nome_fantasia': nf_raw if nf_raw and nf_raw.lower() not in ('nan', 'none', '') else rs_raw,
                 'setor': setor_str,
@@ -175,6 +182,8 @@ def get_emitters_map():
                 e_dict[f"cnpj:{cnpj_14}"] = item
                 if not is_sec and f"cnpj8:{cnpj_14[:8]}" not in e_dict:
                     e_dict[f"cnpj8:{cnpj_14[:8]}"] = item
+            if cd_cvm_val and not is_sec and f"cdcvm:{cd_cvm_val}" not in e_dict:
+                e_dict[f"cdcvm:{cd_cvm_val}"] = item
             if rs and rs not in ('nan', 'none', ''):
                 e_dict[rs] = item
                 nk = norm_company_key(rs_raw)
@@ -185,6 +194,13 @@ def get_emitters_map():
                 nk_nf = norm_company_key(nf_raw)
                 if nk_nf and f"norm:{nk_nf}" not in e_dict:
                     e_dict[f"norm:{nk_nf}"] = item
+            if aliases_val and not is_sec:
+                for al in aliases_val.split('|'):
+                    al_s = al.strip()
+                    if len(al_s) >= 3:
+                        nk_al = norm_company_key(al_s)
+                        if nk_al and f"norm:{nk_al}" not in e_dict:
+                            e_dict[f"norm:{nk_al}"] = item
         return e_dict
     except Exception as err:
         print(f"Erro ao carregar mapa de emissores: {err}")
@@ -291,7 +307,10 @@ BUNDLE_SCRIPT_TAG = get_bundle_script()
 
 def get_assets():
     if os.path.exists(CSV_PATH):
-        df = pd.read_csv(CSV_PATH, low_memory=False)
+        df = pd.read_csv(CSV_PATH, low_memory=False, dtype={'cnpj_emissor': str, 'cd_cvm': str})
+        for col in ('cnpj_emissor', 'cd_cvm'):
+            if col in df.columns:
+                df[col] = df[col].fillna('').astype(str).str.replace(r'\.0+$', '', regex=True).replace({'nan': '', 'None': '', '<NA>': ''})
     elif os.path.exists(DB_PATH):
         conn = sqlite3.connect(DB_PATH)
         df = pd.read_sql_query("SELECT * FROM tb_cadastro_ativos", conn)
@@ -638,8 +657,16 @@ def generate_asset_html(row):
     else:
         regime_fiduciario = 'Padrão'
 
+    idx_upper = str(indexador or '').upper()
+    is_ipca = ('IPCA' in idx_upper)
+
     if spread and spread != '-':
-        spread_badge = f"{spread} vs NTN-B" if spread.startswith(("-", "+")) else f"+{spread} vs NTN-B"
+        if is_ipca:
+            spread_badge = f"{spread} vs NTN-B" if spread.startswith(("-", "+")) else f"+{spread} vs NTN-B"
+        elif 'DI' in idx_upper:
+            spread_badge = f"{spread} sobre DI"
+        else:
+            spread_badge = f"Spread {spread}"
     else:
         spread_badge = "Preço Fechamento"
 
@@ -707,6 +734,11 @@ def generate_asset_html(row):
         if cand_c8 and not (is_cricra_asset and not issuer_is_sec and is_securitizadora_name(cand_c8.get('razao_social', ''))):
             emitter_info = cand_c8
 
+    # 5. Busca por cd_cvm propagado no cadastro de ativos
+    cd_cvm_asset = str(row.get('cd_cvm') or '').split('.')[0].strip()
+    if not emitter_info and cd_cvm_asset and cd_cvm_asset.lower() not in ('nan', 'none', '0', ''):
+        emitter_info = EMITTERS_MAP.get(f"cdcvm:{cd_cvm_asset}")
+
     raiox_cnpj = resolve_raiox_cnpj(issuer, cnpj_raw_asset, tipo, emitter_info)
 
     page_url = f"{BASE_URL}/asset/{ticker.lower()}/"
@@ -736,8 +768,10 @@ def generate_asset_html(row):
     
     if rating_norm and rating_norm != 'Sem Rating':
         features.append(f"Rating {rating_norm}")
-    elif spread and spread != '-':
+    elif spread and spread != '-' and is_ipca:
         features.append("Spread NTN-B")
+    elif taxa_mercado and taxa_mercado != 'Sem cotação':
+        features.append("Mercado Secundário")
     else:
         features.append("Histórico B3")
 
@@ -769,6 +803,20 @@ def generate_asset_html(row):
         f"Acompanhe histórico de negociações ANBIMA, gráficos e fluxo de pagamentos no FIXDATA."
     )
 
+    b3_info = (B3_SUMMARY_STATS or {}).get(ticker.upper()) or {}
+    b3_last_dt = str(b3_info.get('last_dt') or '').strip()[:10]
+    mod_candidates = [
+        d for d in (
+            b3_last_dt,
+            str(row.get('data_ultimo_negocio') or '').strip()[:10],
+            str(row.get('data_anbima') or '').strip()[:10],
+            str(row.get('data_emissao') or '').strip()[:10],
+        )
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", d)
+    ]
+    asset_lastmod_iso = max(mod_candidates) if mod_candidates else datetime.now().strftime('%Y-%m-%d')
+    lastmod_br = f"{asset_lastmod_iso[8:10]}/{asset_lastmod_iso[5:7]}/{asset_lastmod_iso[:4]}"
+
     # ─── RESUMO EXECUTIVO PARA IA & ANALISTAS (GEO / LLMs) ─────────
     taxa_emissao_str = f"com taxa de emissão de {taxa_emissao}" if taxa_emissao and taxa_emissao != '-' else f"indexado ao {indexador}"
     status_raw = str(row.get('status_ativo', '') or row.get('status', '')).strip()
@@ -776,14 +824,23 @@ def generate_asset_html(row):
     incentivada_str = "incentivado (isenção fiscal Lei 12.431/11)" if str(row.get('incentivada', '')).strip().lower() in ('sim', 'true', '1') else "comum"
     volume_emissao_val = safe_fmt_pu(row.get('volume_emissao') or row.get('volume'))
     vol_str = f", com volume emitido de {volume_emissao_val}" if volume_emissao_val != '-' else ""
-    spread_str = f" e spread indicativo de {spread} sobre a NTN-B soberana" if spread and spread != '-' else ""
+    if spread and spread != '-':
+        if is_ipca:
+            spread_str = f" e spread indicativo de {spread} sobre a NTN-B soberana"
+        elif 'DI' in idx_upper:
+            spread_str = f" com prêmio de {spread} sobre o CDI"
+        else:
+            spread_str = ""
+    else:
+        spread_str = ""
     duration_str = f" (duration modificada de {duration})" if duration and duration != '-' else ""
     rating_str = f", avaliado com rating {rating_norm} em escala nacional" if rating_norm and rating_norm != 'Sem Rating' else ""
+    taxa_mkt_phrase = f"registra taxa indicativa de {taxa_mercado} e PU de {pu_mercado}" if taxa_mercado and taxa_mercado != 'Sem cotação' else "não possui cotação indicativa recente no secundário"
 
     ai_executive_summary = (
-        f"O ativo {ticker} é um título de crédito privado do tipo {tipo} ({incentivada_str}) emitido por {issuer}{cnpj_desc}, "
-        f"{taxa_emissao_str} e data de vencimento em {vcto_br}. O título {status_str}{rating_str}{duration_str}{spread_str}{vol_str}. "
-        f"Dados analíticos consolidados, fluxo de pagamentos e negociações de mercado secundário via FIXDATA (fixdatabrasil.com.br)."
+        f"Em {lastmod_br}, o título {tipo_prefix}{ticker} emitido por {issuer}{cnpj_desc} ({incentivada_str}) "
+        f"{taxa_mkt_phrase} (emissão {taxa_emissao_str}), com vencimento em {vcto_br}. O ativo {status_str}{rating_str}{duration_str}{spread_str}{vol_str}. "
+        f"Dados consolidados de ANBIMA, B3 e CVM no FIXDATA."
     )
 
     provider_data = {
@@ -819,18 +876,6 @@ def generate_asset_html(row):
             provider_data["sameAs"] = provider_data["url"]
         provider_data["url"] = f"{BASE_URL}/emissor/{resolved_issuer_slug}/"
 
-    b3_last_dt = str((B3_SUMMARY_STATS or {}).get(ticker.upper(), {}).get('last_dt') or '').strip()[:10]
-    mod_candidates = [
-        d for d in (
-            b3_last_dt,
-            str(row.get('data_ultimo_negocio') or '').strip()[:10],
-            str(row.get('data_anbima') or '').strip()[:10],
-            str(row.get('data_emissao') or '').strip()[:10],
-        )
-        if re.match(r"^\d{4}-\d{2}-\d{2}$", d)
-    ]
-    asset_lastmod_iso = max(mod_candidates) if mod_candidates else datetime.now().strftime('%Y-%m-%d')
-
     is_incent_bool = str(row.get('incentivada', '')).strip().lower() in ('sim', 'true', '1')
     additional_props = []
     if indexador and indexador != '-':
@@ -852,6 +897,40 @@ def generate_asset_html(row):
     if setor and setor != '-':
         additional_props.append({"@type": "PropertyValue", "name": "Setor ANBIMA", "value": setor})
     additional_props.append({"@type": "PropertyValue", "name": "Lei 12.431/11 (Isento PF)", "value": "Sim" if is_incent_bool else "Não"})
+
+    b3_last_br = f"{b3_last_dt[8:10]}/{b3_last_dt[5:7]}/{b3_last_dt[:4]}" if re.match(r"^\d{4}-\d{2}-\d{2}$", b3_last_dt) else ""
+    b3_vol_val = b3_info.get('vol') or 0.0
+    b3_qtd_val = b3_info.get('qtd') or 0
+    b3_faq_extra = (
+        f" Na B3, o papel acumula {b3_qtd_val} negócios registrados (último pregão em {b3_last_br})."
+        if b3_last_br and b3_qtd_val > 0 else ""
+    )
+
+    if tipo.upper() in ('CRI', 'CRA'):
+        ir_faq_ans = f"Sim. Por se tratar de um {tipo.upper()}, os rendimentos distribuídos a investidores Pessoa Física são isentos de Imposto de Renda conforme a legislação vigente."
+    elif is_incent_bool:
+        ir_faq_ans = f"Sim. A debênture {ticker} é incentivada pela Lei 12.431/11, contando com isenção de Imposto de Renda para Pessoa Física."
+    else:
+        ir_faq_ans = f"Não. O título {tipo_prefix}{ticker} segue a tabela regressiva de Imposto de Renda da renda fixa (de 22,5% até 15,0% conforme o prazo)."
+
+    faq_items = [
+        (
+            f"Qual a taxa indicativa e o PU atual de {tipo_prefix}{ticker}?",
+            f"Em {lastmod_br}, {tipo_prefix}{ticker} ({issuer}) {taxa_mkt_phrase}. A taxa de emissão na escritura é {taxa_emissao} (PU de emissão {pu_emissao}).{b3_faq_extra}"
+        ),
+        (
+            f"Quando vence e qual a duration de {tipo_prefix}{ticker}?",
+            f"O vencimento contratual de {tipo_prefix}{ticker} ocorre em {vcto_br} (prazo restante: {prazo_anos_display}), com duration de {duration} (DU/252) e periodicidade de cupons '{periodicidade_cupom}' (próximo evento: {dt_prox_cupom_display})."
+        ),
+        (
+            f"{tipo_prefix}{ticker} é isento de Imposto de Renda para Pessoa Física?",
+            ir_faq_ans
+        ),
+        (
+            f"Qual o emissor, rating e volume emitido de {tipo_prefix}{ticker}?",
+            f"O título foi emitido por {issuer}{cnpj_desc}, setor '{setor}', com volume total emitido de {volume_display} e rating de crédito {rating_norm} ({agencia})."
+        ),
+    ]
 
     schema_json = json.dumps({
         "@context": "https://schema.org",
@@ -904,6 +983,17 @@ def generate_asset_html(row):
                 "url": page_url,
                 "category": tipo,
                 "provider": provider_data
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a}
+                    }
+                    for q, a in faq_items
+                ]
             }
         ]
     }, ensure_ascii=False)
@@ -982,20 +1072,39 @@ def generate_asset_html(row):
     payload_json_safe = payload_json.replace("</script>", "<\\/script>")
 
     emitter_section_html = ""
-    if emitter_info:
-        ri_button = f'<a href="{emitter_info["site_ri"]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg border border-blue-200">Portal de RI &rarr;</a>' if emitter_info.get("site_ri") else ""
+    effective_emitter = emitter_info
+    if not effective_emitter and issuer and issuer.lower() not in ('nan', 'none', '-', '', 'emissor privado') and 'pulverizad' not in issuer.lower() and not is_securitizadora_name(issuer):
+        cnpj_fmt_fb = (
+            f"{cnpj_14_asset[0:2]}.{cnpj_14_asset[2:5]}.{cnpj_14_asset[5:8]}/{cnpj_14_asset[8:12]}-{cnpj_14_asset[12:14]}"
+            if len(cnpj_14_asset) == 14 else "-"
+        )
+        effective_emitter = {
+            "razao_social": issuer,
+            "nome_fantasia": issuer,
+            "cnpj_formatado": cnpj_fmt_fb,
+            "cd_cvm": cd_cvm_asset if cd_cvm_asset and cd_cvm_asset.lower() not in ('nan', 'none', '0') else "",
+            "setor": setor if setor and setor != '-' else "Crédito Privado",
+            "situacao_cvm": "Empresa Fechada / Lastro" if is_cricra_asset else "Emissor Privado",
+            "site_ri": None,
+            "municipio": None,
+            "uf": None,
+            "descricao": f"{issuer} é o devedor/emissor vinculado à série {ticker}.",
+        }
+    if effective_emitter:
+        ri_button = f'<a href="{effective_emitter["site_ri"]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg border border-blue-200">Portal de RI &rarr;</a>' if effective_emitter.get("site_ri") else ""
         issuer_hub_button = f'<a href="/emissor/{resolved_issuer_slug}/" class="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-bold rounded-lg border border-slate-200">Todos os títulos do emissor &rarr;</a>' if resolved_issuer_slug else ""
         raiox_button = f'<a href="/raiox-devedor/?cnpj={raiox_cnpj}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-lg transition shadow-xs">Ir para análise do devedor &rarr;</a>' if raiox_cnpj else ""
-        primary_emitter_title = emitter_info.get("razao_social") or issuer
-        fantasia_sub = f'<p class="text-xs text-slate-500 font-medium">{emitter_info["nome_fantasia"]}</p>' if emitter_info.get("nome_fantasia") and emitter_info.get("nome_fantasia") != primary_emitter_title else ""
-        desc_box = f'<p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100 mt-3">{emitter_info["descricao"]}</p>' if emitter_info.get("descricao") else ""
-        sede = f'{emitter_info.get("municipio") or ""} / {emitter_info.get("uf") or ""}'.strip(' /') or 'Brasil'
+        primary_emitter_title = effective_emitter.get("razao_social") or issuer
+        fantasia_sub = f'<p class="text-xs text-slate-500 font-medium">{esc(effective_emitter["nome_fantasia"])}</p>' if effective_emitter.get("nome_fantasia") and effective_emitter.get("nome_fantasia") != primary_emitter_title else ""
+        desc_box = f'<p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100 mt-3">{esc(effective_emitter["descricao"])}</p>' if effective_emitter.get("descricao") else ""
+        sede = f'{effective_emitter.get("municipio") or ""} / {effective_emitter.get("uf") or ""}'.strip(' /') or 'Brasil'
+        cd_cvm_badge = f' • CVM {esc(effective_emitter["cd_cvm"])}' if effective_emitter.get("cd_cvm") else ""
         emitter_section_html = f"""
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Perfil do Emissor / Devedor CVM</span>
-              <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">{primary_emitter_title}</h2>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">{esc(primary_emitter_title)}</h2>
               {fantasia_sub}
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -1005,10 +1114,10 @@ def generate_asset_html(row):
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div class="p-2.5 bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold block mb-0.5">CNPJ</span><strong class="text-slate-800 font-mono text-sm">{emitter_info.get('cnpj_formatado') or '-'}</strong></div>
-            <div class="p-2.5 bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold block mb-0.5">Setor</span><strong class="text-slate-800">{emitter_info.get('setor') or '-'}</strong></div>
-            <div class="p-2.5 bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold block mb-0.5">Registro CVM</span><strong class="text-emerald-700">{emitter_info.get('situacao_cvm') or 'Ativo'}</strong></div>
-            <div class="p-2.5 bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold block mb-0.5">Sede</span><strong class="text-slate-800">{sede}</strong></div>
+            <div class="p-2.5 bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold block mb-0.5">CNPJ</span><strong class="text-slate-800 font-mono text-sm">{esc(effective_emitter.get('cnpj_formatado') or '-')}</strong></div>
+            <div class="p-2.5 bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold block mb-0.5">Setor</span><strong class="text-slate-800">{esc(effective_emitter.get('setor') or '-')}</strong></div>
+            <div class="p-2.5 bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold block mb-0.5">Registro CVM</span><strong class="text-emerald-700">{esc(effective_emitter.get('situacao_cvm') or 'Ativo')}{cd_cvm_badge}</strong></div>
+            <div class="p-2.5 bg-slate-50 rounded-lg"><span class="text-slate-400 font-bold block mb-0.5">Sede</span><strong class="text-slate-800">{esc(sede)}</strong></div>
           </div>
           {desc_box}
         </div>
@@ -1306,8 +1415,8 @@ def generate_asset_html(row):
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div class="space-y-1">
               <span class="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">{isin}</span>
-              <h1 class="text-4xl font-black text-slate-900 tracking-tight">{ticker}</h1>
-              <p class="text-lg text-slate-600 font-semibold">{issuer}</p>
+              <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">{esc(tipo_prefix)}{esc(ticker)} <span class="text-lg sm:text-xl font-bold text-slate-500 block sm:inline sm:ml-1">({esc(issuer_display)})</span></h1>
+              <p class="text-lg text-slate-600 font-semibold">{esc(issuer)}</p>
             </div>
             <div class="w-full sm:w-auto min-w-[320px] sm:min-w-[480px]">
               <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5">
@@ -1343,6 +1452,10 @@ def generate_asset_html(row):
               </div>
             </div>
           </div>
+
+          <p class="text-sm text-slate-600 leading-relaxed bg-slate-50/90 border border-slate-200/80 rounded-2xl px-4 py-3">
+            {esc(ai_executive_summary)}
+          </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-4 border-t border-slate-100">
             <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
@@ -1397,6 +1510,13 @@ def generate_asset_html(row):
         {payments_section_html}
 
         {related_assets_section_html}
+
+        <section class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-lg font-black text-slate-900">Perguntas Frequentes sobre {esc(tipo_prefix)}{esc(ticker)}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {"".join(f'<div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-1"><h3 class="text-sm font-bold text-slate-900">{esc(q)}</h3><p class="text-xs text-slate-600 leading-relaxed">{esc(a)}</p></div>' for q, a in faq_items)}
+          </div>
+        </section>
 
         <p class="text-xs text-slate-400 text-center">
           Dados fornecidos por ANBIMA, CVM e B3 através do FIXDATA. Cotações e preços históricos sujeitos à liquidez do mercado secundário.

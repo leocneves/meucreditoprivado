@@ -107,14 +107,20 @@ const matchEmitter = (issuers: Emitter[], asset: Asset): Emitter | null => {
   const isCriCra = ['CRI', 'CRA'].includes((asset.tipo || '').trim().toUpperCase());
   const issIsSec = isSecuritizadoraName(issuerName);
 
-  // 1. Para CRI/CRA cujo issuer é o devedor (não securitizadora), prioriza nome do devedor
+  // 1. Para CRI/CRA cujo issuer é o devedor (não securitizadora), prioriza nome do devedor ou aliases
   if (isCriCra && !issIsSec && issuerName && !['nan', 'none', '-', ''].includes(issuerName.toLowerCase()) && !issuerName.toLowerCase().includes('pulverizad')) {
     const target = issuerName.toLowerCase();
     const targetNorm = normCompanyKey(issuerName);
     const byName = issuers.find(e => {
       const rs = (e.razao_social || '').trim().toLowerCase();
       const nf = (e.nome_fantasia || '').trim().toLowerCase();
-      return rs === target || nf === target || (targetNorm && (normCompanyKey(e.razao_social) === targetNorm || normCompanyKey(e.nome_fantasia) === targetNorm));
+      if (rs === target || nf === target || (targetNorm && (normCompanyKey(e.razao_social) === targetNorm || normCompanyKey(e.nome_fantasia) === targetNorm))) {
+        return true;
+      }
+      if (targetNorm && e.aliases) {
+        return e.aliases.split('|').some(al => normCompanyKey(al) === targetNorm);
+      }
+      return false;
     });
     if (byName && !isSecuritizadoraName(byName.razao_social, byName.setor)) {
       return byName;
@@ -129,14 +135,27 @@ const matchEmitter = (issuers: Emitter[], asset: Asset): Emitter | null => {
     }
   }
 
-  // 3. Busca por nome exato ou normalizado (sem match frouxo de substring)
+  // 2.5 Busca por CD_CVM
+  const assetCdCvm = String(asset.cd_cvm || '').split('.')[0].trim();
+  if (assetCdCvm && !['nan', 'none', '0', ''].includes(assetCdCvm)) {
+    const byCdCvm = issuers.find(e => String(e.cd_cvm || '').split('.')[0].trim() === assetCdCvm && !isSecuritizadoraName(e.razao_social, e.setor));
+    if (byCdCvm) return byCdCvm;
+  }
+
+  // 3. Busca por nome exato, normalizado ou aliases (sem match frouxo de substring)
   if (issuerName && !['nan', 'none', '-', ''].includes(issuerName.toLowerCase())) {
     const target = issuerName.toLowerCase();
     const targetNorm = normCompanyKey(issuerName);
     const exactOrNorm = issuers.find(e => {
       const rs = (e.razao_social || '').trim().toLowerCase();
       const nf = (e.nome_fantasia || '').trim().toLowerCase();
-      return rs === target || nf === target || (targetNorm && (normCompanyKey(e.razao_social) === targetNorm || normCompanyKey(e.nome_fantasia) === targetNorm));
+      if (rs === target || nf === target || (targetNorm && (normCompanyKey(e.razao_social) === targetNorm || normCompanyKey(e.nome_fantasia) === targetNorm))) {
+        return true;
+      }
+      if (targetNorm && e.aliases) {
+        return e.aliases.split('|').some(al => normCompanyKey(al) === targetNorm);
+      }
+      return false;
     });
     if (exactOrNorm) return exactOrNorm;
 
@@ -806,17 +825,17 @@ const AssetPage: React.FC = () => {
       </div>
 
       {/* ================= HERO CARD PRINCIPAL DO ATIVO ================= */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* IDENTIFICAÇÃO DO ATIVO (SEM TAGS POLUINDO O TOPO DO TICKER) */}
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">
               {asset.isin || 'Código do Ativo'}
             </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight break-words">
               {asset.ticker}
             </h1>
-            <p className="text-lg sm:text-xl font-semibold text-slate-600 mt-1">
+            <p className="text-base sm:text-xl font-semibold text-slate-600 mt-1 break-words">
               {issuerSlug ? (
                 <a href={`/emissor/${issuerSlug}/`} className="hover:text-blue-600 transition-colors">
                   {asset.issuer || 'Emissor Privado'}
@@ -828,47 +847,47 @@ const AssetPage: React.FC = () => {
           </div>
 
           {/* PAINEL DE COTAÇÕES E TAXAS (LAYOUT INSTITUCIONAL LIMPO E PROFISSIONAL) */}
-          <div className="w-full lg:w-auto min-w-[320px] sm:min-w-[500px]">
+          <div className="w-full lg:w-auto min-w-0 sm:min-w-[500px]">
             <div className="bg-slate-50/80 border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 gap-4 sm:gap-6">
                 {/* COLUNA 1: MERCADO SECUNDÁRIO */}
-                <div className="flex flex-col justify-between space-y-3 sm:pr-2">
+                <div className="flex flex-col justify-between space-y-3 sm:pr-2 min-w-0">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-                        <TrendingUp size={14} className="text-blue-600" />
+                        <TrendingUp size={14} className="text-blue-600 shrink-0" />
                         Mercado Secundário
                         <InfoTooltip text="Taxa apurada com base na mediana dos negócios na B3 ou taxa indicativa de fechamento ANBIMA." />
                       </span>
                       {asset.data_ultimo_negocio && (
-                        <span className="text-[10px] font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-md">
+                        <span className="text-[10px] font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-md whitespace-nowrap tabular-nums shrink-0">
                           {formatDatePretty(asset.data_ultimo_negocio)}
                         </span>
                       )}
                     </div>
-                    <p className="text-2xl sm:text-3xl font-bold font-mono text-slate-900 tracking-tight">
+                    <p className="text-xl sm:text-3xl font-bold font-mono text-slate-900 tracking-tight whitespace-nowrap tabular-nums">
                       {taxaMercadoFormatted || 'Sem cotação'}
                     </p>
                   </div>
 
                   <div className="pt-2.5 border-t border-slate-200 space-y-1.5 text-xs">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-slate-500 font-medium inline-flex items-center">
                         PU Mercado:
                         <InfoTooltip text="Preço Unitário (PU) apurado nas negociações da B3 ou fechamento a mercado ANBIMA." />
                       </span>
-                      <strong className="font-mono text-slate-900">
+                      <strong className="font-mono text-slate-900 whitespace-nowrap tabular-nums">
                         {formatPUMercadoDisplay(asset.pu_mercado_mediano || asset.pu_mercado || asset.pu)}
                       </strong>
                     </div>
 
                     {asset.agio_desagio_pct !== undefined && asset.agio_desagio_pct !== null && asset.agio_desagio_pct !== '' && (
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-slate-500 font-medium inline-flex items-center">
                           Ágio / Deságio:
                           <InfoTooltip text="Variação percentual do PU de mercado em relação ao PU Par patrimonial ((PU Mercado / PU Par) - 1)." />
                         </span>
-                        <span className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${
+                        <span className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap tabular-nums ${
                           Number(asset.agio_desagio_pct) > 0 
                             ? 'text-blue-700 bg-blue-50 border border-blue-200' 
                             : (Number(asset.agio_desagio_pct) < 0 
@@ -934,41 +953,41 @@ const AssetPage: React.FC = () => {
                 </div>
 
                 {/* COLUNA 2: EMISSÃO CONTRATUAL */}
-                <div className="flex flex-col justify-between space-y-3 pt-3 sm:pt-0 sm:pl-6">
+                <div className="flex flex-col justify-between space-y-3 pt-3 sm:pt-0 sm:pl-6 min-w-0">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-                        <Percent size={14} className="text-slate-500" />
+                        <Percent size={14} className="text-slate-500 shrink-0" />
                         Emissão Contratual
                         <InfoTooltip text="Remuneração estipulada na escritura original do ativo." />
                       </span>
-                      <span className="text-[10px] font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-md">
+                      <span className="text-[10px] font-semibold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">
                         Escritura
                       </span>
                     </div>
-                    <p className="text-2xl sm:text-3xl font-bold font-mono text-slate-900 tracking-tight">
+                    <p className="text-xl sm:text-3xl font-bold font-mono text-slate-900 tracking-tight whitespace-nowrap tabular-nums">
                       {taxaEmissaoFormatted || (asset.indexador || '-')}
                     </p>
                   </div>
 
                   <div className="pt-2.5 border-t border-slate-200 space-y-1.5 text-xs">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-slate-500 font-medium inline-flex items-center">
                         PU Par:
                         <InfoTooltip text="Valor patrimonial integral do título na data presente (saldo principal amortizado somado aos juros e correção acumulados pro-rata die)." />
                       </span>
-                      <strong className="font-mono text-slate-900">
+                      <strong className="font-mono text-slate-900 whitespace-nowrap tabular-nums">
                         {formatPUParDisplay(asset.pu_par || asset.pu_emissao || asset.pu)}
                       </strong>
                     </div>
 
                     {asset.vna && (
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-slate-500 font-medium inline-flex items-center">
                           VNA Principal:
                           <InfoTooltip text="Valor Nominal Atualizado: Saldo devedor do principal do título após amortizações, sem juros acruados." />
                         </span>
-                        <span className="font-mono text-slate-700 font-semibold">
+                        <span className="font-mono text-slate-700 font-semibold whitespace-nowrap tabular-nums">
                           {formatPUParDisplay(asset.vna)}
                         </span>
                       </div>
@@ -981,17 +1000,17 @@ const AssetPage: React.FC = () => {
         </div>
 
         {/* GRID DE CARDS KPI (4 MÉTRICAS ESTRUTURAIS LIMPAS - SEM REPETIÇÃO) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-4 border-t border-slate-100">
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pt-4 border-t border-slate-100">
+          <div className="p-3 sm:p-3.5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors min-w-0">
             <div className="flex items-center gap-1.5 text-blue-600 mb-1">
               <Percent size={16} />
               <span className="text-[11px] font-bold text-slate-400 uppercase">Indexador</span>
             </div>
-            <p className="text-base font-extrabold text-slate-900">{asset.indexador || '-'}</p>
+            <p className="text-sm sm:text-base font-extrabold text-slate-900 whitespace-nowrap truncate">{asset.indexador || '-'}</p>
             <span className="text-[11px] text-slate-400 font-medium">Contratual</span>
           </div>
 
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors">
+          <div className="p-3 sm:p-3.5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors min-w-0">
             <div className="flex items-center justify-between gap-1 mb-1">
               <div className="flex items-center gap-1.5 text-indigo-600">
                 <Clock size={16} />
@@ -999,29 +1018,29 @@ const AssetPage: React.FC = () => {
               </div>
               <InfoTooltip text="Calculada pelo FIXDATA com base no fluxo de amortizações e cupons, ou obtida diretamente da ANBIMA quando disponível na precificação indicativa oficial." />
             </div>
-            <p className="text-base font-extrabold text-slate-900">
+            <p className="text-sm sm:text-base font-extrabold text-slate-900 whitespace-nowrap tabular-nums">
               {formatDurationDisplay(asset.duration)}
             </p>
             <span className="text-[11px] text-slate-400 font-medium">Dias Úteis / 252</span>
           </div>
 
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-emerald-200 transition-colors">
+          <div className="p-3 sm:p-3.5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-emerald-200 transition-colors min-w-0">
             <div className="flex items-center gap-1.5 text-emerald-600 mb-1">
               <Calendar size={16} />
               <span className="text-[11px] font-bold text-slate-400 uppercase">Vencimento</span>
             </div>
-            <p className="text-base font-extrabold text-slate-900">{formatDatePretty(asset.vencimento)}</p>
+            <p className="text-sm sm:text-base font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{formatDatePretty(asset.vencimento)}</p>
             <span className="text-[11px] text-emerald-700 font-bold">
               {prazoInfo ? `Prazo: ${prazoInfo.anosStr}` : 'Data Final'}
             </span>
           </div>
 
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-violet-200 transition-colors">
+          <div className="p-3 sm:p-3.5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-violet-200 transition-colors min-w-0">
             <div className="flex items-center gap-1.5 text-violet-600 mb-1">
               <Landmark size={16} />
               <span className="text-[11px] font-bold text-slate-400 uppercase">Volume Total</span>
             </div>
-            <p className="text-base font-extrabold text-slate-900">
+            <p className="text-sm sm:text-base font-extrabold text-slate-900 whitespace-nowrap tabular-nums">
               {formatVolumeDisplay(asset.volume || asset.volume_emissao)}
             </p>
             <span className="text-[11px] text-slate-400 font-medium">Série Emitida</span>
@@ -1030,7 +1049,7 @@ const AssetPage: React.FC = () => {
       </div>
 
       {/* ================= ESPECIFICAÇÕES TÉCNICAS DO PAPEL ================= */}
-      <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6 border border-slate-800">
+      <div className="bg-slate-900 text-white p-4 sm:p-8 rounded-3xl shadow-xl space-y-5 sm:space-y-6 border border-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <h3 className="text-lg sm:text-xl font-black text-white flex items-center gap-2.5">
             <FileText size={20} className="text-blue-400" />
@@ -1049,7 +1068,7 @@ const AssetPage: React.FC = () => {
           </div>
         )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs sm:text-sm">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 text-xs sm:text-sm">
           {/* 1. INSTRUMENTO */}
           <div className="p-3.5 bg-slate-800/80 rounded-xl border border-slate-700/70">
             <span className="text-slate-400 text-xs font-bold uppercase block mb-1.5">
@@ -1119,12 +1138,12 @@ const AssetPage: React.FC = () => {
           })()}
 
           {/* 5. CÓDIGO ISIN */}
-          <div className="p-3.5 bg-slate-800/80 rounded-xl border border-slate-700/70">
+          <div className="p-3 sm:p-3.5 bg-slate-800/80 rounded-xl border border-slate-700/70 min-w-0">
             <span className="text-slate-400 text-xs font-bold uppercase block mb-1">
               Código ISIN
               <InfoTooltipDark text="Código internacional padrão ISO 6166 de 12 caracteres que identifica univocamente este título financeiro globalmente." />
             </span>
-            <p className="font-mono text-sm font-bold text-blue-300">{asset.isin || '-'}</p>
+            <p className="font-mono text-[11px] sm:text-sm font-bold text-blue-300 break-all sm:break-normal">{asset.isin || '-'}</p>
           </div>
 
           {/* 6. EMISSÃO / SÉRIE */}
@@ -1276,18 +1295,35 @@ const AssetPage: React.FC = () => {
       </div>
 
         {/* ================= PERFIL DO EMISSOR / DEVEDOR ================= */}
-        {emitter && (
+        {(() => {
+          const fallbackCnpj14 = cleanCnpj14(asset.cnpj_emissor);
+          const hasRealIssuer = !!asset.issuer && !['nan', 'none', '-', '', 'emissor privado'].includes(asset.issuer.trim().toLowerCase()) && !asset.issuer.toLowerCase().includes('pulverizad') && !isSecuritizadoraName(asset.issuer);
+          const effectiveEmitter: Emitter | null = emitter || (hasRealIssuer ? {
+            cnpj: fallbackCnpj14 || '',
+            cnpj_formatado: fallbackCnpj14 ? `${fallbackCnpj14.slice(0,2)}.${fallbackCnpj14.slice(2,5)}.${fallbackCnpj14.slice(5,8)}/${fallbackCnpj14.slice(8,12)}-${fallbackCnpj14.slice(12,14)}` : '-',
+            cd_cvm: asset.cd_cvm ? String(asset.cd_cvm).split('.')[0] : undefined,
+            razao_social: asset.issuer,
+            setor: asset.setor || 'Crédito Privado',
+            categoria_cvm: ['CRI', 'CRA'].includes((asset.tipo || '').toUpperCase()) ? 'Devedor (CRI/CRA)' : 'Emissor Privado',
+            situacao_cvm: 'Ativo',
+            tipo_emissor: ['CRI', 'CRA'].includes((asset.tipo || '').toUpperCase()) ? 'Devedor (CRI/CRA)' : 'Emissor / Devedor',
+            descricao: `${asset.issuer} é o devedor/emissor vinculado à série ${asset.ticker}.`,
+          } : null);
+          if (!effectiveEmitter) return null;
+          const cdCvmClean = String(effectiveEmitter.cd_cvm || asset.cd_cvm || '').split('.')[0].trim();
+          const hasCdCvm = !!cdCvmClean && !['nan', 'none', '0', ''].includes(cdCvmClean);
+          return (
           <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-md uppercase tracking-wider">
-                  {emitter.tipo_emissor || 'Emissor / Devedor'}
+                  {effectiveEmitter.tipo_emissor || 'Emissor / Devedor'}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
-                  {emitter.razao_social || asset.issuer || emitter.nome_fantasia}
+                  {effectiveEmitter.razao_social || asset.issuer || effectiveEmitter.nome_fantasia}
                 </h3>
-                {emitter.nome_fantasia && emitter.razao_social && emitter.nome_fantasia !== emitter.razao_social && (
-                  <p className="text-xs text-slate-500 font-medium mt-0.5">{emitter.nome_fantasia}</p>
+                {effectiveEmitter.nome_fantasia && effectiveEmitter.razao_social && effectiveEmitter.nome_fantasia !== effectiveEmitter.razao_social && (
+                  <p className="text-xs text-slate-500 font-medium mt-0.5">{effectiveEmitter.nome_fantasia}</p>
                 )}
               </div>
 
@@ -1323,9 +1359,9 @@ const AssetPage: React.FC = () => {
                   </a>
                 )}
 
-                {emitter.site_ri && (
+                {effectiveEmitter.site_ri && (
                   <a
-                    href={emitter.site_ri}
+                    href={effectiveEmitter.site_ri}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-bold rounded-xl transition border border-slate-200 shadow-xs"
@@ -1341,40 +1377,42 @@ const AssetPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs text-slate-400 font-bold uppercase block mb-1">CNPJ do Emissor</span>
-                <p className="font-mono text-sm font-bold text-slate-800">{emitter.cnpj_formatado || emitter.cnpj}</p>
+                <p className="font-mono text-sm font-bold text-slate-800">{effectiveEmitter.cnpj_formatado || effectiveEmitter.cnpj || '-'}</p>
               </div>
 
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs text-slate-400 font-bold uppercase block mb-1">Setor de Atuação</span>
-                <p className="text-sm font-semibold text-slate-800">{emitter.setor || 'Crédito Privado'}</p>
+                <p className="text-sm font-semibold text-slate-800">{effectiveEmitter.setor || 'Crédito Privado'}</p>
               </div>
 
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs text-slate-400 font-bold uppercase block mb-1">Registro CVM</span>
                 <p className="text-sm font-medium text-slate-800">
-                  {emitter.categoria_cvm || 'Emissor Registrado'} — <span className="text-emerald-700 font-semibold">{emitter.situacao_cvm || 'Ativo'}</span>
+                  {effectiveEmitter.categoria_cvm || 'Emissor Registrado'} — <span className="text-emerald-700 font-semibold">{effectiveEmitter.situacao_cvm || 'Ativo'}</span>
+                  {hasCdCvm && <span className="ml-1.5 px-1.5 py-0.5 bg-blue-100 text-blue-800 rounded text-[11px] font-mono font-bold">CVM {cdCvmClean}</span>}
                 </p>
               </div>
 
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-xs text-slate-400 font-bold uppercase block mb-1">Sede Corporativa</span>
                 <p className="text-sm font-medium text-slate-800">
-                  {emitter.municipio ? `${emitter.municipio} / ${emitter.uf}` : (emitter.uf || 'Brasil')}
+                  {effectiveEmitter.municipio ? `${effectiveEmitter.municipio} / ${effectiveEmitter.uf}` : (effectiveEmitter.uf || 'Brasil')}
                 </p>
               </div>
             </div>
 
-            {emitter.descricao && (
+            {effectiveEmitter.descricao && (
               <div className="p-4 bg-slate-50/80 rounded-xl border border-slate-100 text-sm text-slate-600 leading-relaxed">
                 <p className="font-semibold text-slate-800 mb-1 flex items-center gap-1.5">
                   <Building2 size={16} className="text-blue-600" />
                   Sobre a Empresa:
                 </p>
-                <p>{emitter.descricao}</p>
+                <p>{effectiveEmitter.descricao}</p>
               </div>
             )}
           </div>
-        )}
+          );
+        })()}
 
         {/* ================= HISTÓRICO DE PREÇOS E TAXAS ================= */}
         <div id="secao-precos">
@@ -1386,7 +1424,7 @@ const AssetPage: React.FC = () => {
         </div>
 
         {/* ================= CRONOGRAMA DE CUPONS E AMORTIZAÇÕES ================= */}
-        <div id="secao-cronograma" className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div id="secao-cronograma" className="bg-white p-4 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
               <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-md uppercase tracking-wider">
@@ -1432,93 +1470,142 @@ const AssetPage: React.FC = () => {
             )}
           </div>
 
-          {/* Tabela com dimensão fixa e scroll vertical suave */}
+          {/* Tabela (Desktop) e Cards (Mobile) */}
           {paymentEvents.length === 0 ? (
             <div className="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 text-sm">
               Nenhum evento de pagamento registrado para este ativo até o momento.
             </div>
-          ) : (
-            <div className="relative overflow-x-auto overflow-y-auto max-h-80 rounded-xl border border-slate-200 shadow-inner">
-              <table className="w-full text-left text-sm text-slate-600">
-                <thead className="text-xs uppercase bg-slate-100 text-slate-700 font-bold sticky top-0 z-10 shadow-sm border-b border-slate-200">
-                  <tr>
-                    <th scope="col" className="px-4 py-3">Data do Evento</th>
-                    <th scope="col" className="px-4 py-3">Tipo de Evento</th>
-                    <th scope="col" className="px-4 py-3 text-right">Taxa / %</th>
-                    <th scope="col" className="px-4 py-3 text-right">Valor Pago (R$)</th>
-                    <th scope="col" className="px-4 py-3 text-center">Status</th>
-                    <th scope="col" className="px-4 py-3">Fonte</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 bg-white">
-                  {paymentEvents
-                    .filter(ev => {
-                      if (filterType === 'JUROS') {
-                        return (ev.tipo_evento || '').toLowerCase().includes('juros') || (ev.tipo_evento || '').toLowerCase().includes('cupom');
-                      }
-                      if (filterType === 'AMORTIZACAO') {
-                        return (ev.tipo_evento || '').toLowerCase().includes('amortiza') || (ev.tipo_evento || '').toLowerCase().includes('vencimento');
-                      }
-                      if (filterType === 'FUTUROS') {
-                        return (ev.status || '') === 'Previsto';
-                      }
-                      return true;
-                    })
-                    .map((ev, idx) => {
-                      const isLiquidado = ev.status === 'Liquidado';
-                      const isJuros = (ev.tipo_evento || '').toLowerCase().includes('juros') || (ev.tipo_evento || '').toLowerCase().includes('cupom');
-                      const isAmort = (ev.tipo_evento || '').toLowerCase().includes('amortiza');
-                      
-                      return (
-                        <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="px-4 py-3 font-semibold text-slate-800 whitespace-nowrap">
+          ) : (() => {
+            const filteredEvents = paymentEvents.filter(ev => {
+              if (filterType === 'JUROS') {
+                return (ev.tipo_evento || '').toLowerCase().includes('juros') || (ev.tipo_evento || '').toLowerCase().includes('cupom');
+              }
+              if (filterType === 'AMORTIZACAO') {
+                return (ev.tipo_evento || '').toLowerCase().includes('amortiza') || (ev.tipo_evento || '').toLowerCase().includes('vencimento');
+              }
+              if (filterType === 'FUTUROS') {
+                return (ev.status || '') === 'Previsto';
+              }
+              return true;
+            });
+
+            return (
+              <>
+                {/* Card-View Mobile */}
+                <div className="sm:hidden space-y-2.5 max-h-96 overflow-y-auto pr-0.5">
+                  {filteredEvents.map((ev, idx) => {
+                    const isLiquidado = ev.status === 'Liquidado';
+                    const isJuros = (ev.tipo_evento || '').toLowerCase().includes('juros') || (ev.tipo_evento || '').toLowerCase().includes('cupom');
+                    const isAmort = (ev.tipo_evento || '').toLowerCase().includes('amortiza');
+                    return (
+                      <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-slate-800 whitespace-nowrap tabular-nums">
                             {formatDatePretty(ev.data_evento)}
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold ${
-                              isJuros
-                                ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                                : isAmort
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-purple-50 text-purple-700 border border-purple-200'
-                            }`}>
-                              {ev.tipo_evento || 'Evento de Pagamento'}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 text-right font-mono text-xs text-slate-700">
-                            {ev.taxa && Number(ev.taxa) > 0 ? `${Number(ev.taxa).toFixed(2)}%` : '-'}
-                          </td>
-                          <td className="px-4 py-3 text-right font-mono font-bold text-slate-900 whitespace-nowrap">
-                            {ev.valor_real && Number(ev.valor_real) > 0 ? (
-                              `R$ ${Number(ev.valor_real).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`
-                            ) : (
-                              <span className="text-slate-400 font-normal text-xs">{isLiquidado ? '-' : 'A liquidar'}</span>
-                            )}
-                          </td>
-                          <td className="px-4 py-3 text-center whitespace-nowrap">
-                            <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                              isLiquidado
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-blue-50 text-blue-700 border border-blue-200'
-                            }`}>
-                              <span className={`w-1.5 h-1.5 rounded-full ${isLiquidado ? 'bg-emerald-500' : 'bg-blue-500'}`}></span>
-                              {ev.status || 'Previsto'}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 text-xs text-slate-400 whitespace-nowrap">
-                            {ev.fonte || 'Cronograma Contratual'}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                </tbody>
-              </table>
-            </div>
-          )}
+                          </span>
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                            isJuros
+                              ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                              : isAmort
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-purple-50 text-purple-700 border border-purple-200'
+                          }`}>
+                            {ev.tipo_evento || 'Evento'}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-mono font-bold text-slate-900 whitespace-nowrap tabular-nums">
+                            {ev.valor_real && Number(ev.valor_real) > 0
+                              ? `R$ ${Number(ev.valor_real).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`
+                              : ev.taxa && Number(ev.taxa) > 0
+                              ? `${Number(ev.taxa).toFixed(2)}%`
+                              : isLiquidado ? '-' : 'A liquidar'}
+                          </span>
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                            isLiquidado
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-blue-50 text-blue-700 border border-blue-200'
+                          }`}>
+                            <span className={`w-1.5 h-1.5 rounded-full ${isLiquidado ? 'bg-emerald-500' : 'bg-blue-500'}`}></span>
+                            {ev.status || 'Previsto'}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Tabela Desktop */}
+                <div className="hidden sm:block relative overflow-x-auto overflow-y-auto max-h-80 rounded-xl border border-slate-200 shadow-inner">
+                  <table className="w-full text-left text-sm text-slate-600">
+                    <thead className="text-xs uppercase bg-slate-100 text-slate-700 font-bold sticky top-0 z-10 shadow-sm border-b border-slate-200">
+                      <tr>
+                        <th scope="col" className="px-4 py-3">Data do Evento</th>
+                        <th scope="col" className="px-4 py-3">Tipo de Evento</th>
+                        <th scope="col" className="px-4 py-3 text-right">Taxa / %</th>
+                        <th scope="col" className="px-4 py-3 text-right">Valor Pago (R$)</th>
+                        <th scope="col" className="px-4 py-3 text-center">Status</th>
+                        <th scope="col" className="px-4 py-3">Fonte</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 bg-white">
+                      {filteredEvents.map((ev, idx) => {
+                          const isLiquidado = ev.status === 'Liquidado';
+                          const isJuros = (ev.tipo_evento || '').toLowerCase().includes('juros') || (ev.tipo_evento || '').toLowerCase().includes('cupom');
+                          const isAmort = (ev.tipo_evento || '').toLowerCase().includes('amortiza');
+                          
+                          return (
+                            <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                              <td className="px-4 py-3 font-semibold text-slate-800 whitespace-nowrap">
+                                {formatDatePretty(ev.data_evento)}
+                              </td>
+                              <td className="px-4 py-3">
+                                <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold ${
+                                  isJuros
+                                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                    : isAmort
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-purple-50 text-purple-700 border border-purple-200'
+                                }`}>
+                                  {ev.tipo_evento || 'Evento de Pagamento'}
+                                </span>
+                              </td>
+                              <td className="px-4 py-3 text-right font-mono text-xs text-slate-700">
+                                {ev.taxa && Number(ev.taxa) > 0 ? `${Number(ev.taxa).toFixed(2)}%` : '-'}
+                              </td>
+                              <td className="px-4 py-3 text-right font-mono font-bold text-slate-900 whitespace-nowrap">
+                                {ev.valor_real && Number(ev.valor_real) > 0 ? (
+                                  `R$ ${Number(ev.valor_real).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`
+                                ) : (
+                                  <span className="text-slate-400 font-normal text-xs">{isLiquidado ? '-' : 'A liquidar'}</span>
+                                )}
+                              </td>
+                              <td className="px-4 py-3 text-center whitespace-nowrap">
+                                <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                                  isLiquidado
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-blue-50 text-blue-700 border border-blue-200'
+                                }`}>
+                                  <span className={`w-1.5 h-1.5 rounded-full ${isLiquidado ? 'bg-emerald-500' : 'bg-blue-500'}`}></span>
+                                  {ev.status || 'Previsto'}
+                                </span>
+                              </td>
+                              <td className="px-4 py-3 text-xs text-slate-400 whitespace-nowrap">
+                                {ev.fonte || 'Cronograma Contratual'}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            );
+          })()}
         </div>
 
         {/* ================= DOCUMENTOS OFICIAIS (CRI / CRA / DEBÊNTURES) ================= */}
-        <div id="secao-documentos" className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div id="secao-documentos" className="bg-white p-4 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-md uppercase tracking-wider">

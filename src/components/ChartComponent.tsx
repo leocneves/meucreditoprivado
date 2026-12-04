@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PriceRecord } from '../utils/csv';
 import {
   ResponsiveContainer,
@@ -19,6 +19,16 @@ interface ChartComponentProps {
 
 const ChartComponent: React.FC<ChartComponentProps> = ({ prices, ticker, indexador }) => {
   const [viewMode, setViewMode] = useState<'price' | 'yield'>('yield');
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   // Filtrar e ordenar registros válidos
   const validRecords = (prices || [])
@@ -53,7 +63,7 @@ const ChartComponent: React.FC<ChartComponentProps> = ({ prices, ticker, indexad
   const effectiveMode = (viewMode === 'yield' && !hasYields && hasPrices) ? 'price' : viewMode;
 
   return (
-    <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+    <div className="bg-white p-4 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
           <h3 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
@@ -94,9 +104,12 @@ const ChartComponent: React.FC<ChartComponentProps> = ({ prices, ticker, indexad
         </div>
       </div>
 
-      <div className="h-72 w-full">
+      <div className="h-56 sm:h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={validRecords} margin={{ top: 10, right: 20, left: 10, bottom: 0 }}>
+          <AreaChart
+            data={validRecords}
+            margin={isMobile ? { top: 8, right: 8, left: -6, bottom: 0 } : { top: 10, right: 20, left: 10, bottom: 0 }}
+          >
             <defs>
               <linearGradient id="colorYield" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#2563eb" stopOpacity={0.25} />
@@ -109,13 +122,19 @@ const ChartComponent: React.FC<ChartComponentProps> = ({ prices, ticker, indexad
             </defs>
 
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-            <XAxis dataKey="datePretty" stroke="#64748b" fontSize={11} tickLine={false} />
+            <XAxis
+              dataKey="datePretty"
+              stroke="#64748b"
+              fontSize={isMobile ? 10 : 11}
+              minTickGap={isMobile ? 32 : 20}
+              tickLine={false}
+            />
             <YAxis
               domain={['auto', 'auto']}
               stroke="#64748b"
-              fontSize={11}
+              fontSize={isMobile ? 10 : 11}
+              width={isMobile ? 52 : 64}
               tickLine={false}
-              unit={effectiveMode === 'yield' ? '%' : ''}
               tickFormatter={(v) =>
                 effectiveMode === 'yield' ? `${Number(v).toFixed(2)}%` : `R$ ${Number(v).toFixed(0)}`
               }
