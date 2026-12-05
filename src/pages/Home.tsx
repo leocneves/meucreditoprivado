@@ -964,7 +964,7 @@ const Home: React.FC = () => {
                         <span>Metodologia FixData:</span>
                       </div>
                       <p className="text-[10px] text-slate-400 leading-relaxed">
-                        Fluxos projetados a preços de hoje (saldo devedor atual ajustado por VNA/VNE, sem compor inflação futura), com amortizações calculadas sobre o saldo remanescente, expurgo de resgates antecipados confirmados e exclusão de debêntures de leasing bancário (operações de tesouraria).
+                        Fluxos projetados a preços de hoje sobre o saldo devedor atual (VNA ANBIMA para Debêntures e Valor dos Certificados CVM Res. 60 para CRI/CRA, sem compor inflação futura), com amortizações sobre o saldo remanescente, expurgo de resgates antecipados e exclusão de debêntures de leasing bancário.
                       </p>
                     </div>
                   </div>
