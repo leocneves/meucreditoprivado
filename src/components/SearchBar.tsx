@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Fuse from 'fuse.js';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Asset } from '../utils/csv';
 import { assetPath } from '../utils/urls';
 import { captureEvent } from '../utils/posthog';
@@ -124,28 +124,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
           </button>
         )}
       </div>
-
-      {results.length === 0 && !query.trim() && (
-        <div className="flex flex-wrap items-center justify-center gap-1.5 mt-2.5 text-xs">
-          <span className="text-slate-400 font-medium hidden sm:inline">Populares:</span>
-          {['PETR27', 'VBBR18', 'VALE'].map((tk) => (
-            <button
-              key={tk}
-              type="button"
-              onClick={() => setQuery(tk)}
-              className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-700 font-semibold border border-slate-200/80 transition cursor-pointer"
-            >
-              {tk}
-            </button>
-          ))}
-          <Link
-            to="/negocios/"
-            className="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold border border-blue-200/80 transition"
-          >
-            Negócios B3 hoje →
-          </Link>
-        </div>
-      )}
 
       {results.length > 0 && (
         <div className="absolute z-50 w-full mt-2 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden max-h-[60vh] overflow-y-auto">

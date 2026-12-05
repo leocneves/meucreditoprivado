@@ -333,6 +333,19 @@ const DebtorRadar: React.FC = () => {
   // Modal de documentação
   const [docModalKey, setDocModalKey] = useState<string | null>(null);
 
+  // Detecção de viewport mobile (< 640px) para otimizar gráficos sem afetar o desktop
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 639px)").matches : false
+  );
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   // Função central de seleção de devedor com atualização instantânea (0ms)
   const handleSelectDevedor = (cnpj: string) => {
     const clean = String(cnpj).replace(/\D/g, "");
@@ -667,6 +680,16 @@ const DebtorRadar: React.FC = () => {
     return `${sign}R$ ${absVal.toFixed(0)}`;
   };
 
+  const formatBRLCompact = (val: number | null | undefined): string => {
+    if (val === null || val === undefined || isNaN(val)) return "";
+    const absVal = Math.abs(val);
+    const sign = val < 0 ? "-" : "";
+    if (absVal >= 1e9) return `${sign}${(absVal / 1e9).toFixed(absVal >= 1e11 ? 0 : 1)}B`;
+    if (absVal >= 1e6) return `${sign}${(absVal / 1e6).toFixed(0)}M`;
+    if (absVal >= 1e3) return `${sign}${(absVal / 1e3).toFixed(0)}k`;
+    return `${sign}${absVal.toFixed(0)}`;
+  };
+
   const formatPct = (val: number | null | undefined): string => {
     if (val === null || val === undefined || isNaN(val)) return "N/D";
     return `${val.toFixed(2)}%`;
@@ -843,23 +866,23 @@ const DebtorRadar: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen text-slate-800 pb-20">
       {/* ─── HERO HEADER INSTITUCIONAL ───────────────────────────────────────── */}
-      <div className="bg-gradient-to-br from-slate-900 via-slate-850 to-blue-950 text-white pt-10 pb-12 border-b border-slate-800">
+      <div className="bg-gradient-to-br from-slate-900 via-slate-850 to-blue-950 text-white pt-7 pb-10 sm:pt-10 sm:pb-12 border-b border-slate-800">
         <div className="container mx-auto px-4 max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
             <div>
-              <div className="flex items-center gap-2.5 mb-2">
-                <span className="px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="px-2.5 sm:px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
                   <Activity size={14} className="text-blue-400" />
                   Análise Fundamentalista CVM
                 </span>
-                <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-lg text-xs font-bold tracking-wider">
+                <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-lg text-[11px] sm:text-xs font-bold tracking-wider">
                   Solvência &amp; Perfil da Dívida
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
                 Raio-X do Devedor <span className="text-blue-400 font-light">&amp; Risco de Crédito</span>
               </h1>
-              <p className="text-slate-300 text-sm max-w-3xl mt-2 leading-relaxed font-normal">
+              <p className="text-slate-300 text-xs sm:text-sm max-w-3xl mt-2 leading-relaxed font-normal">
                 Diagnóstico de balanço e solvência dos maiores emissores de dívida corporativa do Brasil. Demonstrações
                 contábeis padronizadas (DFP e ITR), cronograma de vencimentos, estrutura de liquidez, indicadores de
                 covenants e modelo econométrico Altman Z&apos;&apos;-Score para mercados emergentes.
@@ -867,27 +890,27 @@ const DebtorRadar: React.FC = () => {
             </div>
 
             {/* Micro métricas */}
-            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-md p-4 rounded-2xl border border-white/10 self-start md:self-auto">
-              <div className="text-center px-3 border-r border-white/10">
-                <div className="text-2xl font-black text-blue-400">{devedoresResumo.length || "800+"}</div>
-                <div className="text-2xs uppercase tracking-wider text-slate-400 font-semibold">Devedores CVM</div>
+            <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-4 w-full md:w-auto bg-white/5 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-white/10">
+              <div className="text-center px-1.5 sm:px-3 border-r border-white/10">
+                <div className="text-lg sm:text-2xl font-black text-blue-400">{devedoresResumo.length || "800+"}</div>
+                <div className="text-[10px] sm:text-2xs uppercase tracking-wider text-slate-400 font-semibold">Devedores CVM</div>
               </div>
-              <div className="text-center px-3 border-r border-white/10">
-                <div className="text-2xl font-black text-emerald-400">Altman Z&apos;&apos;</div>
-                <div className="text-2xs uppercase tracking-wider text-slate-400 font-semibold">Modelo de Solvência</div>
+              <div className="text-center px-1.5 sm:px-3 border-r border-white/10">
+                <div className="text-lg sm:text-2xl font-black text-emerald-400">Altman Z&apos;&apos;</div>
+                <div className="text-[10px] sm:text-2xs uppercase tracking-wider text-slate-400 font-semibold">Modelo Solvência</div>
               </div>
-              <div className="text-center px-3">
-                <div className="text-2xl font-black text-amber-400">100%</div>
-                <div className="text-2xs uppercase tracking-wider text-slate-400 font-semibold">Padrão CVM / CPC</div>
+              <div className="text-center px-1.5 sm:px-3">
+                <div className="text-lg sm:text-2xl font-black text-amber-400">100%</div>
+                <div className="text-[10px] sm:text-2xs uppercase tracking-wider text-slate-400 font-semibold">Padrão CVM / CPC</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 max-w-7xl -mt-6">
+      <div className="container mx-auto px-4 max-w-7xl -mt-5 sm:-mt-6">
         {/* ─── BARRA DE BUSCA CENTRAL & FILTROS ─────────────────────────────────── */}
-        <div className="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 md:p-8 mb-8 space-y-6">
+        <div className="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:p-6 md:p-8 mb-6 sm:mb-8 space-y-5 sm:space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-1.5">
             <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight flex items-center justify-center gap-2">
               <Search className="text-blue-600" size={24} />
@@ -931,17 +954,17 @@ const DebtorRadar: React.FC = () => {
                       handleSelectDevedor(d.cnpj);
                       setSearchTerm("");
                     }}
-                    className="w-full text-left p-3.5 hover:bg-blue-50/70 transition flex items-center justify-between group cursor-pointer"
+                    className="w-full text-left p-3 sm:p-3.5 hover:bg-blue-50/70 transition flex items-center justify-between gap-2 group cursor-pointer"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                       <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">
                         <Building2 size={16} />
                       </div>
-                      <div>
-                        <div className="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors truncate">
                           {d.razao_social}
                         </div>
-                        <div className="text-xs text-slate-400 font-mono">
+                        <div className="text-xs text-slate-400 font-mono truncate">
                           CNPJ: {d.cnpj_formatado} {d.setor ? `• ${d.setor}` : ""}
                         </div>
                       </div>
@@ -962,13 +985,13 @@ const DebtorRadar: React.FC = () => {
             <div className="text-center text-2xs font-bold text-slate-400 uppercase tracking-wider">
               Filtrar por Setor de Atuação
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-2 sm:overflow-visible sm:pb-0 max-w-4xl mx-auto">
               <button
                 type="button"
                 onClick={() => setSelectedSetor("TODOS")}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                   selectedSetor === "TODOS"
-                    ? "bg-slate-900 text-white shadow-xs scale-105"
+                    ? "bg-slate-900 text-white shadow-xs sm:scale-105"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -979,9 +1002,9 @@ const DebtorRadar: React.FC = () => {
                   key={s}
                   type="button"
                   onClick={() => setSelectedSetor(s)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
                     selectedSetor === s
-                      ? "bg-blue-600 text-white shadow-xs scale-105"
+                      ? "bg-blue-600 text-white shadow-xs sm:scale-105"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -1005,14 +1028,14 @@ const DebtorRadar: React.FC = () => {
                     key={d.cnpj}
                     type="button"
                     onClick={() => handleSelectDevedor(d.cnpj)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border transition-all cursor-pointer ${
+                    className={`px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border transition-all cursor-pointer max-w-full ${
                       isSelected
-                        ? "bg-blue-600 border-blue-600 text-white shadow-md font-bold ring-2 ring-blue-400/40 scale-105"
+                        ? "bg-blue-600 border-blue-600 text-white shadow-md font-bold ring-2 ring-blue-400/40 sm:scale-105"
                         : "bg-white border-slate-200 text-slate-700 hover:border-blue-300 hover:bg-blue-50/50"
                     }`}
                   >
-                    <Building2 size={13} className={isSelected ? "text-white" : "text-blue-500"} />
-                    <span className="truncate max-w-[200px]">{d.razao_social}</span>
+                    <Building2 size={13} className={`shrink-0 ${isSelected ? "text-white" : "text-blue-500"}`} />
+                    <span className="truncate max-w-[175px] sm:max-w-[200px]">{d.razao_social}</span>
                     <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
                       isSelected ? "bg-blue-700 text-blue-100" : "bg-slate-100 text-slate-600"
                     }`}>
@@ -1037,10 +1060,10 @@ const DebtorRadar: React.FC = () => {
         ) : currentDevedor ? (
           <div className="space-y-8">
             {/* Header da Empresa & Altman Z''-Score */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs">
               <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                <div className="min-w-0 w-full">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
                     <span className="px-3 py-1 bg-slate-900 text-white rounded-lg text-xs font-bold tracking-wider uppercase">
                       {currentDevedor.setor}
                     </span>
@@ -1052,7 +1075,7 @@ const DebtorRadar: React.FC = () => {
                     </span>
                     {currentDevedor.rating_atual && (
                       <span className="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-300 rounded-lg text-xs font-black flex items-center gap-1.5 shadow-2xs">
-                        <Award size={13} className="text-amber-600" />
+                        <Award size={13} className="text-amber-600 shrink-0" />
                         Rating Oficial: {currentDevedor.rating_atual}
                         {currentDevedor.rating_agencia ? ` (${currentDevedor.rating_agencia.split(',')[0].trim()})` : ''}
                       </span>
@@ -1068,7 +1091,7 @@ const DebtorRadar: React.FC = () => {
                       </a>
                     )}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 tracking-tight break-words">
                     {currentDevedor.razao_social}
                   </h2>
                   {currentDevedor.nome_fantasia && currentDevedor.nome_fantasia !== currentDevedor.razao_social && (
@@ -1303,7 +1326,7 @@ const DebtorRadar: React.FC = () => {
             </div>
 
             {/* ─── GRADE DE KPIS EXECUTIVOS ──────────────────────────────────── */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
               {/* Receita Líquida */}
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
                 <div className="text-2xs uppercase tracking-wider font-bold text-slate-400 mb-1">Receita Líquida</div>
@@ -1376,13 +1399,13 @@ const DebtorRadar: React.FC = () => {
 
             {/* ─── ABAS DE SÉRIES HISTÓRICAS E BENCHMARK SETORIAL ───────────── */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <div className="px-6 pt-5 pb-3 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-black text-slate-900">Evolução Histórica &amp; Séries Temporais</h3>
                     {medianasSetor && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-3xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                        <Users size={11} className="text-amber-600" />
+                        <Users size={11} className="text-amber-600 shrink-0" />
                         Linha Tracejada: Mediana Setorial ({medianasSetor.totalPares} pares)
                       </span>
                     )}
@@ -1458,27 +1481,44 @@ const DebtorRadar: React.FC = () => {
               </div>
 
               {/* Área do Gráfico */}
-              <div className="p-6">
+              <div className="p-3 sm:p-6">
                 {loadingFull ? (
-                  <div className="h-80 flex flex-col items-center justify-center gap-3 bg-slate-50/70 rounded-2xl border-2 border-dashed border-blue-200">
+                  <div className="h-72 sm:h-80 flex flex-col items-center justify-center gap-3 bg-slate-50/70 rounded-2xl border-2 border-dashed border-blue-200 px-4 text-center">
                     <div className="w-9 h-9 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
                     <span className="text-xs font-bold text-slate-600">
                       Carregando séries históricas e demonstrações CVM de {currentDevedor?.razao_social}...
                     </span>
                   </div>
                 ) : dadosGraficos && dadosGraficos.length > 0 ? (
-                  <div className="w-full" style={{ width: "100%", height: 340, minHeight: 340 }}>
-                    <ResponsiveContainer width="100%" height={340}>
+                  <div className="w-full h-[280px] sm:h-[340px]">
+                    <ResponsiveContainer width="100%" height="100%">
                       {activeTab === "alavancagem" ? (
-                        <LineChart data={dadosGraficos}>
+                        <LineChart
+                          data={dadosGraficos}
+                          margin={isMobile ? { top: 8, right: 4, left: -6, bottom: 8 } : undefined}
+                        >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                          <XAxis dataKey="periodo_rotulo" tick={{ fontSize: 12, fill: "#64748b" }} />
-                          <YAxis yAxisId="left" tickFormatter={(v) => formatBRL(v)} tick={{ fontSize: 11, fill: "#64748b" }} />
+                          <XAxis
+                            dataKey="periodo_rotulo"
+                            tick={{ fontSize: isMobile ? 10 : 12, fill: "#64748b" }}
+                            interval={isMobile ? "preserveStartEnd" : 0}
+                            minTickGap={isMobile ? 22 : 5}
+                            angle={isMobile ? -30 : 0}
+                            textAnchor={isMobile ? "end" : "middle"}
+                            height={isMobile ? 42 : 30}
+                          />
+                          <YAxis
+                            yAxisId="left"
+                            width={isMobile ? 46 : 64}
+                            tickFormatter={(v) => (isMobile ? formatBRLCompact(v) : formatBRL(v))}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: "#64748b" }}
+                          />
                           <YAxis
                             yAxisId="right"
                             orientation="right"
+                            width={isMobile ? 36 : 50}
                             tickFormatter={(v) => (typeof v === "number" && !isNaN(v) ? `${v.toFixed(1)}x` : "")}
-                            tick={{ fontSize: 12, fill: "#3b82f6" }}
+                            tick={{ fontSize: isMobile ? 10 : 12, fill: "#3b82f6" }}
                           />
                           <Tooltip
                             formatter={(val: any, name: any) => {
@@ -1489,7 +1529,7 @@ const DebtorRadar: React.FC = () => {
                               return [num !== null ? formatBRL(num) : "N/D", name];
                             }}
                           />
-                          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "10px" }} />
+                          <Legend wrapperStyle={{ fontSize: isMobile ? "10px" : "12px", paddingTop: "8px" }} />
                           <Line
                             yAxisId="left"
                             type="monotone"
@@ -1497,7 +1537,7 @@ const DebtorRadar: React.FC = () => {
                             name="Dívida Bruta"
                             stroke="#64748b"
                             strokeWidth={2}
-                            dot={{ r: 3 }}
+                            dot={{ r: isMobile ? 2 : 3 }}
                             connectNulls
                           />
                           <Line
@@ -1507,7 +1547,7 @@ const DebtorRadar: React.FC = () => {
                             name="Dívida Líquida"
                             stroke="#0f172a"
                             strokeWidth={2.5}
-                            dot={{ r: 4 }}
+                            dot={{ r: isMobile ? 2.5 : 4 }}
                             connectNulls
                           />
                           <Line
@@ -1517,7 +1557,7 @@ const DebtorRadar: React.FC = () => {
                             name="Alavancagem (DL/EBITDA)"
                             stroke="#3b82f6"
                             strokeWidth={2.5}
-                            dot={{ r: 4 }}
+                            dot={{ r: isMobile ? 2.5 : 4 }}
                             connectNulls
                           />
                           <Line
@@ -1528,21 +1568,38 @@ const DebtorRadar: React.FC = () => {
                             stroke="#f59e0b"
                             strokeDasharray="4 4"
                             strokeWidth={2}
-                            dot={{ r: 3 }}
+                            dot={{ r: isMobile ? 2 : 3 }}
                             connectNulls
                           />
-                          <ReferenceLine yAxisId="right" y={3.5} stroke="#ef4444" strokeDasharray="3 3" label="Covenant 3.5x" />
+                          <ReferenceLine yAxisId="right" y={3.5} stroke="#ef4444" strokeDasharray="3 3" label={isMobile ? undefined : "Covenant 3.5x"} />
                         </LineChart>
                       ) : activeTab === "rentabilidade" ? (
-                        <BarChart data={dadosGraficos}>
+                        <BarChart
+                          data={dadosGraficos}
+                          margin={isMobile ? { top: 8, right: 4, left: -6, bottom: 8 } : undefined}
+                        >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                          <XAxis dataKey="periodo_rotulo" tick={{ fontSize: 12, fill: "#64748b" }} />
-                          <YAxis yAxisId="left" tickFormatter={(v) => formatBRL(v)} tick={{ fontSize: 11, fill: "#64748b" }} />
+                          <XAxis
+                            dataKey="periodo_rotulo"
+                            tick={{ fontSize: isMobile ? 10 : 12, fill: "#64748b" }}
+                            interval={isMobile ? "preserveStartEnd" : 0}
+                            minTickGap={isMobile ? 22 : 5}
+                            angle={isMobile ? -30 : 0}
+                            textAnchor={isMobile ? "end" : "middle"}
+                            height={isMobile ? 42 : 30}
+                          />
+                          <YAxis
+                            yAxisId="left"
+                            width={isMobile ? 46 : 64}
+                            tickFormatter={(v) => (isMobile ? formatBRLCompact(v) : formatBRL(v))}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: "#64748b" }}
+                          />
                           <YAxis
                             yAxisId="right"
                             orientation="right"
+                            width={isMobile ? 36 : 50}
                             tickFormatter={(v) => (typeof v === "number" && !isNaN(v) ? `${v.toFixed(0)}%` : "")}
-                            tick={{ fontSize: 12, fill: "#10b981" }}
+                            tick={{ fontSize: isMobile ? 10 : 12, fill: "#10b981" }}
                           />
                           <Tooltip
                             formatter={(val: any, name: any) => {
@@ -1553,7 +1610,7 @@ const DebtorRadar: React.FC = () => {
                               return [num !== null ? formatBRL(num) : "N/D", name];
                             }}
                           />
-                          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "10px" }} />
+                          <Legend wrapperStyle={{ fontSize: isMobile ? "10px" : "12px", paddingTop: "8px" }} />
                           <Bar yAxisId="left" dataKey="receita_liquida" name="Receita Líquida" fill="#94a3b8" radius={[4, 4, 0, 0]} />
                           <Bar yAxisId="left" dataKey="ebitda" name="EBITDA" fill="#3b82f6" radius={[4, 4, 0, 0]} />
                           <Line
@@ -1563,7 +1620,7 @@ const DebtorRadar: React.FC = () => {
                             name="Margem EBITDA (%)"
                             stroke="#10b981"
                             strokeWidth={3}
-                            dot={{ r: 4 }}
+                            dot={{ r: isMobile ? 2.5 : 4 }}
                             connectNulls
                           />
                           <Line
@@ -1574,17 +1631,29 @@ const DebtorRadar: React.FC = () => {
                             stroke="#f59e0b"
                             strokeDasharray="4 4"
                             strokeWidth={2}
-                            dot={{ r: 3 }}
+                            dot={{ r: isMobile ? 2 : 3 }}
                             connectNulls
                           />
                         </BarChart>
                       ) : activeTab === "cobertura" ? (
-                        <AreaChart data={dadosGraficos}>
+                        <AreaChart
+                          data={dadosGraficos}
+                          margin={isMobile ? { top: 8, right: 4, left: -10, bottom: 8 } : undefined}
+                        >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                          <XAxis dataKey="periodo_rotulo" tick={{ fontSize: 12, fill: "#64748b" }} />
+                          <XAxis
+                            dataKey="periodo_rotulo"
+                            tick={{ fontSize: isMobile ? 10 : 12, fill: "#64748b" }}
+                            interval={isMobile ? "preserveStartEnd" : 0}
+                            minTickGap={isMobile ? 22 : 5}
+                            angle={isMobile ? -30 : 0}
+                            textAnchor={isMobile ? "end" : "middle"}
+                            height={isMobile ? 42 : 30}
+                          />
                           <YAxis
+                            width={isMobile ? 40 : 55}
                             tickFormatter={(v) => (typeof v === "number" && !isNaN(v) ? `${v.toFixed(1)}x` : "")}
-                            tick={{ fontSize: 11, fill: "#64748b" }}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: "#64748b" }}
                           />
                           <Tooltip
                             formatter={(val: any, name: any) => {
@@ -1592,7 +1661,7 @@ const DebtorRadar: React.FC = () => {
                               return [num !== null ? `${num.toFixed(2)}x` : "N/D", name];
                             }}
                           />
-                          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "10px" }} />
+                          <Legend wrapperStyle={{ fontSize: isMobile ? "10px" : "12px", paddingTop: "8px" }} />
                           <Area
                             type="monotone"
                             dataKey="cobertura_juros_ebitda"
@@ -1609,22 +1678,39 @@ const DebtorRadar: React.FC = () => {
                             stroke="#f59e0b"
                             strokeDasharray="4 4"
                             strokeWidth={2}
-                            dot={{ r: 3 }}
+                            dot={{ r: isMobile ? 2 : 3 }}
                             connectNulls
                           />
-                          <ReferenceLine y={1.0} stroke="#ef4444" strokeDasharray="3 3" label="Risco ICR 1.0x" />
-                          <ReferenceLine y={3.0} stroke="#10b981" strokeDasharray="3 3" label="Confortável 3.0x" />
+                          <ReferenceLine y={1.0} stroke="#ef4444" strokeDasharray="3 3" label={isMobile ? undefined : "Risco ICR 1.0x"} />
+                          <ReferenceLine y={3.0} stroke="#10b981" strokeDasharray="3 3" label={isMobile ? undefined : "Confortável 3.0x"} />
                         </AreaChart>
                       ) : activeTab === "liquidez" ? (
-                        <LineChart data={dadosGraficos}>
+                        <LineChart
+                          data={dadosGraficos}
+                          margin={isMobile ? { top: 8, right: 4, left: -6, bottom: 8 } : undefined}
+                        >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                          <XAxis dataKey="periodo_rotulo" tick={{ fontSize: 12, fill: "#64748b" }} />
-                          <YAxis yAxisId="left" tickFormatter={(v) => formatBRL(v)} tick={{ fontSize: 11, fill: "#64748b" }} />
+                          <XAxis
+                            dataKey="periodo_rotulo"
+                            tick={{ fontSize: isMobile ? 10 : 12, fill: "#64748b" }}
+                            interval={isMobile ? "preserveStartEnd" : 0}
+                            minTickGap={isMobile ? 22 : 5}
+                            angle={isMobile ? -30 : 0}
+                            textAnchor={isMobile ? "end" : "middle"}
+                            height={isMobile ? 42 : 30}
+                          />
+                          <YAxis
+                            yAxisId="left"
+                            width={isMobile ? 46 : 64}
+                            tickFormatter={(v) => (isMobile ? formatBRLCompact(v) : formatBRL(v))}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: "#64748b" }}
+                          />
                           <YAxis
                             yAxisId="right"
                             orientation="right"
+                            width={isMobile ? 36 : 50}
                             tickFormatter={(v) => (typeof v === "number" && !isNaN(v) ? `${v.toFixed(1)}x` : "")}
-                            tick={{ fontSize: 11, fill: "#10b981" }}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: "#10b981" }}
                           />
                           <Tooltip
                             formatter={(val: any, name: any) => {
@@ -1635,10 +1721,10 @@ const DebtorRadar: React.FC = () => {
                               return [num !== null ? formatBRL(num) : "N/D", name];
                             }}
                           />
-                          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "10px" }} />
-                          <Line yAxisId="left" type="monotone" dataKey="caixa_equivalentes" name="Caixa &amp; Aplicações" stroke="#059669" strokeWidth={2} dot={{ r: 3 }} connectNulls />
-                          <Line yAxisId="left" type="monotone" dataKey="divida_cp" name="Dívida Curto Prazo (CP)" stroke="#f43f5e" strokeWidth={2} dot={{ r: 3 }} connectNulls />
-                          <Line yAxisId="right" type="monotone" dataKey="liquidez_corrente" name="Liquidez Corrente" stroke="#2563eb" strokeWidth={2.5} dot={{ r: 4 }} connectNulls />
+                          <Legend wrapperStyle={{ fontSize: isMobile ? "10px" : "12px", paddingTop: "8px" }} />
+                          <Line yAxisId="left" type="monotone" dataKey="caixa_equivalentes" name="Caixa &amp; Aplicações" stroke="#059669" strokeWidth={2} dot={{ r: isMobile ? 2 : 3 }} connectNulls />
+                          <Line yAxisId="left" type="monotone" dataKey="divida_cp" name="Dívida Curto Prazo (CP)" stroke="#f43f5e" strokeWidth={2} dot={{ r: isMobile ? 2 : 3 }} connectNulls />
+                          <Line yAxisId="right" type="monotone" dataKey="liquidez_corrente" name="Liquidez Corrente" stroke="#2563eb" strokeWidth={2.5} dot={{ r: isMobile ? 2.5 : 4 }} connectNulls />
                           <Line
                             yAxisId="right"
                             type="monotone"
@@ -1647,18 +1733,30 @@ const DebtorRadar: React.FC = () => {
                             stroke="#f59e0b"
                             strokeDasharray="4 4"
                             strokeWidth={2}
-                            dot={{ r: 3 }}
+                            dot={{ r: isMobile ? 2 : 3 }}
                             connectNulls
                           />
                         </LineChart>
                       ) : (
                         /* Aba: SOLVÊNCIA EXCLUSIVA (ALTMAN Z''-SCORE) */
-                        <LineChart data={dadosGraficos}>
+                        <LineChart
+                          data={dadosGraficos}
+                          margin={isMobile ? { top: 8, right: 4, left: -10, bottom: 8 } : undefined}
+                        >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                          <XAxis dataKey="periodo_rotulo" tick={{ fontSize: 12, fill: "#64748b" }} />
+                          <XAxis
+                            dataKey="periodo_rotulo"
+                            tick={{ fontSize: isMobile ? 10 : 12, fill: "#64748b" }}
+                            interval={isMobile ? "preserveStartEnd" : 0}
+                            minTickGap={isMobile ? 22 : 5}
+                            angle={isMobile ? -30 : 0}
+                            textAnchor={isMobile ? "end" : "middle"}
+                            height={isMobile ? 42 : 30}
+                          />
                           <YAxis
+                            width={isMobile ? 38 : 55}
                             tickFormatter={(v) => (typeof v === "number" && !isNaN(v) ? v.toFixed(1) : "")}
-                            tick={{ fontSize: 11, fill: "#64748b" }}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: "#64748b" }}
                           />
                           <Tooltip
                             formatter={(val: any, name: any) => {
@@ -1667,14 +1765,14 @@ const DebtorRadar: React.FC = () => {
                               return [num.toFixed(2), name];
                             }}
                           />
-                          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "10px" }} />
+                          <Legend wrapperStyle={{ fontSize: isMobile ? "10px" : "12px", paddingTop: "8px" }} />
                           <Line
                             type="monotone"
                             dataKey="altman_z_score"
                             name="Altman Z''-Score (Mercados Emergentes)"
                             stroke="#10b981"
                             strokeWidth={3}
-                            dot={{ r: 4 }}
+                            dot={{ r: isMobile ? 2.5 : 4 }}
                             connectNulls
                           />
                           <Line
@@ -1684,11 +1782,11 @@ const DebtorRadar: React.FC = () => {
                             stroke="#f59e0b"
                             strokeDasharray="4 4"
                             strokeWidth={2}
-                            dot={{ r: 3 }}
+                            dot={{ r: isMobile ? 2 : 3 }}
                             connectNulls
                           />
-                          <ReferenceLine y={2.6} stroke="#10b981" strokeDasharray="3 3" label="Zona Segura (Z'' ≥ 2,60)" />
-                          <ReferenceLine y={1.1} stroke="#ef4444" strokeDasharray="3 3" label="Zona de Perigo (Z'' < 1,10)" />
+                          <ReferenceLine y={2.6} stroke="#10b981" strokeDasharray="3 3" label={isMobile ? undefined : "Zona Segura (Z'' ≥ 2,60)"} />
+                          <ReferenceLine y={1.1} stroke="#ef4444" strokeDasharray="3 3" label={isMobile ? undefined : "Zona de Perigo (Z'' < 1,10)"} />
                         </LineChart>
                       )}
                     </ResponsiveContainer>
@@ -1702,13 +1800,13 @@ const DebtorRadar: React.FC = () => {
             </div>
 
             {/* ─── HISTÓRICO DE RATINGS & MIGRAÇÕES NO TEMPO ─── */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 border-b border-slate-100">
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                      <Award size={18} className="text-amber-500" />
-                      Rating Oficial de Crédito &amp; Trajetória no Tempo
+                      <Award size={18} className="text-amber-500 shrink-0" />
+                      <span>Rating Oficial de Crédito &amp; Trajetória no Tempo</span>
                     </h3>
                     <InfoButton docKey="rating_devedor" onOpen={setDocModalKey} />
                   </div>
@@ -1717,7 +1815,7 @@ const DebtorRadar: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   {currentDevedor.rating_atual && (
                     <div className="flex items-center gap-2 px-3 py-1 bg-amber-50 border border-amber-200 rounded-xl">
                       <span className="text-2xs uppercase tracking-wider font-bold text-amber-700">Rating Vigente:</span>
@@ -1742,9 +1840,9 @@ const DebtorRadar: React.FC = () => {
                 </div>
               ) : ratingCurveData && ratingCurveData.length > 0 ? (
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs text-slate-600">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-slate-600">
                     <span className="font-bold flex items-center gap-1.5">
-                      <TrendingUp size={14} className="text-blue-600" />
+                      <TrendingUp size={14} className="text-blue-600 shrink-0" />
                       Curva de Rating do Devedor no Tempo (Consolidado Conservador)
                     </span>
                     <span className="text-2xs text-slate-400">
@@ -1752,15 +1850,21 @@ const DebtorRadar: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="w-full bg-slate-50/50 p-4 rounded-xl border border-slate-100" style={{ width: "100%", height: 280, minHeight: 280 }}>
-                    <ResponsiveContainer width="100%" height={260}>
-                      <LineChart data={ratingCurveData}>
+                  <div className="w-full h-[240px] sm:h-[280px] bg-slate-50/50 p-2.5 sm:p-4 rounded-xl border border-slate-100">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={ratingCurveData}
+                        margin={isMobile ? { top: 8, right: 8, left: -8, bottom: 6 } : undefined}
+                      >
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                         <XAxis
                           dataKey="data_formatada"
-                          tick={{ fontSize: 11, fill: "#64748b" }}
+                          tick={{ fontSize: isMobile ? 10 : 11, fill: "#64748b" }}
+                          interval={isMobile ? "preserveStartEnd" : 0}
+                          minTickGap={isMobile ? 20 : 5}
                         />
                         <YAxis
+                          width={isMobile ? 42 : 55}
                           domain={[6, 20]}
                           ticks={[8, 11, 14, 16, 18, 20]}
                           tickFormatter={(v) => {
@@ -1774,7 +1878,7 @@ const DebtorRadar: React.FC = () => {
                             };
                             return map[v] || `${v}`;
                           }}
-                          tick={{ fontSize: 11, fill: "#64748b" }}
+                          tick={{ fontSize: isMobile ? 10 : 11, fill: "#64748b" }}
                         />
                         <Tooltip
                           content={({ active, payload }) => {
@@ -1830,11 +1934,11 @@ const DebtorRadar: React.FC = () => {
             {/* ─── PAPÉIS EMITIDOS & CRONOGRAMA DE VENCIMENTOS (MATURITY WALL) ─── */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Maturity Wall / Cronograma de Amortizações */}
-              <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
+              <div className="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
                 <div>
                   <h3 className="text-base font-black text-slate-900 flex items-center gap-2 mb-1">
-                    <Calendar size={18} className="text-blue-600" />
-                    Cronograma de Vencimentos da Dívida
+                    <Calendar size={18} className="text-blue-600 shrink-0" />
+                    <span>Cronograma de Vencimentos da Dívida</span>
                   </h3>
                   <p className="text-xs text-slate-500 mb-4">
                     Concentração de amortizações de principal por ano (Maturity Wall)
@@ -1846,12 +1950,23 @@ const DebtorRadar: React.FC = () => {
                       <span className="text-xs text-slate-400">Calculando cronograma de vencimentos...</span>
                     </div>
                   ) : currentDevedor.maturity_wall && currentDevedor.maturity_wall.length > 0 ? (
-                    <div className="w-full mt-2" style={{ width: "100%", height: 240, minHeight: 240 }}>
-                      <ResponsiveContainer width="100%" height={240}>
-                        <BarChart data={currentDevedor.maturity_wall}>
+                    <div className="w-full mt-2 h-[220px] sm:h-[240px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart
+                          data={currentDevedor.maturity_wall}
+                          margin={isMobile ? { top: 8, right: 6, left: -8, bottom: 4 } : undefined}
+                        >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                          <XAxis dataKey="ano" tick={{ fontSize: 12, fill: "#64748b" }} />
-                          <YAxis tickFormatter={(v) => formatBRL(v)} tick={{ fontSize: 11, fill: "#64748b" }} />
+                          <XAxis
+                            dataKey="ano"
+                            tick={{ fontSize: isMobile ? 10 : 12, fill: "#64748b" }}
+                            interval={isMobile ? "preserveStartEnd" : 0}
+                          />
+                          <YAxis
+                            width={isMobile ? 46 : 64}
+                            tickFormatter={(v) => (isMobile ? formatBRLCompact(v) : formatBRL(v))}
+                            tick={{ fontSize: isMobile ? 10 : 11, fill: "#64748b" }}
+                          />
                           <Tooltip formatter={(val: any) => [formatBRL(val), "Volume a Vencer"]} />
                           <Bar dataKey="volume" fill="#2563eb" radius={[6, 6, 0, 0]} />
                         </BarChart>
@@ -1863,25 +1978,25 @@ const DebtorRadar: React.FC = () => {
                     </div>
                   )}
                 </div>
-                <div className="text-2xs text-slate-400 mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
+                <div className="text-2xs text-slate-400 mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                   <span>Fonte: B3 &amp; ANBIMA Contratos</span>
-                  <span className="font-semibold text-slate-700">Volume Total em Papéis Ativos</span>
+                  <span className="font-semibold text-slate-700 text-right">Volume Total em Papéis Ativos</span>
                 </div>
               </div>
 
               {/* Tabela de Títulos Vigentes deste Devedor */}
-              <div className="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+              <div className="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs">
+                <div className="flex flex-wrap items-start sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
                   <div>
                     <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                      <Briefcase size={18} className="text-blue-600" />
-                      Títulos Emitidos no Mercado (Debêntures, CRIs, CRAs)
+                      <Briefcase size={18} className="text-blue-600 shrink-0" />
+                      <span>Títulos Emitidos no Mercado (Debêntures, CRIs, CRAs)</span>
                     </h3>
                     <p className="text-xs text-slate-500">
                       Relação de emissões vinculadas a este devedor com taxas indicativas ANBIMA
                     </p>
                   </div>
-                  <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
+                  <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg shrink-0">
                     {currentDevedor.total_titulos || currentDevedor.titulos_ativos?.length || 0} Ativos
                   </span>
                 </div>
@@ -1892,49 +2007,98 @@ const DebtorRadar: React.FC = () => {
                     <span className="text-xs text-slate-400">Carregando carteira de títulos e taxas...</span>
                   </div>
                 ) : currentDevedor.titulos_ativos && currentDevedor.titulos_ativos.length > 0 ? (
-                  <div className="overflow-x-auto max-h-72">
-                    <table className="w-full text-left text-xs">
-                      <thead className="sticky top-0 bg-white">
-                        <tr className="border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
-                          <th className="py-2 px-2.5">Código / Ticker</th>
-                          <th className="py-2 px-2.5">Tipo</th>
-                          <th className="py-2 px-2.5">Taxa Emissão</th>
-                          <th className="py-2 px-2.5">Taxa Indicativa</th>
-                          <th className="py-2 px-2.5">Vencimento</th>
-                          <th className="py-2 px-2.5">Status</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {currentDevedor.titulos_ativos.map((t, idx) => (
-                          <tr key={idx} className="hover:bg-slate-50 transition-colors">
-                            <td className="py-2 px-2.5 font-bold font-mono text-blue-600">
-                              <Link to={assetPath(t.ticker)} className="hover:underline flex items-center gap-1">
-                                {t.ticker}
-                                <ArrowUpRight size={12} />
-                              </Link>
-                            </td>
-                            <td className="py-2 px-2.5 font-semibold text-slate-700">{t.tipo}</td>
-                            <td className="py-2 px-2.5 text-slate-600 font-medium">{t.taxa_emissao || "—"}</td>
-                            <td className="py-2 px-2.5 text-slate-900 font-bold font-mono">
-                              {t.taxa_indicativa ? `${t.taxa_indicativa}%` : "—"}
-                            </td>
-                            <td className="py-2 px-2.5 text-slate-500 font-mono">{t.dt_vencimento || "—"}</td>
-                            <td className="py-2 px-2.5">
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                t.status_ativo === "Ativo"
-                                   ? "bg-emerald-100 text-emerald-800"
-                                   : t.status_ativo === "Resgatado"
-                                   ? "bg-purple-100 text-purple-800"
-                                   : "bg-slate-100 text-slate-600"
-                              }`}>
-                                {t.status_ativo || "Ativo"}
+                  <>
+                    {/* Mobile: Cards compactos sem scroll horizontal */}
+                    <div className="sm:hidden space-y-2.5 max-h-96 overflow-y-auto pr-0.5">
+                      {currentDevedor.titulos_ativos.map((t, idx) => (
+                        <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <Link
+                              to={assetPath(t.ticker)}
+                              className="font-bold font-mono text-sm text-blue-600 hover:underline flex items-center gap-1"
+                            >
+                              {t.ticker}
+                              <ArrowUpRight size={13} />
+                            </Link>
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                              t.status_ativo === "Ativo"
+                                 ? "bg-emerald-100 text-emerald-800"
+                                 : t.status_ativo === "Resgatado"
+                                 ? "bg-purple-100 text-purple-800"
+                                 : "bg-slate-100 text-slate-600"
+                            }`}>
+                              {t.status_ativo || "Ativo"}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                            <div className="flex justify-between gap-1">
+                              <span className="text-slate-400">Tipo:</span>
+                              <span className="font-semibold text-slate-700">{t.tipo}</span>
+                            </div>
+                            <div className="flex justify-between gap-1">
+                              <span className="text-slate-400">Venc.:</span>
+                              <span className="font-mono text-slate-600">{t.dt_vencimento || "—"}</span>
+                            </div>
+                            <div className="flex justify-between gap-1">
+                              <span className="text-slate-400">Emissão:</span>
+                              <span className="font-medium text-slate-700 truncate">{t.taxa_emissao || "—"}</span>
+                            </div>
+                            <div className="flex justify-between gap-1">
+                              <span className="text-slate-400">ANBIMA:</span>
+                              <span className="font-bold font-mono text-slate-900">
+                                {t.taxa_indicativa ? `${t.taxa_indicativa}%` : "—"}
                               </span>
-                            </td>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Desktop: Tabela original */}
+                    <div className="hidden sm:block overflow-x-auto max-h-72">
+                      <table className="w-full text-left text-xs">
+                        <thead className="sticky top-0 bg-white">
+                          <tr className="border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+                            <th className="py-2 px-2.5">Código / Ticker</th>
+                            <th className="py-2 px-2.5">Tipo</th>
+                            <th className="py-2 px-2.5">Taxa Emissão</th>
+                            <th className="py-2 px-2.5">Taxa Indicativa</th>
+                            <th className="py-2 px-2.5">Vencimento</th>
+                            <th className="py-2 px-2.5">Status</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {currentDevedor.titulos_ativos.map((t, idx) => (
+                            <tr key={idx} className="hover:bg-slate-50 transition-colors">
+                              <td className="py-2 px-2.5 font-bold font-mono text-blue-600">
+                                <Link to={assetPath(t.ticker)} className="hover:underline flex items-center gap-1">
+                                  {t.ticker}
+                                  <ArrowUpRight size={12} />
+                                </Link>
+                              </td>
+                              <td className="py-2 px-2.5 font-semibold text-slate-700">{t.tipo}</td>
+                              <td className="py-2 px-2.5 text-slate-600 font-medium">{t.taxa_emissao || "—"}</td>
+                              <td className="py-2 px-2.5 text-slate-900 font-bold font-mono">
+                                {t.taxa_indicativa ? `${t.taxa_indicativa}%` : "—"}
+                              </td>
+                              <td className="py-2 px-2.5 text-slate-500 font-mono">{t.dt_vencimento || "—"}</td>
+                              <td className="py-2 px-2.5">
+                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                  t.status_ativo === "Ativo"
+                                     ? "bg-emerald-100 text-emerald-800"
+                                     : t.status_ativo === "Resgatado"
+                                     ? "bg-purple-100 text-purple-800"
+                                     : "bg-slate-100 text-slate-600"
+                                }`}>
+                                  {t.status_ativo || "Ativo"}
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
                 ) : (
                   <div className="py-12 text-center text-slate-400 text-xs italic">
                     Nenhum título de dívida pública encontrado associado a este devedor no momento.
@@ -2099,7 +2263,7 @@ const DebtorRadar: React.FC = () => {
       {/* ─── MODAL SELETOR DE PARES SETORIAIS (BENCHMARK) ───────────────────── */}
       {showPeersModal && currentDevedor && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-6 relative animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 relative animate-in fade-in zoom-in-95 duration-200">
             <button
               type="button"
               onClick={() => setShowPeersModal(false)}
@@ -2223,7 +2387,7 @@ const DebtorRadar: React.FC = () => {
       {/* ─── MODAL DE DOCUMENTAÇÃO METODOLÓGICA ─────────────────────────────── */}
       {docModalKey && DOCUMENTACAO_INDICADORES[docModalKey] && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full p-6 relative animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 relative animate-in fade-in zoom-in-95 duration-200">
             <button
               type="button"
               onClick={() => setDocModalKey(null)}
@@ -2267,7 +2431,7 @@ const DebtorRadar: React.FC = () => {
                 <h4 className="font-bold text-slate-900 uppercase tracking-wider text-2xs mb-2">Faixas de Corte &amp; Benchmarks Institucionais:</h4>
                 <div className="space-y-1.5">
                   {DOCUMENTACAO_INDICADORES[docModalKey].benchmarks.map((b, idx) => (
-                    <div key={idx} className={`p-2 rounded-lg border text-xs flex justify-between items-center ${b.cor}`}>
+                    <div key={idx} className={`p-2 rounded-lg border text-xs flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 ${b.cor}`}>
                       <span className="font-mono font-bold">{b.faixa}</span>
                       <span className="font-semibold">{b.classificacao}</span>
                     </div>

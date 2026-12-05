@@ -592,16 +592,16 @@ const Home: React.FC = () => {
       {/* ================= KPI CARDS (METRICAS PRINCIPAIS EM 2 FILEIRAS) ================= */}
       <section className="container mx-auto px-4 space-y-4">
         {/* Fileira 1: Universo de Ativos & Volume (4 cards) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="p-2 sm:p-2.5 bg-blue-50 text-blue-600 rounded-xl shrink-0">
                 <Layers size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Universo Mapeado</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium sm:truncate">Universo Mapeado</p>
                 <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{totalAssets.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-slate-400 font-medium mt-0.5 truncate">Emissões cadastradas</p>
+                <p className="text-[10px] text-slate-400 font-medium mt-0.5 sm:truncate">Emissões cadastradas</p>
               </div>
             </div>
           </div>
@@ -612,9 +612,9 @@ const Home: React.FC = () => {
                 <CalendarDays size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Títulos em Circulação</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium sm:truncate">Títulos em Circulação</p>
                 <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{ativosVivos.length.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-emerald-600 font-semibold mt-0.5 truncate">Títulos vigentes</p>
+                <p className="text-[10px] text-emerald-600 font-semibold mt-0.5 sm:truncate">Títulos vigentes</p>
               </div>
             </div>
           </div>
@@ -625,9 +625,9 @@ const Home: React.FC = () => {
                 <TrendingUp size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Negociados na B3</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium sm:truncate">Negociados na B3</p>
                 <p className="text-base sm:text-xl md:text-2xl font-extrabold text-indigo-600 whitespace-nowrap tabular-nums">{ativosVivosB3.length.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-indigo-600 font-semibold mt-0.5 truncate">Com liquidez secundária</p>
+                <p className="text-[10px] text-indigo-600 font-semibold mt-0.5 sm:truncate">Com liquidez secundária</p>
               </div>
             </div>
           </div>
@@ -638,9 +638,9 @@ const Home: React.FC = () => {
                 <Coins size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Volume em Circulação</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium sm:truncate">Volume em Circulação</p>
                 <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">R$ 2,00 tri</p>
-                <p className="text-[10px] text-slate-400 font-medium mt-0.5 truncate">R$ {(volumeTotalVivos / 1e9).toFixed(0)} bi de estoque vivo</p>
+                <p className="text-[10px] text-slate-400 font-medium mt-0.5 sm:truncate">R$ {(volumeTotalVivos / 1e9).toFixed(0)} bi de estoque vivo</p>
               </div>
             </div>
           </div>
@@ -654,9 +654,9 @@ const Home: React.FC = () => {
                 <BarChart3 size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Duration Média</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium sm:truncate">Duration Média</p>
                 <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{durationMedia.toFixed(2)} anos</p>
-                <p className="text-[10px] text-amber-600 font-semibold mt-0.5 truncate">Prazo médio ponderado</p>
+                <p className="text-[10px] text-amber-600 font-semibold mt-0.5 sm:truncate">Prazo médio ponderado</p>
               </div>
             </div>
           </div>
@@ -667,9 +667,9 @@ const Home: React.FC = () => {
                 <Building2 size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Companhias Emissoras</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium sm:truncate">Companhias Emissoras</p>
                 <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{totalEmissores.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-sky-600 font-semibold mt-0.5 truncate">Devedores mapeados</p>
+                <p className="text-[10px] text-sky-600 font-semibold mt-0.5 sm:truncate">Devedores mapeados</p>
               </div>
             </div>
           </div>
@@ -680,9 +680,9 @@ const Home: React.FC = () => {
                 <FileCheck size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Documentos CVM</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium sm:truncate">Documentos CVM</p>
                 <p className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 whitespace-nowrap tabular-nums">{totalDocs.toLocaleString('pt-BR')}</p>
-                <p className="text-[10px] text-purple-600 font-semibold mt-0.5 truncate">Informes e relatórios</p>
+                <p className="text-[10px] text-purple-600 font-semibold mt-0.5 sm:truncate">Informes e relatórios</p>
               </div>
             </div>
           </div>
