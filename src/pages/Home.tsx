@@ -888,7 +888,7 @@ const Home: React.FC = () => {
                   Fluxo de Vencimentos & Pagamentos da Dívida
                 </h2>
                 <p className="text-sm text-slate-500 mt-1">
-                  Distribuição {cashflowPeriodMode === 'MONTHLY' ? 'mês a mês dos próximos 24 meses' : 'ano a ano (2026 a 2045+)'} dos fluxos de compromissos da dívida privada viva (R$ Bi), segregando Vencimento Bullet vs. Amortizações Parciais vs. Juros/Cupons com base no saldo em aberto e emissão.
+                  Distribuição {cashflowPeriodMode === 'MONTHLY' ? 'mês a mês dos próximos 24 meses' : 'ano a ano (2026 a 2045+)'} dos fluxos da dívida privada corporativa viva a preços de hoje (R$ Bi), segregando Vencimento Bullet vs. Amortizações Parciais vs. Juros/Cupons sobre o saldo remanescente.
                 </p>
               </div>
 
@@ -964,7 +964,7 @@ const Home: React.FC = () => {
                         <span>Metodologia FixData:</span>
                       </div>
                       <p className="text-[10px] text-slate-400 leading-relaxed">
-                        Estoque e cronograma calculados sobre o saldo devedor e quantidade de mercado (com expurgo de resgates antecipados). Para títulos sem posição secundária divulgada, adota-se o volume de emissão oficial como proxy paramétrico.
+                        Fluxos projetados a preços de hoje (saldo devedor atual ajustado por VNA/VNE, sem compor inflação futura), com amortizações calculadas sobre o saldo remanescente, expurgo de resgates antecipados confirmados e exclusão de debêntures de leasing bancário (operações de tesouraria).
                       </p>
                     </div>
                   </div>
@@ -1004,7 +1004,7 @@ const Home: React.FC = () => {
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    Títulos em Circulação ({ativosVivos.length.toLocaleString('pt-BR')})
+                    Títulos em Circulação ({(cashflowWallData?.metadata?.total_ativos_vivos ?? ativosVivos.length).toLocaleString('pt-BR')})
                   </button>
                   <button
                     onClick={() => setMaturityWallFilter('B3_ONLY')}
