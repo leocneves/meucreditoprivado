@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { assetPath } from '../utils/urls';
+import { IssuerDocument } from '../utils/csv';
 import {
   ResponsiveContainer,
   LineChart,
@@ -44,7 +45,8 @@ import {
   Users,
   SlidersHorizontal,
   CheckSquare,
-  Square
+  Square,
+  FileText
 } from 'lucide-react';
 
 /* ==========================================================================
@@ -324,6 +326,47 @@ const DebtorRadar: React.FC = () => {
 
   // Cache em memória para os arquivos individuais de 30KB
   const fullCache = useRef<Record<string, DevedorItem>>({});
+
+  // Documentos CVM RAD do devedor
+  const [issuerDocs, setIssuerDocs] = useState<IssuerDocument[]>([]);
+  const [issuerDocFilter, setIssuerDocFilter] = useState<"ALL" | "DEBENTURES" | "FATOS" | "BALANCOS">("ALL");
+  const issuerDocsCache = useRef<Record<string, IssuerDocument[]>>({});
+
+  const cdCvmNum = useMemo(() => {
+    const raw = String(currentDevedor?.cd_cvm ?? "").trim().replace(/\.0$/, "");
+    const digits = raw.replace(/\D/g, "");
+    return digits ? String(parseInt(digits, 10)) : "";
+  }, [currentDevedor?.cd_cvm]);
+
+  useEffect(() => {
+    let active = true;
+    if (!cdCvmNum || cdCvmNum === "0") {
+      setIssuerDocs([]);
+      return;
+    }
+    if (issuerDocsCache.current[cdCvmNum]) {
+      setIssuerDocs(issuerDocsCache.current[cdCvmNum]);
+      return;
+    }
+    fetch(`/data/issuer_docs/${encodeURIComponent(cdCvmNum)}.json`)
+      .then(async (resp) => {
+        const ct = resp.headers.get("content-type") || "";
+        if (!resp.ok || ct.includes("text/html")) return [];
+        const data = await resp.json();
+        return Array.isArray(data) ? (data as IssuerDocument[]) : [];
+      })
+      .then((list) => {
+        if (!active) return;
+        issuerDocsCache.current[cdCvmNum] = list;
+        setIssuerDocs(list);
+      })
+      .catch(() => {
+        if (active) setIssuerDocs([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [cdCvmNum]);
 
   // Abas de gráficos
   const [activeTab, setActiveTab] = useState<"alavancagem" | "rentabilidade" | "cobertura" | "liquidez" | "solvencia">(
@@ -2106,6 +2149,112 @@ const DebtorRadar: React.FC = () => {
                 )}
               </div>
             </div>
+
+            {/* ─── BOX DE DOCUMENTOS OFICIAIS CVM (RAD) ──────────────────────── */}
+            {issuerDocs.length > 0 && (
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-indigo-100/80 text-indigo-700 flex items-center justify-center shrink-0">
+                      <FileText className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-sm font-black text-slate-900">
+                          Documentos Oficiais CVM (RAD)
+                        </h3>
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded text-3xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200/60">
+                          CVM {cdCvmNum}
+                        </span>
+                      </div>
+                      <p className="text-2xs text-slate-500">
+                        {issuerDocs.length} arquivamento(s) corporativo(s) recentes (fatos relevantes, escrituras, atas e ITR/DFP)
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-bold text-slate-600 self-start sm:self-auto">
+                    <button
+                      onClick={() => setIssuerDocFilter("ALL")}
+                      className={`px-2.5 py-1 rounded-lg transition ${issuerDocFilter === "ALL" ? "bg-white text-indigo-700 shadow-2xs font-extrabold" : "hover:text-slate-900"}`}
+                    >
+                      Todos ({issuerDocs.length})
+                    </button>
+                    <button
+                      onClick={() => setIssuerDocFilter("DEBENTURES")}
+                      className={`px-2.5 py-1 rounded-lg transition ${issuerDocFilter === "DEBENTURES" ? "bg-white text-indigo-700 shadow-2xs font-extrabold" : "hover:text-slate-900"}`}
+                    >
+                      Debêntures
+                    </button>
+                    <button
+                      onClick={() => setIssuerDocFilter("FATOS")}
+                      className={`px-2.5 py-1 rounded-lg transition ${issuerDocFilter === "FATOS" ? "bg-white text-indigo-700 shadow-2xs font-extrabold" : "hover:text-slate-900"}`}
+                    >
+                      Fatos
+                    </button>
+                    <button
+                      onClick={() => setIssuerDocFilter("BALANCOS")}
+                      className={`px-2.5 py-1 rounded-lg transition ${issuerDocFilter === "BALANCOS" ? "bg-white text-indigo-700 shadow-2xs font-extrabold" : "hover:text-slate-900"}`}
+                    >
+                      Balanços
+                    </button>
+                  </div>
+                </div>
+
+                <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                  {issuerDocs
+                    .filter((doc) => {
+                      const cat = (doc.categoria || "").toLowerCase();
+                      const tp = (doc.tipo || "").toLowerCase();
+                      const ass = (doc.assunto || "").toLowerCase();
+                      if (issuerDocFilter === "DEBENTURES") {
+                        return cat.includes("debênture") || cat.includes("debenture") || tp.includes("agdeb") || cat.includes("oferta") || ass.includes("debênture") || ass.includes("debenture");
+                      }
+                      if (issuerDocFilter === "FATOS") {
+                        return cat.includes("fato relevante") || cat.includes("comunicado");
+                      }
+                      if (issuerDocFilter === "BALANCOS") {
+                        return cat.includes("itr") || cat.includes("dfp") || cat.includes("fre") || cat.includes("econômico-financeiro");
+                      }
+                      return true;
+                    })
+                    .map((doc, idx) => (
+                      <div key={doc.num_sequencia || idx} className="px-4 sm:px-5 py-3 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-1.5 text-2xs">
+                            <span className="font-bold text-slate-700">
+                              {(doc.data_entrega || doc.data_referencia || "").slice(0, 10)}
+                            </span>
+                            <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100">
+                              {doc.categoria}
+                            </span>
+                            {doc.modalidade === "RE" && (
+                              <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 font-bold border border-amber-200">
+                                RE
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs font-bold text-slate-900 truncate">
+                            {doc.tipo && doc.tipo !== "-" ? doc.tipo : doc.categoria}
+                          </div>
+                          {doc.assunto && (
+                            <p className="text-xs text-slate-500 line-clamp-2">{doc.assunto}</p>
+                          )}
+                        </div>
+                        <a
+                          href={doc.link_download}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg border border-indigo-200 transition shrink-0 self-start sm:self-center"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Baixar PDF</span>
+                        </a>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
 
             {/* ─── BOX DE NOTÍCIAS RECENTES (GOOGLE NEWS RSS) ───────────────── */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">

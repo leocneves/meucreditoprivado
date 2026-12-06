@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
-import { fetchCSV, Asset, PriceRecord, Emitter, PaymentEvent, AssetDocument, normalizeRating, getRatingBadgeClass, getTipoBadgeClass } from '../utils/csv';
+import { fetchCSV, Asset, PriceRecord, Emitter, PaymentEvent, AssetDocument, IssuerDocument, normalizeRating, getRatingBadgeClass, getTipoBadgeClass } from '../utils/csv';
 import { cleanCnpj14, normCompanyKey, isSecuritizadoraName, getCachedRaioXIndex, loadRaioXIndex, resolveRaioXCnpj, RaioXIndex } from '../utils/raioxLookup';
 import { assetPath, slugify } from '../utils/urls';
 import ChartComponent from '../components/ChartComponent';
@@ -240,8 +240,57 @@ const AssetPage: React.FC = () => {
   const [sectorSlug, setSectorSlug] = useState<string | null>(initialPayload?.sectorSlug || null);
   const [filterType, setFilterType] = useState<'ALL' | 'JUROS' | 'AMORTIZACAO' | 'FUTUROS'>('ALL');
   const [docFilter, setDocFilter] = useState<'ALL' | 'PROSPECTO' | 'RELATORIO' | 'ASSEMBLEIA'>('ALL');
+  const [docTab, setDocTab] = useState<'EMISSAO' | 'EMISSOR'>('EMISSAO');
+  const [issuerDocs, setIssuerDocs] = useState<IssuerDocument[]>([]);
+  const [issuerDocFilter, setIssuerDocFilter] = useState<'ALL' | 'DEBENTURES' | 'FATOS' | 'BALANCOS' | 'ASSEMBLEIA'>('ALL');
   const [loading, setLoading] = useState(!initialPayload);
   const [isFavorite, setIsFavorite] = useState(false);
+
+  const rawCdCvmForDocs = cleanIntegerStr(asset?.cd_cvm || emitter?.cd_cvm);
+  const cdCvmDigitsForDocs = rawCdCvmForDocs.replace(/\D/g, '');
+  const cdCvmNumForDocs = cdCvmDigitsForDocs ? String(parseInt(cdCvmDigitsForDocs, 10)) : '';
+
+  useEffect(() => {
+    let active = true;
+    if (!cdCvmNumForDocs || cdCvmNumForDocs === '0' || cdCvmNumForDocs === 'NaN') {
+      setIssuerDocs([]);
+      return;
+    }
+    const cachedIssuer = (window as any).__issuerDocsCache?.get?.(cdCvmNumForDocs);
+    if (cachedIssuer) {
+      setIssuerDocs(cachedIssuer);
+      return;
+    }
+    fetch(`/data/issuer_docs/${encodeURIComponent(cdCvmNumForDocs)}.json`)
+      .then(async (resp) => {
+        const ct = resp.headers.get('content-type') || '';
+        if (!resp.ok || ct.includes('text/html')) return [];
+        const data = await resp.json();
+        return Array.isArray(data) ? (data as IssuerDocument[]) : [];
+      })
+      .then((list) => {
+        if (!active) return;
+        if (!(window as any).__issuerDocsCache) {
+          (window as any).__issuerDocsCache = new Map<string, IssuerDocument[]>();
+        }
+        (window as any).__issuerDocsCache.set(cdCvmNumForDocs, list);
+        setIssuerDocs(list);
+      })
+      .catch(() => {
+        if (active) setIssuerDocs([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [cdCvmNumForDocs]);
+
+  useEffect(() => {
+    if (documents.length === 0 && issuerDocs.length > 0) {
+      setDocTab('EMISSOR');
+    } else if (documents.length > 0) {
+      setDocTab('EMISSAO');
+    }
+  }, [targetKey, documents.length, issuerDocs.length]);
 
   useEffect(() => {
     let active = true;
@@ -1667,126 +1716,295 @@ const AssetPage: React.FC = () => {
           })()}
         </div>
 
-        {/* ================= DOCUMENTOS OFICIAIS (CRI / CRA / DEBÊNTURES) ================= */}
+        {/* ================= DOCUMENTOS OFICIAIS (B3 FNET / CVM PRIMÁRIO / CVM RAD) ================= */}
         <div id="secao-documentos" className="bg-white p-4 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-md uppercase tracking-wider">
-                  Documentos & Prospectos B3
+                  B3 FNET • CVM Primário • CVM RAD
                 </span>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 flex items-center gap-2">
                   <FileText size={22} className="text-emerald-600" />
-                  Documentos Oficiais da Emissão
+                  Documentos Oficiais
                 </h3>
                 <p className="text-xs text-slate-500 font-medium mt-0.5">
-                  {documents.length} documento(s) oficial(is) arquivado(s) na B3 FNET para este ativo
+                  {documents.length} documento(s) vinculado(s) à emissão
+                  {issuerDocs.length > 0 ? ` • ${issuerDocs.length} arquivamento(s) corporativo(s) do emissor na CVM` : ''}
                 </p>
               </div>
 
-              {/* Filtros rápidos de documentos */}
-              {documents.length > 0 && (
+              {/* Abas Da Emissão vs Do Emissor */}
+              {(issuerDocs.length > 0 || cdCvmNumForDocs) && (
                 <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold text-slate-600">
                   <button
-                    onClick={() => setDocFilter('ALL')}
-                    className={`px-3 py-1.5 rounded-lg transition ${docFilter === 'ALL' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    onClick={() => setDocTab('EMISSAO')}
+                    className={`px-3 py-1.5 rounded-lg transition ${docTab === 'EMISSAO' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
                   >
-                    Todos ({documents.length})
+                    Da Emissão ({documents.length})
                   </button>
                   <button
-                    onClick={() => setDocFilter('PROSPECTO')}
-                    className={`px-3 py-1.5 rounded-lg transition ${docFilter === 'PROSPECTO' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    onClick={() => setDocTab('EMISSOR')}
+                    className={`px-3 py-1.5 rounded-lg transition ${docTab === 'EMISSOR' ? 'bg-white text-indigo-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
                   >
-                    Prospectos & Termos
-                  </button>
-                  <button
-                    onClick={() => setDocFilter('RELATORIO')}
-                    className={`px-3 py-1.5 rounded-lg transition ${docFilter === 'RELATORIO' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
-                  >
-                    Relatórios
-                  </button>
-                  <button
-                    onClick={() => setDocFilter('ASSEMBLEIA')}
-                    className={`px-3 py-1.5 rounded-lg transition ${docFilter === 'ASSEMBLEIA' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
-                  >
-                    Assembleias
+                    Corporativos do Emissor • CVM ({issuerDocs.length})
                   </button>
                 </div>
               )}
             </div>
 
-            {/* Box de tamanho fixo com scroll vertical suave */}
-            {documents.length === 0 ? (
-              <div className="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 text-sm">
-                Nenhum documento B3 arquivado para este ativo até o momento.
-              </div>
+            {docTab === 'EMISSAO' ? (
+              <>
+                {documents.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 bg-slate-50 p-1.5 rounded-xl border border-slate-100 text-xs font-bold text-slate-600 w-fit">
+                    <button
+                      onClick={() => setDocFilter('ALL')}
+                      className={`px-3 py-1.5 rounded-lg transition ${docFilter === 'ALL' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Todos ({documents.length})
+                    </button>
+                    <button
+                      onClick={() => setDocFilter('PROSPECTO')}
+                      className={`px-3 py-1.5 rounded-lg transition ${docFilter === 'PROSPECTO' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Prospectos & Escrituras
+                    </button>
+                    <button
+                      onClick={() => setDocFilter('RELATORIO')}
+                      className={`px-3 py-1.5 rounded-lg transition ${docFilter === 'RELATORIO' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Relatórios
+                    </button>
+                    <button
+                      onClick={() => setDocFilter('ASSEMBLEIA')}
+                      className={`px-3 py-1.5 rounded-lg transition ${docFilter === 'ASSEMBLEIA' ? 'bg-white text-emerald-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Assembleias
+                    </button>
+                  </div>
+                )}
+
+                {documents.length === 0 ? (
+                  <div className="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 text-sm">
+                    Nenhum documento específico vinculado a esta emissão até o momento.
+                    {issuerDocs.length > 0 && (
+                      <button
+                        onClick={() => setDocTab('EMISSOR')}
+                        className="ml-2 text-indigo-600 font-bold hover:underline"
+                      >
+                        Ver {issuerDocs.length} documento(s) do emissor na CVM →
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="relative overflow-x-auto overflow-y-auto max-h-80 rounded-xl border border-slate-200 shadow-inner">
+                    <table className="w-full text-left text-sm text-slate-600">
+                      <thead className="text-xs uppercase bg-slate-100 text-slate-700 font-bold sticky top-0 z-10 shadow-sm border-b border-slate-200">
+                        <tr>
+                          <th scope="col" className="px-4 py-3">Data de Entrega</th>
+                          <th scope="col" className="px-4 py-3">Categoria / Fonte</th>
+                          <th scope="col" className="px-4 py-3">Tipo de Documento</th>
+                          <th scope="col" className="px-4 py-3">Securitizadora / Origem</th>
+                          <th scope="col" className="px-4 py-3 text-center">Download</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 bg-white">
+                        {documents
+                          .filter(doc => {
+                            const t = (doc.tipo_documento || '').toLowerCase();
+                            const c = (doc.categoria_documento || '').toLowerCase();
+                            if (docFilter === 'PROSPECTO') {
+                              return t.includes('prospecto') || t.includes('termo') || t.includes('lâmina') || t.includes('lamina') || t.includes('escritura') || t.includes('aditamento') || t.includes('aviso') || t.includes('anúncio') || t.includes('anuncio') || c.includes('oferta') || c.includes('escritura');
+                            }
+                            if (docFilter === 'RELATORIO') {
+                              return t.includes('relatório') || t.includes('relatorio') || t.includes('demonstraç') || t.includes('demonstrac') || c.includes('relatório') || c.includes('informes');
+                            }
+                            if (docFilter === 'ASSEMBLEIA') {
+                              return t.includes('ago') || t.includes('age') || t.includes('agdeb') || t.includes('assembl') || c.includes('assembl');
+                            }
+                            return true;
+                          })
+                          .map((doc, idx) => {
+                            const isProspecto = (doc.tipo_documento || '').toLowerCase().includes('prospecto') || (doc.tipo_documento || '').toLowerCase().includes('termo') || (doc.categoria_documento || '').toLowerCase().includes('escritura');
+                            const fonteLabel = doc.fonte || 'B3 FNET';
+                            const fonteCls = fonteLabel === 'CVM Primário'
+                              ? 'bg-blue-50 text-blue-700 border-blue-200'
+                              : fonteLabel === 'CVM RAD'
+                                ? 'bg-purple-50 text-purple-700 border-purple-200'
+                                : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                            return (
+                              <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                                <td className="px-4 py-3 font-semibold text-slate-800 whitespace-nowrap text-xs">
+                                  {formatDatePretty(doc.data_entrega || doc.data_referencia)}
+                                </td>
+                                <td className="px-4 py-3">
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border ${fonteCls}`}>
+                                      {fonteLabel}
+                                    </span>
+                                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+                                      {doc.categoria_documento || 'Geral'}
+                                    </span>
+                                  </div>
+                                </td>
+                                <td className="px-4 py-3 font-medium text-slate-900">
+                                  <div className="flex items-center gap-1.5">
+                                    {isProspecto && <Sparkles size={14} className="text-amber-500 flex-shrink-0" />}
+                                    <span className={isProspecto ? 'font-bold text-slate-900' : 'text-slate-800'}>
+                                      {doc.tipo_documento || 'Documento Oficial'}
+                                    </span>
+                                  </div>
+                                  {doc.assunto && doc.assunto !== doc.tipo_documento && (
+                                    <p className="text-xs text-slate-500 mt-0.5 line-clamp-2" title={doc.assunto}>
+                                      {doc.assunto}
+                                    </p>
+                                  )}
+                                </td>
+                                <td className="px-4 py-3 text-xs font-semibold text-slate-700 whitespace-nowrap truncate max-w-[220px]" title={doc.securitizadora}>
+                                  {doc.securitizadora || '-'}
+                                </td>
+                                <td className="px-4 py-3 text-center whitespace-nowrap">
+                                  <a
+                                    href={doc.link_download}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 hover:text-emerald-800 text-xs font-bold rounded-lg border border-emerald-200 transition shadow-sm"
+                                  >
+                                    <ExternalLink size={13} />
+                                    Baixar PDF
+                                  </a>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
             ) : (
-              <div className="relative overflow-x-auto overflow-y-auto max-h-80 rounded-xl border border-slate-200 shadow-inner">
-                <table className="w-full text-left text-sm text-slate-600">
-                  <thead className="text-xs uppercase bg-slate-100 text-slate-700 font-bold sticky top-0 z-10 shadow-sm border-b border-slate-200">
-                    <tr>
-                      <th scope="col" className="px-4 py-3">Data de Entrega</th>
-                      <th scope="col" className="px-4 py-3">Categoria</th>
-                      <th scope="col" className="px-4 py-3">Tipo de Documento</th>
-                      <th scope="col" className="px-4 py-3">Securitizadora</th>
-                      <th scope="col" className="px-4 py-3 text-center">Download</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white">
-                    {documents
-                      .filter(doc => {
-                        const t = (doc.tipo_documento || '').toLowerCase();
-                        const c = (doc.categoria_documento || '').toLowerCase();
-                        if (docFilter === 'PROSPECTO') {
-                          return t.includes('prospecto') || t.includes('termo') || t.includes('lâmina') || t.includes('lamina') || c.includes('oferta');
-                        }
-                        if (docFilter === 'RELATORIO') {
-                          return t.includes('relatório') || t.includes('relatorio') || t.includes('demonstraç') || t.includes('demonstrac') || c.includes('relatório') || c.includes('informes');
-                        }
-                        if (docFilter === 'ASSEMBLEIA') {
-                          return t.includes('ago') || t.includes('age') || t.includes('assembl') || c.includes('assembl');
-                        }
-                        return true;
-                      })
-                      .map((doc, idx) => {
-                        const isProspecto = (doc.tipo_documento || '').toLowerCase().includes('prospecto') || (doc.tipo_documento || '').toLowerCase().includes('termo');
-                        return (
-                          <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                            <td className="px-4 py-3 font-semibold text-slate-800 whitespace-nowrap text-xs">
-                              {formatDatePretty(doc.data_entrega || doc.data_referencia)}
-                            </td>
-                            <td className="px-4 py-3 whitespace-nowrap">
-                              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
-                                {doc.categoria_documento || 'Geral'}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3 font-medium text-slate-900">
-                              <div className="flex items-center gap-1.5">
-                                {isProspecto && <Sparkles size={14} className="text-amber-500 flex-shrink-0" />}
-                                <span className={isProspecto ? 'font-bold text-slate-900' : 'text-slate-800'}>
-                                  {doc.tipo_documento || 'Documento B3'}
-                                </span>
-                              </div>
-                            </td>
-                            <td className="px-4 py-3 text-xs font-semibold text-slate-700 whitespace-nowrap truncate max-w-[220px]" title={doc.securitizadora}>
-                              {doc.securitizadora || '-'}
-                            </td>
-                            <td className="px-4 py-3 text-center whitespace-nowrap">
-                              <a
-                                href={doc.link_download}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 hover:text-emerald-800 text-xs font-bold rounded-lg border border-emerald-200 transition shadow-sm"
-                              >
-                                <ExternalLink size={13} />
-                                Baixar PDF
-                              </a>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                  </tbody>
-                </table>
-              </div>
+              <>
+                <div className="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-900 flex items-center gap-2">
+                  <Info size={15} className="text-indigo-600 flex-shrink-0" />
+                  <span>
+                    Arquivamentos corporativos da companhia <strong>CVM {cdCvmNumForDocs}</strong> no RAD.CVM (aplicáveis ao emissor como um todo, incluindo fatos relevantes, ITR/DFP e atas).
+                  </span>
+                </div>
+
+                {issuerDocs.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 bg-slate-50 p-1.5 rounded-xl border border-slate-100 text-xs font-bold text-slate-600 w-fit">
+                    <button
+                      onClick={() => setIssuerDocFilter('ALL')}
+                      className={`px-3 py-1.5 rounded-lg transition ${issuerDocFilter === 'ALL' ? 'bg-white text-indigo-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Todos ({issuerDocs.length})
+                    </button>
+                    <button
+                      onClick={() => setIssuerDocFilter('DEBENTURES')}
+                      className={`px-3 py-1.5 rounded-lg transition ${issuerDocFilter === 'DEBENTURES' ? 'bg-white text-indigo-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Debêntures
+                    </button>
+                    <button
+                      onClick={() => setIssuerDocFilter('FATOS')}
+                      className={`px-3 py-1.5 rounded-lg transition ${issuerDocFilter === 'FATOS' ? 'bg-white text-indigo-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Fatos & Comunicados
+                    </button>
+                    <button
+                      onClick={() => setIssuerDocFilter('BALANCOS')}
+                      className={`px-3 py-1.5 rounded-lg transition ${issuerDocFilter === 'BALANCOS' ? 'bg-white text-indigo-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Balanços (ITR/DFP/FRE)
+                    </button>
+                    <button
+                      onClick={() => setIssuerDocFilter('ASSEMBLEIA')}
+                      className={`px-3 py-1.5 rounded-lg transition ${issuerDocFilter === 'ASSEMBLEIA' ? 'bg-white text-indigo-700 shadow-sm font-extrabold' : 'hover:text-slate-900'}`}
+                    >
+                      Assembleias
+                    </button>
+                  </div>
+                )}
+
+                {issuerDocs.length === 0 ? (
+                  <div className="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 text-sm">
+                    Nenhum arquivamento corporativo recente encontrado no RAD.CVM para este emissor.
+                  </div>
+                ) : (
+                  <div className="relative overflow-x-auto overflow-y-auto max-h-80 rounded-xl border border-slate-200 shadow-inner">
+                    <table className="w-full text-left text-sm text-slate-600">
+                      <thead className="text-xs uppercase bg-slate-100 text-slate-700 font-bold sticky top-0 z-10 shadow-sm border-b border-slate-200">
+                        <tr>
+                          <th scope="col" className="px-4 py-3">Data</th>
+                          <th scope="col" className="px-4 py-3">Categoria</th>
+                          <th scope="col" className="px-4 py-3">Tipo / Assunto</th>
+                          <th scope="col" className="px-4 py-3 text-center">Download</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 bg-white">
+                        {issuerDocs
+                          .filter(doc => {
+                            const cat = (doc.categoria || '').toLowerCase();
+                            const tp = (doc.tipo || '').toLowerCase();
+                            const ass = (doc.assunto || '').toLowerCase();
+                            if (issuerDocFilter === 'DEBENTURES') {
+                              return cat.includes('debênture') || cat.includes('debenture') || tp.includes('agdeb') || cat.includes('oferta') || ass.includes('debênture') || ass.includes('debenture');
+                            }
+                            if (issuerDocFilter === 'FATOS') {
+                              return cat.includes('fato relevante') || cat.includes('comunicado');
+                            }
+                            if (issuerDocFilter === 'BALANCOS') {
+                              return cat.includes('itr') || cat.includes('dfp') || cat.includes('fre') || cat.includes('econômico-financeiro');
+                            }
+                            if (issuerDocFilter === 'ASSEMBLEIA') {
+                              return cat.includes('assembleia') || tp.includes('ago') || tp.includes('age') || tp.includes('agdeb');
+                            }
+                            return true;
+                          })
+                          .map((doc, idx) => (
+                            <tr key={doc.num_sequencia || idx} className="hover:bg-slate-50/80 transition-colors">
+                              <td className="px-4 py-3 font-semibold text-slate-800 whitespace-nowrap text-xs">
+                                {formatDatePretty(doc.data_entrega || doc.data_referencia)}
+                              </td>
+                              <td className="px-4 py-3 whitespace-nowrap">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                    {doc.categoria || 'CVM RAD'}
+                                  </span>
+                                  {doc.modalidade === 'RE' && (
+                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200" title="Reapresentação">
+                                      RE
+                                    </span>
+                                  )}
+                                </div>
+                              </td>
+                              <td className="px-4 py-3 font-medium text-slate-900">
+                                <div className="text-slate-800 font-semibold">
+                                  {doc.tipo && doc.tipo !== '-' ? doc.tipo : doc.categoria}
+                                </div>
+                                {doc.assunto && (
+                                  <p className="text-xs text-slate-500 mt-0.5 line-clamp-2" title={doc.assunto}>
+                                    {doc.assunto}
+                                  </p>
+                                )}
+                              </td>
+                              <td className="px-4 py-3 text-center whitespace-nowrap">
+                                <a
+                                  href={doc.link_download}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 hover:text-indigo-800 text-xs font-bold rounded-lg border border-indigo-200 transition shadow-sm"
+                                >
+                                  <ExternalLink size={13} />
+                                  Baixar PDF
+                                </a>
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
             )}
           </div>
 

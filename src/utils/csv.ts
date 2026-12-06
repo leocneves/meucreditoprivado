@@ -93,6 +93,23 @@ export interface AssetDocument {
   tipo_documento?: string;
   securitizadora?: string;
   link_download: string;
+  fonte?: string;
+  escopo?: string;
+  assunto?: string;
+}
+
+export interface IssuerDocument {
+  num_sequencia?: string;
+  data_entrega?: string;
+  data_referencia?: string;
+  categoria?: string;
+  tipo?: string;
+  especie?: string;
+  assunto?: string;
+  modalidade?: string;
+  versao?: number | null;
+  link_download: string;
+  fonte?: string;
 }
 
 export interface DistressCase {

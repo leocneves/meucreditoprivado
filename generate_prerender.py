@@ -369,7 +369,7 @@ def get_docs_map():
     if not os.path.exists(docs_file):
         return {}
     try:
-        df_docs = pd.read_csv(docs_file)
+        df_docs = pd.read_csv(docs_file, dtype=str).fillna('')
         docs_map = {}
         for ticker, group in df_docs.groupby('ticker'):
             t_upper = str(ticker).strip().upper()
