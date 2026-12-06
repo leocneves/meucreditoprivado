@@ -681,11 +681,66 @@ const App: React.FC = () => {
                   </LeadGate>
                 }
               />
-              <Route path="/calculadora" element={<CalculatorPage />} />
-              <Route path="/calculator" element={<CalculatorPage />} />
-              <Route path="/grossup" element={<CalculatorPage />} />
-              <Route path="/negocios" element={<Trades />} />
-              <Route path="/trades" element={<Trades />} />
+              <Route
+                path="/calculadora"
+                element={
+                  <LeadGate
+                    title="Calculadora de Renda Fixa & Gross-Up"
+                    subtitle="Simule PU, Duration, fluxo de pagamentos e equivalência entre títulos isentos e tributados."
+                    featureOrigin="calculadora"
+                  >
+                    <CalculatorPage />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/calculator"
+                element={
+                  <LeadGate
+                    title="Calculadora de Renda Fixa & Gross-Up"
+                    subtitle="Simule PU, Duration, fluxo de pagamentos e equivalência entre títulos isentos e tributados."
+                    featureOrigin="calculadora"
+                  >
+                    <CalculatorPage />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/grossup"
+                element={
+                  <LeadGate
+                    title="Calculadora de Renda Fixa & Gross-Up"
+                    subtitle="Simule PU, Duration, fluxo de pagamentos e equivalência entre títulos isentos e tributados."
+                    featureOrigin="calculadora"
+                  >
+                    <CalculatorPage />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/negocios"
+                element={
+                  <LeadGate
+                    title="Negócios Secundários na B3"
+                    subtitle="Acompanhe os negócios fechados no mercado secundário da B3, volumes diários, VWAP e taxas negociadas."
+                    featureOrigin="negocios_b3"
+                  >
+                    <Trades />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/trades"
+                element={
+                  <LeadGate
+                    title="Negócios Secundários na B3"
+                    subtitle="Acompanhe os negócios fechados no mercado secundário da B3, volumes diários, VWAP e taxas negociadas."
+                    featureOrigin="negocios_b3"
+                  >
+                    <Trades />
+                  </LeadGate>
+                }
+              />
               <Route path="/asset/:ticker" element={<AssetPage />} />
               <Route
                 path="/charts"
@@ -723,13 +778,90 @@ const App: React.FC = () => {
                   </LeadGate>
                 }
               />
-              <Route path="/primary" element={<Primary />} />
-              <Route path="/primario" element={<Primary />} />
-              <Route path="/mercado-primario" element={<Primary />} />
-              <Route path="/agenda" element={<AgendaPage />} />
-              <Route path="/agenda-pagamentos" element={<AgendaPage />} />
-              <Route path="/comparar" element={<ComparatorPage />} />
-              <Route path="/comparator" element={<ComparatorPage />} />
+              <Route
+                path="/primary"
+                element={
+                  <LeadGate
+                    title="Mercado Primário & Ofertas CVM 160"
+                    subtitle="Acompanhe emissões em andamento, volumes, coordenadores líderes, taxas e documentos oficiais CVM."
+                    featureOrigin="mercado_primario"
+                  >
+                    <Primary />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/primario"
+                element={
+                  <LeadGate
+                    title="Mercado Primário & Ofertas CVM 160"
+                    subtitle="Acompanhe emissões em andamento, volumes, coordenadores líderes, taxas e documentos oficiais CVM."
+                    featureOrigin="mercado_primario"
+                  >
+                    <Primary />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/mercado-primario"
+                element={
+                  <LeadGate
+                    title="Mercado Primário & Ofertas CVM 160"
+                    subtitle="Acompanhe emissões em andamento, volumes, coordenadores líderes, taxas e documentos oficiais CVM."
+                    featureOrigin="mercado_primario"
+                  >
+                    <Primary />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/agenda"
+                element={
+                  <LeadGate
+                    title="Agenda de Pagamentos & Amortizações"
+                    subtitle="Consulte o calendário consolidado de cupons, amortizações programadas e vencimentos dos próximos 90 dias."
+                    featureOrigin="agenda_pagamentos"
+                  >
+                    <AgendaPage />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/agenda-pagamentos"
+                element={
+                  <LeadGate
+                    title="Agenda de Pagamentos & Amortizações"
+                    subtitle="Consulte o calendário consolidado de cupons, amortizações programadas e vencimentos dos próximos 90 dias."
+                    featureOrigin="agenda_pagamentos"
+                  >
+                    <AgendaPage />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/comparar"
+                element={
+                  <LeadGate
+                    title="Comparador de Títulos de Crédito Privado"
+                    subtitle="Compare lado a lado taxas indicativas ANBIMA, spreads sobre NTN-B, duration, ratings e vencimentos."
+                    featureOrigin="comparador_ativos"
+                  >
+                    <ComparatorPage />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/comparator"
+                element={
+                  <LeadGate
+                    title="Comparador de Títulos de Crédito Privado"
+                    subtitle="Compare lado a lado taxas indicativas ANBIMA, spreads sobre NTN-B, duration, ratings e vencimentos."
+                    featureOrigin="comparador_ativos"
+                  >
+                    <ComparatorPage />
+                  </LeadGate>
+                }
+              />
               <Route path="/metodologia" element={<MethodologyPage />} />
               <Route path="/methodology" element={<MethodologyPage />} />
               <Route path="/sobre" element={<AboutPage />} />

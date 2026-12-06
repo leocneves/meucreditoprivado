@@ -60,9 +60,9 @@ export const LeadGate: React.FC<LeadGateProps> = ({
   };
 
   return (
-    <div className="relative my-4">
+    <div className="relative my-4 min-h-[580px] sm:min-h-[540px]">
       {/* Conteúdo com efeito teaser/blur por baixo */}
-      <div className="relative max-h-[460px] overflow-hidden select-none pointer-events-none filter blur-[4px] opacity-30 transition-all">
+      <div className="relative min-h-[580px] sm:min-h-[540px] max-h-[600px] overflow-hidden select-none pointer-events-none filter blur-[4px] opacity-30 transition-all">
         {children}
       </div>
 
@@ -103,11 +103,11 @@ export const LeadGate: React.FC<LeadGateProps> = ({
           <div className="text-left space-y-2 mb-6 bg-slate-50/80 rounded-xl p-3 border border-slate-100 text-xs sm:text-sm text-slate-700">
             <div className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
-              <span>Acesso ilimitado ao <strong>Raio-X de Devedores</strong></span>
+              <span>Acesso ilimitado ao <strong>Raio-X de Devedores</strong>, <strong>Negócios B3</strong> e <strong>Mercado Primário</strong></span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
-              <span>Curvas de juros NTN-B e Spreads em tempo real</span>
+              <span><strong>Calculadora</strong>, <strong>Comparador</strong>, <strong>Agenda de Pagamentos</strong> e <strong>Curva NTN-B</strong></span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
