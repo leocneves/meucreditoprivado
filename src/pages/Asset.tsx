@@ -255,21 +255,30 @@ const AssetPage: React.FC = () => {
 
   const formatDatePretty = (dateStr?: string | null) => {
     if (!dateStr) return "-";
-  
-    let date: Date;
-  
-    // Se vier no formato brasileiro DD/MM/YYYY
-    if (dateStr.includes("/")) {
-      const [day, month, year] = dateStr.split("/").map(Number);
-      date = new Date(year, month - 1, day);
-    } 
-    // Se vier no formato ISO YYYY-MM-DD
-    else {
-      date = new Date(dateStr + "T00:00:00");
+
+    const s = dateStr.trim();
+    let date: Date | null = null;
+
+    // Formato brasileiro DD/MM/YYYY[ HH:MM[:SS]]
+    const brMatch = s.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s.*)?$/);
+    if (brMatch) {
+      date = new Date(Number(brMatch[3]), Number(brMatch[2]) - 1, Number(brMatch[1]));
+    } else {
+      // Formato ISO YYYY-MM-DD[ HH:MM[:SS]] ou YYYY-MM-DDTHH:MM...
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[\sT].*)?$/);
+      if (isoMatch) {
+        date = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      } else {
+        // Formato MM/YYYY
+        const mmYyyyMatch = s.match(/^(\d{2})\/(\d{4})$/);
+        if (mmYyyyMatch) {
+          date = new Date(Number(mmYyyyMatch[2]), Number(mmYyyyMatch[1]) - 1, 1);
+        }
+      }
     }
-  
-    if (isNaN(date.getTime())) return "-";
-  
+
+    if (!date || isNaN(date.getTime())) return "-";
+
     return date.toLocaleDateString("pt-BR", {
       day: "2-digit",
       month: "short",
