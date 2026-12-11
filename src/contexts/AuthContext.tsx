@@ -11,6 +11,7 @@ import { auth, googleProvider, isFirebaseConfigured } from '../utils/firebase';
 import { posthog, syncPostHogDistinctId } from '../utils/posthog';
 import { syncAuthCache } from '../utils/authCache';
 import { recordUserLead } from '../utils/authLead';
+import { trackGoogleLoginConversion } from '../utils/googleAds';
 
 interface AuthContextType {
   user: User | null;
@@ -64,6 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         } catch (_) {}
         syncAuthCache(loggedUser);
         await recordUserLead(loggedUser, origin);
+        trackGoogleLoginConversion(origin);
         const isAdmin = checkAndHandleAdmin(loggedUser);
         if (!isAdmin) {
           syncPostHogDistinctId(loggedUser.uid);
@@ -113,6 +115,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (loggedUser) {
         syncAuthCache(loggedUser);
         await recordUserLead(loggedUser, origin);
+        trackGoogleLoginConversion(origin);
       }
 
       setUser(loggedUser);

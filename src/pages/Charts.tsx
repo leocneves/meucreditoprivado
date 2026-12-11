@@ -31,6 +31,8 @@ import { normalizeSector, CANONICAL_SECTORS } from '../utils/sectors'
 import { getCachedRaioXIndex, loadRaioXIndex, resolveRaioXCnpj, RaioXIndex } from '../utils/raioxLookup'
 import { assetPath } from '../utils/urls'
 import { captureEvent } from '../utils/posthog'
+import { useAuth } from '../contexts/AuthContext'
+import { CsvLoginModal } from '../components/CsvLoginModal'
 
 /* ================= HELPERS ================= */
 
@@ -318,6 +320,8 @@ const KPIBox = ({
 /* ================= MAIN ================= */
 
 const CreditDashboard: React.FC = () => {
+  const { user, isConfigured } = useAuth()
+  const [showCsvModal, setShowCsvModal] = useState(false)
   const [assets, setAssets] = useState<Asset[]>([])
   const [prices, setPrices] = useState<PriceRecord[]>([])
   const [spreadHistory, setSpreadHistory] = useState<SpreadHistoryRecord[]>([])
@@ -2415,9 +2419,16 @@ const CreditDashboard: React.FC = () => {
               className="border border-slate-200 rounded-xl px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-100 outline-none w-64"
             />
             <button
-              onClick={() => downloadCSV(filteredAssets)}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5"
-              title="Baixar arquivo estruturado com todos os 27 campos para análise em Excel ou Python"
+              onClick={() => {
+                if (!filteredAssets.length) return
+                if (!isConfigured || user) {
+                  downloadCSV(filteredAssets)
+                } else {
+                  setShowCsvModal(true)
+                }
+              }}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 cursor-pointer"
+              title="Baixar arquivo estruturado com todos os 27 campos para análise em Excel ou Python (login gratuito)"
             >
               <span>Baixar CSV Completo ({filteredAssets.length.toLocaleString('pt-BR')})</span>
             </button>
@@ -2648,6 +2659,15 @@ const CreditDashboard: React.FC = () => {
           </span>
         </div>
       )}
+
+      <CsvLoginModal
+        isOpen={showCsvModal}
+        onClose={() => setShowCsvModal(false)}
+        onSuccessDownload={() => downloadCSV(filteredAssets)}
+        featureOrigin="charts_full_csv"
+        title="Exportar Base Completa em .CSV"
+        subtitle={`Faça login gratuito com o Google para baixar os ${filteredAssets.length.toLocaleString('pt-BR')} ativos filtrados em .CSV estruturado automaticamente.`}
+      />
     </div>
   )
 }

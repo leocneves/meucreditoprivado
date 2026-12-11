@@ -1,25 +1,25 @@
 {
   "resumo": {
-    "total_ofertas_ano": 1001,
-    "volume_total_ano_bi": 312.46,
-    "total_em_andamento": 16,
-    "volume_em_andamento_bi": 7.89,
-    "total_encerradas": 979,
-    "volume_encerradas_bi": 299.61,
-    "total_historico_base": 4627,
-    "volume_historico_base_bi": 1781.88,
+    "total_ofertas_ano": 1008,
+    "volume_total_ano_bi": 314.2,
+    "total_em_andamento": 14,
+    "volume_em_andamento_bi": 7.31,
+    "total_encerradas": 988,
+    "volume_encerradas_bi": 301.93,
+    "total_historico_base": 4634,
+    "volume_historico_base_bi": 1783.62,
     "por_tipo": {
       "CRA": {
         "total": 94,
         "volume_bi": 13.19
       },
       "CRI": {
-        "total": 473,
-        "volume_bi": 42.88
+        "total": 479,
+        "volume_bi": 43.52
       },
       "DEB": {
-        "total": 434,
-        "volume_bi": 256.39
+        "total": 435,
+        "volume_bi": 257.49
       }
     },
     "por_ano": {
@@ -36,11 +36,11 @@
         "volume_bi": 552.56
       },
       "2026": {
-        "total": 1001,
-        "volume_bi": 312.46
+        "total": 1008,
+        "volume_bi": 314.2
       }
     },
-    "data_atualizacao": "2026-12-10 03:07:17"
+    "data_atualizacao": "2026-12-11 03:15:31"
   },
   "evolucao_anual": [
     {
@@ -84,14 +84,14 @@
     },
     {
       "ano": "2026",
-      "volume_bi": 312.46,
-      "total_ofertas": 1001,
-      "ticket_medio_mi": 312.1,
-      "yoy_volume_pct": -43.5,
-      "yoy_qtd_pct": -22.5,
+      "volume_bi": 314.2,
+      "total_ofertas": 1008,
+      "ticket_medio_mi": 311.7,
+      "yoy_volume_pct": -43.1,
+      "yoy_qtd_pct": -21.9,
       "mix_instrumentos": {
-        "deb_pct": 82.1,
-        "cri_pct": 13.7,
+        "deb_pct": 82.0,
+        "cri_pct": 13.9,
         "cra_pct": 4.2
       }
     }
@@ -475,11 +475,11 @@
     },
     {
       "mes": "2026-12",
-      "volume_bi": 8.89,
-      "vol_deb_bi": 7.91,
-      "vol_cri_bi": 0.76,
+      "volume_bi": 10.63,
+      "vol_deb_bi": 9.01,
+      "vol_cri_bi": 1.4,
       "vol_cra_bi": 0.23,
-      "total_ofertas": 33
+      "total_ofertas": 40
     }
   ],
   "league_table": [
@@ -520,8 +520,8 @@
     },
     {
       "coordenador": "CAIXA ECONOMICA FEDERAL",
-      "total_ofertas": 26,
-      "volume_bi": 7.38
+      "total_ofertas": 27,
+      "volume_bi": 8.48
     },
     {
       "coordenador": "BANCO CITIBANK SA",
@@ -544,8 +544,8 @@
         "dot_color": "bg-orange-500",
         "total_ofertas": 83,
         "volume_total_reais": 56280647368.0,
-        "ofertas_ativas": 7,
-        "volume_ativo_reais": 2112158255.0
+        "ofertas_ativas": 6,
+        "volume_ativo_reais": 2091500000.0
       },
       {
         "id": "BRADESCO",
@@ -555,8 +555,8 @@
         "dot_color": "bg-rose-600",
         "total_ofertas": 58,
         "volume_total_reais": 49568665830.0,
-        "ofertas_ativas": 8,
-        "volume_ativo_reais": 6286000000.0
+        "ofertas_ativas": 6,
+        "volume_ativo_reais": 5000000000.0
       },
       {
         "id": "BB_UBS",
@@ -566,8 +566,8 @@
         "dot_color": "bg-yellow-500",
         "total_ofertas": 28,
         "volume_total_reais": 28445030830.0,
-        "ofertas_ativas": 4,
-        "volume_ativo_reais": 3100000000.0
+        "ofertas_ativas": 3,
+        "volume_ativo_reais": 1950000000.0
       },
       {
         "id": "BTG",
@@ -588,8 +588,8 @@
         "dot_color": "bg-red-600",
         "total_ofertas": 34,
         "volume_total_reais": 19759342257.0,
-        "ofertas_ativas": 8,
-        "volume_ativo_reais": 4560000000.0
+        "ofertas_ativas": 7,
+        "volume_ativo_reais": 3410000000.0
       },
       {
         "id": "XP",
@@ -799,15 +799,19 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "CDI + 2,30%",
-        "status_oferta": "Aguardando Bookbuilding",
-        "fase_oferta": "EM_BOOKBUILDING",
-        "fase_label": "Em Bookbuilding",
-        "badge_fase": "bg-purple-50 text-purple-700 border-purple-200",
+        "status_oferta": "Registro Concedido",
+        "fase_oferta": "DISTRIBUICAO_ATIVA",
+        "fase_label": "Registro Concedido (Em Distribuição)",
+        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/65c7a577-4eae-4aa7-aa79-e4fcb8b8c6d4"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/eeb0cbdb-0d0f-4520-97c0-c73d965ee323"
           }
         ]
       },
@@ -827,15 +831,19 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "CDI + 2,30%",
-        "status_oferta": "Aguardando Bookbuilding",
-        "fase_oferta": "EM_BOOKBUILDING",
-        "fase_label": "Em Bookbuilding",
-        "badge_fase": "bg-purple-50 text-purple-700 border-purple-200",
+        "status_oferta": "Registro Concedido",
+        "fase_oferta": "DISTRIBUICAO_ATIVA",
+        "fase_label": "Registro Concedido (Em Distribuição)",
+        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/65c7a577-4eae-4aa7-aa79-e4fcb8b8c6d4"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/eeb0cbdb-0d0f-4520-97c0-c73d965ee323"
           }
         ]
       },
@@ -855,15 +863,19 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "CDI + 2,30%",
-        "status_oferta": "Aguardando Bookbuilding",
-        "fase_oferta": "EM_BOOKBUILDING",
-        "fase_label": "Em Bookbuilding",
-        "badge_fase": "bg-purple-50 text-purple-700 border-purple-200",
+        "status_oferta": "Registro Concedido",
+        "fase_oferta": "DISTRIBUICAO_ATIVA",
+        "fase_label": "Registro Concedido (Em Distribuição)",
+        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/65c7a577-4eae-4aa7-aa79-e4fcb8b8c6d4"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/eeb0cbdb-0d0f-4520-97c0-c73d965ee323"
           }
         ]
       },
@@ -883,15 +895,19 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "CDI + 2,30%",
-        "status_oferta": "Aguardando Bookbuilding",
-        "fase_oferta": "EM_BOOKBUILDING",
-        "fase_label": "Em Bookbuilding",
-        "badge_fase": "bg-purple-50 text-purple-700 border-purple-200",
+        "status_oferta": "Registro Concedido",
+        "fase_oferta": "DISTRIBUICAO_ATIVA",
+        "fase_label": "Registro Concedido (Em Distribuição)",
+        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/65c7a577-4eae-4aa7-aa79-e4fcb8b8c6d4"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/eeb0cbdb-0d0f-4520-97c0-c73d965ee323"
           }
         ]
       },
@@ -1279,10 +1295,10 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "IPCA + 8,5000% | IPCA + 10,6163%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -1375,15 +1391,19 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": null,
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
             "nome_documento": "Anúncio de Início da Distribuição",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/4212e637-acdc-4a79-bbc5-fa5ff0f5cec5"
+          },
+          {
+            "nome_documento": "Anúncio de Encerramento da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1242cafa-fe5b-4bdc-8326-8dd8bb68c40b"
           }
         ]
       },
@@ -1595,10 +1615,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-14",
         "taxas_indicativas": "CDI + 0,82%",
-        "status_oferta": "Aguardando Bookbuilding",
-        "fase_oferta": "EM_BOOKBUILDING",
-        "fase_label": "Em Bookbuilding",
-        "badge_fase": "bg-purple-50 text-purple-700 border-purple-200",
+        "status_oferta": "Registro Concedido",
+        "fase_oferta": "DISTRIBUICAO_ATIVA",
+        "fase_label": "Registro Concedido (Em Distribuição)",
+        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -1659,15 +1679,19 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "CDI + 0,65%",
-        "status_oferta": "Aguardando Bookbuilding",
-        "fase_oferta": "EM_BOOKBUILDING",
-        "fase_label": "Em Bookbuilding",
-        "badge_fase": "bg-purple-50 text-purple-700 border-purple-200",
+        "status_oferta": "Registro Concedido",
+        "fase_oferta": "DISTRIBUICAO_ATIVA",
+        "fase_label": "Registro Concedido (Em Distribuição)",
+        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1aa75a0a-9f43-4158-8faa-ae067da5f26e"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/4fc6f4d7-ca0e-4884-b2a6-f7894defdeb2"
           }
         ]
       },
@@ -1911,10 +1935,10 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "CDI + 2,90%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -1943,10 +1967,10 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "CDI + 2,90%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -1975,10 +1999,10 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": "CDI + 2,90%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -9067,7 +9091,7 @@
           "banco_nome": "Itaú BBA / Corretora",
           "volume_bi": 56.28,
           "total_ofertas": 83,
-          "ofertas_ativas": 7,
+          "ofertas_ativas": 6,
           "share_pct": 28.2,
           "cor": "#EC7000",
           "badge_bg": "bg-orange-50 text-orange-700 border-orange-200",
@@ -9078,7 +9102,7 @@
           "banco_nome": "Bradesco BBI",
           "volume_bi": 49.57,
           "total_ofertas": 58,
-          "ofertas_ativas": 8,
+          "ofertas_ativas": 6,
           "share_pct": 24.8,
           "cor": "#CC092F",
           "badge_bg": "bg-rose-50 text-rose-700 border-rose-200",
@@ -9089,7 +9113,7 @@
           "banco_nome": "BB / UBS BB",
           "volume_bi": 28.45,
           "total_ofertas": 28,
-          "ofertas_ativas": 4,
+          "ofertas_ativas": 3,
           "share_pct": 14.2,
           "cor": "#0284C7",
           "badge_bg": "bg-yellow-50 text-yellow-800 border-yellow-300",
@@ -9111,7 +9135,7 @@
           "banco_nome": "Santander",
           "volume_bi": 19.76,
           "total_ofertas": 34,
-          "ofertas_ativas": 8,
+          "ofertas_ativas": 7,
           "share_pct": 9.9,
           "cor": "#EC0000",
           "badge_bg": "bg-red-50 text-red-700 border-red-200",
@@ -9208,23 +9232,23 @@
         {
           "periodo": "2026",
           "label": "2026",
-          "total_bi": 312.46,
+          "total_bi": 314.21,
           "Itaú BBA": 76.58,
-          "Itaú BBA_share": 24.5,
+          "Itaú BBA_share": 24.4,
           "Bradesco BBI": 51.79,
-          "Bradesco BBI_share": 16.6,
+          "Bradesco BBI_share": 16.5,
           "BTG Pactual": 35.48,
-          "BTG Pactual_share": 11.4,
+          "BTG Pactual_share": 11.3,
           "XP Investimentos": 32.71,
-          "XP Investimentos_share": 10.5,
+          "XP Investimentos_share": 10.4,
           "Santander": 23.5,
           "Santander_share": 7.5,
           "BB / UBS BB": 17.53,
           "BB / UBS BB_share": 5.6,
           "Banco Safra": 3.54,
           "Banco Safra_share": 1.1,
-          "Outros": 71.33,
-          "Outros_share": 22.8
+          "Outros": 73.08,
+          "Outros_share": 23.3
         }
       ],
       "series_trimestrais": [
@@ -9546,23 +9570,23 @@
         {
           "periodo": "2026-T4",
           "label": "2026 T4",
-          "total_bi": 41.69,
+          "total_bi": 43.43,
           "Itaú BBA": 8.6,
-          "Itaú BBA_share": 20.6,
+          "Itaú BBA_share": 19.8,
           "Bradesco BBI": 7.93,
-          "Bradesco BBI_share": 19.0,
+          "Bradesco BBI_share": 18.3,
           "BTG Pactual": 3.84,
-          "BTG Pactual_share": 9.2,
+          "BTG Pactual_share": 8.8,
           "XP Investimentos": 1.85,
-          "XP Investimentos_share": 4.4,
+          "XP Investimentos_share": 4.3,
           "Santander": 3.88,
-          "Santander_share": 9.3,
+          "Santander_share": 8.9,
           "BB / UBS BB": 2.8,
-          "BB / UBS BB_share": 6.7,
+          "BB / UBS BB_share": 6.4,
           "Banco Safra": 0.57,
-          "Banco Safra_share": 1.4,
-          "Outros": 12.22,
-          "Outros_share": 29.3
+          "Banco Safra_share": 1.3,
+          "Outros": 13.96,
+          "Outros_share": 32.1
         }
       ],
       "bancos_meta": [
@@ -9610,6 +9634,160 @@
     }
   },
   "ofertas_em_andamento": [
+    {
+      "id_requerimento": "29040",
+      "numero_processo": "SRE/3996/2026",
+      "numero_registro": "",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Aguardando Bookbuilding",
+      "nome_emissor": "CIA PROVINCIA DE SECURITIZAÇÃO",
+      "cnpj_emissor": "04200649000107",
+      "nome_devedor_real": "MRV ENGENHARIA E PARTICIPAÇÕES S.A.",
+      "cnpj_devedor_real": "08.343.492/0001-20",
+      "nome_coordenador_lider": "INTER DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS",
+      "cnpj_coordenador_lider": "18945670000146",
+      "valor_total_reais": 150000000.0,
+      "data_processo": "2026-12-10",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": "2029-07-20",
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29040_46346",
+          "descricao_serie": "Série Única",
+          "volume_serie_reais": 150000000.0,
+          "quantidade_ativos": 150000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 2,50%",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-18",
+          "data_vencimento": "2029-06-20",
+          "forma_amortizacao": "Conforme disposto no Anexo I ao Termo de Securitização;",
+          "subordinacao": "Não se aplica.",
+          "avaliacao_risco": null,
+          "isin": "BRPVSCCRID46",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Prospecto Preliminar",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/467aa8b6-04ff-4a5a-810b-70dbe99eb0fa"
+        },
+        {
+          "nome_documento": "Lâmina",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/b6c4d362-d5ab-486f-b723-6ba83e61b89b"
+        },
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/ad0704b5-8521-4cca-9851-b1ff3c6b29b0"
+        }
+      ],
+      "participantes": [
+        {
+          "tipo_participante": "COORDENADOR",
+          "razao_social": "INTER DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS",
+          "cnpj": "18945670000146"
+        },
+        {
+          "tipo_participante": "OFERTANTE",
+          "razao_social": "CIA PROVINCIA DE SECURITIZAÇÃO",
+          "cnpj": "04200649000107"
+        },
+        {
+          "tipo_participante": "REQUERENTE",
+          "razao_social": "INTER DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS",
+          "cnpj": "18945670000146"
+        },
+        {
+          "tipo_participante": "EMISSOR",
+          "razao_social": "CIA PROVINCIA DE SECURITIZAÇÃO",
+          "cnpj": "04200649000107"
+        }
+      ],
+      "ativo_secundario": null,
+      "sindicato_distribuicao": []
+    },
+    {
+      "id_requerimento": "28898",
+      "numero_processo": "SRE/3994/2026",
+      "numero_registro": "",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Aguardando Bookbuilding",
+      "nome_emissor": "REDE D'OR SÃO LUIZ S.A.",
+      "cnpj_emissor": "06047087000139",
+      "nome_devedor_real": "REDE D'OR SÃO LUIZ S.A.",
+      "cnpj_devedor_real": "06047087000139",
+      "nome_coordenador_lider": "CAIXA ECONOMICA FEDERAL",
+      "cnpj_coordenador_lider": "00360305000104",
+      "valor_total_reais": 1100000000.0,
+      "data_processo": "2026-12-10",
+      "data_liquidacao_doc": "2026-12-21",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "28898_46275",
+          "descricao_serie": "Debêntures",
+          "volume_serie_reais": 1100000000.0,
+          "quantidade_ativos": 1100000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 1,00%",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2033-12-20",
+          "forma_amortizacao": "O saldo do Valor Nominal Unitário das Debêntures será amortizado em 1 (uma) única parcela, devida na Data de Vencimento.",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": "BRRDORDBS125",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/3cdcc4ff-8839-4ac4-8f91-22c2f8d83466"
+        }
+      ],
+      "participantes": [
+        {
+          "tipo_participante": "COORDENADOR",
+          "razao_social": "CAIXA ECONOMICA FEDERAL",
+          "cnpj": "00360305000104"
+        },
+        {
+          "tipo_participante": "OFERTANTE",
+          "razao_social": "REDE D'OR SÃO LUIZ S.A.",
+          "cnpj": "06047087000139"
+        },
+        {
+          "tipo_participante": "REQUERENTE",
+          "razao_social": "CAIXA ECONOMICA FEDERAL",
+          "cnpj": "00360305000104"
+        },
+        {
+          "tipo_participante": "EMISSOR",
+          "razao_social": "REDE D'OR SÃO LUIZ S.A.",
+          "cnpj": "06047087000139"
+        }
+      ],
+      "ativo_secundario": null,
+      "sindicato_distribuicao": []
+    },
     {
       "id_requerimento": "29024",
       "numero_processo": "SRE/3974/2026",
@@ -9982,206 +10160,6 @@
           "papel": "Consórcio Distribuidor",
           "is_lead": false,
           "razao_social": "BTG PACTUAL INVESTMENT BANKING LTDA."
-        }
-      ]
-    },
-    {
-      "id_requerimento": "28958",
-      "numero_processo": "SRE/3943/2026",
-      "numero_registro": "",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Aguardando Bookbuilding",
-      "nome_emissor": "RIZA SECURITIZADORA S.A.",
-      "cnpj_emissor": "08769451000108",
-      "nome_devedor_real": "RIZA SECURITIZADORA S.A.",
-      "cnpj_devedor_real": "08769451000108",
-      "nome_coordenador_lider": "BANCO BS2 S.A.",
-      "cnpj_coordenador_lider": "71027866000134",
-      "valor_total_reais": 75000000.0,
-      "data_processo": "2026-12-08",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "28958_46234",
-          "descricao_serie": "Debêntures, 1ª série (Seniores)",
-          "volume_serie_reais": 75000000.0,
-          "quantidade_ativos": 75000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 10,00%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-03",
-          "data_vencimento": "2032-12-20",
-          "forma_amortizacao": "As Debêntures Seniores não serão objeto de amortização programada. O Valor Nominal Unitário será amortizado extraordinariamente após 6 meses de carência contados da Data de Emissão, de forma obrigatória, com os recursos disponíveis no Patrimônio Separado, conforme a Ordem de Alocação de Recursos (Cláusula 7.10 da Escritura de Emissão), incluindo a Amortização Extraordinária Limitada, a Amortização Mínima (para manutenção do Índice de Cobertura RSD em, no mínimo, 130%) e a destinação de 50% dos recursos excedentes, com vencimento final em 20/12/2032.",
-          "subordinacao": null,
-          "avaliacao_risco": "Rating ainda não atribuído. A Standard & Poor's Ratings do Brasil Ltda. foi contratada para atribuir a classificação de risco das Debêntures Seniores, que deverá ser obtida até 01/06/2027 (Cláusula 6.27 da Escritura de Emissão).",
-          "isin": "BRIMWLDBS0C2",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-12-08",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9430cec1-43ba-4aab-bb8b-e49844f6ed03"
-        }
-      ],
-      "participantes": [
-        {
-          "tipo_participante": "COORDENADOR",
-          "razao_social": "BANCO BS2 S.A.",
-          "cnpj": "71027866000134"
-        },
-        {
-          "tipo_participante": "OFERTANTE",
-          "razao_social": "RIZA SECURITIZADORA S.A.",
-          "cnpj": "08769451000108"
-        },
-        {
-          "tipo_participante": "REQUERENTE",
-          "razao_social": "BANCO BS2 S.A.",
-          "cnpj": "71027866000134"
-        },
-        {
-          "tipo_participante": "EMISSOR",
-          "razao_social": "RIZA SECURITIZADORA S.A.",
-          "cnpj": "08769451000108"
-        }
-      ],
-      "ativo_secundario": null,
-      "sindicato_distribuicao": []
-    },
-    {
-      "id_requerimento": "28984",
-      "numero_processo": "SRE/3942/2026",
-      "numero_registro": "",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Aguardando Bookbuilding",
-      "nome_emissor": "LABORATÓRIO TEUTO BRASILEIRO S.A.",
-      "cnpj_emissor": "17159229000176",
-      "nome_devedor_real": "LABORATÓRIO TEUTO BRASILEIRO S.A.",
-      "cnpj_devedor_real": "17159229000176",
-      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
-      "cnpj_coordenador_lider": "04845753000159",
-      "valor_total_reais": 600000000.0,
-      "data_processo": "2026-12-07",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "28984_46270",
-          "descricao_serie": "Debêntures",
-          "volume_serie_reais": 600000000.0,
-          "quantidade_ativos": 600000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 2,30%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-07",
-          "data_vencimento": "2031-12-07",
-          "forma_amortizacao": "Trimestral, a partir do 24º mês, com primeira amortização em 07/12/2028 e última em 07/12/2031.",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRTUTODBS022",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-12-07",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/65c7a577-4eae-4aa7-aa79-e4fcb8b8c6d4"
-        }
-      ],
-      "participantes": [
-        {
-          "tipo_participante": "COORDENADOR",
-          "razao_social": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
-          "cnpj": "04845753000159"
-        },
-        {
-          "tipo_participante": "COORDENADOR",
-          "razao_social": "BANCO SANTANDER (BRASIL) S.A.",
-          "cnpj": "90400888000142"
-        },
-        {
-          "tipo_participante": "COORDENADOR",
-          "razao_social": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A.",
-          "cnpj": "02819125000173"
-        },
-        {
-          "tipo_participante": "COORDENADOR",
-          "razao_social": "BANCO BRADESCO BBI S.A.",
-          "cnpj": "06271464000119"
-        },
-        {
-          "tipo_participante": "OFERTANTE",
-          "razao_social": "LABORATÓRIO TEUTO BRASILEIRO S.A.",
-          "cnpj": "17159229000176"
-        },
-        {
-          "tipo_participante": "REQUERENTE",
-          "razao_social": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
-          "cnpj": "04845753000159"
-        },
-        {
-          "tipo_participante": "EMISSOR",
-          "razao_social": "LABORATÓRIO TEUTO BRASILEIRO S.A.",
-          "cnpj": "17159229000176"
-        }
-      ],
-      "ativo_secundario": null,
-      "sindicato_distribuicao": [
-        {
-          "banco_id": "ITAU",
-          "banco_nome": "Itaú BBA / Corretora",
-          "portal_url": "https://www.itaucorretora.com.br/pg-ofertas-publicas.aspx",
-          "badge_bg": "bg-orange-50 text-orange-700 border-orange-200",
-          "dot_color": "bg-orange-500",
-          "papel": "Coordenador Líder",
-          "is_lead": true,
-          "razao_social": "ITAU BBA ASSESSORIA FINANCEIRA S.A"
-        },
-        {
-          "banco_id": "SANTANDER",
-          "banco_nome": "Santander",
-          "portal_url": "https://www.santander.com.br/assessoria-financeira-e-mercado-de-capitais/ofertas-publicas/ofertas-em-andamento",
-          "badge_bg": "bg-red-50 text-red-700 border-red-200",
-          "dot_color": "bg-red-600",
-          "papel": "Consórcio Distribuidor",
-          "is_lead": false,
-          "razao_social": "BANCO SANTANDER (BRASIL) S.A."
-        },
-        {
-          "banco_id": "BB_UBS",
-          "banco_nome": "BB / UBS BB",
-          "portal_url": "https://www.bb.com.br/site/investimentos/oferta-publica/",
-          "badge_bg": "bg-yellow-50 text-yellow-800 border-yellow-300",
-          "dot_color": "bg-yellow-500",
-          "papel": "Consórcio Distribuidor",
-          "is_lead": false,
-          "razao_social": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A."
-        },
-        {
-          "banco_id": "BRADESCO",
-          "banco_nome": "Bradesco BBI",
-          "portal_url": "https://www.bradescobbi.com.br/",
-          "badge_bg": "bg-rose-50 text-rose-700 border-rose-200",
-          "dot_color": "bg-rose-600",
-          "papel": "Consórcio Distribuidor",
-          "is_lead": false,
-          "razao_social": "BANCO BRADESCO BBI S.A."
         }
       ]
     },
@@ -10631,6 +10609,11 @@
           "nome_documento": "Aviso ao Mercado",
           "data_publicacao": "2026-12-02",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/acae7f2c-4550-45b3-b0c2-5a6c30f02793"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/5fb008f7-44eb-4fec-ba09-de9c61b65b23"
         }
       ],
       "participantes": [
@@ -10666,177 +10649,6 @@
           "papel": "Coordenador Líder",
           "is_lead": true,
           "razao_social": "BANCO SANTANDER (BRASIL) S.A."
-        }
-      ]
-    },
-    {
-      "id_requerimento": "28756",
-      "numero_processo": "SRE/3790/2026",
-      "numero_registro": "",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Aguardando Bookbuilding",
-      "nome_emissor": "CONCESSIONARIA DAS LINHAS 5 E 17 DO METRO DE SAO PAULO S.A.",
-      "cnpj_emissor": "29938085000135",
-      "nome_devedor_real": "CONCESSIONARIA DAS LINHAS 5 E 17 DO METRO DE SAO PAULO S.A.",
-      "cnpj_devedor_real": "29938085000135",
-      "nome_coordenador_lider": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A.",
-      "cnpj_coordenador_lider": "02819125000173",
-      "valor_total_reais": 800000000.0,
-      "data_processo": "2026-11-24",
-      "data_liquidacao_doc": "2026-12-14",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": "3ª (TERCEIRA) EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS EM AÇÕES, DA ESPÉCIE QUIROGRAFÁRIA, COM GARANTIA FIDEJUSSÓRIA ADICIONAL, EM SÉRIE ÚNICA, PARA DISTRIBUIÇÃO PÚBLICA, SOB RITO DE REGISTRO AUTOMÁTICO DE DISTRIBUIÇÃO, DA CONCESSIONÁRIA DAS LINHAS 5 E 17 DO METRÔ DE SÃO PAULO S.A.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "28756_45971",
-          "descricao_serie": "Debêntures",
-          "volume_serie_reais": 800000000.0,
-          "quantidade_ativos": 800000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 0,82%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-11-16",
-          "data_vencimento": "2029-11-16",
-          "forma_amortizacao": "O Valor Nominal Unitário ou saldo do Valor Nominal Unitário das Debêntures, conforme o caso, será amortizado em parcela única, na Data de Vencimento.",
-          "subordinacao": null,
-          "avaliacao_risco": "A Emissora obriga-se a contratar e manter contratada, durante todo o prazo de vigência das Debêntures, a Standard & Poor’s Ratings do Brasil Ltda., a Fitch Ratings Brasil Ltda. ou a Moody’s Local BR Agência de Classificação de Risco Ltda.",
-          "isin": null,
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-11-24",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/f393a874-7199-415b-a9ab-8204acf01e60"
-        },
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-12-01",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/e1527e82-c6d9-41e0-b294-f48b033b4bbb"
-        }
-      ],
-      "participantes": [
-        {
-          "tipo_participante": "COORDENADOR",
-          "razao_social": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A.",
-          "cnpj": "02819125000173"
-        },
-        {
-          "tipo_participante": "OFERTANTE",
-          "razao_social": "CONCESSIONARIA DAS LINHAS 5 E 17 DO METRO DE SAO PAULO S.A.",
-          "cnpj": "29938085000135"
-        },
-        {
-          "tipo_participante": "REQUERENTE",
-          "razao_social": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A.",
-          "cnpj": "02819125000173"
-        },
-        {
-          "tipo_participante": "EMISSOR",
-          "razao_social": "CONCESSIONARIA DAS LINHAS 5 E 17 DO METRO DE SAO PAULO S.A.",
-          "cnpj": "29938085000135"
-        }
-      ],
-      "ativo_secundario": null,
-      "sindicato_distribuicao": [
-        {
-          "banco_id": "BB_UBS",
-          "banco_nome": "BB / UBS BB",
-          "portal_url": "https://www.bb.com.br/site/investimentos/oferta-publica/",
-          "badge_bg": "bg-yellow-50 text-yellow-800 border-yellow-300",
-          "dot_color": "bg-yellow-500",
-          "papel": "Coordenador Líder",
-          "is_lead": true,
-          "razao_social": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A."
-        }
-      ]
-    },
-    {
-      "id_requerimento": "28792",
-      "numero_processo": "SRE/3770/2026",
-      "numero_registro": "",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Aguardando Bookbuilding",
-      "nome_emissor": "COMPANHIA DE GÁS DE MINAS GERAIS - GASMIG",
-      "cnpj_emissor": "22261473000185",
-      "nome_devedor_real": "COMPANHIA DE GÁS DE MINAS GERAIS - GASMIG",
-      "cnpj_devedor_real": "22261473000185",
-      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
-      "cnpj_coordenador_lider": "02332886000104",
-      "valor_total_reais": 350000000.0,
-      "data_processo": "2026-11-23",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": "11ª (DÉCIMA PRIMEIRA) EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS EM AÇÕES, DA ESPÉCIE QUIROGRAFÁRIA, EM SÉRIE ÚNICA, PARA DISTRIBUIÇÃO PÚBLICA, DA COMPANHIA DE GÁS DE MINAS GERAIS – GASMIG",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "28792_46017",
-          "descricao_serie": "Série Única",
-          "volume_serie_reais": 350000000.0,
-          "quantidade_ativos": 350000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 0,65%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-04",
-          "data_vencimento": "2034-12-04",
-          "forma_amortizacao": "O saldo do Valor Nominal Unitário das Debêntures será amortizado em 3 (três) parcelas anuais e consecutivas, a partir do 6º (sexto) ano (inclusive) contado da Data de Emissão, sendo a primeira parcela devida em 4 de dezembro de 2032 e as demais parcelas devidas em cada uma das respectivas datas de amortização das Debêntures e conforme percentuais previstos na Escritura de Emissão.",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRGASMDBS0A7",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-11-23",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1aa75a0a-9f43-4158-8faa-ae067da5f26e"
-        }
-      ],
-      "participantes": [
-        {
-          "tipo_participante": "COORDENADOR",
-          "razao_social": "XP INVESTIMENTOS CCTVM S.A.",
-          "cnpj": "02332886000104"
-        },
-        {
-          "tipo_participante": "OFERTANTE",
-          "razao_social": "COMPANHIA DE GÁS DE MINAS GERAIS - GASMIG",
-          "cnpj": "22261473000185"
-        },
-        {
-          "tipo_participante": "REQUERENTE",
-          "razao_social": "XP INVESTIMENTOS CCTVM S.A.",
-          "cnpj": "02332886000104"
-        },
-        {
-          "tipo_participante": "EMISSOR",
-          "razao_social": "COMPANHIA DE GÁS DE MINAS GERAIS - GASMIG",
-          "cnpj": "22261473000185"
-        }
-      ],
-      "ativo_secundario": null,
-      "sindicato_distribuicao": [
-        {
-          "banco_id": "XP",
-          "banco_nome": "XP Investimentos",
-          "portal_url": "https://ofertaspublicas.xpi.com.br/",
-          "badge_bg": "bg-amber-50 text-amber-700 border-amber-200",
-          "dot_color": "bg-amber-500",
-          "papel": "Coordenador Líder",
-          "is_lead": true,
-          "razao_social": "XP INVESTIMENTOS CCTVM S.A."
         }
       ]
     },
@@ -11230,6 +11042,250 @@
     }
   ],
   "ofertas_recentes": [
+    {
+      "id_requerimento": "29046",
+      "numero_processo": "SRE/3992/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/777",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "RIZA SECURITIZADORA S.A.",
+      "cnpj_emissor": "08769451000108",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "nome_coordenador_lider": "RIZA SECURITIZADORA S.A.",
+      "cnpj_coordenador_lider": "08769451000108",
+      "valor_total_reais": 98068000.0,
+      "data_processo": "2026-12-10",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29046_46352",
+          "descricao_serie": "única",
+          "volume_serie_reais": 98068000.0,
+          "quantidade_ativos": 98068.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-08-31",
+          "data_vencimento": "2031-08-20",
+          "forma_amortizacao": "Os CRI serão amortizados mensalmente, sem carência, a partir de 21/09/2026, à taxa de 0,30% do Valor Nominal Unitário atualizado em cada uma das 59 primeiras Datas de Pagamento, e o saldo remanescente (100%) será amortizado na Data de Vencimento, em 20/08/2031, conforme o Cronograma de Pagamentos do Termo de Securitização.",
+          "subordinacao": "Não há.",
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29038",
+      "numero_processo": "SRE/3990/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/775;CVM/SRE/AUT/CRI/PRI/2026/776",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "VERT COMPANHIA SECURITIZADORA",
+      "cnpj_emissor": "25005683000109",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": "25.005.683/0001-09",
+      "nome_coordenador_lider": "VERT DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA.",
+      "cnpj_coordenador_lider": "48967968000118",
+      "valor_total_reais": 250000000.0,
+      "data_processo": "2026-12-10",
+      "data_liquidacao_doc": "2026-12-11",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29038_46343",
+          "descricao_serie": "Primeira série",
+          "volume_serie_reais": 250000000.0,
+          "quantidade_ativos": 162500.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-02",
+          "data_vencimento": "2041-11-21",
+          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de eventual Resgate Antecipado dos CRI, Amortização Extraordinária Obrigatória, Amortização Extraordinária dos CRI, eventual vencimento antecipado e/ou amortização parcial das obrigações decorrentes dos CRI, nos termos previstos neste Termo de Securitização, o Valor Nominal Unitário dos CRI da Primeira Série ou o Valor Nominal Unitário Atualizado dos CRI da Segunda Série, devido a título de pagamento de Amortização Programada aos Titulares de CRI, será pago conforme cronograma de pagamento previsto no Anexo II ao presente Termo de Securitização.",
+          "subordinacao": "Não há.",
+          "avaliacao_risco": null,
+          "isin": "BRVERTCRIEO9",
+          "matched_ticker": null
+        },
+        {
+          "id_serie": "29038_46344",
+          "descricao_serie": "Segunda série",
+          "volume_serie_reais": 250000000.0,
+          "quantidade_ativos": 87500.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-02",
+          "data_vencimento": "2041-11-21",
+          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de eventual Resgate Antecipado dos CRI, Amortização Extraordinária Obrigatória, Amortização Extraordinária dos CRI, eventual vencimento antecipado e/ou amortização parcial das obrigações decorrentes dos CRI, nos termos previstos neste Termo de Securitização, o Valor Nominal Unitário dos CRI da Primeira Série ou o Valor Nominal Unitário Atualizado dos CRI da Segunda Série, devido a título de pagamento de Amortização Programada aos Titulares de CRI, será pago conforme cronograma de pagamento previsto no Anexo II ao presente Termo de Securitização.",
+          "subordinacao": "Não há.",
+          "avaliacao_risco": null,
+          "isin": "BRVERTCRIEP6",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/356430e5-2494-4206-a552-62dc18ccf5b6"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29015",
+      "numero_processo": "SRE/3986/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/774",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "RIZA SECURITIZADORA S.A.",
+      "cnpj_emissor": "08769451000108",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "nome_coordenador_lider": "TRINUS CAPITAL DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A.",
+      "cnpj_coordenador_lider": "02276653000123",
+      "valor_total_reais": 20000000.0,
+      "data_processo": "2026-12-10",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": "CRI - GAV 2 - 2ª Série",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29015_46311",
+          "descricao_serie": "2ª Série dos CRI",
+          "volume_serie_reais": 20000000.0,
+          "quantidade_ativos": 20000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-09",
+          "data_vencimento": "2031-12-24",
+          "forma_amortizacao": "o Valor Nominal Unitário dos CRI 2ª Série será amortizado mensalmente a partir do 49º (quadragésimo nono) mês contado da Data de Emissão dos CRI, conforme Cláusula 6.5 e cronograma do Anexo I do Termo de Securitização.",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29014",
+      "numero_processo": "SRE/3985/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/773",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "RIZA SECURITIZADORA S.A.",
+      "cnpj_emissor": "08769451000108",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "nome_coordenador_lider": "TRINUS CAPITAL DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A.",
+      "cnpj_coordenador_lider": "02276653000123",
+      "valor_total_reais": 100000000.0,
+      "data_processo": "2026-12-10",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": "CRI - GAV 2 - 1ª Série",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29014_46310",
+          "descricao_serie": "1ª Série dos CRI",
+          "volume_serie_reais": 100000000.0,
+          "quantidade_ativos": 100000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-09",
+          "data_vencimento": "2034-12-22",
+          "forma_amortizacao": "Sem prejuízo da Amortização Antecipada dos CRI e do Resgate Antecipado dos CRI, o Valor Nominal Unitário dos CRI 1ª Série será amortizado integralmente em parcela única, na Data de Vencimento dos CRI 1ª Série, conforme o Anexo I ao Termo de Securitização",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29029",
+      "numero_processo": "SRE/3977/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/772",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "LEVERAGE COMPANHIA SECURITIZADORA",
+      "cnpj_emissor": "48415978000140",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "nome_coordenador_lider": "LEVERAGE COMPANHIA SECURITIZADORA",
+      "cnpj_coordenador_lider": "48415978000140",
+      "valor_total_reais": 26000000.0,
+      "data_processo": "2026-12-10",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": "Oferta pública de distribuição dos Certificados  de Recebíveis Imobiliários da Série Única da 114ª Emissão da Leverage Companhia Securitizadora, com lastro em Créditos Imobiliários devidos pela Gama 01 Empreendimentos SPE Ltda.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29029_46334",
+          "descricao_serie": "CRI da Série Única",
+          "volume_serie_reais": 26000000.0,
+          "quantidade_ativos": 26000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-11-03",
+          "data_vencimento": "2029-09-26",
+          "forma_amortizacao": "Os CRI da Série Única serão integralmente amortizados em caráter ordinário em sua Data de Vencimento, sem prejuízo da possibilidade de Amortização Extraordinária e do Resgate Antecipado, observados os termos e condições do Termo de Securitização e do Anexo “Cronograma de Pagamentos”.",
+          "subordinacao": "Não há.",
+          "avaliacao_risco": "Não há",
+          "isin": "BRLSECCRI7L5",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/e8bb50ba-d2cb-4416-adab-eef557a36b0b"
+        }
+      ],
+      "ativo_secundario": null
+    },
     {
       "id_requerimento": "29006",
       "numero_processo": "SRE/3966/2026",
@@ -11638,6 +11694,65 @@
       "ativo_secundario": null
     },
     {
+      "id_requerimento": "28958",
+      "numero_processo": "SRE/3943/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/548",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "RIZA SECURITIZADORA S.A.",
+      "cnpj_emissor": "08769451000108",
+      "nome_devedor_real": "RIZA SECURITIZADORA S.A.",
+      "cnpj_devedor_real": "08769451000108",
+      "nome_coordenador_lider": "BANCO BS2 S.A.",
+      "cnpj_coordenador_lider": "71027866000134",
+      "valor_total_reais": 75000000.0,
+      "data_processo": "2026-12-08",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "28958_46234",
+          "descricao_serie": "Debêntures, 1ª série (Seniores)",
+          "volume_serie_reais": 75000000.0,
+          "quantidade_ativos": 75000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "CDI + 8,00%",
+          "taxa_remuneracao_maxima": "CDI + 10,00%",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-03",
+          "data_vencimento": "2032-12-20",
+          "forma_amortizacao": "As Debêntures Seniores não serão objeto de amortização programada. O Valor Nominal Unitário será amortizado extraordinariamente após 6 meses de carência contados da Data de Emissão, de forma obrigatória, com os recursos disponíveis no Patrimônio Separado, conforme a Ordem de Alocação de Recursos (Cláusula 7.10 da Escritura de Emissão), incluindo a Amortização Extraordinária Limitada, a Amortização Mínima (para manutenção do Índice de Cobertura RSD em, no mínimo, 130%) e a destinação de 50% dos recursos excedentes, com vencimento final em 20/12/2032.",
+          "subordinacao": null,
+          "avaliacao_risco": "Rating ainda não atribuído. A Standard & Poor's Ratings do Brasil Ltda. foi contratada para atribuir a classificação de risco das Debêntures Seniores, que deverá ser obtida até 01/06/2027 (Cláusula 6.27 da Escritura de Emissão).",
+          "isin": "BRIMWLDBS0C2",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-08",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9430cec1-43ba-4aab-bb8b-e49844f6ed03"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/b0100e63-dca9-4f24-87ca-e33e526beca7"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/ba8c6429-5073-4afe-90fa-a48bb38c7df4"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "28974",
       "numero_processo": "SRE/3934/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/766",
@@ -11741,6 +11856,60 @@
       "ativo_secundario": null
     },
     {
+      "id_requerimento": "28984",
+      "numero_processo": "SRE/3942/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/546",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "LABORATÓRIO TEUTO BRASILEIRO S.A.",
+      "cnpj_emissor": "17159229000176",
+      "nome_devedor_real": "LABORATÓRIO TEUTO BRASILEIRO S.A.",
+      "cnpj_devedor_real": "17159229000176",
+      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
+      "cnpj_coordenador_lider": "04845753000159",
+      "valor_total_reais": 600000000.0,
+      "data_processo": "2026-12-07",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "28984_46270",
+          "descricao_serie": "Debêntures",
+          "volume_serie_reais": 600000000.0,
+          "quantidade_ativos": 600000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 2,30%",
+          "taxa_remuneracao_final": "CDI + 2,30%",
+          "data_emissao": "2026-12-07",
+          "data_vencimento": "2031-12-07",
+          "forma_amortizacao": "Trimestral, a partir do 24º mês, com primeira amortização em 07/12/2028 e última em 07/12/2031.",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": "BRTUTODBS022",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-07",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/65c7a577-4eae-4aa7-aa79-e4fcb8b8c6d4"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/eeb0cbdb-0d0f-4520-97c0-c73d965ee323"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "28983",
       "numero_processo": "SRE/3940/2026",
       "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/536",
@@ -11790,61 +11959,12 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "28952",
-      "numero_processo": "SRE/3920/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/762",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "LEVERAGE COMPANHIA SECURITIZADORA",
-      "cnpj_emissor": "48415978000140",
-      "nome_devedor_real": null,
-      "cnpj_devedor_real": null,
-      "nome_coordenador_lider": "LEVERAGE COMPANHIA SECURITIZADORA",
-      "cnpj_coordenador_lider": "48415978000140",
-      "valor_total_reais": 10000000.0,
-      "data_processo": "2026-12-04",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": "Oferta Pública de Distribuição dos Certificados de Recebíveis Imobiliários da 2ª Série da 44ª Emissão da Leverage Companhia Securitizadora, com lastro em Créditos Imobiliários devidos pela Magik JC Empreendimentos Imobiliários e Construções Ltda.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "28952_46226",
-          "descricao_serie": "CRI da 2ª Série",
-          "volume_serie_reais": 10000000.0,
-          "quantidade_ativos": 10000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-11-30",
-          "data_vencimento": "2028-08-23",
-          "forma_amortizacao": "Os CRI da 2ª Série serão amortizados mensalmente, de acordo com o Anexo I (Cronograma de Pagamentos) do Termo de Securitização, sem prejuízo das hipóteses de Resgate Antecipado, observados os termos e condições do referido instrumento.",
-          "subordinacao": "Não há subordinação.",
-          "avaliacao_risco": "Não há.",
-          "isin": "BRLSECCRI7S0",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-04",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/c72294f1-e644-4bde-a32e-75aff85afcdb"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
       "id_requerimento": "28950",
       "numero_processo": "SRE/3919/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/760;CVM/SRE/AUT/CRI/PRI/2026/761",
       "tipo_ativo": "CRI",
       "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
+      "status_oferta": "Oferta Encerrada",
       "nome_emissor": "B.SEC Companhia de Securitização",
       "cnpj_emissor": "03767538000114",
       "nome_devedor_real": null,
@@ -11900,6 +12020,60 @@
           "nome_documento": "Anúncio de Início da Distribuição",
           "data_publicacao": "2026-12-04",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/d13fdb24-024b-4546-a9c4-f80ef9800ac0"
+        },
+        {
+          "nome_documento": "Anúncio de Encerramento da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/818ec9cf-b03e-404e-a522-3bbfba0252d6"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "28952",
+      "numero_processo": "SRE/3920/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/762",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "LEVERAGE COMPANHIA SECURITIZADORA",
+      "cnpj_emissor": "48415978000140",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "nome_coordenador_lider": "LEVERAGE COMPANHIA SECURITIZADORA",
+      "cnpj_coordenador_lider": "48415978000140",
+      "valor_total_reais": 10000000.0,
+      "data_processo": "2026-12-04",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": "Oferta Pública de Distribuição dos Certificados de Recebíveis Imobiliários da 2ª Série da 44ª Emissão da Leverage Companhia Securitizadora, com lastro em Créditos Imobiliários devidos pela Magik JC Empreendimentos Imobiliários e Construções Ltda.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "28952_46226",
+          "descricao_serie": "CRI da 2ª Série",
+          "volume_serie_reais": 10000000.0,
+          "quantidade_ativos": 10000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-11-30",
+          "data_vencimento": "2028-08-23",
+          "forma_amortizacao": "Os CRI da 2ª Série serão amortizados mensalmente, de acordo com o Anexo I (Cronograma de Pagamentos) do Termo de Securitização, sem prejuízo das hipóteses de Resgate Antecipado, observados os termos e condições do referido instrumento.",
+          "subordinacao": "Não há subordinação.",
+          "avaliacao_risco": "Não há.",
+          "isin": "BRLSECCRI7S0",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-04",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/c72294f1-e644-4bde-a32e-75aff85afcdb"
         }
       ],
       "ativo_secundario": null
@@ -12578,6 +12752,97 @@
       "ativo_secundario": null
     },
     {
+      "id_requerimento": "28883",
+      "numero_processo": "SRE/3852/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/537;CVM/SRE/AUT/DEB/PRI/2026/538",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "USINA DE ENERGIA FOTOVOLTAICA PEDRO LEOPOLDO I S.A",
+      "cnpj_emissor": "48194615000122",
+      "nome_devedor_real": "USINA DE ENERGIA FOTOVOLTAICA PEDRO LEOPOLDO I S.A",
+      "cnpj_devedor_real": "48194615000122",
+      "nome_coordenador_lider": "BANCO BRADESCO BBI S.A.",
+      "cnpj_coordenador_lider": "06271464000119",
+      "valor_total_reais": 136000000.0,
+      "data_processo": "2026-11-30",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "28883_46140",
+          "descricao_serie": "1ª Série",
+          "volume_serie_reais": 136000000.0,
+          "quantidade_ativos": 116000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "IPCA + 8,5000%",
+          "taxa_remuneracao_maxima": "IPCA + 1,00%",
+          "taxa_remuneracao_final": "IPCA + 8,5000%",
+          "data_emissao": "2026-11-30",
+          "data_vencimento": "2037-11-15",
+          "forma_amortizacao": "Customizada, a partir do 12º mês (inclusive) contado da Data de Emissão",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null
+        },
+        {
+          "id_serie": "28883_46141",
+          "descricao_serie": "2ª Série",
+          "volume_serie_reais": 136000000.0,
+          "quantidade_ativos": 20000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "IPCA + 10,6163%",
+          "taxa_remuneracao_maxima": "IPCA + 3,00%",
+          "taxa_remuneracao_final": "IPCA + 10,6163%",
+          "data_emissao": "2026-11-30",
+          "data_vencimento": "2039-05-15",
+          "forma_amortizacao": "Customizado, a partir do 96º mês (inclusive) contado da Data de Emissão",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-11-30",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/b75f4270-b652-45ff-8490-4b4ef2d802ab"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-03",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/ba4eb911-33f0-437e-98e8-b96191430408"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-04",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1bb62b43-1377-4a06-9ca3-aaf75701b6bf"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-07",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/76451e49-898a-440c-8253-58cbe96d5469"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-08",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9a30b978-15e6-462a-b43f-b858b5fe4e1c"
+        },
+        {
+          "nome_documento": "Anúncio de Encerramento da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/89da8178-01f9-4a2c-8ada-036955109f92"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "28853",
       "numero_processo": "SRE/3848/2026",
       "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/532",
@@ -12838,82 +13103,55 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "28883",
-      "numero_processo": "SRE/3852/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/537;CVM/SRE/AUT/DEB/PRI/2026/538",
+      "id_requerimento": "28860",
+      "numero_processo": "SRE/3836/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/523",
       "tipo_ativo": "DEB",
       "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "USINA DE ENERGIA FOTOVOLTAICA PEDRO LEOPOLDO I S.A",
-      "cnpj_emissor": "48194615000122",
-      "nome_devedor_real": "USINA DE ENERGIA FOTOVOLTAICA PEDRO LEOPOLDO I S.A",
-      "cnpj_devedor_real": "48194615000122",
-      "nome_coordenador_lider": "BANCO BRADESCO BBI S.A.",
-      "cnpj_coordenador_lider": "06271464000119",
-      "valor_total_reais": 136000000.0,
-      "data_processo": "2026-11-30",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "COMPANHIA BRASILEIRA DE DISTRIBUIÇÃO",
+      "cnpj_emissor": "47508411000156",
+      "nome_devedor_real": "COMPANHIA BRASILEIRA DE DISTRIBUIÇÃO",
+      "cnpj_devedor_real": "47508411000156",
+      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
+      "cnpj_coordenador_lider": "04845753000159",
+      "valor_total_reais": 20658255.0,
+      "data_processo": "2026-11-27",
       "data_liquidacao_doc": null,
       "data_vencimento_doc": null,
-      "possui_book": 1,
+      "possui_book": 0,
       "resumo_oferta": null,
       "matched_ticker": null,
       "matched_isin": null,
       "series": [
         {
-          "id_serie": "28883_46140",
-          "descricao_serie": "1ª Série",
-          "volume_serie_reais": 136000000.0,
-          "quantidade_ativos": 116000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "IPCA + 8,5000%",
-          "taxa_remuneracao_maxima": "IPCA + 1,00%",
-          "taxa_remuneracao_final": "IPCA + 8,5000%",
-          "data_emissao": "2026-11-30",
-          "data_vencimento": "2037-11-15",
-          "forma_amortizacao": "Customizada, a partir do 12º mês (inclusive) contado da Data de Emissão",
+          "id_serie": "28860_46111",
+          "descricao_serie": "Debentures Simples",
+          "volume_serie_reais": 20658255.0,
+          "quantidade_ativos": 20658255.0,
+          "pu_nominal": 1.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-11-10",
+          "data_vencimento": "2028-11-10",
+          "forma_amortizacao": "Bullet",
           "subordinacao": null,
           "avaliacao_risco": null,
-          "isin": null,
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "28883_46141",
-          "descricao_serie": "2ª Série",
-          "volume_serie_reais": 136000000.0,
-          "quantidade_ativos": 20000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "IPCA + 10,6163%",
-          "taxa_remuneracao_maxima": "IPCA + 3,00%",
-          "taxa_remuneracao_final": "IPCA + 10,6163%",
-          "data_emissao": "2026-11-30",
-          "data_vencimento": "2039-05-15",
-          "forma_amortizacao": "Customizado, a partir do 96º mês (inclusive) contado da Data de Emissão",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": null,
+          "isin": "BRPCARDBS0K8",
           "matched_ticker": null
         }
       ],
       "documentos": [
         {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-11-30",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/b75f4270-b652-45ff-8490-4b4ef2d802ab"
-        },
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-12-03",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/ba4eb911-33f0-437e-98e8-b96191430408"
-        },
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-12-04",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1bb62b43-1377-4a06-9ca3-aaf75701b6bf"
-        },
-        {
           "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-07",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/76451e49-898a-440c-8253-58cbe96d5469"
+          "data_publicacao": "2026-11-27",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/4212e637-acdc-4a79-bbc5-fa5ff0f5cec5"
+        },
+        {
+          "nome_documento": "Anúncio de Encerramento da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1242cafa-fe5b-4bdc-8326-8dd8bb68c40b"
         }
       ],
       "ativo_secundario": null
@@ -12973,55 +13211,6 @@
           "nome_documento": "Anúncio de Encerramento da Distribuição",
           "data_publicacao": "2026-12-09",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/edbc3288-7bd0-4c04-ae79-a2e4f9e03e59"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "28860",
-      "numero_processo": "SRE/3836/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/523",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "COMPANHIA BRASILEIRA DE DISTRIBUIÇÃO",
-      "cnpj_emissor": "47508411000156",
-      "nome_devedor_real": "COMPANHIA BRASILEIRA DE DISTRIBUIÇÃO",
-      "cnpj_devedor_real": "47508411000156",
-      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
-      "cnpj_coordenador_lider": "04845753000159",
-      "valor_total_reais": 20658255.0,
-      "data_processo": "2026-11-27",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "28860_46111",
-          "descricao_serie": "Debentures Simples",
-          "volume_serie_reais": 20658255.0,
-          "quantidade_ativos": 20658255.0,
-          "pu_nominal": 1.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-11-10",
-          "data_vencimento": "2028-11-10",
-          "forma_amortizacao": "Bullet",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRPCARDBS0K8",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-11-27",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/4212e637-acdc-4a79-bbc5-fa5ff0f5cec5"
         }
       ],
       "ativo_secundario": null
@@ -13757,6 +13946,65 @@
       "ativo_secundario": null
     },
     {
+      "id_requerimento": "28756",
+      "numero_processo": "SRE/3790/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/545",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "CONCESSIONARIA DAS LINHAS 5 E 17 DO METRO DE SAO PAULO S.A.",
+      "cnpj_emissor": "29938085000135",
+      "nome_devedor_real": "CONCESSIONARIA DAS LINHAS 5 E 17 DO METRO DE SAO PAULO S.A.",
+      "cnpj_devedor_real": "29938085000135",
+      "nome_coordenador_lider": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A.",
+      "cnpj_coordenador_lider": "02819125000173",
+      "valor_total_reais": 800000000.0,
+      "data_processo": "2026-11-24",
+      "data_liquidacao_doc": "2026-12-14",
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": "3ª (TERCEIRA) EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS EM AÇÕES, DA ESPÉCIE QUIROGRAFÁRIA, COM GARANTIA FIDEJUSSÓRIA ADICIONAL, EM SÉRIE ÚNICA, PARA DISTRIBUIÇÃO PÚBLICA, SOB RITO DE REGISTRO AUTOMÁTICO DE DISTRIBUIÇÃO, DA CONCESSIONÁRIA DAS LINHAS 5 E 17 DO METRÔ DE SÃO PAULO S.A.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "28756_45971",
+          "descricao_serie": "Debêntures",
+          "volume_serie_reais": 800000000.0,
+          "quantidade_ativos": 800000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "CDI + 0,82%",
+          "taxa_remuneracao_maxima": "CDI + 0,82%",
+          "taxa_remuneracao_final": "CDI + 0,82%",
+          "data_emissao": "2026-11-16",
+          "data_vencimento": "2029-11-16",
+          "forma_amortizacao": "O Valor Nominal Unitário ou saldo do Valor Nominal Unitário das Debêntures, conforme o caso, será amortizado em parcela única, na Data de Vencimento.",
+          "subordinacao": null,
+          "avaliacao_risco": "A Emissora obriga-se a contratar e manter contratada, durante todo o prazo de vigência das Debêntures, a Standard & Poor’s Ratings do Brasil Ltda., a Fitch Ratings Brasil Ltda. ou a Moody’s Local BR Agência de Classificação de Risco Ltda.",
+          "isin": null,
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-11-24",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/f393a874-7199-415b-a9ab-8204acf01e60"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-01",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/e1527e82-c6d9-41e0-b294-f48b033b4bbb"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/a95bdf0a-bbdf-4c1e-9d6b-68502f459e67"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "28791",
       "numero_processo": "SRE/3769/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/739",
@@ -13914,6 +14162,65 @@
           "nome_documento": "Anúncio de Início da Distribuição",
           "data_publicacao": "2026-11-23",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/e33e5fca-ab6c-486b-b1da-a31fd05b86b6"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "28792",
+      "numero_processo": "SRE/3770/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/547",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "COMPANHIA DE GÁS DE MINAS GERAIS - GASMIG",
+      "cnpj_emissor": "22261473000185",
+      "nome_devedor_real": "COMPANHIA DE GÁS DE MINAS GERAIS - GASMIG",
+      "cnpj_devedor_real": "22261473000185",
+      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
+      "cnpj_coordenador_lider": "02332886000104",
+      "valor_total_reais": 350000000.0,
+      "data_processo": "2026-11-23",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": "11ª (DÉCIMA PRIMEIRA) EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS EM AÇÕES, DA ESPÉCIE QUIROGRAFÁRIA, EM SÉRIE ÚNICA, PARA DISTRIBUIÇÃO PÚBLICA, DA COMPANHIA DE GÁS DE MINAS GERAIS – GASMIG",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "28792_46017",
+          "descricao_serie": "Série Única",
+          "volume_serie_reais": 350000000.0,
+          "quantidade_ativos": 350000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "CDI + 0,65%",
+          "taxa_remuneracao_maxima": "CDI + 0,65%",
+          "taxa_remuneracao_final": "CDI + 0,65%",
+          "data_emissao": "2026-12-04",
+          "data_vencimento": "2034-12-04",
+          "forma_amortizacao": "O saldo do Valor Nominal Unitário das Debêntures será amortizado em 3 (três) parcelas anuais e consecutivas, a partir do 6º (sexto) ano (inclusive) contado da Data de Emissão, sendo a primeira parcela devida em 4 de dezembro de 2032 e as demais parcelas devidas em cada uma das respectivas datas de amortização das Debêntures e conforme percentuais previstos na Escritura de Emissão.",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": "BRGASMDBS0A7",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-11-23",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1aa75a0a-9f43-4158-8faa-ae067da5f26e"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/4fc6f4d7-ca0e-4884-b2a6-f7894defdeb2"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2e34a86b-1147-419f-a888-6eaeb3cbbbff"
         }
       ],
       "ativo_secundario": null
@@ -14693,6 +15000,70 @@
       "ativo_secundario": null
     },
     {
+      "id_requerimento": "28692",
+      "numero_processo": "SRE/3687/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/544",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "BRK AMBIENTAL PARTICIPAÇÕES S.A.",
+      "cnpj_emissor": "24396489000120",
+      "nome_devedor_real": "BRK AMBIENTAL PARTICIPAÇÕES S.A.",
+      "cnpj_devedor_real": "24396489000120",
+      "nome_coordenador_lider": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A.",
+      "cnpj_coordenador_lider": "02819125000173",
+      "valor_total_reais": 1150000000.0,
+      "data_processo": "2026-11-13",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "28692_45854",
+          "descricao_serie": "Debêntures Série Única",
+          "volume_serie_reais": 1150000000.0,
+          "quantidade_ativos": 1150000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "CDI + 2,90%",
+          "taxa_remuneracao_maxima": "CDI + 2,90%",
+          "taxa_remuneracao_final": "CDI + 2,90%",
+          "data_emissao": "2026-12-05",
+          "data_vencimento": "2029-12-05",
+          "forma_amortizacao": "O Valor Nominal Unitário ou saldo do Valor Nominal Unitário das Debêntures, conforme o caso, será amortizado em uma única data, qual seja, na Data de Vencimento.",
+          "subordinacao": null,
+          "avaliacao_risco": "A+.br",
+          "isin": "BRBRKPDBS0D2",
+          "matched_ticker": null
+        }
+      ],
+      "documentos": [
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-11-13",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/7e5c81a0-cbf2-4114-9cfa-0b8ccb786ccb"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-08",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/bc787a7e-1d14-403c-8158-91ddcb0abcc6"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-09",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/17f05c51-8056-40ba-8e88-ef199ac90922"
+        },
+        {
+          "nome_documento": "Anúncio de Encerramento da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2a9f1988-33c7-4c7a-a22a-6b1b8f7d3743"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "28698",
       "numero_processo": "SRE/3685/2026",
       "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/520",
@@ -14817,65 +15188,6 @@
         "ticker": "CRA0260080X",
         "isin": "BRECOACRANY3"
       }
-    },
-    {
-      "id_requerimento": "28692",
-      "numero_processo": "SRE/3687/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/544",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "BRK AMBIENTAL PARTICIPAÇÕES S.A.",
-      "cnpj_emissor": "24396489000120",
-      "nome_devedor_real": "BRK AMBIENTAL PARTICIPAÇÕES S.A.",
-      "cnpj_devedor_real": "24396489000120",
-      "nome_coordenador_lider": "UBS BB Corretora de Câmbio, Títulos e Valores Mobiliários S.A.",
-      "cnpj_coordenador_lider": "02819125000173",
-      "valor_total_reais": 1150000000.0,
-      "data_processo": "2026-11-13",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "28692_45854",
-          "descricao_serie": "Debêntures Série Única",
-          "volume_serie_reais": 1150000000.0,
-          "quantidade_ativos": 1150000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "CDI + 2,90%",
-          "taxa_remuneracao_maxima": "CDI + 2,90%",
-          "taxa_remuneracao_final": "CDI + 2,90%",
-          "data_emissao": "2026-12-05",
-          "data_vencimento": "2029-12-05",
-          "forma_amortizacao": "O Valor Nominal Unitário ou saldo do Valor Nominal Unitário das Debêntures, conforme o caso, será amortizado em uma única data, qual seja, na Data de Vencimento.",
-          "subordinacao": null,
-          "avaliacao_risco": "A+.br",
-          "isin": "BRBRKPDBS0D2",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-11-13",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/7e5c81a0-cbf2-4114-9cfa-0b8ccb786ccb"
-        },
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-12-08",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/bc787a7e-1d14-403c-8158-91ddcb0abcc6"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-09",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/17f05c51-8056-40ba-8e88-ef199ac90922"
-        }
-      ],
-      "ativo_secundario": null
     },
     {
       "id_requerimento": "28635",
@@ -26808,645 +27120,6 @@
         }
       ],
       "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "27844",
-      "numero_processo": "SRE/2898/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/432",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Oferta Encerrada",
-      "nome_emissor": "TRANSNORTE ENERGIA S.A.",
-      "cnpj_emissor": "14683671000109",
-      "nome_devedor_real": "TRANSNORTE ENERGIA S.A.",
-      "cnpj_devedor_real": "14683671000109",
-      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
-      "cnpj_coordenador_lider": "04845753000159",
-      "valor_total_reais": 700000000.0,
-      "data_processo": "2026-09-16",
-      "data_liquidacao_doc": "2026-09-17",
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": "TENG16",
-      "matched_isin": "BRTENGDBS041",
-      "series": [
-        {
-          "id_serie": "27844_44630",
-          "descricao_serie": "Debentures simples",
-          "volume_serie_reais": 700000000.0,
-          "quantidade_ativos": 700000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "CDI + 0,20%",
-          "taxa_remuneracao_maxima": "CDI + 0,20%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2027-09-15",
-          "forma_amortizacao": "uma única data, qual seja, na Data de Vencimento das Debêntures",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRTENGDBS041",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-09-09",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/68331414-55b7-4915-aa87-e78011e77c43"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-16",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/4e89a39c-3a63-475d-8422-389eed316689"
-        },
-        {
-          "nome_documento": "Anúncio de Encerramento da Distribuição",
-          "data_publicacao": "2026-09-23",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/56bae43a-1b98-42b0-987b-fe65ee5c12af"
-        }
-      ],
-      "ativo_secundario": {
-        "ticker": "TENG16",
-        "isin": "BRTENGDBS041"
-      }
-    },
-    {
-      "id_requerimento": "27886",
-      "numero_processo": "SRE/2934/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/431",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Oferta Encerrada",
-      "nome_emissor": "ECTE - EMPRESA CATARINENSE DE TRANSMISSAO DE ENERGIA S/A",
-      "cnpj_emissor": "03984987000114",
-      "nome_devedor_real": "ECTE - EMPRESA CATARINENSE DE TRANSMISSAO DE ENERGIA S/A",
-      "cnpj_devedor_real": "03984987000114",
-      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
-      "cnpj_coordenador_lider": "02332886000104",
-      "valor_total_reais": 40000000.0,
-      "data_processo": "2026-09-16",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": "ECTEA1",
-      "matched_isin": "BRECTEDBS0B4",
-      "series": [
-        {
-          "id_serie": "27886_44692",
-          "descricao_serie": "Série Única",
-          "volume_serie_reais": 40000000.0,
-          "quantidade_ativos": 40000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "CDI + 0,36%",
-          "taxa_remuneracao_maxima": "CDI + 0,36%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-16",
-          "data_vencimento": "2029-09-16",
-          "forma_amortizacao": "Saldo do Valor Nominal Unitário das Debêntures será amortizado em 3 (três) parcelas anuais, a partir do 12º (décimo segundo) mês (inclusive) contado da Data de Emissão, sendo a primeira paga em 16 de setembro de 2027.",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRECTEDBS0B4",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-09-11",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/e0acb5c1-0fbb-4844-88dd-472ffa0357df"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-16",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/93a55c9c-81b5-490f-ac3d-86c3defd385f"
-        },
-        {
-          "nome_documento": "Anúncio de Encerramento da Distribuição",
-          "data_publicacao": "2026-09-18",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/aaef39dc-a711-40ab-a3c3-96144ea4626b"
-        }
-      ],
-      "ativo_secundario": {
-        "ticker": "ECTEA1",
-        "isin": "BRECTEDBS0B4"
-      }
-    },
-    {
-      "id_requerimento": "27885",
-      "numero_processo": "SRE/2935/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/430",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Oferta Encerrada",
-      "nome_emissor": "EMPRESA NORTE DE TRANSMISSAO DE ENERGIA S.A.",
-      "cnpj_emissor": "05321987000160",
-      "nome_devedor_real": "EMPRESA NORTE DE TRANSMISSAO DE ENERGIA S.A.",
-      "cnpj_devedor_real": "05321987000160",
-      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
-      "cnpj_coordenador_lider": "02332886000104",
-      "valor_total_reais": 105000000.0,
-      "data_processo": "2026-09-16",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": "ENTE19",
-      "matched_isin": "BRENTEDBS095",
-      "series": [
-        {
-          "id_serie": "27885_44691",
-          "descricao_serie": "Série Única",
-          "volume_serie_reais": 105000000.0,
-          "quantidade_ativos": 105000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "CDI + 0,33%",
-          "taxa_remuneracao_maxima": "CDI + 0,33%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-16",
-          "data_vencimento": "2030-03-16",
-          "forma_amortizacao": "O saldo do Valor Nominal Unitário das Debêntures, será amortizado em 5 (cinco) parcelas semestrais, a partir do 18º (décimo oitavo) mês (inclusive) contado da Data de Emissão, sendo a primeira paga em 16 de março de 2028.",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRENTEDBS095",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-09-11",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/264cc7a6-5c91-4285-8b62-9eef70f4ec23"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-16",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/88758b26-8f2f-4da7-9df8-abaebb7bd676"
-        },
-        {
-          "nome_documento": "Anúncio de Encerramento da Distribuição",
-          "data_publicacao": "2026-09-18",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/75b4d860-2f27-4cdc-a3d6-6b1a393932c0"
-        }
-      ],
-      "ativo_secundario": {
-        "ticker": "ENTE19",
-        "isin": "BRENTEDBS095"
-      }
-    },
-    {
-      "id_requerimento": "27884",
-      "numero_processo": "SRE/2936/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/429",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Oferta Encerrada",
-      "nome_emissor": "EMPRESA AMAZONENSE DE TRANSMISSAO DE ENERGIA S/A",
-      "cnpj_emissor": "04416935000104",
-      "nome_devedor_real": "EMPRESA AMAZONENSE DE TRANSMISSAO DE ENERGIA S/A",
-      "cnpj_devedor_real": "04416935000104",
-      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
-      "cnpj_coordenador_lider": "02332886000104",
-      "valor_total_reais": 85000000.0,
-      "data_processo": "2026-09-16",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "27884_44690",
-          "descricao_serie": "Série Única",
-          "volume_serie_reais": 85000000.0,
-          "quantidade_ativos": 85000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "CDI + 0,31%",
-          "taxa_remuneracao_maxima": "CDI + 0,31%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-16",
-          "data_vencimento": "2029-09-16",
-          "forma_amortizacao": "O saldo do Valor Nominal Unitário das Debêntures, será amortizado em 5 (cinco) parcelas semestrais, a partir do 12º (décimo segundo) mês (inclusive) contado da Data de Emissão, sendo a primeira paga em 16 de setembro de 2027.",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BREATEDBS0G5",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-09-11",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/8d5055e0-d605-4eb7-b970-954c87956179"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-16",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/e4d71065-9672-48dd-a60d-6b7b2076de84"
-        },
-        {
-          "nome_documento": "Anúncio de Encerramento da Distribuição",
-          "data_publicacao": "2026-09-18",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/66c0d7bf-a052-45a3-bedc-51f3645d7f39"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "27831",
-      "numero_processo": "SRE/2952/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/578;CVM/SRE/AUT/CRI/PRI/2026/579;CVM/SRE/AUT/CRI/PRI/2026/580;CVM/SRE/AUT/CRI/PRI/2026/581",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Oferta Encerrada",
-      "nome_emissor": "CIA PROVINCIA DE SECURITIZAÇÃO",
-      "cnpj_emissor": "04200649000107",
-      "nome_devedor_real": "OG 05 SPE EMPREENDIM",
-      "cnpj_devedor_real": null,
-      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
-      "cnpj_coordenador_lider": "33775974000104",
-      "valor_total_reais": 131300000.0,
-      "data_processo": "2026-09-15",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": "BRPVSCCRI9X1",
-      "series": [
-        {
-          "id_serie": "27831_44608",
-          "descricao_serie": "CRI da 1° Série",
-          "volume_serie_reais": 131300000.0,
-          "quantidade_ativos": 37000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2029-05-25",
-          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de Amortização Extraordinária Compulsória e/ou do Resgate Antecipado Total dos CRI, nos termos deste Termo, o Valor Nominal Unitário ou o saldo do Valor Nominal Unitário dos CRI, conforme o caso, será objeto de Amortização Programada conforme cronograma de pagamentos previsto no Anexo II a este Termo.",
-          "subordinacao": "Não há.",
-          "avaliacao_risco": "Os CRI objeto desta emissão não serão objeto de análise de classificação de risco.",
-          "isin": "BRPVSCCRI9X1",
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "27831_44611",
-          "descricao_serie": "CRI da 2ª Série",
-          "volume_serie_reais": 131300000.0,
-          "quantidade_ativos": 30000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2029-05-28",
-          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de Amortização Extraordinária Compulsória e/ou do Resgate Antecipado Total dos CRI, nos termos deste Termo, o Valor Nominal Unitário ou o saldo do Valor Nominal Unitário dos CRI, conforme o caso, será objeto de Amortização Programada conforme cronograma de pagamentos previsto no Anexo II a este Termo.",
-          "subordinacao": "Não há.",
-          "avaliacao_risco": "Os CRI objeto desta emissão não serão objeto de análise de classificação de risco.",
-          "isin": "BRPVSCCRI9Y9",
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "27831_44612",
-          "descricao_serie": "CRI da 3ª Série",
-          "volume_serie_reais": 131300000.0,
-          "quantidade_ativos": 30000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2029-05-29",
-          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de Amortização Extraordinária Compulsória e/ou do Resgate Antecipado Total dos CRI, nos termos deste Termo, o Valor Nominal Unitário ou o saldo do Valor Nominal Unitário dos CRI, conforme o caso, será objeto de Amortização Programada conforme cronograma de pagamentos previsto no Anexo II a este Termo.",
-          "subordinacao": "Não há.",
-          "avaliacao_risco": "Os CRI objeto desta emissão não serão objeto de análise de classificação de risco.",
-          "isin": "BRPVSCCRIC13",
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "27831_44613",
-          "descricao_serie": "CRI da 4ª Série",
-          "volume_serie_reais": 131300000.0,
-          "quantidade_ativos": 34300.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2029-05-30",
-          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de Amortização Extraordinária Compulsória e/ou do Resgate Antecipado Total dos CRI, nos termos deste Termo, o Valor Nominal Unitário ou o saldo do Valor Nominal Unitário dos CRI, conforme o caso, será objeto de Amortização Programada conforme cronograma de pagamentos previsto no Anexo II a este Termo.",
-          "subordinacao": "Não há.",
-          "avaliacao_risco": "Os CRI objeto desta emissão não serão objeto de análise de classificação de risco.",
-          "isin": "BRPVSCCRIC21",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-15",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9a291e4a-d7e8-4b66-80a4-6438210cf689"
-        },
-        {
-          "nome_documento": "Anúncio de Encerramento da Distribuição",
-          "data_publicacao": "2026-10-15",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/26cb535a-82e1-45ac-9916-22d59a641889"
-        }
-      ],
-      "ativo_secundario": {
-        "ticker": "26I0941201",
-        "isin": "BRPVSCCRI9X1"
-      }
-    },
-    {
-      "id_requerimento": "27920",
-      "numero_processo": "SRE/2968/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/428",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Oferta Encerrada",
-      "nome_emissor": "AXIA ENERGIA S.A.",
-      "cnpj_emissor": "00001180000126",
-      "nome_devedor_real": "AXIA ENERGIA S.A.",
-      "cnpj_devedor_real": "00001180000126",
-      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
-      "cnpj_coordenador_lider": "04845753000159",
-      "valor_total_reais": 1500000000.0,
-      "data_processo": "2026-09-15",
-      "data_liquidacao_doc": "2026-09-21",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "27920_44739",
-          "descricao_serie": "Série Única",
-          "volume_serie_reais": 1500000000.0,
-          "quantidade_ativos": 1500000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2033-09-15",
-          "forma_amortizacao": "Bullet",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRAXIADBS0K1",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-15",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/02ecedb0-a8cf-4e69-9658-15a684499d69"
-        },
-        {
-          "nome_documento": "Anúncio de Encerramento da Distribuição",
-          "data_publicacao": "2026-09-22",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/df2d950f-eebb-4f52-acc8-27edcdefb5bd"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "27909",
-      "numero_processo": "SRE/2964/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/582;CVM/SRE/AUT/CRI/PRI/2026/583",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "BSI CAPITAL SECURITIZADORA S.A.",
-      "cnpj_emissor": "11257352000143",
-      "nome_devedor_real": "CONVIVA",
-      "cnpj_devedor_real": null,
-      "nome_coordenador_lider": "BSI CAPITAL SECURITIZADORA S.A.",
-      "cnpj_coordenador_lider": "11257352000143",
-      "valor_total_reais": 10000000.0,
-      "data_processo": "2026-09-15",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": "25K0012201",
-      "matched_isin": "BRBSIPCRI0M1",
-      "series": [
-        {
-          "id_serie": "27909_44722",
-          "descricao_serie": "1ª SÉRIE",
-          "volume_serie_reais": 10000000.0,
-          "quantidade_ativos": 5000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2030-09-15",
-          "forma_amortizacao": "Na data de vencimento",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRBSIPCRI0M1",
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "27909_44731",
-          "descricao_serie": "2ª série",
-          "volume_serie_reais": 10000000.0,
-          "quantidade_ativos": 5000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2030-09-15",
-          "forma_amortizacao": "no vencimento",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRBSIPCRI0M1",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-22",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/5fc5253b-7dc9-4758-9311-ee70541b1c28"
-        }
-      ],
-      "ativo_secundario": {
-        "ticker": "25K0012201",
-        "isin": "BRBSIPCRI0M1"
-      }
-    },
-    {
-      "id_requerimento": "27905",
-      "numero_processo": "SRE/2954/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/427",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "AUTOGERACAO SOLAR COMPARTILHADA SUDESTE S.A",
-      "cnpj_emissor": "48984443000190",
-      "nome_devedor_real": null,
-      "cnpj_devedor_real": null,
-      "nome_coordenador_lider": "LASTRO RDV DTVM Ltda",
-      "cnpj_coordenador_lider": "71590442000183",
-      "valor_total_reais": 192500000.0,
-      "data_processo": "2026-09-15",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "27905_44718",
-          "descricao_serie": "DEBÊNTURES SIMPLES",
-          "volume_serie_reais": 192500000.0,
-          "quantidade_ativos": 195500.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-03",
-          "data_vencimento": "2027-09-03",
-          "forma_amortizacao": "O Valor Nominal Unitário das Debêntures será amortizado em sua totalidade na Data de Vencimento (“Data de Amortização”)",
-          "subordinacao": null,
-          "avaliacao_risco": "Não há",
-          "isin": null,
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "27897",
-      "numero_processo": "SRE/2944/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/573;CVM/SRE/AUT/CRI/PRI/2026/574;CVM/SRE/AUT/CRI/PRI/2026/575;CVM/SRE/AUT/CRI/PRI/2026/576;CVM/SRE/AUT/CRI/PRI/2026/577",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "OPEA SECURITIZADORA S.A.",
-      "cnpj_emissor": "02773542000122",
-      "nome_devedor_real": "PERFORMANCE",
-      "cnpj_devedor_real": "36.113.876/0004-34",
-      "nome_coordenador_lider": "LASTRO RDV DTVM Ltda",
-      "cnpj_coordenador_lider": "71590442000183",
-      "valor_total_reais": 240389000.0,
-      "data_processo": "2026-09-14",
-      "data_liquidacao_doc": "2026-09-15",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": "26H2646453",
-      "matched_isin": "BRRBRACIR4H0",
-      "series": [
-        {
-          "id_serie": "27897_44705",
-          "descricao_serie": "CRI 1º SÉRIE",
-          "volume_serie_reais": 240389000.0,
-          "quantidade_ativos": 104136.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-14",
-          "data_vencimento": "2029-09-20",
-          "forma_amortizacao": "De acordo com as respectivas Datas de Pagamento indicadas no Anexo “Cronograma de Pagamentos, SOMENTE NO VENCIMENTO.",
-          "subordinacao": "NÃO HÁ",
-          "avaliacao_risco": "NÃO HÁ",
-          "isin": "BRRBRACIR4H0",
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "27897_44706",
-          "descricao_serie": "CRI 2º SÉRIE",
-          "volume_serie_reais": 240389000.0,
-          "quantidade_ativos": 32659.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-14",
-          "data_vencimento": "2029-09-20",
-          "forma_amortizacao": "De acordo com as respectivas Datas de Pagamento indicadas no Anexo “Cronograma de Pagamentos”.",
-          "subordinacao": "NÃO HÁ",
-          "avaliacao_risco": "NÃO HÁ",
-          "isin": "BRRBRACIR4I8",
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "27897_44707",
-          "descricao_serie": "CRI 3º SÉRIE",
-          "volume_serie_reais": 240389000.0,
-          "quantidade_ativos": 36023.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-14",
-          "data_vencimento": "2029-09-20",
-          "forma_amortizacao": "De acordo com as respectivas Datas de Pagamento indicadas no Anexo “Cronograma de Pagamentos",
-          "subordinacao": "NÃO HÁ",
-          "avaliacao_risco": "NÃO HÁ",
-          "isin": "BRRBRACIR4J6",
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "27897_44708",
-          "descricao_serie": "CRI 4º SÉRIE",
-          "volume_serie_reais": 240389000.0,
-          "quantidade_ativos": 32148.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-14",
-          "data_vencimento": "2029-09-20",
-          "forma_amortizacao": "De acordo com as respectivas Datas de Pagamento indicadas no Anexo “Cronograma de Pagamentos”.",
-          "subordinacao": "NÃO HÁ",
-          "avaliacao_risco": "NÃO HÁ",
-          "isin": "BRRBRACIR4K4",
-          "matched_ticker": null
-        },
-        {
-          "id_serie": "27897_44709",
-          "descricao_serie": "CRI 5º SÉRIE",
-          "volume_serie_reais": 240389000.0,
-          "quantidade_ativos": 35423.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-14",
-          "data_vencimento": "2029-09-20",
-          "forma_amortizacao": "De acordo com as respectivas Datas de Pagamento indicadas no Anexo “Cronograma de Pagamentos”.",
-          "subordinacao": "NÃO HÁ",
-          "avaliacao_risco": "NÃO HÁ",
-          "isin": "BRRBRACIR4L2",
-          "matched_ticker": null
-        }
-      ],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-14",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/31e5253e-6edf-47fb-b006-4b65dc5fb6d8"
-        }
-      ],
-      "ativo_secundario": {
-        "ticker": "26H2646453",
-        "isin": "BRRBRACIR4H0"
-      }
     }
   ]
 }

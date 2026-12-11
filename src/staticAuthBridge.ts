@@ -2,6 +2,7 @@ import { signInWithPopup, signOut } from 'firebase/auth';
 import { auth, googleProvider, isFirebaseConfigured } from './utils/firebase';
 import { syncAuthCache, type CachedAuthUser } from './utils/authCache';
 import { recordUserLead } from './utils/authLead';
+import { trackGoogleLoginConversion } from './utils/googleAds';
 
 const ADMIN_EMAILS = ['neves.leonardoc@gmail.com'];
 const POSTHOG_KEY = 'phc_DmT88xtTtZeJqtLN7M7k7TM2PrWUtNz3B465c9ZfTwV8';
@@ -64,6 +65,7 @@ export async function staticLoginWithGoogle(origin = 'navbar'): Promise<CachedAu
 
     syncAuthCache(loggedUser);
     await recordUserLead(loggedUser, origin);
+    trackGoogleLoginConversion(`static_${origin}`);
     trackStaticLoginBeacon(
       loggedUser.uid,
       loggedUser.email || '',

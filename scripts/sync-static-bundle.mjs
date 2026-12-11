@@ -65,13 +65,24 @@ const staticSlugs = [
   'privacidade',
 ];
 
+const gtmHeadSnippet = `    <!-- Google Tag Manager / Google Ads -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8K7BW6B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>`;
+
 let updatedStatic = 0;
 for (const base of ['docs', 'public']) {
   for (const slug of staticSlugs) {
     const file = path.join(rootDir, base, slug, 'index.html');
     if (fs.existsSync(file)) {
       const html = fs.readFileSync(file, 'utf-8');
-      const updated = html.replace(scriptRegex, newScriptTag);
+      let updated = html.replace(scriptRegex, newScriptTag);
+      if (!updated.includes('GTM-P8K7BW6B')) {
+        updated = updated.replace(/<head>\s*\n/, `<head>\n${gtmHeadSnippet}\n`);
+      }
       if (updated !== html) {
         fs.writeFileSync(file, updated, 'utf-8');
         updatedStatic++;

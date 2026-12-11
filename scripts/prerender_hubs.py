@@ -1377,6 +1377,13 @@ def _render_pure_static_shell(
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
+    <!-- Google Tag Manager / Google Ads -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8K7BW6B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag('js', new Date());
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
