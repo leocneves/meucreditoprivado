@@ -67,11 +67,31 @@ const staticSlugs = [
 
 const gtmHeadSnippet = `    <!-- Google Tag Manager / Google Ads -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8K7BW6B"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18629274335"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('config', 'AW-18629274335');
+
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18629274335/NjD8CPv1n8odEN_VkLNF',
+            'value': 1.0,
+            'currency': 'BRL',
+            'transaction_id': '',
+            'event_callback': callback
+        });
+        return false;
+      }
     </script>`;
+
+const legacyGtmBlockRegex = /\s*<!-- Google Tag Manager \/ Google Ads -->[\s\S]*?gtag\('js',\s*new Date\(\)\);\s*<\/script>\s*\n/;
 
 let updatedStatic = 0;
 for (const base of ['docs', 'public']) {
@@ -80,8 +100,12 @@ for (const base of ['docs', 'public']) {
     if (fs.existsSync(file)) {
       const html = fs.readFileSync(file, 'utf-8');
       let updated = html.replace(scriptRegex, newScriptTag);
-      if (!updated.includes('GTM-P8K7BW6B')) {
-        updated = updated.replace(/<head>\s*\n/, `<head>\n${gtmHeadSnippet}\n`);
+      if (!updated.includes('AW-18629274335')) {
+        if (legacyGtmBlockRegex.test(updated)) {
+          updated = updated.replace(legacyGtmBlockRegex, `\n${gtmHeadSnippet}\n`);
+        } else {
+          updated = updated.replace(/<head>\s*\n/, `<head>\n${gtmHeadSnippet}\n`);
+        }
       }
       if (updated !== html) {
         fs.writeFileSync(file, updated, 'utf-8');
