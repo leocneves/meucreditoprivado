@@ -1,168 +1,144 @@
 {
-  "atualizado_em": "2026-12-10 22:06:18",
+  "atualizado_em": "2026-12-11 20:55:25",
   "ultimo_pregao": {
-    "data": "2026-12-10",
-    "volume_financeiro": 5240560409.57,
-    "total_trades": 22370,
-    "ativos_negociados": 1588,
-    "prazo_medio_du": 0.2,
+    "data": "2026-12-11",
+    "volume_financeiro": 4840760951.48,
+    "total_trades": 16895,
+    "ativos_negociados": 1534,
+    "prazo_medio_du": 0.23,
     "top_ativos": [
+      {
+        "ticker": "ELPLA6",
+        "tipo": "Debênture",
+        "devedor": "ELETROPAULO METROP. ELET. SAO PAULO S.A.",
+        "volume_financeiro": 225424447.17,
+        "qtd_negocios": 63,
+        "preco_medio_ponderado": 993.4706,
+        "taxa_media_ponderada": 4.4978
+      },
       {
         "ticker": "TFLEA6",
         "tipo": "Debênture",
         "devedor": "LOCALIZA FLEET S.A.",
-        "volume_financeiro": 175456693.42,
-        "qtd_negocios": 20,
-        "preco_medio_ponderado": 1001.9627,
-        "taxa_media_ponderada": 1.3858
+        "volume_financeiro": 128491856.27,
+        "qtd_negocios": 10,
+        "preco_medio_ponderado": 1002.4486,
+        "taxa_media_ponderada": 1.37
+      },
+      {
+        "ticker": "CSNAA2",
+        "tipo": "Debênture",
+        "devedor": "COMPANHIA SIDERÚRGICA NACIONAL",
+        "volume_financeiro": 106182165.3,
+        "qtd_negocios": 96,
+        "preco_medio_ponderado": 865.4861,
+        "taxa_media_ponderada": 79.1454
+      },
+      {
+        "ticker": "CART13",
+        "tipo": "Debênture",
+        "devedor": "CONCESSIONARIA AUTO RAPOSO TAVARES SA-CART",
+        "volume_financeiro": 97856520.87,
+        "qtd_negocios": 12,
+        "preco_medio_ponderado": 11429.1662,
+        "taxa_media_ponderada": 9.0375
       },
       {
         "ticker": "RDORC4",
         "tipo": "Debênture",
         "devedor": "REDE D'OR SÃO LUIZ S.A.",
-        "volume_financeiro": 140094187.28,
-        "qtd_negocios": 4,
-        "preco_medio_ponderado": 1033.9054,
-        "taxa_media_ponderada": 0.4143
-      },
-      {
-        "ticker": "CIEL19",
-        "tipo": "Debênture",
-        "devedor": "CIELO S.A.",
-        "volume_financeiro": 91308733.74,
+        "volume_financeiro": 95128641.64,
         "qtd_negocios": 5,
-        "preco_medio_ponderado": 1019.0707,
-        "taxa_media_ponderada": 0.3659
+        "preco_medio_ponderado": 1035.0082,
+        "taxa_media_ponderada": 0.3909
       },
       {
-        "ticker": "CIEL17",
+        "ticker": "CSRNA2",
         "tipo": "Debênture",
-        "devedor": "CIELO S.A.",
-        "volume_financeiro": 89995783.14,
-        "qtd_negocios": 4,
-        "preco_medio_ponderado": 1070.792,
-        "taxa_media_ponderada": 0.2667
-      },
-      {
-        "ticker": "MGPRA0",
-        "tipo": "Debênture",
-        "devedor": "CONCESSÃO METROVIÁRIA DO RIO DE JANEIRO S.A.",
-        "volume_financeiro": 88778009.16,
-        "qtd_negocios": 81,
-        "preco_medio_ponderado": 1039.7256,
-        "taxa_media_ponderada": 9.3792
+        "devedor": "CIA ENERGÉTICA DO RIO GRANDE DO NORTE",
+        "volume_financeiro": 94114125.11,
+        "qtd_negocios": 16,
+        "preco_medio_ponderado": 1040.8782,
+        "taxa_media_ponderada": 0.7061
       },
       {
         "ticker": "25A1801229",
         "tipo": "CRI",
         "devedor": "MIRANTE",
-        "volume_financeiro": 83113431.52,
+        "volume_financeiro": 83145548.87,
         "qtd_negocios": 2,
-        "preco_medio_ponderado": 1123.6404,
+        "preco_medio_ponderado": 1124.0746,
         "taxa_media_ponderada": null
       },
       {
-        "ticker": "GASC15",
+        "ticker": "HVSP11",
         "tipo": "Debênture",
-        "devedor": "RUMO MALHA PAULISTA S.A.",
-        "volume_financeiro": 69696142.75,
-        "qtd_negocios": 9,
-        "preco_medio_ponderado": 956.1563,
-        "taxa_media_ponderada": 9.0392
+        "devedor": "HÉLIO VALGAS SOLAR PARTICIPAÇÕES S.A.",
+        "volume_financeiro": 80326010.14,
+        "qtd_negocios": 482,
+        "preco_medio_ponderado": 1204.4867,
+        "taxa_media_ponderada": 9.9131
       },
       {
-        "ticker": "25B2167192",
-        "tipo": "CRI",
-        "devedor": "VFDL INFINITY",
-        "volume_financeiro": 65717178.42,
-        "qtd_negocios": 1,
-        "preco_medio_ponderado": 1095.2863,
-        "taxa_media_ponderada": null
+        "ticker": "CPLDA1",
+        "tipo": "Debênture",
+        "devedor": "COPEL DISTRIBUIÇÃO S.A.",
+        "volume_financeiro": 71740575.58,
+        "qtd_negocios": 26,
+        "preco_medio_ponderado": 1012.5842,
+        "taxa_media_ponderada": 8.1539
       },
       {
-        "ticker": "GASC19",
+        "ticker": "CMGTC3",
         "tipo": "Debênture",
-        "devedor": "RUMO MALHA PAULISTA S.A.",
-        "volume_financeiro": 56492760.66,
-        "qtd_negocios": 10,
-        "preco_medio_ponderado": 873.5949,
-        "taxa_media_ponderada": 9.0663
-      },
-      {
-        "ticker": "AURP13",
-        "tipo": "Debênture",
-        "devedor": "AUREN PARTICIPAÇÕES S.A.",
-        "volume_financeiro": 54274088.5,
-        "qtd_negocios": 24,
-        "preco_medio_ponderado": 962.4089,
-        "taxa_media_ponderada": 8.7785
+        "devedor": "CEMIG GERAÇÃO E TRANSMISSÃO S.A.",
+        "volume_financeiro": 70527096.4,
+        "qtd_negocios": 4,
+        "preco_medio_ponderado": 1032.91,
+        "taxa_media_ponderada": 0.6887
       }
     ]
   },
   "ultimos_30_dias": {
-    "volume_financeiro": 173265233319.75,
-    "total_trades": 567082,
-    "ativos_unicos": 3431,
+    "volume_financeiro": 165007334936.51,
+    "total_trades": 565817,
+    "ativos_unicos": 3410,
     "top_volume": [
       {
         "ticker": "HAPVA0",
         "tipo": "Debênture",
         "devedor": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
         "indexador": "DI+",
-        "volume_total": 1689839877.18,
-        "trades_total": 209,
-        "titulos_total": 2987545,
+        "volume_total": 1671366319.1499999,
+        "trades_total": 204,
+        "titulos_total": 2956716,
         "dias_com_negocio": 23,
-        "vwap": 607.4001391304348,
-        "taxa_media": 15.512339130434782
+        "vwap": 612.0238478260869,
+        "taxa_media": 15.324778260869564
       },
       {
         "ticker": "NTSD36",
         "tipo": "Debênture",
         "devedor": "NOVA TRANSPORTADORA DO SUDESTE S.A. - NTS",
         "indexador": "DI+",
-        "volume_total": 1603097932.8,
-        "trades_total": 344,
-        "titulos_total": 1595127,
+        "volume_total": 1596512932.68,
+        "trades_total": 337,
+        "titulos_total": 1588853,
         "dias_com_negocio": 28,
-        "vwap": 1009.8218714285714,
-        "taxa_media": 2.4387535714285713
+        "vwap": 1008.9073821428572,
+        "taxa_media": 2.476596428571429
       },
       {
         "ticker": "BCBF16",
         "tipo": "Debênture",
         "devedor": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
         "indexador": "DI+",
-        "volume_total": 1436565660.96,
-        "trades_total": 350,
-        "titulos_total": 6139736,
-        "dias_com_negocio": 18,
-        "vwap": 258.73157777777783,
-        "taxa_media": 43.97335
-      },
-      {
-        "ticker": "ELRV12",
-        "tipo": "Debênture",
-        "devedor": "ELETRORIVER S.A.",
-        "indexador": "IPCA",
-        "volume_total": 1353125417.4,
-        "trades_total": 1,
-        "titulos_total": 1350000,
-        "dias_com_negocio": 1,
-        "vwap": 1002.3151,
-        "taxa_media": null
-      },
-      {
-        "ticker": "CNRD12",
-        "tipo": "Debênture",
-        "devedor": "CONCESSIONARIA DA RODOVIA MS 306 S.A.",
-        "indexador": "IPCA",
-        "volume_total": 1248539475.16,
-        "trades_total": 257,
-        "titulos_total": 1315718,
-        "dias_com_negocio": 26,
-        "vwap": 941.97835,
-        "taxa_media": 9.647023076923077
+        "volume_total": 1436388502.34,
+        "trades_total": 346,
+        "titulos_total": 6139192,
+        "dias_com_negocio": 17,
+        "vwap": 254.79465882352943,
+        "taxa_media": 46.264688235294116
       },
       {
         "ticker": "RBRAO3",
@@ -177,40 +153,40 @@
         "taxa_media": -100.0
       },
       {
-        "ticker": "VBBR17",
+        "ticker": "CNRD12",
         "tipo": "Debênture",
-        "devedor": "VIBRA ENERGIA S.A.",
-        "indexador": "DI+",
-        "volume_total": 1112845561.02,
-        "trades_total": 121,
-        "titulos_total": 1041919,
-        "dias_com_negocio": 23,
-        "vwap": 1071.7948739130436,
-        "taxa_media": 0.8921043478260869
-      },
-      {
-        "ticker": "CMGDB6",
-        "tipo": "Debênture",
-        "devedor": "CEMIG DISTRIBUIÇÃO S.A.",
+        "devedor": "CONCESSIONARIA DA RODOVIA MS 306 S.A.",
         "indexador": "IPCA",
-        "volume_total": 1026645924.8699999,
-        "trades_total": 380,
-        "titulos_total": 1069447,
-        "dias_com_negocio": 30,
-        "vwap": 972.3358000000001,
-        "taxa_media": 8.08636
+        "volume_total": 1080274417.8,
+        "trades_total": 241,
+        "titulos_total": 1142616,
+        "dias_com_negocio": 26,
+        "vwap": 940.7033923076923,
+        "taxa_media": 9.651734615384616
       },
       {
         "ticker": "CPLDA1",
         "tipo": "Debênture",
         "devedor": "COPEL DISTRIBUIÇÃO S.A.",
         "indexador": "IPCA",
-        "volume_total": 1025735288.36,
-        "trades_total": 612,
-        "titulos_total": 1023810,
+        "volume_total": 1070685048.46,
+        "trades_total": 629,
+        "titulos_total": 1068055,
         "dias_com_negocio": 30,
-        "vwap": 999.6449133333333,
-        "taxa_media": 8.2529
+        "vwap": 999.8303166666667,
+        "taxa_media": 8.257
+      },
+      {
+        "ticker": "CESE32",
+        "tipo": "Debênture",
+        "devedor": "ENEVA S.A.",
+        "indexador": "IPCA",
+        "volume_total": 1015794707.64,
+        "trades_total": 2386,
+        "titulos_total": 887774,
+        "dias_com_negocio": 30,
+        "vwap": 1145.7366666666667,
+        "taxa_media": 8.210376666666667
       },
       {
         "ticker": "SCSI12",
@@ -223,6 +199,30 @@
         "dias_com_negocio": 1,
         "vwap": 1154.5547,
         "taxa_media": 1.13
+      },
+      {
+        "ticker": "CHSF13",
+        "tipo": "Debênture",
+        "devedor": "AXIA ENERGIA NORDESTE S.A.",
+        "indexador": "IPCA",
+        "volume_total": 982511516.45,
+        "trades_total": 2885,
+        "titulos_total": 892633,
+        "dias_com_negocio": 30,
+        "vwap": 1100.5393900000001,
+        "taxa_media": 7.895813333333334
+      },
+      {
+        "ticker": "AXIA18",
+        "tipo": "Debênture",
+        "devedor": "AXIA ENERGIA S.A.",
+        "indexador": "IPCA",
+        "volume_total": 957327881.33,
+        "trades_total": 2251,
+        "titulos_total": 966978,
+        "dias_com_negocio": 30,
+        "vwap": 995.0235333333333,
+        "taxa_media": 8.035636666666667
       }
     ],
     "top_trades": [
@@ -231,164 +231,158 @@
         "tipo": "Debênture",
         "devedor": "CIA DE ELETRICIDADE DO ESTADO DA BAHIA - COELBA",
         "indexador": "Pré",
-        "volume_total": 511857042.88,
-        "trades_total": 3702,
-        "titulos_total": 564051,
+        "volume_total": 452493760.39,
+        "trades_total": 3591,
+        "titulos_total": 500215,
         "dias_com_negocio": 30,
-        "vwap": 905.40923,
-        "taxa_media": 14.86776
-      },
-      {
-        "ticker": "AXIA38",
-        "tipo": "Debênture",
-        "devedor": "AXIA ENERGIA S.A.",
-        "indexador": "IPCA",
-        "volume_total": 656860478.81,
-        "trades_total": 3195,
-        "titulos_total": 704839,
-        "dias_com_negocio": 30,
-        "vwap": 959.5307533333333,
-        "taxa_media": 7.8412033333333335
+        "vwap": 904.82235,
+        "taxa_media": 14.843576666666667
       },
       {
         "ticker": "ELET14",
         "tipo": "Debênture",
         "devedor": "AXIA ENERGIA S.A.",
         "indexador": "IPCA",
-        "volume_total": 366470380.64,
-        "trades_total": 3007,
-        "titulos_total": 329056,
+        "volume_total": 358971797.29,
+        "trades_total": 2999,
+        "titulos_total": 322238,
         "dias_com_negocio": 30,
-        "vwap": 1112.3084333333331,
-        "taxa_media": 7.8224100000000005
+        "vwap": 1112.6608633333333,
+        "taxa_media": 7.8256033333333335
       },
       {
         "ticker": "CHSF13",
         "tipo": "Debênture",
         "devedor": "AXIA ENERGIA NORDESTE S.A.",
         "indexador": "IPCA",
-        "volume_total": 974875801.68,
-        "trades_total": 2922,
-        "titulos_total": 885998,
+        "volume_total": 982511516.45,
+        "trades_total": 2885,
+        "titulos_total": 892633,
         "dias_com_negocio": 30,
-        "vwap": 1099.5758233333333,
-        "taxa_media": 7.90899
+        "vwap": 1100.5393900000001,
+        "taxa_media": 7.895813333333334
+      },
+      {
+        "ticker": "AXIA38",
+        "tipo": "Debênture",
+        "devedor": "AXIA ENERGIA S.A.",
+        "indexador": "IPCA",
+        "volume_total": 573686428.16,
+        "trades_total": 2743,
+        "titulos_total": 618429,
+        "dias_com_negocio": 30,
+        "vwap": 960.7310466666667,
+        "taxa_media": 7.831273333333333
       },
       {
         "ticker": "SBSPK8",
         "tipo": "Debênture",
         "devedor": "CIA SANEAMENTO BÁSICO ESTADO SÃO PAULO",
         "indexador": "IPCA",
-        "volume_total": 959351404.26,
-        "trades_total": 2587,
-        "titulos_total": 1056075,
+        "volume_total": 804838537.48,
+        "trades_total": 2593,
+        "titulos_total": 888198,
         "dias_com_negocio": 30,
-        "vwap": 914.3276333333334,
-        "taxa_media": 7.936573333333333
+        "vwap": 915.2504366666667,
+        "taxa_media": 7.929773333333333
       },
       {
         "ticker": "26I4928070",
         "tipo": "CRI",
         "devedor": "MRV ENGENHARIA E PARTICIPAÇÕES S.A.",
         "indexador": "DI+",
-        "volume_total": 82674086.71,
-        "trades_total": 2484,
-        "titulos_total": 80632,
+        "volume_total": 122861140.16,
+        "trades_total": 2475,
+        "titulos_total": 119032,
         "dias_com_negocio": 30,
-        "vwap": 1022.7606733333333,
-        "taxa_media": 2.1333633333333335
+        "vwap": 1023.5085366666666,
+        "taxa_media": 2.1496366666666664
       },
       {
         "ticker": "CESE32",
         "tipo": "Debênture",
         "devedor": "ENEVA S.A.",
         "indexador": "IPCA",
-        "volume_total": 957209381.9,
-        "trades_total": 2388,
-        "titulos_total": 837584,
+        "volume_total": 1015794707.64,
+        "trades_total": 2386,
+        "titulos_total": 887774,
         "dias_com_negocio": 30,
-        "vwap": 1145.1156366666667,
-        "taxa_media": 8.21408
-      },
-      {
-        "ticker": "AXIA19",
-        "tipo": "Debênture",
-        "devedor": "AXIA ENERGIA S.A.",
-        "indexador": "IPCA",
-        "volume_total": 556172774.35,
-        "trades_total": 2237,
-        "titulos_total": 537285,
-        "dias_com_negocio": 30,
-        "vwap": 1035.83533,
-        "taxa_media": 8.053403333333334
+        "vwap": 1145.7366666666667,
+        "taxa_media": 8.210376666666667
       },
       {
         "ticker": "AXIA18",
         "tipo": "Debênture",
         "devedor": "AXIA ENERGIA S.A.",
         "indexador": "IPCA",
-        "volume_total": 943575168.8,
-        "trades_total": 2224,
-        "titulos_total": 953322,
+        "volume_total": 957327881.33,
+        "trades_total": 2251,
+        "titulos_total": 966978,
         "dias_com_negocio": 30,
-        "vwap": 995.0405433333333,
-        "taxa_media": 8.0261
+        "vwap": 995.0235333333333,
+        "taxa_media": 8.035636666666667
       },
       {
         "ticker": "CRA02400AYL",
         "tipo": "CRA",
         "devedor": "MINERVA S.A.",
         "indexador": "DI%",
-        "volume_total": 37282927.04,
-        "trades_total": 2103,
-        "titulos_total": 39387,
+        "volume_total": 38107641.61,
+        "trades_total": 2162,
+        "titulos_total": 40309,
         "dias_com_negocio": 30,
-        "vwap": 945.8085366666667,
-        "taxa_media": 130.95823000000001
+        "vwap": 943.6155566666667,
+        "taxa_media": 131.13439
+      },
+      {
+        "ticker": "23F2455004",
+        "tipo": "CRI",
+        "devedor": "RISCO",
+        "indexador": "Pré",
+        "volume_total": 94511136.09,
+        "trades_total": 2136,
+        "titulos_total": 93523,
+        "dias_com_negocio": 30,
+        "vwap": 1010.3823133333334,
+        "taxa_media": 17.178673333333332
       }
     ],
     "distribuicao_instrumento": {
       "CRA": {
-        "volume": 9132337520.49,
-        "trades": 144884,
-        "ativos": 592
+        "volume": 9049811623.3,
+        "trades": 144807,
+        "ativos": 589
       },
       "CRI": {
-        "volume": 23650886282.0,
-        "trades": 129535,
-        "ativos": 1157
+        "volume": 23120345984.45,
+        "trades": 130637,
+        "ativos": 1147
       },
       "Debênture": {
-        "volume": 140482009517.26,
-        "trades": 292663,
-        "ativos": 1688
+        "volume": 132837177328.76,
+        "trades": 290373,
+        "ativos": 1680
       }
     },
     "distribuicao_indexador": {
       "CDI / DI+": {
-        "volume": 73929531986.57,
-        "trades": 142235
+        "volume": 71623536760.29,
+        "trades": 141380
       },
       "IPCA": {
-        "volume": 89925253711.81,
-        "trades": 344768
+        "volume": 84515203192.26,
+        "trades": 344449
       },
       "Outros": {
-        "volume": 3530028921.86,
-        "trades": 11067
+        "volume": 3434525423.12,
+        "trades": 11169
       },
       "Pré-Fixado": {
-        "volume": 5880418699.51,
-        "trades": 69012
+        "volume": 5434069560.84,
+        "trades": 68819
       }
     },
     "timeline": [
-      {
-        "data_negocio": "2026-10-28",
-        "volume": 13098659334.72,
-        "trades": 18160,
-        "ativos": 1670
-      },
       {
         "data_negocio": "2026-10-29",
         "volume": 7588191998.11,
@@ -562,13 +556,19 @@
         "volume": 5240560409.57,
         "trades": 22370,
         "ativos": 1588
+      },
+      {
+        "data_negocio": "2026-12-11",
+        "volume": 4840760951.48,
+        "trades": 16895,
+        "ativos": 1534
       }
     ]
   },
   "acumulado_ano_ytd": {
-    "volume_financeiro": 1244184350239.57,
-    "total_trades": 4190979,
-    "ativos_unicos": 5084,
-    "total_pregoes": 234
+    "volume_financeiro": 1249025111191.0498,
+    "total_trades": 4207874,
+    "ativos_unicos": 5087,
+    "total_pregoes": 235
   }
 }
