@@ -28,6 +28,7 @@ import PieBox from '../components/PieBox'
 import SearchMultiSelect from '../components/SearchMultiSelect'
 import { TrendingUp, Clock, ShieldCheck, Activity, BarChart3, Database, Calendar, Droplets, Filter, SlidersHorizontal, Info, ChevronDown, ChevronUp, RotateCcw, ArrowUpDown, Copy, CheckCircle2 } from 'lucide-react'
 import { normalizeSector, CANONICAL_SECTORS } from '../utils/sectors'
+import SectorOriginTooltip from '../components/SectorOriginTooltip'
 import { getCachedRaioXIndex, loadRaioXIndex, resolveRaioXCnpj, RaioXIndex } from '../utils/raioxLookup'
 import { assetPath } from '../utils/urls'
 import { captureEvent } from '../utils/posthog'
@@ -2522,10 +2523,18 @@ const CreditDashboard: React.FC = () => {
                         </span>
                       )}
                     </td>
-                    <td className="p-2.5 text-slate-700 truncate max-w-[160px]" title={a.setor}>
-                      <span className="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded text-[11px] font-medium">
-                        {a.setor || 'Outros Serviços'}
-                      </span>
+                    <td className="p-2.5 text-slate-700 max-w-[180px]" title={a.setor}>
+                      <div className="inline-flex items-center gap-1 max-w-full">
+                        <span className="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded text-[11px] font-medium truncate">
+                          {a.setor || 'Sem Setor Definido'}
+                        </span>
+                        <SectorOriginTooltip
+                          origem={a.origem_setor}
+                          confianca={a.confianca_setor}
+                          setor={a.setor}
+                          variant="light"
+                        />
+                      </div>
                     </td>
                     <td className="p-2.5 font-semibold text-slate-700">{getAssetNormalizedIndexador(a) || a.indexador || '-'}</td>
                     <td className="p-2.5 text-slate-600 font-mono">{a.taxa_emissao || '-'}</td>

@@ -4,6 +4,7 @@ import { fetchCSV, Asset, PriceRecord, Emitter, PaymentEvent, AssetDocument, Iss
 import { cleanCnpj14, normCompanyKey, isSecuritizadoraName, getCachedRaioXIndex, loadRaioXIndex, resolveRaioXCnpj, RaioXIndex } from '../utils/raioxLookup';
 import { assetPath, slugify } from '../utils/urls';
 import ChartComponent from '../components/ChartComponent';
+import SectorOriginTooltip from '../components/SectorOriginTooltip';
 import { ArrowLeft, Star, FileText, Calendar, Percent, Building2, Globe, ExternalLink, ShieldCheck, Receipt, CalendarDays, CheckCircle2, Clock, Sparkles, AlertTriangle, TrendingUp, Tag, Landmark, Layers, FileDown, FolderOpen, ArrowRight, Activity, ArrowLeftRight, Calculator, HelpCircle, Info, Users } from 'lucide-react';
 
 // Componente de Tooltip Interativo (Hover) com terminologia transparente de mercado financeiro
@@ -788,7 +789,7 @@ const AssetPage: React.FC = () => {
     : (asset.tipo || '').toUpperCase() === 'CRA'
     ? '/cra/'
     : '/';
-  const resolvedSectorSlug = sectorSlug || (asset.setor && !['Outros Serviços', 'Crédito Privado', '-'].includes(asset.setor) ? slugify(asset.setor) : null);
+  const resolvedSectorSlug = sectorSlug || (asset.setor && !['Outros Serviços', 'Crédito Privado', 'Sem Setor Definido', '-'].includes(asset.setor) ? slugify(asset.setor) : null);
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-7xl">
@@ -1342,18 +1343,24 @@ const AssetPage: React.FC = () => {
             </p>
           </div>
 
-          {/* 12. SETOR ECONÔMICO (ANBIMA) */}
+          {/* 12. SETOR ECONÔMICO */}
           <div className="p-3.5 bg-slate-800/80 rounded-xl border border-slate-700/70">
-            <span className="text-slate-400 text-xs font-bold uppercase block mb-1">
-              Setor Econômico (ANBIMA)
-              <InfoTooltipDark text="Classificação setorial oficial de risco da ANBIMA para alocação e análise de concentração setorial em carteiras de crédito." />
+            <span className="text-slate-400 text-xs font-bold uppercase flex items-center gap-1.5 mb-1">
+              <span>Setor Econômico</span>
+              <SectorOriginTooltip
+                origem={asset.origem_setor}
+                confianca={asset.confianca_setor}
+                setor={asset.setor}
+                variant="dark"
+                showBadge
+              />
             </span>
             {resolvedSectorSlug ? (
               <a href={`/setores/${resolvedSectorSlug}/`} className="font-semibold text-blue-300 hover:underline">
-                {asset.setor || 'Crédito Privado'}
+                {asset.setor || 'Sem Setor Definido'}
               </a>
             ) : (
-              <p className="font-semibold text-slate-100">{asset.setor || 'Crédito Privado'}</p>
+              <p className="font-semibold text-slate-100">{asset.setor || 'Sem Setor Definido'}</p>
             )}
           </div>
 
@@ -1397,7 +1404,7 @@ const AssetPage: React.FC = () => {
             cnpj_formatado: fallbackCnpj14 ? `${fallbackCnpj14.slice(0,2)}.${fallbackCnpj14.slice(2,5)}.${fallbackCnpj14.slice(5,8)}/${fallbackCnpj14.slice(8,12)}-${fallbackCnpj14.slice(12,14)}` : '-',
             cd_cvm: asset.cd_cvm ? String(asset.cd_cvm).split('.')[0] : undefined,
             razao_social: asset.issuer,
-            setor: asset.setor || 'Crédito Privado',
+            setor: asset.setor || 'Sem Setor Definido',
             categoria_cvm: ['CRI', 'CRA'].includes((asset.tipo || '').toUpperCase()) ? 'Devedor (CRI/CRA)' : 'Emissor Privado',
             situacao_cvm: 'Ativo',
             tipo_emissor: ['CRI', 'CRA'].includes((asset.tipo || '').toUpperCase()) ? 'Devedor (CRI/CRA)' : 'Emissor / Devedor',
@@ -1475,8 +1482,17 @@ const AssetPage: React.FC = () => {
               </div>
 
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
-                <span className="text-xs text-slate-400 font-bold uppercase block mb-1">Setor de Atuação</span>
-                <p className="text-sm font-semibold text-slate-800">{effectiveEmitter.setor || 'Crédito Privado'}</p>
+                <span className="text-xs text-slate-400 font-bold uppercase flex items-center gap-1.5 mb-1">
+                  <span>Setor de Atuação</span>
+                  <SectorOriginTooltip
+                    origem={(effectiveEmitter as any).origem_setor || asset.origem_setor}
+                    confianca={(effectiveEmitter as any).confianca_setor || asset.confianca_setor}
+                    setor={effectiveEmitter.setor}
+                    variant="light"
+                    showBadge
+                  />
+                </span>
+                <p className="text-sm font-semibold text-slate-800">{effectiveEmitter.setor || 'Sem Setor Definido'}</p>
               </div>
 
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">

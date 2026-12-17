@@ -46,12 +46,19 @@ CANONICAL_SECTORS.forEach(sec => {
  * Normaliza qualquer valor bruto de setor para os 27 setores oficiais ANBIMA.
  */
 export function normalizeSector(raw?: string | null): string {
-  if (!raw) return 'Outros Serviços';
+  if (!raw) return 'Sem Setor Definido';
   const clean = String(raw).trim();
-  if (!clean) return 'Outros Serviços';
+  if (!clean) return 'Sem Setor Definido';
 
   const lower = clean.toLowerCase();
-  if (['nan', 'none', 'n/d', '-', 'null', 'undefined', 'outros'].includes(lower)) {
+  if ([
+    'nan', 'none', 'n/d', '-', 'null', 'undefined',
+    'sem setor definido', 'sem setor',
+    'crédito privado', 'credito privado', 'renda fixa / crédito privado',
+  ].includes(lower)) {
+    return 'Sem Setor Definido';
+  }
+  if (lower === 'outros') {
     return 'Outros Serviços';
   }
 

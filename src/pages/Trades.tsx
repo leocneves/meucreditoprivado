@@ -35,6 +35,7 @@ import {
 } from 'recharts';
 import { fetchCSV, Asset } from '../utils/csv';
 import { normalizeSector, CANONICAL_SECTORS } from '../utils/sectors';
+import SectorOriginTooltip from '../components/SectorOriginTooltip';
 
 /* ================= TIPOS ================= */
 
@@ -492,6 +493,8 @@ const Trades: React.FC = () => {
             vencimento: cadastral?.vencimento || undefined,
             duration: cadastral?.duration || undefined,
             setor: normalizeSector(cadastral?.setor || cadastral?.sector || (t as any).setor),
+            origem_setor: cadastral?.origem_setor,
+            confianca_setor: cadastral?.confianca_setor,
             incentivada: cadastral?.incentivada || (cadastral?.lei === '1' || cadastral?.lei?.includes('12.431') ? 'Sim' : undefined)
           };
         });
@@ -2632,8 +2635,14 @@ const Trades: React.FC = () => {
                             {t.devedor || 'Emissor privado'}
                           </p>
                           {t.setor && (
-                            <span className="text-[11px] text-slate-400 block line-clamp-1">
-                              {t.setor}
+                            <span className="text-[11px] text-slate-400 inline-flex items-center gap-1 max-w-full">
+                              <span className="truncate">{t.setor}</span>
+                              <SectorOriginTooltip
+                                origem={(t as any).origem_setor}
+                                confianca={(t as any).confianca_setor}
+                                setor={t.setor}
+                                variant="light"
+                              />
                             </span>
                           )}
                         </td>
@@ -2945,8 +2954,14 @@ const Trades: React.FC = () => {
                           {item.devedor || 'Emissor privado'}
                         </p>
                         {item.setor && (
-                          <span className="text-[11px] text-slate-400 block line-clamp-1">
-                            {item.setor}
+                          <span className="text-[11px] text-slate-400 inline-flex items-center gap-1 max-w-full">
+                            <span className="truncate">{item.setor}</span>
+                            <SectorOriginTooltip
+                              origem={(item as any).origem_setor}
+                              confianca={(item as any).confianca_setor}
+                              setor={item.setor}
+                              variant="light"
+                            />
                           </span>
                         )}
                       </td>

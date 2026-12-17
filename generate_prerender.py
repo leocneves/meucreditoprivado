@@ -638,7 +638,7 @@ def generate_asset_html(row):
 
     setor = str(row.get('setor', '')).strip()
     if not setor or setor.lower() in ('nan', 'none', ''):
-        setor = 'Crédito Privado'
+        setor = 'Sem Setor Definido'
 
     agente_fiduciario = str(row.get('agente_fiduciario', '')).strip()
     if not agente_fiduciario or agente_fiduciario.lower() in ('nan', 'none', ''):

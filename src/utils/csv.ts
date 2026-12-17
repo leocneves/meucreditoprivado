@@ -45,6 +45,8 @@ export interface Asset {
   issuer_cnpj?: string;
   setor?: string;
   sector?: string;
+  origem_setor?: string;
+  confianca_setor?: string | number;
   agente_fiduciario?: string;
   coordenador_lider?: string;
   ntnb_referencia?: string;

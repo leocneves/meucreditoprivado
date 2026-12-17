@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { assetPath } from '../utils/urls';
 import { IssuerDocument } from '../utils/csv';
+import SectorOriginTooltip from '../components/SectorOriginTooltip';
 import {
   ResponsiveContainer,
   LineChart,
@@ -167,6 +168,8 @@ interface DevedorItem {
   nome_fantasia?: string;
   cd_cvm?: string;
   setor: string;
+  origem_setor?: string;
+  confianca_setor?: number | null;
   situacao_cvm?: string;
   site_ri?: string;
   ultimo_periodo: string;
@@ -577,9 +580,9 @@ const DebtorRadar: React.FC = () => {
     return () => { isMounted = false; };
   }, [selectedCnpj]);
 
-  // Empresas do mesmo setor para benchmark
+  // Empresas do mesmo setor para benchmark (ignora Sem Setor Definido)
   const empresasSetor = useMemo(() => {
-    if (!currentDevedor?.setor) return [];
+    if (!currentDevedor?.setor || currentDevedor.setor === "Sem Setor Definido") return [];
     return devedoresResumo.filter((d) => d.setor === currentDevedor.setor);
   }, [devedoresResumo, currentDevedor?.setor]);
 
@@ -1107,8 +1110,15 @@ const DebtorRadar: React.FC = () => {
               <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                 <div className="min-w-0 w-full">
                   <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
-                    <span className="px-3 py-1 bg-slate-900 text-white rounded-lg text-xs font-bold tracking-wider uppercase">
-                      {currentDevedor.setor}
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900 text-white rounded-lg text-xs font-bold tracking-wider uppercase">
+                      <span>{currentDevedor.setor}</span>
+                      <SectorOriginTooltip
+                        origem={currentDevedor.origem_setor}
+                        confianca={currentDevedor.confianca_setor}
+                        setor={currentDevedor.setor}
+                        variant="dark"
+                        showBadge
+                      />
                     </span>
                     <span className="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-mono font-semibold">
                       CNPJ: {currentDevedor.cnpj_formatado}
@@ -1357,10 +1367,16 @@ const DebtorRadar: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="mt-3 pt-2.5 border-t border-slate-200/80 flex justify-between items-center text-xs">
+                    <div className="mt-3 pt-2.5 border-t border-slate-200/80 flex justify-between items-center text-xs gap-2">
                       <span className="text-slate-500 font-medium">Setor de Atuação:</span>
-                      <span className="font-mono text-xs font-semibold text-slate-700 truncate max-w-[130px]" title={currentDevedor.setor}>
-                        {currentDevedor.setor}
+                      <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-slate-700">
+                        <span className="truncate max-w-[130px]" title={currentDevedor.setor}>{currentDevedor.setor}</span>
+                        <SectorOriginTooltip
+                          origem={currentDevedor.origem_setor}
+                          confianca={currentDevedor.confianca_setor}
+                          setor={currentDevedor.setor}
+                          variant="light"
+                        />
                       </span>
                     </div>
                   </div>

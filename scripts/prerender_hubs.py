@@ -40,7 +40,7 @@ RATING_SCORE_MAP = {
     "CC": 2, "C": 1, "D": 0,
 }
 
-EXCLUDED_SECTORS = {"outros serviços", "outros servicos", "crédito privado", "credito privado", "-", "nan", "none", ""}
+EXCLUDED_SECTORS = {"outros serviços", "outros servicos", "crédito privado", "credito privado", "sem setor definido", "sem setor", "-", "nan", "none", ""}
 
 EXTRA_SEC_TERMS = (
     "securitizadora", "securitizacao", "securitização", "securitzadora",
