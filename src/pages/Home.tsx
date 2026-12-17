@@ -241,6 +241,7 @@ const Home: React.FC = () => {
       // 1. Exclui títulos liquidados/resgatados ou vencidos
       if (asset.flag_resgatado === 1 || asset.flag_resgatado === '1' || asset.status_ativo === 'Resgatado') return false;
       if (asset.flag_vencido === 1 || asset.flag_vencido === '1' || asset.status_ativo === 'Vencido') return false;
+      if (asset.status_ativo === 'Inadimplente') return false;
       if (asset.status_ativo === 'Ativo') return true;
 
       // 2. Validação pela data de vencimento contratual

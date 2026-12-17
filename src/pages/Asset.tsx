@@ -886,7 +886,8 @@ const AssetPage: React.FC = () => {
       {/* ================= HERO CARD PRINCIPAL DO ATIVO ================= */}
       {(() => {
         const isResgatado = String(asset.flag_resgatado) === '1' || asset.status_ativo === 'Resgatado';
-        const isVencido = !isResgatado && (String(asset.flag_vencido) === '1' || asset.status_ativo === 'Vencido');
+        const isInadimplente = asset.status_ativo === 'Inadimplente';
+        const isVencido = !isResgatado && !isInadimplente && (String(asset.flag_vencido) === '1' || asset.status_ativo === 'Vencido');
         const dtResgFmt = asset.data_resgate && String(asset.data_resgate).trim() && String(asset.data_resgate).toLowerCase() !== 'nan'
           ? formatDatePretty(asset.data_resgate)
           : '';
@@ -905,6 +906,21 @@ const AssetPage: React.FC = () => {
                 </span>
                 <span>
                   Liquidação antecipada confirmada{dtResgFmt ? ` em ${dtResgFmt}` : ''}{ftResg ? ` (Fonte: ${ftResg})` : ''}. Pagamentos futuros foram encerrados e removidos da agenda.
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+        {isInadimplente && (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 sm:p-4 rounded-2xl bg-red-50 border border-red-200 text-red-950">
+            <div className="flex items-start sm:items-center gap-2.5">
+              <AlertTriangle size={18} className="text-red-600 shrink-0 mt-0.5 sm:mt-0" />
+              <div className="text-xs sm:text-sm leading-snug">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-red-200/80 text-red-950 font-black text-[11px] uppercase tracking-wide mr-2">
+                  Inadimplente / Vencimento Antecipado
+                </span>
+                <span>
+                  Operação reportada como vencida antecipadamente ou inadimplente pela securitizadora. Pagamentos futuros previstos foram removidos da agenda.
                 </span>
               </div>
             </div>
@@ -1587,9 +1603,10 @@ const AssetPage: React.FC = () => {
             </div>
           ) : (() => {
             const isResgatadoAsset = String(asset.flag_resgatado) === '1' || asset.status_ativo === 'Resgatado';
+            const isInadimplenteAsset = asset.status_ativo === 'Inadimplente';
             const todayIso = new Date().toISOString().slice(0, 10);
             const filteredEvents = paymentEvents.filter(ev => {
-              if (isResgatadoAsset && (ev.status || '') === 'Previsto' && String(ev.data_evento || '') >= todayIso) {
+              if ((isResgatadoAsset || isInadimplenteAsset) && (ev.status || '') === 'Previsto' && String(ev.data_evento || '') >= todayIso) {
                 return false;
               }
               if (filterType === 'JUROS') {

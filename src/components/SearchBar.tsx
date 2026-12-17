@@ -50,10 +50,10 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
     raw.sort((a, b) => {
       const aActive =
         a.item.status_ativo === 'Ativo' ||
-        (String(a.item.flag_vencido) !== '1' && String(a.item.flag_resgatado) !== '1');
+        (a.item.status_ativo !== 'Inadimplente' && String(a.item.flag_vencido) !== '1' && String(a.item.flag_resgatado) !== '1');
       const bActive =
         b.item.status_ativo === 'Ativo' ||
-        (String(b.item.flag_vencido) !== '1' && String(b.item.flag_resgatado) !== '1');
+        (b.item.status_ativo !== 'Inadimplente' && String(b.item.flag_vencido) !== '1' && String(b.item.flag_resgatado) !== '1');
       if (aActive !== bActive) return aActive ? -1 : 1;
 
       const aB3 = String(a.item.flag_b3) === '1' ? 1 : 0;
@@ -132,6 +132,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
             const isInactive =
               item.status_ativo === 'Vencido' ||
               item.status_ativo === 'Resgatado' ||
+              item.status_ativo === 'Inadimplente' ||
               String(item.flag_vencido) === '1' ||
               String(item.flag_resgatado) === '1';
             return (
@@ -147,8 +148,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
                     {item.ticker} — {item.issuer}
                   </span>
                   {isInactive && (
-                    <span className="shrink-0 px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-bold uppercase">
-                      {item.status_ativo === 'Resgatado' || String(item.flag_resgatado) === '1' ? 'Resgatado' : 'Vencido'}
+                    <span className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
+                      item.status_ativo === 'Inadimplente' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-500'
+                    }`}>
+                      {item.status_ativo === 'Inadimplente'
+                        ? 'Inadimplente'
+                        : item.status_ativo === 'Resgatado' || String(item.flag_resgatado) === '1'
+                        ? 'Resgatado'
+                        : 'Vencido'}
                     </span>
                   )}
                 </div>

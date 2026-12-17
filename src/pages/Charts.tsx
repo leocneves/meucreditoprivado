@@ -404,6 +404,7 @@ const CreditDashboard: React.FC = () => {
       .filter(a => {
         if (a.flag_resgatado === 1 || a.flag_resgatado === '1' || a.status_ativo === 'Resgatado') return false
         if (a.flag_vencido === 1 || a.flag_vencido === '1' || a.status_ativo === 'Vencido') return false
+        if (a.status_ativo === 'Inadimplente') return false
         if (a.status_ativo === 'Ativo') return true
 
         if (!a.vencimento) return false

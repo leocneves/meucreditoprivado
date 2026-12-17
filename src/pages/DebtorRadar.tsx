@@ -2084,6 +2084,8 @@ const DebtorRadar: React.FC = () => {
                                  ? "bg-emerald-100 text-emerald-800"
                                  : t.status_ativo === "Resgatado"
                                  ? "bg-purple-100 text-purple-800"
+                                 : t.status_ativo === "Inadimplente"
+                                 ? "bg-red-100 text-red-800"
                                  : "bg-slate-100 text-slate-600"
                             }`}>
                               {t.status_ativo || "Ativo"}
@@ -2147,6 +2149,8 @@ const DebtorRadar: React.FC = () => {
                                      ? "bg-emerald-100 text-emerald-800"
                                      : t.status_ativo === "Resgatado"
                                      ? "bg-purple-100 text-purple-800"
+                                     : t.status_ativo === "Inadimplente"
+                                     ? "bg-red-100 text-red-800"
                                      : "bg-slate-100 text-slate-600"
                                 }`}>
                                   {t.status_ativo || "Ativo"}

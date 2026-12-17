@@ -1014,6 +1014,7 @@ def generate_asset_html(row):
         asset_prices = (PRICES_MAP.get(isin.upper()) or {}).get('all', [])
 
     is_resgatado_asset = str(row.get('flag_resgatado', '')).strip() in ('1', '1.0') or status_raw == 'Resgatado'
+    is_inadimplente_asset = status_raw == 'Inadimplente'
     data_resgate_raw = str(row.get('data_resgate', '') or '').strip()
     if data_resgate_raw.lower() in ('nan', 'none', 'null', '-', ''):
         data_resgate_raw = ''
@@ -1025,7 +1026,7 @@ def generate_asset_html(row):
     asset_payments = payment_info.get('events', [])
     if not asset_payments and isin and isin != '-':
         asset_payments = (PAYMENTS_MAP.get(isin.upper()) or {}).get('events', [])
-    if is_resgatado_asset and asset_payments:
+    if (is_resgatado_asset or is_inadimplente_asset) and asset_payments:
         today_iso_ssr = datetime.now().strftime('%Y-%m-%d')
         asset_payments = [
             ev for ev in asset_payments
@@ -1146,6 +1147,12 @@ def generate_asset_html(row):
           <div class="p-3.5 sm:p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm">
             <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-black text-[11px] uppercase tracking-wide mr-2">Resgate Antecipado Confirmado</span>
             <span>Liquidação antecipada confirmada{dt_txt}{ft_txt}. Pagamentos futuros foram encerrados e removidos da agenda.</span>
+          </div>"""
+    elif is_inadimplente_asset:
+        resgate_banner_html = """
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-red-50 border border-red-200 text-red-950 text-xs sm:text-sm">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-red-200/80 text-red-950 font-black text-[11px] uppercase tracking-wide mr-2">Inadimplente / Vencimento Antecipado</span>
+            <span>Operação marcada como inadimplente ou com vencimento antecipado declarado pela securitizadora. Pagamentos futuros foram suspensos da agenda.</span>
           </div>"""
 
     pay_events_for_html = asset_payments
