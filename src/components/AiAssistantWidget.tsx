@@ -88,7 +88,7 @@ const renderInlineMarkdown = (
               key={`${keyPrefix}-lnk-${i++}`}
               to={href}
               onClick={onInternalNav}
-              className="text-blue-600 hover:text-blue-700 font-semibold underline decoration-blue-300 underline-offset-2"
+              className="text-violet-700 hover:text-violet-900 font-semibold underline decoration-violet-300 underline-offset-2"
             >
               {labelNodes}
             </Link>
@@ -100,7 +100,7 @@ const renderInlineMarkdown = (
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 text-blue-600 hover:text-blue-700 font-semibold underline decoration-blue-300 underline-offset-2"
+              className="inline-flex items-center gap-0.5 text-violet-700 hover:text-violet-900 font-semibold underline decoration-violet-300 underline-offset-2"
             >
               <span>{labelNodes}</span>
               <ExternalLink size={11} className="inline shrink-0" />
@@ -572,10 +572,24 @@ export const AiAssistantWidget: React.FC = () => {
           type="button"
           onClick={handleToggleOpen}
           aria-label="Abrir FixData IA"
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-600/30 hover:shadow-xl hover:scale-[1.03] active:scale-[0.98] transition-all cursor-pointer font-bold text-xs sm:text-sm"
+          className="group fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2.5 pl-2.5 pr-4 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white ring-2 ring-white/90 shadow-[0_10px_28px_-4px_rgba(124,58,237,0.55)] hover:shadow-[0_14px_32px_-4px_rgba(124,58,237,0.75)] hover:scale-[1.04] active:scale-[0.98] transition-all cursor-pointer"
         >
-          <Sparkles size={17} className="shrink-0" />
-          <span>FixData IA</span>
+          <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs shrink-0">
+            <Sparkles size={17} className="text-white" />
+            <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 ring-2 ring-purple-700" />
+            </span>
+          </span>
+          <span className="flex flex-col items-start leading-tight">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-fuchsia-100 hidden sm:inline">
+              FixData IA
+            </span>
+            <span className="font-extrabold text-xs sm:text-[13px] tracking-tight">
+              <span className="sm:hidden">FixData IA</span>
+              <span className="hidden sm:inline">Perguntar à IA</span>
+            </span>
+          </span>
         </button>
       )}
 
@@ -586,15 +600,15 @@ export const AiAssistantWidget: React.FC = () => {
           aria-label="Assistente FixData IA"
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+          <div className="bg-gradient-to-r from-slate-950 via-violet-950 to-purple-900 text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center shrink-0">
-                <Sparkles size={16} className="text-blue-300" />
+              <div className="w-8 h-8 rounded-xl bg-violet-500/25 border border-violet-400/40 flex items-center justify-center shrink-0">
+                <Sparkles size={16} className="text-fuchsia-200" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-sm tracking-tight">FixData IA</span>
-                  <span className="px-1.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-blue-100 truncate">
+                  <span className="px-1.5 py-0.5 rounded-full bg-violet-400/20 text-[10px] font-semibold text-violet-100 truncate">
                     {quotaLabel}
                   </span>
                 </div>
@@ -636,14 +650,14 @@ export const AiAssistantWidget: React.FC = () => {
             <div className="bg-slate-50 border-b border-slate-200 p-3.5 space-y-2.5 text-xs shrink-0">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                  <KeyRound size={14} className="text-blue-600" />
+                  <KeyRound size={14} className="text-violet-600" />
                   Usar minha própria chave (ilimitado)
                 </span>
                 <a
                   href="https://aistudio.google.com/apikey"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline font-semibold flex items-center gap-1"
+                  className="text-violet-600 hover:underline font-semibold flex items-center gap-1"
                 >
                   Criar chave Gemini grátis <ExternalLink size={11} />
                 </a>
@@ -656,7 +670,7 @@ export const AiAssistantWidget: React.FC = () => {
                     onClick={() => setByokProvider(prov)}
                     className={`py-1.5 px-2 rounded-lg font-bold border text-[11px] uppercase cursor-pointer transition ${
                       byokProvider === prov
-                        ? 'bg-blue-600 text-white border-blue-600'
+                        ? 'bg-violet-600 text-white border-violet-600'
                         : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -670,12 +684,12 @@ export const AiAssistantWidget: React.FC = () => {
                   value={draftKey}
                   onChange={(e) => setDraftKey(e.target.value)}
                   placeholder={`Cole sua API Key (${byokProvider.toUpperCase()})`}
-                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500"
                 />
                 <button
                   type="button"
                   onClick={handleSaveByok}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-violet-600 text-white font-bold hover:bg-violet-700 cursor-pointer"
                 >
                   Salvar
                 </button>
@@ -701,7 +715,7 @@ export const AiAssistantWidget: React.FC = () => {
             {!user ? (
               <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm">
                 <div className="flex items-start gap-2.5">
-                  <Sparkles size={18} className="text-blue-600 shrink-0 mt-0.5" />
+                  <Sparkles size={18} className="text-violet-600 shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <h3 className="font-bold text-slate-900 text-sm">
                       Pesquise crédito privado conversando com a base
@@ -720,7 +734,7 @@ export const AiAssistantWidget: React.FC = () => {
                       key={idx}
                       type="button"
                       onClick={() => loginWithGoogle('ai_assistant')}
-                      className="w-full text-left text-xs px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-200 text-slate-700 transition cursor-pointer"
+                      className="w-full text-left text-xs px-3 py-2 rounded-xl bg-slate-50 hover:bg-violet-50 border border-slate-200 hover:border-violet-200 text-slate-700 transition cursor-pointer"
                     >
                       “{p}”
                     </button>
@@ -729,7 +743,7 @@ export const AiAssistantWidget: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => loginWithGoogle('ai_assistant')}
-                  className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
                 >
                   <LogIn size={15} />
                   <span>Entrar com Google para conversar</span>
@@ -751,7 +765,7 @@ export const AiAssistantWidget: React.FC = () => {
                           key={idx}
                           type="button"
                           onClick={() => handleSend(p)}
-                          className="w-full text-left text-xs px-3 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-700 transition cursor-pointer shadow-xs"
+                          className="w-full text-left text-xs px-3 py-2 rounded-xl bg-white hover:bg-violet-50 border border-slate-200 hover:border-violet-300 text-slate-700 transition cursor-pointer shadow-xs"
                         >
                           {p}
                         </button>
@@ -768,7 +782,7 @@ export const AiAssistantWidget: React.FC = () => {
                     <div
                       className={`max-w-[92%] rounded-2xl px-3.5 py-2.5 shadow-xs ${
                         m.role === 'user'
-                          ? 'bg-blue-600 text-white text-[13px]'
+                          ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white text-[13px]'
                           : m.error
                           ? 'bg-amber-50 border border-amber-200 text-amber-950 w-full'
                           : 'bg-white border border-slate-200 text-slate-800 w-full'
@@ -848,7 +862,7 @@ export const AiAssistantWidget: React.FC = () => {
 
                 {loading && (
                   <div className="flex items-center gap-2 text-xs text-slate-500 bg-white border border-slate-200 rounded-2xl px-3.5 py-2.5 w-fit shadow-xs">
-                    <Loader2 size={14} className="animate-spin text-blue-600" />
+                    <Loader2 size={14} className="animate-spin text-violet-600" />
                     <span>Consultando base FIXDATA...</span>
                   </div>
                 )}
@@ -876,13 +890,13 @@ export const AiAssistantWidget: React.FC = () => {
                     ? 'Pergunte sobre taxas, ativos, devedores...'
                     : 'Entre com Google para enviar perguntas'
                 }
-                className="flex-1 px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800"
+                className="flex-1 px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500 text-slate-800"
               />
               <button
                 type="submit"
                 disabled={loading || (Boolean(user) && !input.trim())}
                 aria-label="Enviar pergunta"
-                className="p-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white transition cursor-pointer shrink-0"
+                className="p-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:bg-slate-300 text-white transition cursor-pointer shrink-0"
               >
                 <Send size={16} />
               </button>
