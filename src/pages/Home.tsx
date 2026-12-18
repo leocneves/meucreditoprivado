@@ -693,24 +693,14 @@ const Home: React.FC = () => {
       {/* ================= GRÁFICOS: SEÇÃO DE ESTRUTURA DO MERCADO ================= */}
       {!loading && (
         <section className="container mx-auto px-4 space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-                <PieIcon size={24} className="text-blue-600" />
-                Estrutura e Qualidade do Mercado de Crédito
-              </h2>
-              <p className="text-sm text-slate-500 mt-0.5">
-                Composição dos {ativosVivos.length.toLocaleString('pt-BR')} ativos em circulação por régua de rating, tipo de instrumento e indexador.
-              </p>
-            </div>
-
-            <Link
-              to="/charts/"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition shadow-sm"
-            >
-              Abrir Dashboard Completo
-              <ArrowUpRight size={16} />
-            </Link>
+          <div>
+            <h2 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+              <PieIcon size={24} className="text-blue-600" />
+              Estrutura e Qualidade do Mercado de Crédito
+            </h2>
+            <p className="text-sm text-slate-500 mt-0.5">
+              Composição dos {ativosVivos.length.toLocaleString('pt-BR')} ativos em circulação por régua de rating, tipo de instrumento e indexador.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
