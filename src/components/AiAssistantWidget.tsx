@@ -54,14 +54,17 @@ const TOOL_LABELS: Record<string, string> = {
   listar_documentos_metadados: 'Documentos Oficiais',
   consultar_agenda_pagamentos: 'Agenda Futura',
   consultar_mercado_primario: 'CVM 160 Primário',
+  consultar_negocios_b3: 'Negócios B3',
   estatisticas_mercado: 'Estatísticas',
 };
 
 const renderInlineMarkdown = (
   text: string,
   onInternalNav: () => void,
-  keyPrefix: string
+  keyPrefix: string,
+  depth = 0
 ): React.ReactNode[] => {
+  if (depth > 3) return [text];
   const nodes: React.ReactNode[] = [];
   const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g;
   let lastIdx = 0;
@@ -76,7 +79,9 @@ const renderInlineMarkdown = (
     if (tok.startsWith('[')) {
       const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
       if (m) {
-        const [, label, href] = m;
+        const [, rawLabel, rawHref] = m;
+        const labelNodes = renderInlineMarkdown(rawLabel, onInternalNav, `${keyPrefix}-lbl-${i}`, depth + 1);
+        const href = rawHref.trim();
         if (href.startsWith('/')) {
           nodes.push(
             <Link
@@ -85,7 +90,7 @@ const renderInlineMarkdown = (
               onClick={onInternalNav}
               className="text-blue-600 hover:text-blue-700 font-semibold underline decoration-blue-300 underline-offset-2"
             >
-              {label}
+              {labelNodes}
             </Link>
           );
         } else if (/^https?:\/\//i.test(href)) {
@@ -97,18 +102,18 @@ const renderInlineMarkdown = (
               rel="noopener noreferrer"
               className="inline-flex items-center gap-0.5 text-blue-600 hover:text-blue-700 font-semibold underline decoration-blue-300 underline-offset-2"
             >
-              <span>{label}</span>
+              <span>{labelNodes}</span>
               <ExternalLink size={11} className="inline shrink-0" />
             </a>
           );
         } else {
-          nodes.push(label);
+          nodes.push(...labelNodes);
         }
       }
     } else if (tok.startsWith('**')) {
       nodes.push(
         <strong key={`${keyPrefix}-b-${i++}`} className="font-bold text-slate-900">
-          {tok.slice(2, -2)}
+          {renderInlineMarkdown(tok.slice(2, -2), onInternalNav, `${keyPrefix}-bi-${i}`, depth + 1)}
         </strong>
       );
     } else if (tok.startsWith('`')) {
@@ -143,6 +148,13 @@ const MarkdownContent: React.FC<{ content: string; onInternalNav: () => void }> 
     const trimmed = line.trim();
 
     if (!trimmed) {
+      idx++;
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+      elements.push(<hr key={`hr-${idx}`} className="my-2 border-slate-200" />);
       idx++;
       continue;
     }
