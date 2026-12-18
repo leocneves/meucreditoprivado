@@ -322,7 +322,10 @@ export const AiAssistantWidget: React.FC = () => {
       try {
         const token = await user.getIdToken();
         const resp = await fetch(`${API_BASE}/api/chat/quota`, {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: {
+            Authorization: `Bearer ${token}`,
+            skip_zrok_interstitial: 'true',
+          },
         });
         if (!resp.ok) return;
         const data = await resp.json();
@@ -409,6 +412,7 @@ export const AiAssistantWidget: React.FC = () => {
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
+        skip_zrok_interstitial: 'true',
       };
       if (byokKey.trim()) {
         headers['X-User-LLM-Key'] = byokKey.trim();
@@ -432,7 +436,12 @@ export const AiAssistantWidget: React.FC = () => {
         }),
       });
 
-      const data = await resp.json().catch(() => ({}));
+      const isJson = (resp.headers.get('content-type') || '').includes('application/json');
+      const data = isJson ? await resp.json().catch(() => ({})) : {};
+
+      if (!isJson) {
+        throw new Error('Resposta inesperada do servidor de IA. Tente novamente em instantes.');
+      }
 
       if (resp.status === 429 && data?.code === 'QUOTA_EXCEEDED') {
         setQuota({
@@ -513,6 +522,7 @@ export const AiAssistantWidget: React.FC = () => {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
+          skip_zrok_interstitial: 'true',
         },
         body: JSON.stringify({ request_id: msg.requestId, rating }),
       });

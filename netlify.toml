@@ -41,3 +41,4 @@
   to = "https://fixdataia.shares.zrok.io/api/chat/:splat"
   status = 200
   force = true
+  headers = { skip_zrok_interstitial = "true" }
