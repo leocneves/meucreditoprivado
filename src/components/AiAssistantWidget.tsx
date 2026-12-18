@@ -602,11 +602,11 @@ export const AiAssistantWidget: React.FC = () => {
                     {quotaLabel}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-300 truncate">
-                  {contextTicker
-                    ? `Contexto: ${contextTicker}`
-                    : 'Base CVM, ANBIMA e B3 em tempo real'}
-                </p>
+                {contextTicker && (
+                  <p className="text-[11px] text-slate-300 truncate">
+                    Contexto: {contextTicker}
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
