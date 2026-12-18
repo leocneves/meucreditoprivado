@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LeadGate } from './components/LeadGate';
+import { AiAssistantWidget } from './components/AiAssistantWidget';
 
 interface SubNavItem {
   path: string;
@@ -711,6 +712,7 @@ const App: React.FC = () => {
             </React.Suspense>
           </main>
           <MobileBottomNav />
+          <AiAssistantWidget />
           <footer className="bg-white border-t border-slate-200 pt-10 pb-24 md:pb-10 mt-20">
             <div className="container mx-auto px-4 text-center space-y-3">
               <div className="flex items-center justify-center gap-3 sm:gap-5 text-xs font-semibold text-slate-600 mb-2 flex-wrap">

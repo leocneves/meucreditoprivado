@@ -35,3 +35,9 @@
   from = "/api/news"
   to = "/.netlify/functions/news"
   status = 200
+
+[[redirects]]
+  from = "/api/chat/*"
+  to = "https://api.fixdatabrasil.com.br/api/chat/:splat"
+  status = 200
+  force = true
