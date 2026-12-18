@@ -38,6 +38,6 @@
 
 [[redirects]]
   from = "/api/chat/*"
-  to = "https://api.fixdatabrasil.com.br/api/chat/:splat"
+  to = "https://fixdataia.shares.zrok.io/api/chat/:splat"
   status = 200
   force = true
