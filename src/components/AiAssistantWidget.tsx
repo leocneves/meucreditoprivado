@@ -571,24 +571,14 @@ export const AiAssistantWidget: React.FC = () => {
         <button
           type="button"
           onClick={handleToggleOpen}
+          title="FixData IA"
           aria-label="Abrir FixData IA"
-          className="group fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2.5 pl-2.5 pr-4 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white ring-2 ring-white/90 shadow-[0_10px_28px_-4px_rgba(124,58,237,0.55)] hover:shadow-[0_14px_32px_-4px_rgba(124,58,237,0.75)] hover:scale-[1.04] active:scale-[0.98] transition-all cursor-pointer"
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 w-14 h-14 rounded-full flex items-center justify-center bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-white ring-2 ring-white/90 shadow-[0_10px_28px_-4px_rgba(124,58,237,0.55)] hover:shadow-[0_14px_32px_-4px_rgba(124,58,237,0.75)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
         >
-          <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs shrink-0">
-            <Sparkles size={17} className="text-white" />
-            <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 ring-2 ring-purple-700" />
-            </span>
-          </span>
-          <span className="flex flex-col items-start leading-tight">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-fuchsia-100 hidden sm:inline">
-              FixData IA
-            </span>
-            <span className="font-extrabold text-xs sm:text-[13px] tracking-tight">
-              <span className="sm:hidden">FixData IA</span>
-              <span className="hidden sm:inline">Perguntar à IA</span>
-            </span>
+          <Sparkles size={24} className="text-white" />
+          <span className="absolute top-0.5 right-0.5 flex h-3 w-3">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 ring-2 ring-purple-700" />
           </span>
         </button>
       )}
