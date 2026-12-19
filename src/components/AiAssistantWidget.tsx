@@ -328,6 +328,26 @@ export const AiAssistantWidget: React.FC = () => {
   }, [messages, loading, isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+    const prevOverflow = document.body.style.overflow;
+    if (isMobile) {
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (isMobile) {
+        document.body.style.overflow = prevOverflow;
+      }
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     if (!isOpen || !user) return;
     let cancelled = false;
     (async () => {
@@ -584,56 +604,67 @@ export const AiAssistantWidget: React.FC = () => {
       )}
 
       {isOpen && (
-        <div
-          className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 w-full h-[100dvh] sm:w-[420px] sm:h-[620px] sm:max-h-[85vh] bg-white sm:rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
-          role="dialog"
-          aria-label="Assistente FixData IA"
-        >
-          {/* Header */}
-          <div className="bg-gradient-to-r from-slate-950 via-violet-950 to-purple-900 text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-violet-500/25 border border-violet-400/40 flex items-center justify-center shrink-0">
-                <Sparkles size={16} className="text-fuchsia-200" />
+        <>
+          <div
+            onClick={() => setIsOpen(false)}
+            aria-hidden="true"
+            className="sm:hidden fixed inset-0 z-[120] bg-slate-900/45 backdrop-blur-[1px]"
+          />
+          <div
+            className="fixed inset-x-2 bottom-2 sm:inset-auto sm:bottom-6 sm:right-6 z-[130] w-auto sm:w-[420px] h-[75dvh] max-h-[calc(100dvh-5rem)] sm:h-[620px] sm:max-h-[85vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+            role="dialog"
+            aria-label="Assistente FixData IA"
+          >
+            {/* Header */}
+            <div className="bg-gradient-to-r from-slate-950 via-violet-950 to-purple-900 text-white px-4 pt-2 pb-3 sm:py-3 flex flex-col gap-1.5 shrink-0">
+              <div className="sm:hidden flex justify-center">
+                <span className="w-10 h-1 rounded-full bg-white/30" />
               </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-sm tracking-tight">FixData IA</span>
-                  <span className="px-1.5 py-0.5 rounded-full bg-violet-400/20 text-[10px] font-semibold text-violet-100 truncate">
-                    {quotaLabel}
-                  </span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-violet-500/25 border border-violet-400/40 flex items-center justify-center shrink-0">
+                    <Sparkles size={16} className="text-fuchsia-200" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-sm tracking-tight">FixData IA</span>
+                      <span className="px-1.5 py-0.5 rounded-full bg-violet-400/20 text-[10px] font-semibold text-violet-100 truncate">
+                        {quotaLabel}
+                      </span>
+                    </div>
+                    {contextTicker && (
+                      <p className="text-[11px] text-slate-300 truncate">
+                        Contexto: {contextTicker}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                {contextTicker && (
-                  <p className="text-[11px] text-slate-300 truncate">
-                    Contexto: {contextTicker}
-                  </p>
-                )}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {user && (
+                    <button
+                      type="button"
+                      onClick={() => setShowSettings((v) => !v)}
+                      title="Configurar chave própria (BYOK)"
+                      className={`p-2 sm:p-1.5 rounded-xl sm:rounded-lg transition cursor-pointer ${
+                        showSettings
+                          ? 'bg-white/25 text-white'
+                          : 'text-slate-200 hover:text-white hover:bg-white/15'
+                      }`}
+                    >
+                      <Settings size={17} />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    aria-label="Fechar FixData IA"
+                    className="p-2 sm:p-1.5 rounded-xl sm:rounded-lg bg-white/15 sm:bg-transparent hover:bg-white/25 text-white transition cursor-pointer"
+                  >
+                    <X size={20} className="sm:w-[18px] sm:h-[18px]" />
+                  </button>
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-1 shrink-0">
-              {user && (
-                <button
-                  type="button"
-                  onClick={() => setShowSettings((v) => !v)}
-                  title="Configurar chave própria (BYOK)"
-                  className={`p-1.5 rounded-lg transition cursor-pointer ${
-                    showSettings
-                      ? 'bg-white/20 text-white'
-                      : 'text-slate-300 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  <Settings size={16} />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Fechar FixData IA"
-                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
-              >
-                <X size={18} />
-              </button>
-            </div>
-          </div>
 
           {/* BYOK Settings Drawer */}
           {showSettings && user && (
@@ -862,7 +893,7 @@ export const AiAssistantWidget: React.FC = () => {
           </div>
 
           {/* Input + Compliance footer */}
-          <div className="bg-white border-t border-slate-200 p-3 space-y-1.5 shrink-0">
+          <div className="bg-white border-t border-slate-200 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-1.5 shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -880,7 +911,7 @@ export const AiAssistantWidget: React.FC = () => {
                     ? 'Pergunte sobre taxas, ativos, devedores...'
                     : 'Entre com Google para enviar perguntas'
                 }
-                className="flex-1 px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500 text-slate-800"
+                className="flex-1 px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500 text-slate-800"
               />
               <button
                 type="submit"
@@ -896,6 +927,7 @@ export const AiAssistantWidget: React.FC = () => {
             </p>
           </div>
         </div>
+        </>
       )}
     </>
   );
