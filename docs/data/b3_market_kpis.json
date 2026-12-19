@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-18 21:57:55",
+  "atualizado_em": "2026-12-19 14:43:41",
   "ultimo_pregao": {
     "data": "2026-12-18",
     "volume_financeiro": 7613369681.809999,
@@ -108,7 +108,7 @@
         "ticker": "CESE11",
         "tipo": "Debênture",
         "devedor": "ENEVA S.A.",
-        "indexador": "IPCA",
+        "indexador": "DI+",
         "volume_total": 2272158716.2400002,
         "trades_total": 560,
         "titulos_total": 221141,
@@ -120,7 +120,7 @@
         "ticker": "CESE11",
         "tipo": "Debênture",
         "devedor": "ENEVA S.A.",
-        "indexador": "DI+",
+        "indexador": "IPCA",
         "volume_total": 2272158716.2400002,
         "trades_total": 560,
         "titulos_total": 221141,
@@ -366,20 +366,20 @@
     },
     "distribuicao_indexador": {
       "CDI / DI+": {
-        "volume": 73615162966.32,
-        "trades": 145900
+        "volume": 73680995208.01,
+        "trades": 147479
       },
       "IPCA": {
-        "volume": 87811665946.21,
-        "trades": 351383
+        "volume": 87820531272.84,
+        "trades": 351099
       },
       "Outros": {
-        "volume": 3458085550.18,
-        "trades": 11405
+        "volume": 3428408312.28,
+        "trades": 10915
       },
       "Pré-Fixado": {
-        "volume": 5601974434.08,
-        "trades": 70816
+        "volume": 5556954103.66,
+        "trades": 70011
       }
     },
     "timeline": [
