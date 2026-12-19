@@ -58,30 +58,59 @@ const TOOL_LABELS: Record<string, string> = {
   estatisticas_mercado: 'Estatísticas',
 };
 
+const normalizeInternalHref = (href: string): string => {
+  const clean = href.trim();
+  if (clean === '/asset' || clean === '/asset/') return '/';
+  return clean;
+};
+
 const renderInlineMarkdown = (
   text: string,
   onInternalNav: () => void,
   keyPrefix: string,
   depth = 0
 ): React.ReactNode[] => {
-  if (depth > 3) return [text];
+  if (!text || depth > 4) return text ? [text] : [];
   const nodes: React.ReactNode[] = [];
-  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g;
+  // Sem lookbehind para compatibilidade total com Safari iOS
+  const tokenRegex =
+    /(<br\s*\/?>|\[[^\]]+\]\([^)\s]+\)|`[^`\n]+`|\*\*\*[\s\S]+?\*\*\*|\*\*[\s\S]+?\*\*|~~[\s\S]+?~~|\*[^*\n]+?\*|_[^_\n]+?_|https?:\/\/[^\s<)]+)/gi;
+
   let lastIdx = 0;
   let match: RegExpExecArray | null;
   let i = 0;
 
   while ((match = tokenRegex.exec(text)) !== null) {
-    if (match.index > lastIdx) {
-      nodes.push(text.slice(lastIdx, match.index));
-    }
     const tok = match[0];
-    if (tok.startsWith('[')) {
-      const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
+    const start = match.index;
+
+    // Evitar falso positivo de * ou _ no meio de palavras/expressões (ex: snake_case ou 2 * 3)
+    if (
+      (tok.startsWith('*') && !tok.startsWith('**')) ||
+      tok.startsWith('_')
+    ) {
+      const inner = tok.slice(1, -1);
+      const prevChar = start > 0 ? text[start - 1] : ' ';
+      const nextChar = start + tok.length < text.length ? text[start + tok.length] : ' ';
+      const hasEdgeSpace = /^\s|\s$/.test(inner);
+      const isWordSnake = tok.startsWith('_') && (/[a-zA-Z0-9]/.test(prevChar) || /[a-zA-Z0-9]/.test(nextChar));
+      if (!inner || hasEdgeSpace || isWordSnake) {
+        continue;
+      }
+    }
+
+    if (start > lastIdx) {
+      nodes.push(text.slice(lastIdx, start));
+    }
+
+    if (/^<br\s*\/?>$/i.test(tok)) {
+      nodes.push(<br key={`${keyPrefix}-br-${i++}`} />);
+    } else if (tok.startsWith('[')) {
+      const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(tok);
       if (m) {
         const [, rawLabel, rawHref] = m;
         const labelNodes = renderInlineMarkdown(rawLabel, onInternalNav, `${keyPrefix}-lbl-${i}`, depth + 1);
-        const href = rawHref.trim();
+        const href = normalizeInternalHref(rawHref);
         if (href.startsWith('/')) {
           nodes.push(
             <Link
@@ -110,12 +139,6 @@ const renderInlineMarkdown = (
           nodes.push(...labelNodes);
         }
       }
-    } else if (tok.startsWith('**')) {
-      nodes.push(
-        <strong key={`${keyPrefix}-b-${i++}`} className="font-bold text-slate-900">
-          {renderInlineMarkdown(tok.slice(2, -2), onInternalNav, `${keyPrefix}-bi-${i}`, depth + 1)}
-        </strong>
-      );
     } else if (tok.startsWith('`')) {
       nodes.push(
         <code
@@ -125,8 +148,49 @@ const renderInlineMarkdown = (
           {tok.slice(1, -1)}
         </code>
       );
+    } else if (tok.startsWith('***')) {
+      nodes.push(
+        <strong key={`${keyPrefix}-bi-${i++}`} className="font-bold italic text-slate-900">
+          {renderInlineMarkdown(tok.slice(3, -3), onInternalNav, `${keyPrefix}-bii-${i}`, depth + 1)}
+        </strong>
+      );
+    } else if (tok.startsWith('**')) {
+      nodes.push(
+        <strong key={`${keyPrefix}-b-${i++}`} className="font-bold text-slate-900">
+          {renderInlineMarkdown(tok.slice(2, -2), onInternalNav, `${keyPrefix}-bi-${i}`, depth + 1)}
+        </strong>
+      );
+    } else if (tok.startsWith('~~')) {
+      nodes.push(
+        <del key={`${keyPrefix}-del-${i++}`} className="text-slate-400 line-through">
+          {renderInlineMarkdown(tok.slice(2, -2), onInternalNav, `${keyPrefix}-deli-${i}`, depth + 1)}
+        </del>
+      );
+    } else if (tok.startsWith('*') || tok.startsWith('_')) {
+      nodes.push(
+        <em key={`${keyPrefix}-em-${i++}`} className="italic text-slate-600">
+          {renderInlineMarkdown(tok.slice(1, -1), onInternalNav, `${keyPrefix}-emi-${i}`, depth + 1)}
+        </em>
+      );
+    } else if (/^https?:\/\//i.test(tok)) {
+      const cleanUrl = tok.replace(/[.,;:!?]+$/, '');
+      const trailing = tok.slice(cleanUrl.length);
+      nodes.push(
+        <a
+          key={`${keyPrefix}-url-${i++}`}
+          href={cleanUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-0.5 text-violet-700 hover:text-violet-900 underline decoration-violet-300 underline-offset-2 break-all"
+        >
+          <span>{cleanUrl}</span>
+          <ExternalLink size={11} className="inline shrink-0" />
+        </a>
+      );
+      if (trailing) nodes.push(trailing);
     }
-    lastIdx = tokenRegex.lastIndex;
+
+    lastIdx = start + tok.length;
   }
 
   if (lastIdx < text.length) {
@@ -134,6 +198,23 @@ const renderInlineMarkdown = (
   }
   return nodes;
 };
+
+const parseTableRow = (rawLine: string): string[] =>
+  rawLine
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => c.trim());
+
+const parseTableAlign = (sepLine: string): Array<'left' | 'center' | 'right'> =>
+  parseTableRow(sepLine).map((cell) => {
+    const left = cell.startsWith(':');
+    const right = cell.endsWith(':');
+    if (left && right) return 'center';
+    if (right) return 'right';
+    return 'left';
+  });
 
 const MarkdownContent: React.FC<{ content: string; onInternalNav: () => void }> = ({
   content,
@@ -152,6 +233,26 @@ const MarkdownContent: React.FC<{ content: string; onInternalNav: () => void }> 
       continue;
     }
 
+    // Fenced code block
+    if (trimmed.startsWith('```')) {
+      const codeLines: string[] = [];
+      idx++;
+      while (idx < lines.length && !lines[idx].trim().startsWith('```')) {
+        codeLines.push(lines[idx]);
+        idx++;
+      }
+      if (idx < lines.length) idx++;
+      elements.push(
+        <pre
+          key={`pre-${idx}`}
+          className="bg-slate-900 text-slate-100 rounded-xl p-2.5 overflow-x-auto text-[11px] font-mono my-1.5"
+        >
+          <code>{codeLines.join('\n')}</code>
+        </pre>
+      );
+      continue;
+    }
+
     // Horizontal rule
     if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
       elements.push(<hr key={`hr-${idx}`} className="my-2 border-slate-200" />);
@@ -161,34 +262,36 @@ const MarkdownContent: React.FC<{ content: string; onInternalNav: () => void }> 
 
     // Markdown table
     if (
-      trimmed.startsWith('|') &&
+      trimmed.includes('|') &&
       idx + 1 < lines.length &&
-      /^\|?[\s:-]+\|/.test(lines[idx + 1].trim())
+      /^\|?[\s:|-]+\|/.test(lines[idx + 1].trim()) &&
+      lines[idx + 1].includes('-')
     ) {
-      const headerCells = trimmed
-        .replace(/^\|/, '')
-        .replace(/\|$/, '')
-        .split('|')
-        .map((c) => c.trim());
+      const headerCells = parseTableRow(trimmed);
+      const alignments = parseTableAlign(lines[idx + 1]);
       idx += 2;
       const bodyRows: string[][] = [];
-      while (idx < lines.length && lines[idx].trim().startsWith('|')) {
-        const rowCells = lines[idx]
-          .trim()
-          .replace(/^\|/, '')
-          .replace(/\|$/, '')
-          .split('|')
-          .map((c) => c.trim());
-        bodyRows.push(rowCells);
+      while (idx < lines.length && lines[idx].trim().includes('|') && lines[idx].trim().startsWith('|')) {
+        bodyRows.push(parseTableRow(lines[idx]));
         idx++;
       }
+      const alignCls = (ci: number) =>
+        alignments[ci] === 'center'
+          ? 'text-center'
+          : alignments[ci] === 'right'
+          ? 'text-right'
+          : 'text-left';
+
       elements.push(
         <div key={`tbl-${idx}`} className="overflow-x-auto my-2 rounded-xl border border-slate-200">
-          <table className="w-full text-left text-[11.5px] border-collapse">
+          <table className="w-full text-[11.5px] border-collapse">
             <thead className="bg-slate-50 text-slate-600 font-bold">
               <tr>
                 {headerCells.map((h, hi) => (
-                  <th key={hi} className="px-2.5 py-1.5 border-b border-slate-200 whitespace-nowrap">
+                  <th
+                    key={hi}
+                    className={`px-2.5 py-1.5 border-b border-slate-200 whitespace-nowrap ${alignCls(hi)}`}
+                  >
                     {renderInlineMarkdown(h, onInternalNav, `th-${idx}-${hi}`)}
                   </th>
                 ))}
@@ -198,7 +301,10 @@ const MarkdownContent: React.FC<{ content: string; onInternalNav: () => void }> 
               {bodyRows.map((row, ri) => (
                 <tr key={ri} className="hover:bg-slate-50/70">
                   {row.map((cell, ci) => (
-                    <td key={ci} className="px-2.5 py-1.5 text-slate-700 whitespace-nowrap">
+                    <td
+                      key={ci}
+                      className={`px-2.5 py-1.5 text-slate-700 align-top ${alignCls(ci)}`}
+                    >
                       {renderInlineMarkdown(cell, onInternalNav, `td-${idx}-${ri}-${ci}`)}
                     </td>
                   ))}
@@ -211,8 +317,26 @@ const MarkdownContent: React.FC<{ content: string; onInternalNav: () => void }> 
       continue;
     }
 
+    // Blockquote
+    if (/^>\s?/.test(trimmed)) {
+      const quoteLines: string[] = [];
+      while (idx < lines.length && /^>\s?/.test(lines[idx].trim())) {
+        quoteLines.push(lines[idx].trim().replace(/^>\s?/, ''));
+        idx++;
+      }
+      elements.push(
+        <blockquote
+          key={`bq-${idx}`}
+          className="border-l-2 border-violet-300 pl-2.5 py-0.5 my-1.5 text-slate-600 italic"
+        >
+          {renderInlineMarkdown(quoteLines.join(' '), onInternalNav, `bq-${idx}`)}
+        </blockquote>
+      );
+      continue;
+    }
+
     // Headings
-    const hMatch = /^(#{1,3})\s+(.+)$/.exec(trimmed);
+    const hMatch = /^(#{1,4})\s+(.+)$/.exec(trimmed);
     if (hMatch) {
       elements.push(
         <h4 key={`h-${idx}`} className="font-bold text-slate-900 text-[13px] mt-2 mb-1">
@@ -223,34 +347,58 @@ const MarkdownContent: React.FC<{ content: string; onInternalNav: () => void }> 
       continue;
     }
 
-    // Unordered list
+    // Unordered list (suporta sub-itens indentados)
     if (/^[-*•]\s+/.test(trimmed)) {
-      const items: string[] = [];
+      const items: Array<{ text: string; sub: boolean }> = [];
       while (idx < lines.length && /^[-*•]\s+/.test(lines[idx].trim())) {
-        items.push(lines[idx].trim().replace(/^[-*•]\s+/, ''));
+        const rawL = lines[idx];
+        const indent = rawL.length - rawL.trimStart().length;
+        items.push({
+          text: rawL.trim().replace(/^[-*•]\s+/, ''),
+          sub: indent >= 2,
+        });
         idx++;
       }
       elements.push(
         <ul key={`ul-${idx}`} className="list-disc pl-4 space-y-1 my-1.5 text-slate-700">
           {items.map((it, li) => (
-            <li key={li}>{renderInlineMarkdown(it, onInternalNav, `li-${idx}-${li}`)}</li>
+            <li key={li} className={it.sub ? 'ml-4 list-[circle]' : ''}>
+              {renderInlineMarkdown(it.text, onInternalNav, `li-${idx}-${li}`)}
+            </li>
           ))}
         </ul>
       );
       continue;
     }
 
-    // Ordered list
+    // Ordered list (permite sub-bullets indentados logo abaixo de cada item numerado)
     if (/^\d+\.\s+/.test(trimmed)) {
-      const items: string[] = [];
-      while (idx < lines.length && /^\d+\.\s+/.test(lines[idx].trim())) {
-        items.push(lines[idx].trim().replace(/^\d+\.\s+/, ''));
-        idx++;
+      const items: Array<{ text: string; subBullets: string[] }> = [];
+      while (idx < lines.length) {
+        const tCur = lines[idx].trim();
+        if (/^\d+\.\s+/.test(tCur)) {
+          items.push({ text: tCur.replace(/^\d+\.\s+/, ''), subBullets: [] });
+          idx++;
+        } else if (items.length > 0 && /^[-*•]\s+/.test(tCur) && (lines[idx].length - lines[idx].trimStart().length) >= 2) {
+          items[items.length - 1].subBullets.push(tCur.replace(/^[-*•]\s+/, ''));
+          idx++;
+        } else {
+          break;
+        }
       }
       elements.push(
-        <ol key={`ol-${idx}`} className="list-decimal pl-4 space-y-1 my-1.5 text-slate-700">
+        <ol key={`ol-${idx}`} className="list-decimal pl-4 space-y-1.5 my-1.5 text-slate-700">
           {items.map((it, li) => (
-            <li key={li}>{renderInlineMarkdown(it, onInternalNav, `oli-${idx}-${li}`)}</li>
+            <li key={li}>
+              <div>{renderInlineMarkdown(it.text, onInternalNav, `oli-${idx}-${li}`)}</div>
+              {it.subBullets.length > 0 && (
+                <ul className="list-disc pl-4 mt-1 space-y-0.5 text-slate-600">
+                  {it.subBullets.map((sb, si) => (
+                    <li key={si}>{renderInlineMarkdown(sb, onInternalNav, `ols-${idx}-${li}-${si}`)}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
           ))}
         </ol>
       );
