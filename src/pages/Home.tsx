@@ -455,56 +455,123 @@ const Home: React.FC = () => {
   /* ================= TOP DEVEDORES & MAIORES SPREADS ================= */
 
   const topEmissores = useMemo(() => {
-    const issuerMap: Record<string, { count: number; volume: number }> = {};
+    const issuerMap: Record<string, { count: number; volume: number; cnpjCounts: Record<string, number> }> = {};
 
-    ativosVivos.forEach(a => {
-      const issuer = a.issuer?.trim();
-      if (!issuer || issuer.toLowerCase() in { nan: 1, none: 1, '': 1 }) return;
-      // Excluir nomes genéricos de securitizadoras e placeholders para focar em devedores corporativos reais
-      const up = issuer.toUpperCase();
+    const isExcludedCorporate = (up: string) => {
       if (
         up.includes('SECURITIZADORA') ||
         up.includes('SECURITIZACAO') ||
         up.includes('SECURITIZAÇÃO') ||
         up.includes('COMPANHIA DE SECURITIZACAO') ||
+        up.includes('CIA SEC') ||
+        up.includes('CIA. SEC') ||
+        up.includes('TRUSTEE') ||
+        up.includes('OPEA') ||
+        up.includes('VIRGO') ||
+        up.includes('VERT') ||
+        up.includes('TRUESEC') ||
+        up.startsWith('TRUE ') ||
+        up === 'TRUE' ||
+        up.includes('ECOAGRO') ||
+        up.includes('ECO. SEC') ||
+        up.includes('HABITASEC') ||
+        up.includes('FORTESEC') ||
+        up.includes('PROVINCIA') ||
+        up.includes('PROVÍNCIA') ||
+        up.includes('TRAVESSIA') ||
+        up === 'BARI' ||
+        up.includes('BARI SEC') ||
+        up.includes('CANAL SEC') ||
+        up.includes('CANAL CIA') ||
+        up.includes('LEVERAGE') ||
+        up.includes('RIZA') ||
+        up.includes('PENTAGONO') ||
+        up.includes('PENTÁGONO') ||
+        up.includes('CIBRASEC') ||
+        up.includes('OCTANTE') ||
+        up.includes('GAIA') ||
+        up.includes('VORTX') ||
+        up.includes('VÓRTX') ||
+        up.includes('ISEC') ||
+        up.includes('OLIVEIRA TRUST') ||
+        up.includes('REIT SEC') ||
+        up.includes('LIQI') ||
+        up.includes('ÉXES') ||
+        up.includes('EXES') ||
+        /\bSEC\.?\s+\d+E\b/.test(up) ||
+        /\bSPE\s+\d+\b/.test(up) ||
+        up.includes('ARRENDAMENTO MERCANTIL') ||
+        up.includes('ARREND. MERCANTIL') ||
+        up.includes('LEASING S.A') ||
         up.includes('PULVERIZAD') ||
         up.includes('NÃO INFORMADO') ||
         up.includes('NAO INFORMADO') ||
         up.includes('INDEFINIDO') ||
-        up.includes('TRUSTEE') ||
+        up.includes('DIVERSIFICADO') ||
         up === 'N/D' ||
         up === '-'
       ) {
-        return;
+        return true;
       }
+      return false;
+    };
+
+    ativosVivos.forEach(a => {
+      const issuer = a.issuer?.trim();
+      if (!issuer || issuer.toLowerCase() in { nan: 1, none: 1, '': 1 }) return;
+      const up = issuer.toUpperCase();
+      if (isExcludedCorporate(up)) return;
 
       if (!issuerMap[issuer]) {
-        issuerMap[issuer] = { count: 0, volume: 0 };
+        issuerMap[issuer] = { count: 0, volume: 0, cnpjCounts: {} };
       }
       issuerMap[issuer].count++;
       issuerMap[issuer].volume += (Number(a.volume) || 0);
+      const rawCnpj = String(a.cnpj_emissor || '').replace(/\D/g, '');
+      if (rawCnpj.length === 14 && rawCnpj !== '00000000000000') {
+        issuerMap[issuer].cnpjCounts[rawCnpj] = (issuerMap[issuer].cnpjCounts[rawCnpj] || 0) + 1;
+      }
     });
 
     return Object.entries(issuerMap)
       .sort((a, b) => b[1].volume - a[1].volume)
       .slice(0, 6)
-      .map(([name, d]) => ({
-        name,
-        count: d.count,
-        volumeBi: (d.volume / 1e9).toFixed(2)
-      }));
+      .map(([name, d]) => {
+        const bestCnpj = Object.entries(d.cnpjCounts).sort((x, y) => y[1] - x[1])[0]?.[0];
+        return {
+          name,
+          cnpj: bestCnpj,
+          count: d.count,
+          volumeBi: (d.volume / 1e9).toFixed(2)
+        };
+      });
   }, [ativosVivos]);
 
-  // Top Oportunidades / Spreads Mais Altos (IPCA com rating AAA)
+  // Top Oportunidades / Spreads Mais Altos no Mercado Secundário (IPCA com rating AAA, exclui RJ e sem secundário)
   const topSpreads = useMemo(() => {
     return ativosVivos
-      .filter(a => {
-        const s = parseFloat(a.spread || '');
-        if (isNaN(s) || s <= 0 || s >= 0.25 || a.indexador !== 'IPCA') return false;
+      .map(a => {
+        if (a.indexador !== 'IPCA') return null;
+        if (String(a.em_recuperacao_judicial || '').toLowerCase() === 'sim') return null;
         const norm = (a.rating_normalizado || normalizeRating(a.rating) || '').toUpperCase();
-        return norm === 'AAA';
+        if (norm !== 'AAA') return null;
+
+        const txMkt = parseFloat(String(a.taxa_mercado || ''));
+        const spMkt = parseFloat(String(a.spread_mercado || ''));
+        const txAnb = parseFloat(String(a.taxa_indicativa_anbima || ''));
+        const spAnb = parseFloat(String(a.spread_anbima || ''));
+
+        const hasMkt = !isNaN(txMkt) && txMkt > 0 && !isNaN(spMkt) && spMkt > 0 && spMkt < 0.25;
+        const hasAnb = !isNaN(txAnb) && txAnb > 0 && !isNaN(spAnb) && spAnb > 0 && spAnb < 0.25;
+        if (!hasMkt && !hasAnb) return null;
+
+        const secSpread = hasMkt ? spMkt : spAnb;
+        const secRate = hasMkt ? txMkt : txAnb;
+        const secSource = hasMkt ? 'B3' : 'ANBIMA';
+        return { asset: a, secSpread, secRate, secSource };
       })
-      .sort((a, b) => parseFloat(b.spread || '0') - parseFloat(a.spread || '0'))
+      .filter((x): x is { asset: Asset; secSpread: number; secRate: number; secSource: 'B3' | 'ANBIMA' } => x !== null)
+      .sort((a, b) => b.secSpread - a.secSpread)
       .slice(0, 5);
   }, [ativosVivos]);
 
@@ -1184,8 +1251,9 @@ const Home: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {topSpreads.map((a, i) => {
-                      const spread = parseFloat(a.spread || '0') * 100;
+                    {topSpreads.map((item, i) => {
+                      const a = item.asset;
+                      const spread = item.secSpread * 100;
                       const norm = a.rating_normalizado || normalizeRating(a.rating);
                       return (
                         <tr key={i} className="hover:bg-slate-50 transition">
@@ -1203,8 +1271,11 @@ const Home: React.FC = () => {
                             </span>
                           </td>
                           <td className="p-2.5 text-slate-600 font-mono text-xs whitespace-nowrap tabular-nums">{a.vencimento || '-'}</td>
-                          <td className="p-2.5 text-right font-bold text-emerald-600">
-                            +{spread.toFixed(2)}%
+                          <td className="p-2.5 text-right">
+                            <span className="font-bold text-emerald-600 block">+{spread.toFixed(2)}%</span>
+                            <span className="text-[10px] text-slate-400 font-medium whitespace-nowrap">
+                              IPCA+{item.secRate.toFixed(2).replace('.', ',')}% · {item.secSource}
+                            </span>
                           </td>
                         </tr>
                       );
@@ -1221,12 +1292,12 @@ const Home: React.FC = () => {
                   <Building2 size={20} className="text-blue-600" />
                   Top Devedores Corporativos em Circulação
                 </h3>
-                <span className="text-xs text-slate-500 font-medium">Exclui Securitizadoras</span>
+                <span className="text-xs text-slate-500 font-medium">Exclui Securitizadoras e Leasing</span>
               </div>
 
               <div className="space-y-2.5">
                 {topEmissores.map((item, idx) => {
-                  const matchedRaioXCnpj = resolveRaioXCnpj(raioxIndex, { issuer: item.name });
+                  const matchedRaioXCnpj = resolveRaioXCnpj(raioxIndex, { cnpj: item.cnpj, issuer: item.name });
                   const destLink = matchedRaioXCnpj
                     ? `/raiox-devedor/?cnpj=${matchedRaioXCnpj}`
                     : `/negocios/?search=${encodeURIComponent(item.name)}`;

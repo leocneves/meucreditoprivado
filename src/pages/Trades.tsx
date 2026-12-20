@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { assetPath } from '../utils/urls';
 import { captureEvent } from '../utils/posthog';
 import { useAuth } from '../contexts/AuthContext';
@@ -378,7 +378,9 @@ const Trades: React.FC = () => {
   const [debtorFilter, setDebtorFilter] = useState<string>('TODOS');
   const [ratingFilter, setRatingFilter] = useState<string>('TODOS');
   const [taxFreeFilter, setTaxFreeFilter] = useState<string>('TODOS');
-  const [search, setSearch] = useState('');
+  const [searchParams] = useSearchParams();
+  const urlSearchQuery = (searchParams.get('search') || searchParams.get('q') || '').trim();
+  const [search, setSearch] = useState(urlSearchQuery);
 
   // Filtro Consolidado de Ativos (Foco em ativo e exclusão de distorções da média)
   const [includedTickers, setIncludedTickers] = useState<string[]>([]);
@@ -522,6 +524,43 @@ const Trades: React.FC = () => {
   const defaultStartDate = availableDates[Math.min(4, Math.max(availableDates.length - 1, 0))] || latestDate;
   const effectiveStartDate = startDate || defaultStartDate;
   const effectiveEndDate = endDate || latestDate;
+
+  // Sincroniza busca via URL (?search=...) e expande janela se necessário
+  useEffect(() => {
+    if (!urlSearchQuery) return;
+    setSearch(urlSearchQuery);
+    setCurrentPage(1);
+    setNoRatePage(1);
+  }, [urlSearchQuery]);
+
+  useEffect(() => {
+    if (!urlSearchQuery || !trades.length || startDate) return;
+    const q = urlSearchQuery.toLowerCase();
+    const matchesInDefault = trades.some(t =>
+      t.data_negocio >= defaultStartDate &&
+      t.data_negocio <= latestDate &&
+      (
+        (t.ticker || '').toLowerCase().includes(q) ||
+        (t.devedor || '').toLowerCase().includes(q) ||
+        (t.isin || '').toLowerCase().includes(q)
+      )
+    );
+    if (!matchesInDefault) {
+      const matchesAnyDate = trades.some(t =>
+        (t.ticker || '').toLowerCase().includes(q) ||
+        (t.devedor || '').toLowerCase().includes(q) ||
+        (t.isin || '').toLowerCase().includes(q)
+      );
+      if (matchesAnyDate && earliestDate) {
+        setStartDate(earliestDate);
+      } else if (noRatePayload?.rows?.some(r =>
+        (r.ticker || '').toLowerCase().includes(q) ||
+        (r.devedor || '').toLowerCase().includes(q)
+      )) {
+        setActiveTableTab('sem_taxa');
+      }
+    }
+  }, [urlSearchQuery, trades, noRatePayload, startDate, defaultStartDate, latestDate, earliestDate]);
 
   const handleStartDateChange = (val: string) => {
     if (!val) return;
