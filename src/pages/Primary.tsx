@@ -93,6 +93,21 @@ interface SREOffer {
   valor_total_reais?: number;
   data_processo?: string;
   data_liquidacao_doc?: string;
+  data_vencimento_doc?: string;
+  data_inicio_reserva?: string;
+  data_fim_reserva?: string;
+  data_bookbuilding?: string;
+  data_anuncio_inicio?: string;
+  data_encerramento_previsto?: string;
+  data_inicio_negociacao?: string;
+  lastro_pulverizado?: number | boolean;
+  cronograma?: {
+    data: string;
+    tipo: string;
+    titulo: string;
+    doc_origem?: string;
+    doc_data?: string;
+  }[];
   possui_book?: number;
   resumo_oferta?: string;
   series?: SRESerie[];
@@ -213,6 +228,55 @@ interface SerieMensalItem {
   total_ofertas: number;
 }
 
+interface CalendarioLiquidacaoItem {
+  id_requerimento: string;
+  tipo_ativo: 'DEB' | 'CRI' | 'CRA';
+  devedor: string;
+  cnpj_devedor?: string | null;
+  securitizadora?: string | null;
+  lastro_pulverizado?: boolean;
+  valor_total_reais?: number | null;
+  coordenador_lider?: string | null;
+  taxa_indicativa?: string | null;
+  data_liquidacao?: string | null;
+  data_inicio_reserva?: string | null;
+  data_fim_reserva?: string | null;
+  data_bookbuilding?: string | null;
+  data_anuncio_inicio?: string | null;
+  data_encerramento_previsto?: string | null;
+  data_inicio_negociacao?: string | null;
+  data_vencimento?: string | null;
+  doc_principal_nome?: string | null;
+  doc_principal_url?: string | null;
+  doc_data_atualizacao?: string | null;
+}
+
+interface CalendarioEventoItem {
+  data: string;
+  tipo_evento: string;
+  titulo_simples: string;
+  id_requerimento: string;
+  tipo_ativo: 'DEB' | 'CRI' | 'CRA';
+  devedor: string;
+  securitizadora?: string | null;
+  valor_total_reais?: number | null;
+  taxa_indicativa?: string | null;
+  doc_origem?: string | null;
+  doc_data?: string | null;
+  doc_url?: string | null;
+}
+
+interface CalendarioEmissoes {
+  resumo_calendario: {
+    total_ofertas_book: number;
+    com_data_liquidacao: number;
+    total_eventos_mapeados: number;
+    proxima_liquidacao_data?: string | null;
+  };
+  proximas_liquidacoes: CalendarioLiquidacaoItem[];
+  proximos_eventos: CalendarioEventoItem[];
+}
+
 interface PrimaryData {
   resumo: {
     total_ofertas_ano: number;
@@ -231,6 +295,7 @@ interface PrimaryData {
   serie_mensal?: SerieMensalItem[];
   league_table?: LeagueTableItem[];
   distribuicao_bancos?: DistribuicaoBancos;
+  calendario_emissoes?: CalendarioEmissoes;
   ofertas_em_andamento: SREOffer[];
   ofertas_recentes: SREOffer[];
 }
@@ -243,7 +308,7 @@ const INVALID_TEXT_TOKENS = new Set([
 ]);
 
 const SECURITIZADORA_REGEX =
-  /securitiz|habitasec|virgo|opea|true\s*sec|vert\s+companhia|bari\b|ceres\s+sec|canal\s+companhia|prov[ií]ncia|bsi\s+capital|fortesec|cibrasec|travessia|leverage|octante|[eé]xes|ecoagro|eco\.?\s*sec|riza|gaia|[aá]pice|barzel|quadra|bastion|brazilian\s+securities|b\.sec/i;
+  /securitiz|habitasec|virgo|opea|true\s*sec|vert\s+companhia|bari\b|ceres\s+sec|canal\s+companhia|prov[ií]ncia|bsi\s+capital|fortesec|cibrasec|travessia|leverage|octante|[eé]xes|ecoagro|eco\.?\s*sec|riza|gaia|[aá]pice|barzel|quadra|bastion|brazilian\s+securities|b\.sec|reit\b|mil[eê]nio|polocapital|polo\s+capital|v[oó]rtx|kinea/i;
 
 const isSecuritizadoraName = (name?: string | null): boolean => {
   if (!name) return false;
@@ -272,7 +337,9 @@ const Primary: React.FC = () => {
   const [data, setData] = useState<PrimaryData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'ANDAMENTO' | 'DISTRIBUICAO' | 'ENCERRADAS' | 'LEAGUE'>('ANDAMENTO');
+  const [activeTab, setActiveTab] = useState<'ANDAMENTO' | 'CALENDARIO' | 'DISTRIBUICAO' | 'ENCERRADAS' | 'LEAGUE'>('ANDAMENTO');
+  const [calFilterTipo, setCalFilterTipo] = useState<string>('TODOS');
+  const [calSearch, setCalSearch] = useState<string>('');
   const [selectedBank, setSelectedBank] = useState<string>('TODOS');
   const [bankSearch, setBankSearch] = useState<string>('');
   const [bankFilterTipo, setBankFilterTipo] = useState<string>('TODOS');
@@ -357,6 +424,67 @@ const Primary: React.FC = () => {
     const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
     const idx = parseInt(m, 10) - 1;
     return `${meses[idx] || m}/${ano.slice(2)}`;
+  };
+
+  const getDisplayIssuer = (oferta: SREOffer): { principal: string; secundaria?: string | null; isPulverizado?: boolean } => {
+    if (oferta.tipo_ativo === 'DEB') {
+      return { principal: oferta.nome_emissor, secundaria: null };
+    }
+    if (oferta.nome_devedor_real && !isSecuritizadoraName(oferta.nome_devedor_real)) {
+      const isPulv = Boolean(oferta.lastro_pulverizado) || oferta.nome_devedor_real.toUpperCase().includes('PULVERIZAD');
+      return {
+        principal: isPulv ? 'Carteira Pulverizada' : oferta.nome_devedor_real,
+        secundaria: oferta.nome_emissor,
+        isPulverizado: isPulv,
+      };
+    }
+    if (oferta.lastro_pulverizado) {
+      return { principal: 'Carteira Pulverizada', secundaria: oferta.nome_emissor, isPulverizado: true };
+    }
+    return {
+      principal: 'Devedor a confirmar nos documentos',
+      secundaria: oferta.nome_emissor,
+    };
+  };
+
+  const getDayBox = (dtStr?: string | null) => {
+    if (!dtStr || !dtStr.includes('-')) return { dia: '--', mes: '---' };
+    const [, m, d] = dtStr.split('-');
+    const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    return { dia: d, mes: meses[parseInt(m, 10) - 1] || m };
+  };
+
+  const getRelativeDayBadge = (dtStr?: string | null): { text: string; cls: string } => {
+    if (!dtStr || !dtStr.includes('-')) {
+      return { text: 'A confirmar', cls: 'bg-slate-100 text-slate-600 border-slate-200' };
+    }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const [y, m, d] = dtStr.split('-').map(Number);
+    const target = new Date(y, m - 1, d);
+    const diff = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    if (diff === 0) return { text: 'Hoje', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+    if (diff === 1) return { text: 'Amanhã', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+    if (diff > 1 && diff <= 7) return { text: `Em ${diff} dias`, cls: 'bg-purple-50 text-purple-700 border-purple-200' };
+    if (diff > 7) return { text: `Em ${diff} dias`, cls: 'bg-blue-50 text-blue-700 border-blue-200' };
+    return { text: `Há ${Math.abs(diff)}d`, cls: 'bg-slate-100 text-slate-500 border-slate-200' };
+  };
+
+  const getEventPillStyle = (tipo: string) => {
+    switch (tipo) {
+      case 'liquidacao':
+        return 'bg-purple-50 text-purple-800 border-purple-200';
+      case 'bookbuilding':
+        return 'bg-indigo-50 text-indigo-800 border-indigo-200';
+      case 'fim_reserva':
+      case 'inicio_reserva':
+        return 'bg-amber-50 text-amber-800 border-amber-200';
+      case 'anuncio_inicio':
+      case 'inicio_negociacao':
+        return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      default:
+        return 'bg-slate-100 text-slate-700 border-slate-200';
+    }
   };
 
   const getTipoBadgeClass = (tipo: string) => {
@@ -581,21 +709,59 @@ const Primary: React.FC = () => {
     };
   }, [data]);
 
+  const calendarioLiquidacoesFiltradas = useMemo(() => {
+    const list = data?.calendario_emissoes?.proximas_liquidacoes || [];
+    const q = calSearch.toLowerCase().trim();
+    return list.filter(item => {
+      if (calFilterTipo !== 'TODOS' && item.tipo_ativo !== calFilterTipo) return false;
+      if (!q) return true;
+      return (
+        (item.devedor || '').toLowerCase().includes(q) ||
+        (item.securitizadora || '').toLowerCase().includes(q) ||
+        (item.coordenador_lider || '').toLowerCase().includes(q) ||
+        (item.taxa_indicativa || '').toLowerCase().includes(q)
+      );
+    });
+  }, [data, calFilterTipo, calSearch]);
+
+  const calendarioEventosAgrupados = useMemo(() => {
+    const events = data?.calendario_emissoes?.proximos_eventos || [];
+    const q = calSearch.toLowerCase().trim();
+    const filtrados = events.filter(ev => {
+      if (calFilterTipo !== 'TODOS' && ev.tipo_ativo !== calFilterTipo) return false;
+      if (!q) return true;
+      return (
+        (ev.devedor || '').toLowerCase().includes(q) ||
+        (ev.securitizadora || '').toLowerCase().includes(q) ||
+        (ev.titulo_simples || '').toLowerCase().includes(q)
+      );
+    });
+    const grupos: { data: string; itens: CalendarioEventoItem[] }[] = [];
+    const map = new Map<string, CalendarioEventoItem[]>();
+    filtrados.forEach(ev => {
+      const arr = map.get(ev.data) || [];
+      arr.push(ev);
+      map.set(ev.data, arr);
+    });
+    map.forEach((itens, dt) => grupos.push({ data: dt, itens }));
+    return grupos;
+  }, [data, calFilterTipo, calSearch]);
+
   return (
-    <div className="container mx-auto px-4 py-8 max-w-7xl space-y-8">
+    <div className="container mx-auto px-3 sm:px-4 py-5 sm:py-8 max-w-7xl space-y-5 sm:space-y-8">
       {/* ================= CABEÇALHO INSTITUCIONAL ================= */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-slate-200 pb-4 sm:pb-6">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-purple-50 text-purple-700 border border-purple-200">
-              <Tag size={24} />
+          <div className="flex items-start sm:items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 shrink-0">
+              <Tag size={22} />
             </span>
             <div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Mercado Primário
               </h1>
-              <p className="text-sm text-slate-500 mt-0.5">
-                Monitoramento de ofertas públicas sob a Resolução CVM 160 • Coleta de intenções (Bookbuilding) e emissões
+              <p className="text-xs sm:text-sm text-slate-500 mt-0.5 leading-snug">
+                Ofertas públicas na CVM (Debêntures, CRIs e CRAs), bookbuilding e agenda de liquidações.
               </p>
             </div>
           </div>
@@ -605,7 +771,7 @@ const Primary: React.FC = () => {
           <div className="flex items-center gap-3 text-xs text-slate-500 self-start md:self-auto">
             <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 font-medium">
               <Clock size={13} className="text-slate-500" />
-              SRE CVM Atualizado:{' '}
+              CVM Atualizado:{' '}
               <strong className="text-slate-800">{formatDate(data.resumo.data_atualizacao.split(' ')[0])}</strong>
             </span>
           </div>
@@ -637,59 +803,59 @@ const Primary: React.FC = () => {
       ) : (
         <>
           {/* ================= CARDS EXECUTIVOS DE KPI ================= */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {/* Card 1: Pipeline em Bookbuilding */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:border-purple-300 transition">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:border-purple-300 transition">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1 gap-2">
                 <span className="flex items-center gap-1.5 text-purple-700">
                   <span className="w-2 h-2 rounded-full bg-purple-600 animate-ping" />
                   Em Bookbuilding
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 text-[11px] font-bold">
+                <span className="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 text-[11px] font-bold shrink-0">
                   {data?.resumo?.total_em_andamento || 0} ativas
                 </span>
               </div>
-              <p className="text-2xl font-black text-slate-900">
+              <p className="text-xl sm:text-2xl font-black text-slate-900">
                 R$ {(data?.resumo?.volume_em_andamento_bi || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} Bi
               </p>
-              <p className="text-xs text-slate-400 mt-1">Ofertas em período de reserva e alocação</p>
+              <p className="text-xs text-slate-400 mt-1">Ofertas abertas para reserva e definição de taxa</p>
             </div>
 
             {/* Card 2: Volume 2026 YTD */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-300 transition">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-300 transition">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1 gap-2">
                 <span>Volume 2026 (YTD)</span>
-                <span className="text-blue-600 font-bold">{data?.resumo?.total_ofertas_ano || 0} ofertas</span>
+                <span className="text-blue-600 font-bold shrink-0">{data?.resumo?.total_ofertas_ano || 0} ofertas</span>
               </div>
-              <p className="text-2xl font-black text-slate-900">
+              <p className="text-xl sm:text-2xl font-black text-slate-900">
                 R$ {(data?.resumo?.volume_total_ano_bi || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} Bi
               </p>
-              <p className="text-xs text-slate-400 mt-1">Total registrado em 2026 (todos os ritos)</p>
+              <p className="text-xs text-slate-400 mt-1">Total registrado em 2026</p>
             </div>
 
             {/* Card 3: Encerradas / Liquidadas */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-emerald-300 transition">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1 gap-2">
                 <span>Ofertas Concluídas</span>
-                <span className="text-emerald-600 font-bold">{data?.resumo?.total_encerradas || 0} emissões</span>
+                <span className="text-emerald-600 font-bold shrink-0">{data?.resumo?.total_encerradas || 0} emissões</span>
               </div>
-              <p className="text-2xl font-black text-slate-900">
+              <p className="text-xl sm:text-2xl font-black text-slate-900">
                 R$ {(data?.resumo?.volume_encerradas_bi || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} Bi
               </p>
-              <p className="text-xs text-slate-400 mt-1">Taxas cortadas e distribuição encerrada</p>
+              <p className="text-xs text-slate-400 mt-1">Taxas fechadas e distribuição encerrada</p>
             </div>
 
             {/* Card 4: Base Histórica Monitorada CVM 160 */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-300 transition">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-amber-300 transition">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1 gap-2">
                 <span>Base Histórica CVM 160</span>
-                <span className="text-amber-600 font-bold">
+                <span className="text-amber-600 font-bold shrink-0">
                   {data.evolucao_anual && data.evolucao_anual.length >= 2
                     ? `${data.evolucao_anual[0].ano} - ${data.evolucao_anual[data.evolucao_anual.length - 1].ano}`
                     : '2023 - 2026'}
                 </span>
               </div>
-              <p className="text-2xl font-black text-slate-900">
+              <p className="text-xl sm:text-2xl font-black text-slate-900">
                 {(data?.resumo?.total_historico_base || 0).toLocaleString('pt-BR')}{' '}
                 <span className="text-xs font-normal text-slate-500">ofertas</span>
               </p>
@@ -702,20 +868,51 @@ const Primary: React.FC = () => {
           </div>
 
           {/* ================= SEÇÃO ANALÍTICA DCM: HISTÓRICO ANUAL & GRÁFICO MENSAL ================= */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
             {/* Coluna 1: Tabela Analítica Anual com YoY e Ticket Médio */}
             <div className="lg:col-span-5 space-y-4">
               <div className="border-b border-slate-100 pb-3">
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                   <TrendingUp size={18} className="text-purple-600" />
-                  Evolução Histórica das Emissões (Ano a Ano)
+                  Evolução das Emissões por Ano
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Volume distribuído, variação percentual anual (YoY) e ticket médio por operação.
+                  Volume distribuído, variação anual e ticket médio por operação.
                 </p>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Versão Mobile da Evolução Anual */}
+              <div className="sm:hidden space-y-2">
+                {data?.evolucao_anual?.map(row => {
+                  const isPositive = (row.yoy_volume_pct || 0) >= 0;
+                  return (
+                    <div key={row.ano} className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                      <div>
+                        <span className="font-bold text-slate-900 text-sm">
+                          {row.ano}
+                          {row.ano === '2026' && <span className="text-[10px] text-purple-600 font-normal"> (YTD)</span>}
+                        </span>
+                        <span className="block text-[11px] text-slate-500">
+                          {row.total_ofertas} ofertas • Ticket R$ {row.ticket_medio_mi.toLocaleString('pt-BR', { minimumFractionDigits: 0 })} Mi
+                        </span>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="block font-black text-slate-900 text-sm">
+                          R$ {row.volume_bi.toLocaleString('pt-BR', { minimumFractionDigits: 1 })} Bi
+                        </span>
+                        {row.yoy_volume_pct !== null && (
+                          <span className={`text-[11px] font-bold ${isPositive ? 'text-emerald-600' : 'text-slate-500'}`}>
+                            {isPositive ? `+${row.yoy_volume_pct}%` : `${row.yoy_volume_pct}%`} YoY
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Versão Desktop da Evolução Anual */}
+              <div className="hidden sm:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
                     <tr className="bg-slate-50 text-slate-500 uppercase text-[10px] font-semibold border-b border-slate-200">
@@ -760,37 +957,58 @@ const Primary: React.FC = () => {
 
               {/* Mix de Instrumentos do Ano Vigente */}
               {data?.resumo?.por_tipo && (
-                <div className="bg-slate-50/80 p-3.5 rounded-xl border border-slate-100 space-y-2 text-xs">
+                <div className="bg-slate-50/80 p-3 sm:p-3.5 rounded-xl border border-slate-100 space-y-2 text-xs">
                   <span className="text-[11px] font-bold text-slate-600 block uppercase">
-                    Composição do Mercado 2026 por Instrumento
+                    Mercado 2026 por Instrumento
                   </span>
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="bg-white p-2.5 rounded-lg border border-slate-200">
-                      <span className="text-[10px] text-blue-700 font-bold block">Debêntures</span>
-                      <strong className="text-slate-900 text-sm">
-                        R$ {data.resumo.por_tipo['DEB']?.volume_bi.toFixed(1) || '0'} Bi
-                      </strong>
-                      <span className="text-[10px] text-slate-400 block">
-                        {data.resumo.por_tipo['DEB']?.total || 0} emissões
-                      </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="bg-white p-2.5 rounded-lg border border-slate-200 flex sm:block items-center justify-between">
+                      <div>
+                        <span className="text-[11px] sm:text-[10px] text-blue-700 font-bold block">Debêntures</span>
+                        <span className="text-[10px] text-slate-400 sm:hidden">
+                          {data.resumo.por_tipo['DEB']?.total || 0} emissões
+                        </span>
+                      </div>
+                      <div className="text-right sm:text-left">
+                        <strong className="text-slate-900 text-sm">
+                          R$ {data.resumo.por_tipo['DEB']?.volume_bi.toFixed(1) || '0'} Bi
+                        </strong>
+                        <span className="hidden sm:block text-[10px] text-slate-400">
+                          {data.resumo.por_tipo['DEB']?.total || 0} emissões
+                        </span>
+                      </div>
                     </div>
-                    <div className="bg-white p-2.5 rounded-lg border border-slate-200">
-                      <span className="text-[10px] text-emerald-700 font-bold block">CRIs</span>
-                      <strong className="text-slate-900 text-sm">
-                        R$ {data.resumo.por_tipo['CRI']?.volume_bi.toFixed(1) || '0'} Bi
-                      </strong>
-                      <span className="text-[10px] text-slate-400 block">
-                        {data.resumo.por_tipo['CRI']?.total || 0} emissões
-                      </span>
+                    <div className="bg-white p-2.5 rounded-lg border border-slate-200 flex sm:block items-center justify-between">
+                      <div>
+                        <span className="text-[11px] sm:text-[10px] text-emerald-700 font-bold block">CRIs</span>
+                        <span className="text-[10px] text-slate-400 sm:hidden">
+                          {data.resumo.por_tipo['CRI']?.total || 0} emissões
+                        </span>
+                      </div>
+                      <div className="text-right sm:text-left">
+                        <strong className="text-slate-900 text-sm">
+                          R$ {data.resumo.por_tipo['CRI']?.volume_bi.toFixed(1) || '0'} Bi
+                        </strong>
+                        <span className="hidden sm:block text-[10px] text-slate-400">
+                          {data.resumo.por_tipo['CRI']?.total || 0} emissões
+                        </span>
+                      </div>
                     </div>
-                    <div className="bg-white p-2.5 rounded-lg border border-slate-200">
-                      <span className="text-[10px] text-amber-700 font-bold block">CRAs</span>
-                      <strong className="text-slate-900 text-sm">
-                        R$ {data.resumo.por_tipo['CRA']?.volume_bi.toFixed(1) || '0'} Bi
-                      </strong>
-                      <span className="text-[10px] text-slate-400 block">
-                        {data.resumo.por_tipo['CRA']?.total || 0} emissões
-                      </span>
+                    <div className="bg-white p-2.5 rounded-lg border border-slate-200 flex sm:block items-center justify-between">
+                      <div>
+                        <span className="text-[11px] sm:text-[10px] text-amber-700 font-bold block">CRAs</span>
+                        <span className="text-[10px] text-slate-400 sm:hidden">
+                          {data.resumo.por_tipo['CRA']?.total || 0} emissões
+                        </span>
+                      </div>
+                      <div className="text-right sm:text-left">
+                        <strong className="text-slate-900 text-sm">
+                          R$ {data.resumo.por_tipo['CRA']?.volume_bi.toFixed(1) || '0'} Bi
+                        </strong>
+                        <span className="hidden sm:block text-[10px] text-slate-400">
+                          {data.resumo.por_tipo['CRA']?.total || 0} emissões
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -893,22 +1111,40 @@ const Primary: React.FC = () => {
           </section>
 
           {/* ================= SELETOR DE ABAS E FILTROS ================= */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-            {/* Abas */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm">
+            {/* Abas com scroll horizontal suave no celular */}
+            <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl overflow-x-auto no-scrollbar">
               <button
                 onClick={() => {
                   setActiveTab('ANDAMENTO');
                   setPage(1);
                 }}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   activeTab === 'ANDAMENTO' ? 'bg-white text-purple-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 <span className="w-2 h-2 rounded-full bg-purple-600" />
-                Em Andamento (Bookbuilding)
+                <span>Em andamento</span>
                 <span className="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px]">
                   {data?.ofertas_em_andamento?.length || 0}
+                </span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setActiveTab('CALENDARIO');
+                  setPage(1);
+                }}
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'CALENDARIO' ? 'bg-white text-purple-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Calendar size={14} className="text-purple-600" />
+                <span>Calendário</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px]">
+                  {data?.calendario_emissoes?.resumo_calendario?.com_data_liquidacao ??
+                    data?.ofertas_em_andamento?.length ??
+                    0}
                 </span>
               </button>
 
@@ -917,14 +1153,14 @@ const Primary: React.FC = () => {
                   setActiveTab('DISTRIBUICAO');
                   setPage(1);
                 }}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   activeTab === 'DISTRIBUICAO'
                     ? 'bg-white text-indigo-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 <Landmark size={14} className="text-indigo-600" />
-                Distribuição Bancária
+                <span>Nos bancos</span>
                 <span className="px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px]">
                   {data?.distribuicao_bancos?.todas_ofertas_distribuicao?.length || 0}
                 </span>
@@ -935,12 +1171,12 @@ const Primary: React.FC = () => {
                   setActiveTab('ENCERRADAS');
                   setPage(1);
                 }}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   activeTab === 'ENCERRADAS' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 <CheckCircle2 size={14} className="text-blue-600" />
-                Ofertas Encerradas
+                <span>Encerradas</span>
                 <span className="px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px]">
                   {data?.ofertas_recentes?.length || 0}
                 </span>
@@ -951,22 +1187,22 @@ const Primary: React.FC = () => {
                   setActiveTab('LEAGUE');
                   setPage(1);
                 }}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   activeTab === 'LEAGUE'
                     ? 'bg-white text-emerald-700 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 <BarChart3 size={14} className="text-emerald-600" />
-                Ranking de Coordenadores Líderes
+                <span>Ranking Coordenadores</span>
               </button>
             </div>
 
             {/* Controles de Busca e Filtros */}
-            {activeTab !== 'LEAGUE' && activeTab !== 'DISTRIBUICAO' && (
-              <div className="flex flex-wrap items-center gap-2.5">
+            {(activeTab === 'ANDAMENTO' || activeTab === 'ENCERRADAS') && (
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
                 {/* Filtro por Instrumento */}
-                <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600">
+                <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600 overflow-x-auto">
                   {['TODOS', 'DEB', 'CRI', 'CRA'].map(t => (
                     <button
                       key={t}
@@ -974,17 +1210,17 @@ const Primary: React.FC = () => {
                         setFilterTipo(t);
                         setPage(1);
                       }}
-                      className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                         filterTipo === t ? 'bg-white text-slate-900 shadow-sm font-bold' : 'hover:text-slate-900'
                       }`}
                     >
-                      {t === 'TODOS' ? 'Todos Ativos' : t === 'DEB' ? 'Debêntures' : t}
+                      {t === 'TODOS' ? 'Todos' : t === 'DEB' ? 'Debêntures' : t}
                     </button>
                   ))}
                 </div>
 
                 {/* Filtro por Indexador */}
-                <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600">
+                <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600 overflow-x-auto">
                   {['TODOS', 'CDI+', 'IPCA+', '% CDI', 'PRÉ'].map(idx => (
                     <button
                       key={idx}
@@ -992,20 +1228,20 @@ const Primary: React.FC = () => {
                         setFilterIndexador(idx);
                         setPage(1);
                       }}
-                      className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
+                      className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                         filterIndexador === idx
                           ? 'bg-white text-purple-700 shadow-sm font-bold'
                           : 'hover:text-slate-900'
                       }`}
                     >
-                      {idx === 'TODOS' ? 'Todos Indexadores' : idx}
+                      {idx === 'TODOS' ? 'Indexadores' : idx}
                     </button>
                   ))}
                 </div>
 
                 {/* Filtro por Ano (quando na aba de encerradas) */}
                 {activeTab === 'ENCERRADAS' && (
-                  <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600">
+                  <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600 overflow-x-auto">
                     {['TODOS', '2026', '2025', '2024', '2023'].map(ano => (
                       <button
                         key={ano}
@@ -1013,18 +1249,18 @@ const Primary: React.FC = () => {
                           setFilterAno(ano);
                           setPage(1);
                         }}
-                        className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
+                        className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                           filterAno === ano ? 'bg-white text-slate-900 shadow-sm font-bold' : 'hover:text-slate-900'
                         }`}
                       >
-                        {ano === 'TODOS' ? 'Histórico' : ano}
+                        {ano === 'TODOS' ? 'Todos anos' : ano}
                       </button>
                     ))}
                   </div>
                 )}
 
                 {/* Barra de Pesquisa */}
-                <div className="relative min-w-[200px]">
+                <div className="relative w-full sm:w-56">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
@@ -1033,8 +1269,8 @@ const Primary: React.FC = () => {
                       setSearch(e.target.value);
                       setPage(1);
                     }}
-                    placeholder="Buscar emissor, devedor, ISIN..."
-                    className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-purple-500 bg-slate-50 focus:bg-white transition"
+                    placeholder="Buscar empresa, ISIN..."
+                    className="w-full pl-9 pr-3 py-2 sm:py-1.5 text-sm sm:text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-purple-500 bg-slate-50 focus:bg-white transition"
                   />
                 </div>
               </div>
@@ -1043,21 +1279,342 @@ const Primary: React.FC = () => {
 
           {/* ================= CONTEÚDO DA ABA SELECIONADA ================= */}
 
-          {activeTab === 'LEAGUE' ? (
+          {activeTab === 'CALENDARIO' ? (
+            /* ================= VIEW: CALENDÁRIO DE EMISSÕES (BOOKBUILDING) ================= */
+            <section className="space-y-5 sm:space-y-6">
+              {/* Cabeçalho e Filtros do Calendário */}
+              <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                      <Calendar size={18} className="text-purple-600" />
+                      Calendário de Ofertas em Andamento
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Próximas liquidações e datas importantes das ofertas abertas na CVM. Atualizado automaticamente quando sai documento novo.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <div className="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-semibold text-slate-600 overflow-x-auto">
+                      {['TODOS', 'DEB', 'CRI', 'CRA'].map(t => (
+                        <button
+                          key={t}
+                          onClick={() => setCalFilterTipo(t)}
+                          className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
+                            calFilterTipo === t ? 'bg-white text-slate-900 shadow-sm font-bold' : 'hover:text-slate-900'
+                          }`}
+                        >
+                          {t === 'TODOS' ? 'Todos' : t === 'DEB' ? 'Debêntures' : t}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="relative w-full sm:w-60">
+                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        value={calSearch}
+                        onChange={e => setCalSearch(e.target.value)}
+                        placeholder="Filtrar por empresa ou banco..."
+                        className="w-full pl-9 pr-3 py-2 sm:py-1.5 text-sm sm:text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-purple-500 bg-slate-50 focus:bg-white transition"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Resumo Rápido em 3 Blocos */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
+                  <div className="p-3 rounded-xl bg-purple-50/70 border border-purple-100 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-purple-900">Ofertas em reserva/book</span>
+                    <strong className="text-base font-black text-purple-700">
+                      {data?.calendario_emissoes?.resumo_calendario?.total_ofertas_book ?? data?.ofertas_em_andamento?.length ?? 0}
+                    </strong>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-700">Com liquidação definida</span>
+                    <strong className="text-base font-black text-slate-900">
+                      {data?.calendario_emissoes?.resumo_calendario?.com_data_liquidacao ?? 0}
+                    </strong>
+                  </div>
+                  <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-emerald-900">Próxima liquidação</span>
+                    <strong className="text-sm font-black text-emerald-700">
+                      {data?.calendario_emissoes?.resumo_calendario?.proxima_liquidacao_data
+                        ? formatDate(data.calendario_emissoes.resumo_calendario.proxima_liquidacao_data)
+                        : 'A confirmar'}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bloco 1: Ranking das Próximas Liquidações */}
+              <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div className="border-b border-slate-100 pb-3">
+                  <h4 className="text-sm sm:text-base font-bold text-slate-900">
+                    Próximas liquidações
+                  </h4>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Ordenado da data mais próxima para a mais distante.
+                  </p>
+                </div>
+
+                {calendarioLiquidacoesFiltradas.length === 0 ? (
+                  <div className="py-10 text-center text-xs text-slate-400">
+                    Nenhuma oferta em andamento encontrada para esse filtro.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {calendarioLiquidacoesFiltradas.map((item, idx) => {
+                      const dayBox = getDayBox(item.data_liquidacao);
+                      const relBadge = getRelativeDayBadge(item.data_liquidacao);
+                      return (
+                        <div
+                          key={item.id_requerimento}
+                          className="p-3.5 sm:p-4 rounded-2xl border border-slate-200 hover:border-purple-200 bg-slate-50/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        >
+                          <div className="flex items-start gap-3 min-w-0">
+                            {/* Bloco da Data */}
+                            <div
+                              className={`w-14 h-14 rounded-xl border flex flex-col items-center justify-center shrink-0 ${
+                                item.data_liquidacao
+                                  ? 'bg-purple-50 border-purple-200 text-purple-900'
+                                  : 'bg-slate-100 border-slate-200 text-slate-500'
+                              }`}
+                            >
+                              <span className="text-lg font-black leading-none">{dayBox.dia}</span>
+                              <span className="text-[10px] font-bold uppercase mt-0.5">{dayBox.mes}</span>
+                            </div>
+
+                            <div className="min-w-0 space-y-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[11px] font-black text-slate-400">#{idx + 1}</span>
+                                <span
+                                  className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase border ${getTipoBadgeClass(
+                                    item.tipo_ativo
+                                  )}`}
+                                >
+                                  {item.tipo_ativo === 'DEB' ? 'Debênture' : item.tipo_ativo}
+                                </span>
+                                <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${relBadge.cls}`}>
+                                  {relBadge.text}
+                                </span>
+                                {item.taxa_indicativa && (
+                                  <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-purple-700">
+                                    {item.taxa_indicativa}
+                                  </span>
+                                )}
+                              </div>
+
+                              <h5 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug break-words">
+                                {item.devedor}
+                              </h5>
+                              {item.securitizadora && (
+                                <p className="text-[11px] text-slate-500">
+                                  Securitizadora: <span className="font-semibold text-slate-700">{item.securitizadora}</span>
+                                </p>
+                              )}
+
+                              {/* Outras datas importantes da mesma oferta */}
+                              <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]">
+                                {item.data_inicio_reserva && (
+                                  <span className="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">
+                                    Abre reservas: <strong>{formatDate(item.data_inicio_reserva)}</strong>
+                                  </span>
+                                )}
+                                {item.data_fim_reserva && (
+                                  <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800">
+                                    Fim reservas: <strong>{formatDate(item.data_fim_reserva)}</strong>
+                                  </span>
+                                )}
+                                {item.data_bookbuilding && (
+                                  <span className="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-800">
+                                    Definição da taxa: <strong>{formatDate(item.data_bookbuilding)}</strong>
+                                  </span>
+                                )}
+                                {item.data_anuncio_inicio && (
+                                  <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800">
+                                    Início oferta: <strong>{formatDate(item.data_anuncio_inicio)}</strong>
+                                  </span>
+                                )}
+                                {item.data_vencimento && (
+                                  <span className="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">
+                                    Vencimento: <strong>{formatDate(item.data_vencimento)}</strong>
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Volume e Ações */}
+                          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/70 shrink-0">
+                            <div className="text-left sm:text-right">
+                              <span className="text-[10px] uppercase font-bold text-slate-400 block">Volume</span>
+                              <span className="text-base sm:text-lg font-black text-slate-900">
+                                {formatBRL(item.valor_total_reais)}
+                              </span>
+                            </div>
+
+                            <div className="flex items-center gap-1.5">
+                              {item.doc_principal_url && (
+                                <a
+                                  href={item.doc_principal_url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition"
+                                  title={item.doc_principal_nome || 'Abrir documento'}
+                                >
+                                  <FileText size={12} className="text-slate-500" />
+                                  <span>Doc</span>
+                                </a>
+                              )}
+                              <button
+                                onClick={() => {
+                                  setActiveTab('ANDAMENTO');
+                                  setFilterTipo('TODOS');
+                                  setFilterIndexador('TODOS');
+                                  setSearch('');
+                                  setExpandedOffer(item.id_requerimento);
+                                }}
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition cursor-pointer"
+                              >
+                                <span>Ver oferta</span>
+                                <ArrowUpRight size={12} />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Bloco 2: Agenda Geral (Outras Datas Importantes) */}
+              <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div className="border-b border-slate-100 pb-3">
+                  <h4 className="text-sm sm:text-base font-bold text-slate-900">
+                    Outras datas importantes
+                  </h4>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Abertura e fim de reservas, definição de taxa, liquidação e início de negociação.
+                  </p>
+                </div>
+
+                {calendarioEventosAgrupados.length === 0 ? (
+                  <div className="py-8 text-center text-xs text-slate-400">
+                    Nenhuma data de cronograma encontrada nos documentos até o momento.
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {calendarioEventosAgrupados.map(grupo => {
+                      const rel = getRelativeDayBadge(grupo.data);
+                      return (
+                        <div key={grupo.data} className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs sm:text-sm font-black text-slate-900">
+                              {formatDate(grupo.data)}
+                            </span>
+                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${rel.cls}`}>
+                              {rel.text}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pl-0 sm:pl-2">
+                            {grupo.itens.map((ev, eIdx) => (
+                              <div
+                                key={`${ev.id_requerimento}-${ev.tipo_evento}-${eIdx}`}
+                                className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-between gap-2 text-xs"
+                              >
+                                <div className="min-w-0 space-y-0.5">
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${getEventPillStyle(ev.tipo_evento)}`}>
+                                      {ev.titulo_simples}
+                                    </span>
+                                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-extrabold border ${getTipoBadgeClass(ev.tipo_ativo)}`}>
+                                      {ev.tipo_ativo}
+                                    </span>
+                                  </div>
+                                  <p className="font-bold text-slate-900 truncate">{ev.devedor}</p>
+                                  {ev.doc_origem && (
+                                    <span className="text-[10px] text-slate-400 block truncate">
+                                      Fonte: {ev.doc_origem}
+                                      {ev.doc_data ? ` (${formatDate(ev.doc_data)})` : ''}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="text-right shrink-0">
+                                  <span className="font-extrabold text-slate-800 block">
+                                    {formatBRL(ev.valor_total_reais)}
+                                  </span>
+                                  <button
+                                    onClick={() => {
+                                      setActiveTab('ANDAMENTO');
+                                      setSearch('');
+                                      setExpandedOffer(ev.id_requerimento);
+                                    }}
+                                    className="text-[11px] font-bold text-purple-700 hover:underline cursor-pointer"
+                                  >
+                                    Abrir
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <p className="text-[11px] text-slate-400 pt-2 border-t border-slate-100">
+                  Datas retiradas dos documentos publicados na CVM para ofertas em andamento e atualizadas quando sai um novo comunicado.
+                </p>
+              </div>
+            </section>
+          ) : activeTab === 'LEAGUE' ? (
             /* ================= VIEW 3: LEAGUE TABLE DE COORDENADORES ================= */
             <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div className="p-6 border-b border-slate-100">
-                <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <div className="p-4 sm:p-6 border-b border-slate-100">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                   <BarChart3 size={20} className="text-emerald-600" />
-                  League Table — Coordenadores Líderes de Crédito Privado (2026)
+                  Ranking de Coordenadores Líderes (2026)
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  Ranking dos principais originadores e estruturadores do mercado primário por volume financeiro total
-                  distribuído sob a CVM 160.
+                  Bancos que mais lideraram emissões de crédito privado por volume financeiro em 2026.
                 </p>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Mobile: Cards compactos */}
+              <div className="sm:hidden p-3 space-y-2.5">
+                {data?.league_table && data.league_table.length > 0 ? (
+                  data.league_table.map((item, idx) => {
+                    const totalVol = data.resumo.volume_total_ano_bi || 1;
+                    const share = ((item.volume_bi / totalVol) * 100).toFixed(1);
+                    return (
+                      <div key={item.coordenador} className="p-3 rounded-xl bg-slate-50/80 border border-slate-200 space-y-1.5 text-xs">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-slate-900 truncate">
+                            {idx === 0 ? '🥇 ' : idx === 1 ? '🥈 ' : idx === 2 ? '🥉 ' : `${idx + 1}º `}
+                            {item.coordenador}
+                          </span>
+                          <span className="font-black text-slate-900 shrink-0">
+                            R$ {item.volume_bi.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} Bi
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] text-slate-500">
+                          <span>{item.total_ofertas} emissões</span>
+                          <span className="font-bold text-emerald-700">{share}% do total</span>
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <p className="py-6 text-center text-xs text-slate-400">Nenhum coordenador registrado para o período.</p>
+                )}
+              </div>
+
+              {/* Desktop: Tabela */}
+              <div className="hidden sm:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
                     <tr className="bg-slate-50/70 border-b border-slate-200 text-slate-500 font-semibold uppercase text-[11px]">
@@ -1178,20 +1735,17 @@ const Primary: React.FC = () => {
                                     : 'bg-slate-50/70 hover:bg-slate-100/80 border-slate-200/80'
                                 }`}
                               >
-                                <div className="flex items-center justify-between text-xs">
-                                  <div className="flex items-center gap-2">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+                                  <div className="flex items-center gap-2 min-w-0">
                                     <span className="w-5 h-5 rounded-md bg-white border border-slate-200 text-slate-700 font-black text-[10px] flex items-center justify-center shrink-0">
                                       {idx + 1}º
                                     </span>
                                     <span className={`w-2 h-2 rounded-full shrink-0 ${b.dot_color}`} />
                                     <span className="font-bold text-slate-900 truncate">{b.banco_nome}</span>
                                   </div>
-                                  <div className="flex items-center gap-2">
+                                  <div className="flex items-center justify-between sm:justify-end gap-2 pl-7 sm:pl-0">
                                     <span className="text-slate-500 text-[11px]">
-                                      R$ {b.volume_bi.toFixed(2)} Bi
-                                    </span>
-                                    <span className="text-[10px] font-medium text-slate-400">
-                                      ({b.total_ofertas} {b.total_ofertas === 1 ? 'oferta' : 'ofertas'})
+                                      R$ {b.volume_bi.toFixed(2)} Bi ({b.total_ofertas})
                                     </span>
                                     <span className="font-extrabold text-slate-900 font-mono text-xs w-12 text-right">
                                       {b.share_pct.toFixed(1)}%
@@ -1706,14 +2260,14 @@ const Primary: React.FC = () => {
                     </div>
 
                     {/* Busca Textual */}
-                    <div className="relative min-w-[260px]">
+                    <div className="relative w-full lg:w-64">
                       <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                       <input
                         type="text"
                         value={bankSearch}
                         onChange={e => setBankSearch(e.target.value)}
-                        placeholder="Buscar por devedor, emissor, taxa ou papel..."
-                        className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white transition"
+                        placeholder="Buscar por devedor, taxa ou papel..."
+                        className="w-full pl-9 pr-3 py-2 sm:py-1.5 text-sm sm:text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 bg-slate-50 focus:bg-white transition"
                       />
                     </div>
                   </div>
@@ -1767,7 +2321,7 @@ const Primary: React.FC = () => {
                     </p>
                   </div>
                 ) : (
-                  <div className="max-h-[640px] overflow-y-auto pr-1 sm:pr-2 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  <div className="md:max-h-[640px] md:overflow-y-auto md:pr-2 grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     {ofertasBancoFiltradas.map((item, bIdx) => (
                       <div
                         key={bIdx}
@@ -1997,11 +2551,12 @@ const Primary: React.FC = () => {
                       </div>
                     )}
 
-                  <div className="max-h-[660px] overflow-y-auto pr-1 sm:pr-2 space-y-3.5">
+                  <div className="md:max-h-[660px] md:overflow-y-auto md:pr-2 space-y-3.5">
                     {paginatedOfertas.map(oferta => {
                       const isExpanded = expandedOffer === oferta.id_requerimento;
                       const temSeries = oferta.series && oferta.series.length > 0;
                       const temDocs = oferta.documentos && oferta.documentos.length > 0;
+                      const issuerInfo = getDisplayIssuer(oferta);
 
                       return (
                         <div
@@ -2058,25 +2613,24 @@ const Primary: React.FC = () => {
                                 </div>
 
                                 {/* Devedor Real vs Securitizadora */}
-                                {oferta.nome_devedor_real &&
-                                oferta.nome_devedor_real !== oferta.nome_emissor &&
-                                !isSecuritizadoraName(oferta.nome_devedor_real) ? (
-                                  <div>
-                                    <h3 className="text-lg md:text-xl font-black text-slate-900 tracking-tight">
-                                      {oferta.nome_devedor_real}
-                                    </h3>
-                                    <p className="text-xs text-slate-500 font-medium mt-0.5 flex items-center gap-1">
-                                      <span>Securitizadora Emissora:</span>
-                                      <span className="text-slate-700 font-semibold">{oferta.nome_emissor}</span>
-                                    </p>
-                                  </div>
-                                ) : (
-                                  <h3 className="text-lg md:text-xl font-black text-slate-900 tracking-tight">
-                                    {oferta.nome_emissor}
+                                <div>
+                                  <h3 className="text-base sm:text-xl font-black text-slate-900 tracking-tight break-words">
+                                    {issuerInfo.principal}
                                   </h3>
-                                )}
+                                  {issuerInfo.secundaria && (
+                                    <p className="text-xs text-slate-500 font-medium mt-0.5 flex flex-wrap items-center gap-1">
+                                      <span>Securitizadora:</span>
+                                      <span className="text-slate-700 font-semibold">{issuerInfo.secundaria}</span>
+                                      {oferta.cnpj_devedor_real && !issuerInfo.isPulverizado && (
+                                        <span className="text-[11px] text-slate-400 font-mono">
+                                          • CNPJ Devedor: {oferta.cnpj_devedor_real}
+                                        </span>
+                                      )}
+                                    </p>
+                                  )}
+                                </div>
 
-                                <div className="text-xs text-slate-500 flex flex-wrap items-center gap-3 pt-0.5">
+                                <div className="text-xs text-slate-500 flex flex-wrap items-center gap-2 sm:gap-3 pt-0.5">
                                   {oferta.nome_coordenador_lider && (
                                     <span>
                                       Coord. Líder:{' '}
@@ -2085,8 +2639,18 @@ const Primary: React.FC = () => {
                                   )}
                                   {oferta.data_processo && (
                                     <span>
-                                      Data do Processo:{' '}
+                                      Processo:{' '}
                                       <strong className="text-slate-700">{formatDate(oferta.data_processo)}</strong>
+                                    </span>
+                                  )}
+                                  {oferta.data_fim_reserva && (
+                                    <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-semibold border border-amber-200">
+                                      Reservas até <strong>{formatDate(oferta.data_fim_reserva)}</strong>
+                                    </span>
+                                  )}
+                                  {oferta.data_bookbuilding && (
+                                    <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-semibold border border-indigo-200">
+                                      Taxa em <strong>{formatDate(oferta.data_bookbuilding)}</strong>
                                     </span>
                                   )}
                                   {oferta.data_liquidacao_doc && (
@@ -2127,19 +2691,19 @@ const Primary: React.FC = () => {
                               </div>
 
                               {/* Volume Total e Ações */}
-                              <div className="flex flex-row lg:flex-col items-end justify-between lg:justify-center border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100 gap-2">
-                                <div className="text-left lg:text-right">
+                              <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between lg:justify-center border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100 gap-2.5">
+                                <div className="text-left lg:text-right flex sm:block items-baseline justify-between">
                                   <span className="text-[10px] text-slate-400 block uppercase font-bold">
                                     Volume da Oferta
                                   </span>
-                                  <span className="text-xl md:text-2xl font-black text-slate-900">
+                                  <span className="text-lg sm:text-2xl font-black text-slate-900">
                                     {formatBRL(oferta.valor_total_reais)}
                                   </span>
                                 </div>
 
                                 <button
                                   onClick={() => setExpandedOffer(isExpanded ? null : oferta.id_requerimento)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition cursor-pointer"
+                                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition cursor-pointer w-full sm:w-auto"
                                 >
                                   <span>{isExpanded ? 'Ocultar Detalhes' : 'Ver Séries e Documentos'}</span>
                                   {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
@@ -2312,19 +2876,21 @@ const Primary: React.FC = () => {
                                 </h4>
 
                                 {temDocs ? (
-                                  <div className="flex flex-wrap gap-2.5">
+                                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
                                     {oferta.documentos!.map((doc, dIdx) => (
                                       <a
                                         key={dIdx}
                                         href={doc.url_download}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-sm text-xs font-semibold text-slate-800 transition"
+                                        className="inline-flex items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-sm text-xs font-semibold text-slate-800 transition w-full sm:w-auto"
                                       >
-                                        <Download size={14} className="text-blue-600" />
-                                        <span>{doc.nome_documento}</span>
+                                        <span className="inline-flex items-center gap-2 min-w-0">
+                                          <Download size={14} className="text-blue-600 shrink-0" />
+                                          <span className="truncate">{doc.nome_documento}</span>
+                                        </span>
                                         {doc.data_publicacao && (
-                                          <span className="text-[10px] text-slate-400 font-normal">
+                                          <span className="text-[10px] text-slate-400 font-normal shrink-0">
                                             ({formatDate(doc.data_publicacao)})
                                           </span>
                                         )}
