@@ -594,8 +594,8 @@ const Home: React.FC = () => {
           <SearchBar assets={assets} />
         </div>
 
-        {/* Faixa compacta de acesso rápido às 8 ferramentas */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1">
+        {/* Faixa compacta de acesso rápido às 8 ferramentas (ocultada no mobile pois a barra inferior cobre a navegação) */}
+        <div className="hidden md:grid md:grid-cols-4 lg:grid-cols-8 gap-2 pt-1">
           {[
             { to: '/negocios/', label: 'Negócios B3', icon: <ArrowLeftRight size={14} className="text-blue-600 shrink-0" /> },
             { to: '/raiox-devedor/', label: 'Raio-X CVM', icon: <Building2 size={14} className="text-indigo-600 shrink-0" /> },

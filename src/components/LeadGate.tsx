@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { Lock, Sparkles, CheckCircle2, Loader2 } from 'lucide-react';
+import { Lock, CheckCircle2, Loader2, ExternalLink } from 'lucide-react';
 import { posthog } from '../utils/posthog';
 
 interface LeadGateProps {
@@ -18,9 +18,16 @@ export const LeadGate: React.FC<LeadGateProps> = ({
 }) => {
   const { user, loading, isConfigured, loginWithGoogle } = useAuth();
   const [isLoggingIn, setIsLoggingIn] = React.useState(false);
+  const trackedViewRef = useRef(false);
+
+  const isInAppBrowser = useMemo(() => {
+    if (typeof navigator === 'undefined') return false;
+    return /LinkedInApp|FBAN|FBAV|Instagram|WhatsApp/i.test(navigator.userAgent || '');
+  }, []);
 
   useEffect(() => {
-    if (!loading && !user && isConfigured) {
+    if (!loading && !user && isConfigured && !trackedViewRef.current) {
+      trackedViewRef.current = true;
       posthog.capture('lead_gate_viewed', {
         feature: featureOrigin,
         title
@@ -60,66 +67,39 @@ export const LeadGate: React.FC<LeadGateProps> = ({
   };
 
   return (
-    <div className="relative my-4 min-h-[580px] sm:min-h-[540px]">
+    <div className="relative my-2 sm:my-4 min-h-[520px] sm:min-h-[540px]">
       {/* Conteúdo com efeito teaser/blur por baixo */}
-      <div className="relative min-h-[580px] sm:min-h-[540px] max-h-[600px] overflow-hidden select-none pointer-events-none filter blur-[4px] opacity-30 transition-all">
+      <div className="relative min-h-[520px] sm:min-h-[540px] max-h-[600px] overflow-hidden select-none pointer-events-none filter blur-[4px] opacity-30 transition-all">
         {children}
       </div>
 
       {/* Card de Conversão / Login flutuante por cima */}
-      <div className="absolute inset-0 flex items-center justify-center p-4 bg-gradient-to-t from-slate-50/90 via-slate-50/60 to-transparent">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl border border-slate-200/80 p-6 sm:p-8 text-center backdrop-blur-md">
+      <div className="absolute inset-0 flex items-start sm:items-center justify-center p-3 sm:p-4 pt-6 sm:pt-4 bg-gradient-to-t from-slate-50/95 via-slate-50/70 to-transparent">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl border border-slate-200/80 p-5 sm:p-8 text-center backdrop-blur-md">
           {/* Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold mb-4 border border-emerald-200 shadow-xs">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] sm:text-xs font-extrabold mb-3 sm:mb-4 border border-emerald-200 shadow-xs">
             <CheckCircle2 size={14} className="text-emerald-600" />
-            <span>100% GRATUITO • SEM CARTÃO DE CRÉDITO</span>
+            <span>100% GRATUITO • SEM PLANOS PAGOS</span>
           </div>
 
           {/* Ícone */}
-          <div className="mx-auto w-12 h-12 bg-gradient-to-tr from-blue-600 to-indigo-600 text-white rounded-xl flex items-center justify-center shadow-md shadow-blue-500/20 mb-3">
-            <Lock size={22} />
+          <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-tr from-blue-600 to-indigo-600 text-white rounded-xl flex items-center justify-center shadow-md shadow-blue-500/20 mb-2.5 sm:mb-3">
+            <Lock size={20} className="sm:w-[22px] sm:h-[22px]" />
           </div>
 
           {/* Título & Subtítulo */}
-          <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-2">
+          <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight mb-1.5 sm:mb-2">
             {title}
           </h3>
-          <p className="text-sm text-slate-600 mb-4 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
             {subtitle}
           </p>
 
-          {/* Destaque de Acesso Gratuito */}
-          <div className="flex items-start gap-2.5 p-3 bg-emerald-50/90 text-emerald-900 rounded-xl text-xs font-medium border border-emerald-200/80 mb-5 text-left">
-            <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold text-emerald-950">Acesso totalmente livre após o login</p>
-              <p className="text-emerald-800 text-[11px] mt-0.5 leading-snug">
-                Não há planos pagos, assinaturas ou cobranças ocultas. Todas as ferramentas analíticas são 100% liberadas e gratuitas.
-              </p>
-            </div>
-          </div>
-
-          {/* Benefícios */}
-          <div className="text-left space-y-2 mb-6 bg-slate-50/80 rounded-xl p-3 border border-slate-100 text-xs sm:text-sm text-slate-700">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
-              <span>Acesso ilimitado ao <strong>Raio-X de Devedores</strong>, <strong>Negócios B3</strong> e <strong>Mercado Primário</strong></span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
-              <span><strong>Calculadora</strong>, <strong>Comparador</strong>, <strong>Agenda de Pagamentos</strong> e <strong>Curva NTN-B</strong></span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
-              <span>Gratuito para sempre para investidores e analistas</span>
-            </div>
-          </div>
-
-          {/* Botão Entrar com Google */}
+          {/* Botão Entrar com Google (sempre acima da dobra no mobile) */}
           <button
             onClick={handleGoogleLogin}
             disabled={isLoggingIn}
-            className="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-50 text-slate-800 font-bold py-3 px-5 rounded-xl border border-slate-300 shadow-sm hover:shadow transition-all duration-150 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+            className="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-50 text-slate-800 font-bold py-3 px-5 rounded-xl border-2 border-slate-300 hover:border-blue-400 shadow-sm hover:shadow transition-all duration-150 active:scale-[0.99] disabled:opacity-60 cursor-pointer mb-3"
           >
             {isLoggingIn ? (
               <Loader2 className="animate-spin text-blue-600" size={20} />
@@ -146,10 +126,34 @@ export const LeadGate: React.FC<LeadGateProps> = ({
             <span className="text-sm sm:text-base">Continuar com o Google</span>
           </button>
 
-          <p className="mt-3.5 text-[11px] text-slate-400">
-            Acesso liberado instantaneamente. Não enviamos spam.
-          </p>
+          {isInAppBrowser && (
+            <div className="mb-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium flex items-start gap-1.5 text-left">
+              <ExternalLink size={14} className="shrink-0 mt-0.5 text-amber-600" />
+              <span>
+                No app do LinkedIn/Instagram? Toque em <strong>⋯</strong> e escolha <strong>Abrir no Chrome/Safari</strong> para concluir o login Google.
+              </span>
+            </div>
+          )}
 
+          {/* Benefícios compactos abaixo do CTA */}
+          <div className="text-left space-y-1.5 mb-3 bg-slate-50/80 rounded-xl p-3 border border-slate-100 text-xs text-slate-700">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-blue-600 shrink-0" />
+              <span><strong>Raio-X de Devedores</strong> completo (balanços CVM e solvência)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-blue-600 shrink-0" />
+              <span><strong>Exportação CSV</strong> na Calculadora, Negócios B3 e Spreads</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+              <span><strong>FixData IA</strong>: 3 perguntas grátis por dia para consultar a base</span>
+            </div>
+          </div>
+
+          <p className="text-[11px] text-slate-400">
+            Liberação instantânea • Sem cartão de crédito e sem spam.
+          </p>
         </div>
       </div>
     </div>

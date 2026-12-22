@@ -741,7 +741,7 @@ export const AiAssistantWidget: React.FC = () => {
           onClick={handleToggleOpen}
           title="FixData IA"
           aria-label="Abrir FixData IA"
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 w-14 h-14 rounded-full flex items-center justify-center bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-white ring-2 ring-white/90 shadow-[0_10px_28px_-4px_rgba(124,58,237,0.55)] hover:shadow-[0_14px_32px_-4px_rgba(124,58,237,0.75)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="fixed bottom-[84px] right-4 md:bottom-6 md:right-6 z-40 w-14 h-14 rounded-full flex items-center justify-center bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 text-white ring-2 ring-white/90 shadow-[0_10px_28px_-4px_rgba(124,58,237,0.55)] hover:shadow-[0_14px_32px_-4px_rgba(124,58,237,0.75)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
         >
           <Sparkles size={24} className="text-white" />
           <span className="absolute top-0.5 right-0.5 flex h-3 w-3">
@@ -922,8 +922,17 @@ export const AiAssistantWidget: React.FC = () => {
               <>
                 {messages.length === 0 && (
                   <div className="space-y-2.5">
-                    <div className="bg-white rounded-2xl border border-slate-200 p-3.5 text-xs text-slate-600 leading-relaxed shadow-sm">
-                      Olá, <strong className="text-slate-900">{user.displayName?.split(' ')[0] || 'investidor'}</strong>! Consulto diretamente as tabelas do FIXDATA (ativos, preços ANBIMA/B3, Raio-X CVM, agenda e metadados de documentos).
+                    <div className="bg-white rounded-2xl border border-slate-200 p-3.5 text-xs text-slate-600 leading-relaxed shadow-sm space-y-1">
+                      <p>
+                        Olá, <strong className="text-slate-900">{user.displayName?.split(' ')[0] || 'investidor'}</strong>! Consulto diretamente as tabelas do FIXDATA (ativos, preços ANBIMA/B3, Raio-X CVM, agenda e metadados de documentos).
+                      </p>
+                      <p className="text-[11px] font-semibold text-violet-700">
+                        {byokKey.trim()
+                          ? 'Chave própria ativa — uso ilimitado. Clique em uma sugestão ou digite abaixo:'
+                          : quota?.is_admin
+                          ? 'Modo Admin ilimitado — clique em uma sugestão ou digite abaixo:'
+                          : `Você tem ${quota?.remaining_today ?? 3} pergunta(s) grátis hoje (sem precisar configurar chave) — clique em uma sugestão ou digite abaixo:`}
+                      </p>
                     </div>
                     <div className="space-y-1.5">
                       <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 px-1">

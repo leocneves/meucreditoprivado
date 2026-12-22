@@ -64,8 +64,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           sessionStorage.removeItem('fixdata_login_origin');
         } catch (_) {}
         syncAuthCache(loggedUser);
-        await recordUserLead(loggedUser, origin);
-        trackGoogleLoginConversion(origin);
+        try {
+          await recordUserLead(loggedUser, origin);
+        } catch (err) {
+          console.warn('Falha ao gravar lead no redirect:', err);
+        }
+        try {
+          trackGoogleLoginConversion(origin);
+        } catch (_) {}
         const isAdmin = checkAndHandleAdmin(loggedUser);
         if (!isAdmin) {
           syncPostHogDistinctId(loggedUser.uid);
@@ -74,7 +80,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             name: loggedUser.displayName,
             origin
           });
-          posthog.capture('user_logged_in', { origin });
+          posthog.capture('user_logged_in', { origin, method: 'redirect' });
         }
       })
       .catch((error) => {
@@ -114,8 +120,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (loggedUser) {
         syncAuthCache(loggedUser);
-        await recordUserLead(loggedUser, origin);
-        trackGoogleLoginConversion(origin);
+        try {
+          await recordUserLead(loggedUser, origin);
+        } catch (err) {
+          console.warn('Falha ao gravar lead no popup:', err);
+        }
+        try {
+          trackGoogleLoginConversion(origin);
+        } catch (_) {}
       }
 
       setUser(loggedUser);
@@ -127,11 +139,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           name: loggedUser.displayName,
           origin
         });
-        posthog.capture('user_logged_in', { origin });
+        posthog.capture('user_logged_in', { origin, method: 'popup' });
       }
       return loggedUser;
     } catch (error: any) {
-      const code = error?.code || '';
+      const code = error?.code || 'unknown';
+      posthog.capture('user_login_error', { origin, code });
       if (
         code === 'auth/popup-blocked' ||
         code === 'auth/cancelled-popup-request' ||

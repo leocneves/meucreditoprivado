@@ -577,7 +577,7 @@ const MobileBottomNav: React.FC = () => {
           onClick={() => setMoreOpen(false)}
         >
           <div
-            className="absolute bottom-16 inset-x-0 bg-white rounded-t-2xl border-t border-slate-200 shadow-2xl p-4 pb-5 space-y-1.5"
+            className="absolute bottom-[68px] inset-x-0 bg-white rounded-t-2xl border-t border-slate-200 shadow-2xl p-4 pb-5 space-y-1.5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 mb-1 border-b border-slate-100">
@@ -614,20 +614,25 @@ const MobileBottomNav: React.FC = () => {
 
       <nav
         aria-label="Navegação rápida mobile"
-        className="md:hidden fixed bottom-0 inset-x-0 z-[95] bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-[95] bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-5 h-15">
+        <div className="grid grid-cols-5 h-[68px]">
           {primaryTabs.map((tab) => {
             const active = isActive(tab.path);
             return (
               <Link
                 key={tab.path}
                 to={tab.path}
-                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition ${
+                className={`relative flex flex-col items-center justify-center gap-1 py-2 text-[11px] leading-none font-bold transition ${
                   active ? 'text-blue-600' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                {tab.icon}
+                {active && (
+                  <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-full bg-blue-600" />
+                )}
+                <span className={`px-3 py-1 rounded-full transition ${active ? 'bg-blue-50' : ''}`}>
+                  {React.cloneElement(tab.icon as React.ReactElement<any>, { size: 21 })}
+                </span>
                 <span>{tab.label}</span>
               </Link>
             );
@@ -635,11 +640,16 @@ const MobileBottomNav: React.FC = () => {
           <button
             type="button"
             onClick={() => setMoreOpen((v) => !v)}
-            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition cursor-pointer ${
+            className={`relative flex flex-col items-center justify-center gap-1 py-2 text-[11px] leading-none font-bold transition cursor-pointer ${
               moreOpen ? 'text-blue-600' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            <MoreHorizontal size={19} />
+            {moreOpen && (
+              <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-full bg-blue-600" />
+            )}
+            <span className={`px-3 py-1 rounded-full transition ${moreOpen ? 'bg-blue-50' : ''}`}>
+              <MoreHorizontal size={21} />
+            </span>
             <span>Mais</span>
           </button>
         </div>
@@ -713,7 +723,7 @@ const App: React.FC = () => {
           </main>
           <MobileBottomNav />
           <AiAssistantWidget />
-          <footer className="bg-white border-t border-slate-200 pt-10 pb-24 md:pb-10 mt-20">
+          <footer className="bg-white border-t border-slate-200 pt-10 pb-28 md:pb-10 mt-20">
             <div className="container mx-auto px-4 text-center space-y-3">
               <div className="flex items-center justify-center gap-3 sm:gap-5 text-xs font-semibold text-slate-600 mb-2 flex-wrap">
                 <a href="/debentures/" className="hover:text-blue-600 transition">Debêntures</a>
