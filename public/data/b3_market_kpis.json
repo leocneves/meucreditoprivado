@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-21 22:45:42",
+  "atualizado_em": "2026-12-22 01:18:01",
   "ultimo_pregao": {
     "data": "2026-12-21",
-    "volume_financeiro": 6268169949.150001,
-    "total_trades": 26819,
+    "volume_financeiro": 6192968170.129999,
+    "total_trades": 26286,
     "ativos_negociados": 1637,
     "prazo_medio_du": 0.18,
     "top_ativos": [
@@ -100,22 +100,10 @@
     ]
   },
   "ultimos_30_dias": {
-    "volume_financeiro": 170201899791.76,
-    "total_trades": 590285,
+    "volume_financeiro": 165351135179.34998,
+    "total_trades": 577767,
     "ativos_unicos": 3451,
     "top_volume": [
-      {
-        "ticker": "CESE11",
-        "tipo": "Debênture",
-        "devedor": "ENEVA S.A.",
-        "indexador": "DI+",
-        "volume_total": 2289426861.65,
-        "trades_total": 601,
-        "titulos_total": 222787,
-        "dias_com_negocio": 30,
-        "vwap": 10541.33566,
-        "taxa_media": 8.093016666666667
-      },
       {
         "ticker": "CESE11",
         "tipo": "Debênture",
@@ -139,18 +127,6 @@
         "dias_com_negocio": 30,
         "vwap": 1007.2023499999999,
         "taxa_media": 2.59022
-      },
-      {
-        "ticker": "CESE32",
-        "tipo": "Debênture",
-        "devedor": "ENEVA S.A.",
-        "indexador": "IPCA",
-        "volume_total": 1310377103.28,
-        "trades_total": 2436,
-        "titulos_total": 1138936,
-        "dias_com_negocio": 30,
-        "vwap": 1150.2365366666668,
-        "taxa_media": 8.168416666666667
       },
       {
         "ticker": "CHSF13",
@@ -189,18 +165,6 @@
         "taxa_media": 0.8154047619047619
       },
       {
-        "ticker": "BCBF16",
-        "tipo": "Debênture",
-        "devedor": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
-        "indexador": "DI+",
-        "volume_total": 967572776.58,
-        "trades_total": 160,
-        "titulos_total": 3847604,
-        "dias_com_negocio": 13,
-        "vwap": 273.7672769230769,
-        "taxa_media": 34.72206153846154
-      },
-      {
         "ticker": "TFLEA6",
         "tipo": "Debênture",
         "devedor": "LOCALIZA FLEET S.A.",
@@ -223,6 +187,42 @@
         "dias_com_negocio": 30,
         "vwap": 1005.1359533333333,
         "taxa_media": 8.215546666666667
+      },
+      {
+        "ticker": "IVIAA0",
+        "tipo": "Debênture",
+        "devedor": "CONCESSIONARIA DE RODOVIAS DO INTERIOR PAULISTA S.A.",
+        "indexador": "IPCA",
+        "volume_total": 808660866.9499999,
+        "trades_total": 993,
+        "titulos_total": 852580,
+        "dias_com_negocio": 30,
+        "vwap": 954.53766,
+        "taxa_media": 10.026813333333333
+      },
+      {
+        "ticker": "BTCL12",
+        "tipo": "Debênture",
+        "devedor": "BRAZIL TOWER, CESSÃO DE INFRA-ESTRUTURAS S.A.",
+        "indexador": "IPCA",
+        "volume_total": 808411790.0,
+        "trades_total": 198,
+        "titulos_total": 711099,
+        "dias_com_negocio": 21,
+        "vwap": 1132.3552904761905,
+        "taxa_media": 10.31472380952381
+      },
+      {
+        "ticker": "CNRD12",
+        "tipo": "Debênture",
+        "devedor": "CONCESSIONARIA DA RODOVIA MS 306 S.A.",
+        "indexador": "IPCA",
+        "volume_total": 775082020.54,
+        "trades_total": 183,
+        "titulos_total": 823588,
+        "dias_com_negocio": 24,
+        "vwap": 936.32505,
+        "taxa_media": 9.628816666666667
       }
     ],
     "top_trades": [
@@ -323,18 +323,6 @@
         "taxa_media": 2.1502206896551725
       },
       {
-        "ticker": "CESE32",
-        "tipo": "Debênture",
-        "devedor": "ENEVA S.A.",
-        "indexador": "IPCA",
-        "volume_total": 1310377103.28,
-        "trades_total": 2436,
-        "titulos_total": 1138936,
-        "dias_com_negocio": 30,
-        "vwap": 1150.2365366666668,
-        "taxa_media": 8.168416666666667
-      },
-      {
         "ticker": "23F2455004",
         "tipo": "CRI",
         "devedor": "RISCO",
@@ -345,230 +333,242 @@
         "dias_com_negocio": 30,
         "vwap": 1013.9695566666667,
         "taxa_media": 17.22107
+      },
+      {
+        "ticker": "CRA025005V5",
+        "tipo": "CRA",
+        "devedor": "MINERVA S.A.",
+        "indexador": "DI%",
+        "volume_total": 38507436.4,
+        "trades_total": 2218,
+        "titulos_total": 41176,
+        "dias_com_negocio": 30,
+        "vwap": 935.3959666666667,
+        "taxa_media": 136.61468000000002
       }
     ],
     "distribuicao_instrumento": {
       "CRA": {
-        "volume": 10756658049.6,
-        "trades": 151065,
-        "ativos": 590
+        "volume": 10708023079.11,
+        "trades": 149884,
+        "ativos": 589
       },
       "CRI": {
-        "volume": 25746758145.0,
-        "trades": 134613,
-        "ativos": 1186
+        "volume": 25476619829.51,
+        "trades": 131403,
+        "ativos": 1181
       },
       "Debênture": {
-        "volume": 133698483597.16,
-        "trades": 304607,
+        "volume": 129166492270.73,
+        "trades": 296480,
         "ativos": 1682
       }
     },
     "distribuicao_indexador": {
       "CDI / DI+": {
-        "volume": 72837742199.15,
-        "trades": 150105
+        "volume": 68986399566.3,
+        "trades": 146924
       },
       "IPCA": {
-        "volume": 88302800219.96,
-        "trades": 358953
+        "volume": 86662081982.91,
+        "trades": 351373
       },
       "Outros": {
-        "volume": 3434808889.17,
-        "trades": 10639
+        "volume": 4221334591.01,
+        "trades": 12150
       },
       "Pré-Fixado": {
-        "volume": 5626548483.48,
-        "trades": 70588
+        "volume": 5481319039.13,
+        "trades": 67320
       }
     },
     "timeline": [
       {
         "data_negocio": "2026-11-09",
-        "volume": 6563712476.61,
-        "trades": 21637,
+        "volume": 6425848692.39,
+        "trades": 21232,
         "ativos": 1697
       },
       {
         "data_negocio": "2026-11-10",
-        "volume": 5113677181.59,
-        "trades": 16841,
+        "volume": 4909793267.38,
+        "trades": 16536,
         "ativos": 1633
       },
       {
         "data_negocio": "2026-11-11",
-        "volume": 5282204469.29,
-        "trades": 16163,
+        "volume": 5153706264.54,
+        "trades": 15812,
         "ativos": 1678
       },
       {
         "data_negocio": "2026-11-12",
-        "volume": 5097914332.12,
-        "trades": 15633,
+        "volume": 4929659972.36,
+        "trades": 15137,
         "ativos": 1465
       },
       {
         "data_negocio": "2026-11-13",
-        "volume": 4600364382.46,
-        "trades": 15486,
+        "volume": 4488850249.25,
+        "trades": 15151,
         "ativos": 1571
       },
       {
         "data_negocio": "2026-11-16",
-        "volume": 4776493731.82,
-        "trades": 17448,
+        "volume": 4704699624.21,
+        "trades": 16971,
         "ativos": 1558
       },
       {
         "data_negocio": "2026-11-17",
-        "volume": 6349978204.57,
-        "trades": 22473,
+        "volume": 6238752209.5,
+        "trades": 22060,
         "ativos": 1721
       },
       {
         "data_negocio": "2026-11-18",
-        "volume": 5053135863.82,
-        "trades": 17793,
+        "volume": 5003726007.49,
+        "trades": 17437,
         "ativos": 1621
       },
       {
         "data_negocio": "2026-11-19",
-        "volume": 4283772472.16,
-        "trades": 20633,
+        "volume": 4223226427.64,
+        "trades": 20189,
         "ativos": 1521
       },
       {
         "data_negocio": "2026-11-23",
-        "volume": 5064609144.62,
-        "trades": 19909,
+        "volume": 4968738275.24,
+        "trades": 19427,
         "ativos": 1664
       },
       {
         "data_negocio": "2026-11-24",
-        "volume": 4276323006.58,
-        "trades": 17277,
+        "volume": 4202634942.64,
+        "trades": 16681,
         "ativos": 1584
       },
       {
         "data_negocio": "2026-11-25",
-        "volume": 5362316572.31,
-        "trades": 22298,
+        "volume": 5316680161.69,
+        "trades": 21818,
         "ativos": 1570
       },
       {
         "data_negocio": "2026-11-26",
-        "volume": 7803208541.39,
-        "trades": 23286,
+        "volume": 7659062551.24,
+        "trades": 22800,
         "ativos": 1630
       },
       {
         "data_negocio": "2026-11-27",
-        "volume": 7210721453.05,
-        "trades": 17640,
+        "volume": 7101245586.13,
+        "trades": 17162,
         "ativos": 1632
       },
       {
         "data_negocio": "2026-11-30",
-        "volume": 4940302159.58,
-        "trades": 16153,
+        "volume": 4664614291.64,
+        "trades": 15791,
         "ativos": 1478
       },
       {
         "data_negocio": "2026-12-01",
-        "volume": 5297664661.0,
-        "trades": 16763,
+        "volume": 5272313715.18,
+        "trades": 16401,
         "ativos": 1555
       },
       {
         "data_negocio": "2026-12-02",
-        "volume": 5204200490.52,
-        "trades": 17154,
+        "volume": 5174601611.74,
+        "trades": 16773,
         "ativos": 1587
       },
       {
         "data_negocio": "2026-12-03",
-        "volume": 4210560424.62,
-        "trades": 18786,
+        "volume": 4190860523.1,
+        "trades": 18389,
         "ativos": 1537
       },
       {
         "data_negocio": "2026-12-04",
-        "volume": 5688706054.69,
-        "trades": 17253,
+        "volume": 5663991864.91,
+        "trades": 16983,
         "ativos": 1533
       },
       {
         "data_negocio": "2026-12-07",
-        "volume": 5314792338.33,
-        "trades": 21782,
+        "volume": 5247426812.91,
+        "trades": 21344,
         "ativos": 1617
       },
       {
         "data_negocio": "2026-12-08",
-        "volume": 5259271034.15,
-        "trades": 17316,
+        "volume": 5194042716.33,
+        "trades": 17004,
         "ativos": 1724
       },
       {
         "data_negocio": "2026-12-09",
-        "volume": 5926900775.76,
-        "trades": 19038,
+        "volume": 5848523027.79,
+        "trades": 18706,
         "ativos": 1676
       },
       {
         "data_negocio": "2026-12-10",
-        "volume": 5240560409.57,
-        "trades": 22370,
+        "volume": 5149849652.14,
+        "trades": 22002,
         "ativos": 1588
       },
       {
         "data_negocio": "2026-12-11",
-        "volume": 4840760951.48,
-        "trades": 16895,
+        "volume": 4721232436.82,
+        "trades": 16583,
         "ativos": 1534
       },
       {
         "data_negocio": "2026-12-14",
-        "volume": 5720202284.21,
-        "trades": 17798,
+        "volume": 5666410250.7699995,
+        "trades": 17496,
         "ativos": 1620
       },
       {
         "data_negocio": "2026-12-15",
-        "volume": 5144963641.51,
-        "trades": 28050,
+        "volume": 5107984421.03,
+        "trades": 27621,
         "ativos": 1666
       },
       {
         "data_negocio": "2026-12-16",
-        "volume": 7382786204.44,
-        "trades": 22150,
+        "volume": 7294803444.15,
+        "trades": 21681,
         "ativos": 1776
       },
       {
         "data_negocio": "2026-12-17",
-        "volume": 9310256898.55,
-        "trades": 24303,
+        "volume": 7424255069.28,
+        "trades": 23687,
         "ativos": 1630
       },
       {
         "data_negocio": "2026-12-18",
-        "volume": 7613369681.81,
-        "trades": 23138,
+        "volume": 7210632939.7300005,
+        "trades": 22607,
         "ativos": 1604
       },
       {
         "data_negocio": "2026-12-21",
-        "volume": 6268169949.15,
-        "trades": 26819,
+        "volume": 6192968170.13,
+        "trades": 26286,
         "ativos": 1637
       }
     ]
   },
   "acumulado_ano_ytd": {
-    "volume_financeiro": 1290464463064.23,
-    "total_trades": 4350114,
-    "ativos_unicos": 5130,
+    "volume_financeiro": 1268598055196.98,
+    "total_trades": 4259262,
+    "ativos_unicos": 5129,
     "total_pregoes": 241
   }
 }

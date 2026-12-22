@@ -599,28 +599,81 @@ export const AiAssistantWidget: React.FC = () => {
         headers['X-User-LLM-Provider'] = byokProvider;
       }
 
-      const historyPayload = messages.slice(-6).map((m) => ({
-        role: m.role,
-        content: m.content,
-      }));
+      // Mantém apenas pares limpos user -> assistant (sem mensagens de erro) para não quebrar continuidade
+      const validMessages = messages.filter((m) => !m.error && m.content.trim().length > 0);
+      const cleanHistory: Array<{ role: 'user' | 'assistant'; content: string }> = [];
+      for (const m of validMessages) {
+        if (cleanHistory.length > 0 && cleanHistory[cleanHistory.length - 1].role === m.role) {
+          cleanHistory[cleanHistory.length - 1] = { role: m.role, content: m.content };
+        } else {
+          cleanHistory.push({ role: m.role, content: m.content });
+        }
+      }
+      if (cleanHistory.length > 0 && cleanHistory[cleanHistory.length - 1].role === 'user') {
+        cleanHistory.pop();
+      }
+      const historyPayload = cleanHistory.slice(-6);
 
-      const resp = await fetch(`${API_BASE}/api/chat/ask`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          question: q,
-          session_id: sessionIdRef.current,
-          page_path: location.pathname,
-          context_ticker: contextTicker || null,
-          history: historyPayload,
-        }),
+      const requestBody = JSON.stringify({
+        question: q,
+        session_id: sessionIdRef.current,
+        page_path: location.pathname,
+        context_ticker: contextTicker || null,
+        history: historyPayload,
       });
+
+      const fetchAskOnce = async (timeoutMs = 45000) => {
+        const ctrl = new AbortController();
+        const timer = window.setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          return await fetch(`${API_BASE}/api/chat/ask`, {
+            method: 'POST',
+            headers,
+            body: requestBody,
+            signal: ctrl.signal,
+          });
+        } finally {
+          window.clearTimeout(timer);
+        }
+      };
+
+      let resp: Response | null = null;
+      let lastFetchErr: any = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const candidate = await fetchAskOnce(45000);
+          const ct = candidate.headers.get('content-type') || '';
+          const isJsonResp = ct.includes('application/json');
+          const isTransientTunnel = !isJsonResp || candidate.status === 502 || candidate.status === 503 || candidate.status === 504;
+          if (isTransientTunnel && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 1500));
+            continue;
+          }
+          resp = candidate;
+          break;
+        } catch (fetchErr: any) {
+          lastFetchErr = fetchErr;
+          if (attempt === 0 && fetchErr?.name !== 'AbortError') {
+            await new Promise((r) => setTimeout(r, 1500));
+            continue;
+          }
+          throw fetchErr;
+        }
+      }
+      if (!resp) {
+        throw lastFetchErr || new Error('Conexão instável com o servidor de IA.');
+      }
 
       const isJson = (resp.headers.get('content-type') || '').includes('application/json');
       const data = isJson ? await resp.json().catch(() => ({})) : {};
 
       if (!isJson) {
-        throw new Error('Resposta inesperada do servidor de IA. Tente novamente em instantes.');
+        captureEvent('ai_chat_error', {
+          status: resp.status,
+          reason: 'non_json_tunnel_response',
+          has_history: historyPayload.length > 0,
+        });
+        throw new Error('Conexão instável com o servidor de IA (túnel reiniciando). Tente novamente em alguns segundos.');
       }
 
       if (resp.status === 429 && data?.code === 'QUOTA_EXCEEDED') {
@@ -671,10 +724,17 @@ export const AiAssistantWidget: React.FC = () => {
         latency_ms: data.latency_ms,
       });
     } catch (err: any) {
-      const msg =
-        err?.message && !String(err.message).includes('Failed to fetch')
-          ? String(err.message)
-          : 'Assistente temporariamente indisponível. Verifique sua conexão ou tente novamente em instantes.';
+      const isAbort = err?.name === 'AbortError';
+      const rawMsg = String(err?.message || '');
+      const msg = isAbort
+        ? 'A consulta demorou mais que o esperado. Tente refinar a pergunta ou enviar novamente.'
+        : rawMsg && !rawMsg.includes('Failed to fetch')
+        ? rawMsg
+        : 'Assistente temporariamente indisponível. Verifique sua conexão ou tente novamente em instantes.';
+      captureEvent('ai_chat_error', {
+        reason: isAbort ? 'timeout_45s' : rawMsg.slice(0, 80) || 'network_error',
+        has_history: messages.some((m) => !m.error),
+      });
       setMessages((prev) => [
         ...prev,
         {
