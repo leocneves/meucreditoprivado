@@ -1,17 +1,17 @@
 {
   "resumo": {
-    "total_ofertas_ano": 1054,
-    "volume_total_ano_bi": 344.79,
+    "total_ofertas_ano": 1056,
+    "volume_total_ano_bi": 345.03,
     "total_em_andamento": 18,
     "volume_em_andamento_bi": 18.85,
-    "total_encerradas": 1030,
-    "volume_encerradas_bi": 320.98,
-    "total_historico_base": 4680,
-    "volume_historico_base_bi": 1814.2,
+    "total_encerradas": 1032,
+    "volume_encerradas_bi": 321.22,
+    "total_historico_base": 4682,
+    "volume_historico_base_bi": 1814.44,
     "por_tipo": {
       "CRA": {
-        "total": 98,
-        "volume_bi": 15.18
+        "total": 100,
+        "volume_bi": 15.42
       },
       "CRI": {
         "total": 500,
@@ -36,11 +36,11 @@
         "volume_bi": 552.56
       },
       "2026": {
-        "total": 1054,
-        "volume_bi": 344.79
+        "total": 1056,
+        "volume_bi": 345.03
       }
     },
-    "data_atualizacao": "2026-12-20 21:01:45"
+    "data_atualizacao": "2026-12-21 03:23:12"
   },
   "evolucao_anual": [
     {
@@ -84,15 +84,15 @@
     },
     {
       "ano": "2026",
-      "volume_bi": 344.79,
-      "total_ofertas": 1054,
-      "ticket_medio_mi": 327.1,
+      "volume_bi": 345.03,
+      "total_ofertas": 1056,
+      "ticket_medio_mi": 326.7,
       "yoy_volume_pct": -37.6,
-      "yoy_qtd_pct": -18.4,
+      "yoy_qtd_pct": -18.2,
       "mix_instrumentos": {
         "deb_pct": 82.6,
-        "cri_pct": 13.0,
-        "cra_pct": 4.4
+        "cri_pct": 12.9,
+        "cra_pct": 4.5
       }
     }
   ],
@@ -475,11 +475,11 @@
     },
     {
       "mes": "2026-12",
-      "volume_bi": 41.12,
+      "volume_bi": 41.36,
       "vol_deb_bi": 36.35,
       "vol_cri_bi": 2.55,
-      "vol_cra_bi": 2.21,
-      "total_ofertas": 86
+      "vol_cra_bi": 2.46,
+      "total_ofertas": 88
     }
   ],
   "league_table": [
@@ -724,6 +724,10 @@
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/92a50b48-4f3b-4b09-aa67-d410f29fad1b"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/33886841-6cfe-491d-ae2e-a7cc5d5661ef"
           }
         ]
       },
@@ -1100,6 +1104,10 @@
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fe6edde6-b611-426e-b19a-f75bab3e968f"
+          },
+          {
+            "nome_documento": "Comunicado ao Mercado",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/5acacdc9-41bf-43aa-a5a1-ed209e26004a"
           }
         ]
       },
@@ -1128,6 +1136,10 @@
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2904c6db-b20c-4d3a-87aa-91e682ad7cb7"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fdd83fc0-c979-48b1-ab73-501f9b86e78e"
           }
         ]
       },
@@ -1156,6 +1168,10 @@
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2904c6db-b20c-4d3a-87aa-91e682ad7cb7"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fdd83fc0-c979-48b1-ab73-501f9b86e78e"
           }
         ]
       },
@@ -1184,6 +1200,10 @@
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2904c6db-b20c-4d3a-87aa-91e682ad7cb7"
+          },
+          {
+            "nome_documento": "Anúncio de Início da Distribuição",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fdd83fc0-c979-48b1-ab73-501f9b86e78e"
           }
         ]
       },
@@ -1805,7 +1825,7 @@
         "valor_total_reais": 1800000000.0,
         "data_processo": "2026-12-02",
         "data_vencimento": null,
-        "data_liquidacao": "2026-12-22",
+        "data_liquidacao": "2026-12-30",
         "taxas_indicativas": "CDI + 1,15%",
         "status_oferta": "Aguardando Bookbuilding",
         "fase_oferta": "EM_BOOKBUILDING",
@@ -1816,6 +1836,10 @@
           {
             "nome_documento": "Aviso ao Mercado",
             "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb"
+          },
+          {
+            "nome_documento": "Comunicado ao Mercado",
+            "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
           }
         ]
       },
@@ -9840,13 +9864,13 @@
         {
           "periodo": "2026",
           "label": "2026",
-          "total_bi": 344.79,
+          "total_bi": 345.03,
           "Itaú BBA": 83.99,
-          "Itaú BBA_share": 24.4,
+          "Itaú BBA_share": 24.3,
           "Bradesco BBI": 71.17,
           "Bradesco BBI_share": 20.6,
           "BTG Pactual": 35.71,
-          "BTG Pactual_share": 10.4,
+          "BTG Pactual_share": 10.3,
           "XP Investimentos": 32.71,
           "XP Investimentos_share": 9.5,
           "Santander": 24.8,
@@ -9855,7 +9879,7 @@
           "BB / UBS BB_share": 5.1,
           "Banco Safra": 3.54,
           "Banco Safra_share": 1.0,
-          "Outros": 75.35,
+          "Outros": 75.59,
           "Outros_share": 21.9
         }
       ],
@@ -10178,11 +10202,11 @@
         {
           "periodo": "2026-T4",
           "label": "2026 T4",
-          "total_bi": 74.02,
+          "total_bi": 74.26,
           "Itaú BBA": 16.0,
           "Itaú BBA_share": 21.6,
           "Bradesco BBI": 27.31,
-          "Bradesco BBI_share": 36.9,
+          "Bradesco BBI_share": 36.8,
           "BTG Pactual": 4.06,
           "BTG Pactual_share": 5.5,
           "XP Investimentos": 1.85,
@@ -10193,8 +10217,8 @@
           "BB / UBS BB_share": 3.8,
           "Banco Safra": 0.57,
           "Banco Safra_share": 0.8,
-          "Outros": 16.24,
-          "Outros_share": 21.9
+          "Outros": 16.48,
+          "Outros_share": 22.2
         }
       ],
       "bancos_meta": [
@@ -10262,14 +10286,14 @@
         "data_liquidacao": "2026-12-21",
         "data_inicio_reserva": null,
         "data_fim_reserva": null,
-        "data_bookbuilding": null,
+        "data_bookbuilding": "2026-12-17",
         "data_anuncio_inicio": "2026-12-18",
         "data_encerramento_previsto": "2026-12-22",
         "data_inicio_negociacao": null,
         "data_vencimento": "2032-06-15",
-        "doc_principal_nome": "Aviso ao Mercado",
-        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/92a50b48-4f3b-4b09-aa67-d410f29fad1b",
-        "doc_data_atualizacao": "2026-12-16"
+        "doc_principal_nome": "Anúncio de Início da Distribuição",
+        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/33886841-6cfe-491d-ae2e-a7cc5d5661ef",
+        "doc_data_atualizacao": "2026-12-18"
       },
       {
         "id_requerimento": "28898",
@@ -10289,9 +10313,9 @@
         "data_encerramento_previsto": "2026-12-22",
         "data_inicio_negociacao": null,
         "data_vencimento": "2033-12-20",
-        "doc_principal_nome": "Aviso ao Mercado",
-        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/3cdcc4ff-8839-4ac4-8f91-22c2f8d83466",
-        "doc_data_atualizacao": "2026-12-10"
+        "doc_principal_nome": "Anúncio de Início da Distribuição",
+        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1372a4de-3d18-4ba2-9173-b12abb8ab628",
+        "doc_data_atualizacao": "2026-12-18"
       },
       {
         "id_requerimento": "29067",
@@ -10311,9 +10335,9 @@
         "data_encerramento_previsto": null,
         "data_inicio_negociacao": null,
         "data_vencimento": "2031-12-28",
-        "doc_principal_nome": "Aviso ao Mercado",
-        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2904c6db-b20c-4d3a-87aa-91e682ad7cb7",
-        "doc_data_atualizacao": "2026-12-11"
+        "doc_principal_nome": "Anúncio de Início da Distribuição",
+        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fdd83fc0-c979-48b1-ab73-501f9b86e78e",
+        "doc_data_atualizacao": "2026-12-18"
       },
       {
         "id_requerimento": "29124",
@@ -10355,31 +10379,9 @@
         "data_encerramento_previsto": null,
         "data_inicio_negociacao": null,
         "data_vencimento": "2031-10-20",
-        "doc_principal_nome": "Aviso ao Mercado",
-        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fe6edde6-b611-426e-b19a-f75bab3e968f",
-        "doc_data_atualizacao": "2026-12-11"
-      },
-      {
-        "id_requerimento": "28889",
-        "tipo_ativo": "DEB",
-        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
-        "cnpj_devedor": "55.687.227/0001-49",
-        "securitizadora": null,
-        "lastro_pulverizado": false,
-        "valor_total_reais": 1800000000.0,
-        "coordenador_lider": "BANCO BRADESCO BBI S.A.",
-        "taxa_indicativa": "CDI + 1,15%",
-        "data_liquidacao": "2026-12-22",
-        "data_inicio_reserva": "2026-12-02",
-        "data_fim_reserva": "2026-12-18",
-        "data_bookbuilding": "2026-12-18",
-        "data_anuncio_inicio": "2026-12-21",
-        "data_encerramento_previsto": null,
-        "data_inicio_negociacao": null,
-        "data_vencimento": "2035-12-15",
-        "doc_principal_nome": "Aviso ao Mercado",
-        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb",
-        "doc_data_atualizacao": "2026-12-02"
+        "doc_principal_nome": "Comunicado ao Mercado",
+        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/5acacdc9-41bf-43aa-a5a1-ed209e26004a",
+        "doc_data_atualizacao": "2026-12-18"
       },
       {
         "id_requerimento": "28712",
@@ -10624,6 +10626,28 @@
         "doc_data_atualizacao": "2026-12-17"
       },
       {
+        "id_requerimento": "28889",
+        "tipo_ativo": "DEB",
+        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
+        "cnpj_devedor": "55.687.227/0001-49",
+        "securitizadora": null,
+        "lastro_pulverizado": false,
+        "valor_total_reais": 1800000000.0,
+        "coordenador_lider": "BANCO BRADESCO BBI S.A.",
+        "taxa_indicativa": "CDI + 1,15%",
+        "data_liquidacao": "2026-12-30",
+        "data_inicio_reserva": "2026-12-02",
+        "data_fim_reserva": "2026-12-18",
+        "data_bookbuilding": "2026-12-02",
+        "data_anuncio_inicio": "2026-12-29",
+        "data_encerramento_previsto": "2027-06-27",
+        "data_inicio_negociacao": null,
+        "data_vencimento": "2035-12-15",
+        "doc_principal_nome": "Comunicado ao Mercado",
+        "doc_principal_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1",
+        "doc_data_atualizacao": "2026-12-18"
+      },
+      {
         "id_requerimento": "28925",
         "tipo_ativo": "DEB",
         "devedor": "OCEANPACT SERVIÇOS MARÍTIMOS S.A.",
@@ -10671,23 +10695,9 @@
         "securitizadora": null,
         "valor_total_reais": 2630000000.0,
         "taxa_indicativa": "CDI + 2,50%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-11",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fe6edde6-b611-426e-b19a-f75bab3e968f"
-      },
-      {
-        "data": "2026-12-21",
-        "tipo_evento": "anuncio_inicio",
-        "titulo_simples": "Início da oferta",
-        "id_requerimento": "28889",
-        "tipo_ativo": "DEB",
-        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
-        "securitizadora": null,
-        "valor_total_reais": 1800000000.0,
-        "taxa_indicativa": "CDI + 1,15%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-02",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb"
+        "doc_origem": "Comunicado ao Mercado",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/5acacdc9-41bf-43aa-a5a1-ed209e26004a"
       },
       {
         "data": "2026-12-21",
@@ -10699,9 +10709,9 @@
         "securitizadora": null,
         "valor_total_reais": 1100000000.0,
         "taxa_indicativa": "CDI + 0,37%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-16",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/92a50b48-4f3b-4b09-aa67-d410f29fad1b"
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/33886841-6cfe-491d-ae2e-a7cc5d5661ef"
       },
       {
         "data": "2026-12-21",
@@ -10713,9 +10723,9 @@
         "securitizadora": null,
         "valor_total_reais": 1100000000.0,
         "taxa_indicativa": "CDI + 1,00%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-10",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/3cdcc4ff-8839-4ac4-8f91-22c2f8d83466"
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1372a4de-3d18-4ba2-9173-b12abb8ab628"
       },
       {
         "data": "2026-12-21",
@@ -10727,9 +10737,9 @@
         "securitizadora": null,
         "valor_total_reais": 1050000000.0,
         "taxa_indicativa": "CDI + 3,50%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-11",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2904c6db-b20c-4d3a-87aa-91e682ad7cb7"
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fdd83fc0-c979-48b1-ab73-501f9b86e78e"
       },
       {
         "data": "2026-12-21",
@@ -10853,23 +10863,9 @@
         "securitizadora": null,
         "valor_total_reais": 2630000000.0,
         "taxa_indicativa": "CDI + 2,50%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-11",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fe6edde6-b611-426e-b19a-f75bab3e968f"
-      },
-      {
-        "data": "2026-12-22",
-        "tipo_evento": "liquidacao",
-        "titulo_simples": "Liquidação",
-        "id_requerimento": "28889",
-        "tipo_ativo": "DEB",
-        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
-        "securitizadora": null,
-        "valor_total_reais": 1800000000.0,
-        "taxa_indicativa": "CDI + 1,15%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-02",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb"
+        "doc_origem": "Comunicado ao Mercado",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/5acacdc9-41bf-43aa-a5a1-ed209e26004a"
       },
       {
         "data": "2026-12-22",
@@ -10881,9 +10877,9 @@
         "securitizadora": null,
         "valor_total_reais": 1100000000.0,
         "taxa_indicativa": "CDI + 0,37%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-16",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/92a50b48-4f3b-4b09-aa67-d410f29fad1b"
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/33886841-6cfe-491d-ae2e-a7cc5d5661ef"
       },
       {
         "data": "2026-12-22",
@@ -10895,9 +10891,9 @@
         "securitizadora": null,
         "valor_total_reais": 1100000000.0,
         "taxa_indicativa": "CDI + 1,00%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-10",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/3cdcc4ff-8839-4ac4-8f91-22c2f8d83466"
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1372a4de-3d18-4ba2-9173-b12abb8ab628"
       },
       {
         "data": "2026-12-22",
@@ -11265,6 +11261,20 @@
       },
       {
         "data": "2026-12-29",
+        "tipo_evento": "anuncio_inicio",
+        "titulo_simples": "Início da oferta",
+        "id_requerimento": "28889",
+        "tipo_ativo": "DEB",
+        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
+        "securitizadora": null,
+        "valor_total_reais": 1800000000.0,
+        "taxa_indicativa": "CDI + 1,15%",
+        "doc_origem": "Aviso ao Mercado",
+        "doc_data": "2026-12-02",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
+      },
+      {
+        "data": "2026-12-29",
         "tipo_evento": "encerramento",
         "titulo_simples": "Encerramento da oferta",
         "id_requerimento": "29194",
@@ -11304,6 +11314,20 @@
         "doc_origem": "Aviso ao Mercado",
         "doc_data": "2026-12-17",
         "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fe8b74ab-4f50-4478-8271-41097c8e9945"
+      },
+      {
+        "data": "2026-12-30",
+        "tipo_evento": "liquidacao",
+        "titulo_simples": "Liquidação",
+        "id_requerimento": "28889",
+        "tipo_ativo": "DEB",
+        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
+        "securitizadora": null,
+        "valor_total_reais": 1800000000.0,
+        "taxa_indicativa": "CDI + 1,15%",
+        "doc_origem": "Aviso ao Mercado",
+        "doc_data": "2026-12-02",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
       },
       {
         "data": "2026-12-30",
@@ -11362,6 +11386,20 @@
         "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2c76d44b-0d6e-4948-8827-a960dff5e802"
       },
       {
+        "data": "2027-06-27",
+        "tipo_evento": "encerramento",
+        "titulo_simples": "Encerramento da oferta",
+        "id_requerimento": "28889",
+        "tipo_ativo": "DEB",
+        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
+        "securitizadora": null,
+        "valor_total_reais": 1800000000.0,
+        "taxa_indicativa": "CDI + 1,15%",
+        "doc_origem": "Aviso ao Mercado",
+        "doc_data": "2026-12-02",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
+      },
+      {
         "data": "2026-11-24",
         "tipo_evento": "inicio_reserva",
         "titulo_simples": "Abertura das reservas",
@@ -11387,52 +11425,10 @@
         "taxa_indicativa": "CDI + 1,15%",
         "doc_origem": "Aviso ao Mercado",
         "doc_data": "2026-12-02",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb"
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
       },
       {
-        "data": "2026-12-14",
-        "tipo_evento": "inicio_reserva",
-        "titulo_simples": "Abertura das reservas",
-        "id_requerimento": "29056",
-        "tipo_ativo": "DEB",
-        "devedor": "COMPANHIA BRASILEIRA DE DISTRIBUIÇÃO",
-        "securitizadora": null,
-        "valor_total_reais": 2630000000.0,
-        "taxa_indicativa": "CDI + 2,50%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-11",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fe6edde6-b611-426e-b19a-f75bab3e968f"
-      },
-      {
-        "data": "2026-12-18",
-        "tipo_evento": "fim_reserva",
-        "titulo_simples": "Fim das reservas",
-        "id_requerimento": "29056",
-        "tipo_ativo": "DEB",
-        "devedor": "COMPANHIA BRASILEIRA DE DISTRIBUIÇÃO",
-        "securitizadora": null,
-        "valor_total_reais": 2630000000.0,
-        "taxa_indicativa": "CDI + 2,50%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-11",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fe6edde6-b611-426e-b19a-f75bab3e968f"
-      },
-      {
-        "data": "2026-12-18",
-        "tipo_evento": "fim_reserva",
-        "titulo_simples": "Fim das reservas",
-        "id_requerimento": "28889",
-        "tipo_ativo": "DEB",
-        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
-        "securitizadora": null,
-        "valor_total_reais": 1800000000.0,
-        "taxa_indicativa": "CDI + 1,15%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-02",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb"
-      },
-      {
-        "data": "2026-12-18",
+        "data": "2026-12-02",
         "tipo_evento": "bookbuilding",
         "titulo_simples": "Definição da taxa",
         "id_requerimento": "28889",
@@ -11443,7 +11439,35 @@
         "taxa_indicativa": "CDI + 1,15%",
         "doc_origem": "Aviso ao Mercado",
         "doc_data": "2026-12-02",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb"
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
+      },
+      {
+        "data": "2026-12-17",
+        "tipo_evento": "bookbuilding",
+        "titulo_simples": "Definição da taxa",
+        "id_requerimento": "29153",
+        "tipo_ativo": "DEB",
+        "devedor": "AXIA ENERGIA S.A.",
+        "securitizadora": null,
+        "valor_total_reais": 1100000000.0,
+        "taxa_indicativa": "CDI + 0,37%",
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/33886841-6cfe-491d-ae2e-a7cc5d5661ef"
+      },
+      {
+        "data": "2026-12-18",
+        "tipo_evento": "fim_reserva",
+        "titulo_simples": "Fim das reservas",
+        "id_requerimento": "28889",
+        "tipo_ativo": "DEB",
+        "devedor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
+        "securitizadora": null,
+        "valor_total_reais": 1800000000.0,
+        "taxa_indicativa": "CDI + 1,15%",
+        "doc_origem": "Aviso ao Mercado",
+        "doc_data": "2026-12-02",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
       },
       {
         "data": "2026-12-18",
@@ -11455,9 +11479,9 @@
         "securitizadora": null,
         "valor_total_reais": 1100000000.0,
         "taxa_indicativa": "CDI + 0,37%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-16",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/92a50b48-4f3b-4b09-aa67-d410f29fad1b"
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/33886841-6cfe-491d-ae2e-a7cc5d5661ef"
       },
       {
         "data": "2026-12-18",
@@ -11469,9 +11493,9 @@
         "securitizadora": null,
         "valor_total_reais": 1100000000.0,
         "taxa_indicativa": "CDI + 1,00%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-10",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/3cdcc4ff-8839-4ac4-8f91-22c2f8d83466"
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1372a4de-3d18-4ba2-9173-b12abb8ab628"
       },
       {
         "data": "2026-12-18",
@@ -11483,9 +11507,9 @@
         "securitizadora": null,
         "valor_total_reais": 1050000000.0,
         "taxa_indicativa": "CDI + 3,50%",
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-11",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2904c6db-b20c-4d3a-87aa-91e682ad7cb7"
+        "doc_origem": "Anúncio de Início da Distribuição",
+        "doc_data": "2026-12-18",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fdd83fc0-c979-48b1-ab73-501f9b86e78e"
       },
       {
         "data": "2026-12-18",
@@ -11564,7 +11588,7 @@
           "avaliacao_risco": null,
           "isin": "BRGTESDBS008",
           "matched_ticker": null,
-          "incentivada": 0
+          "incentivada": 1
         }
       ],
       "cronograma": [
@@ -12040,11 +12064,11 @@
       "data_vencimento_doc": null,
       "data_inicio_reserva": null,
       "data_fim_reserva": null,
-      "data_bookbuilding": null,
+      "data_bookbuilding": "2026-12-17",
       "data_anuncio_inicio": "2026-12-18",
       "data_encerramento_previsto": "2026-12-22",
       "data_inicio_negociacao": null,
-      "inteligencia_atualizada_em": "2026-12-20 20:58:02",
+      "inteligencia_atualizada_em": "2026-12-21 03:19:55",
       "possui_book": 0,
       "resumo_oferta": null,
       "matched_ticker": null,
@@ -12056,9 +12080,9 @@
           "volume_serie_reais": 1100000000.0,
           "quantidade_ativos": 1100000.0,
           "pu_nominal": 1000.0,
-          "book_taxa": "",
+          "book_taxa": "14,2462%",
           "taxa_remuneracao_maxima": "CDI + 0,37%",
-          "taxa_remuneracao_final": "",
+          "taxa_remuneracao_final": "14,2462%",
           "data_emissao": "2026-12-15",
           "data_vencimento": "2032-06-15",
           "forma_amortizacao": "Em uma única parcela, na Data de Vencimento",
@@ -12066,33 +12090,45 @@
           "avaliacao_risco": null,
           "isin": "BRAXIADBS0Q8",
           "matched_ticker": null,
-          "incentivada": 0
+          "incentivada": 1
         }
       ],
       "cronograma": [
         {
+          "data": "2026-12-17",
+          "tipo": "bookbuilding",
+          "titulo": "Definição da taxa",
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
+        },
+        {
           "data": "2026-12-18",
           "tipo": "anuncio_inicio",
           "titulo": "Início da oferta",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-16"
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
         },
         {
           "data": "2026-12-21",
           "tipo": "liquidacao",
           "titulo": "Liquidação",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-16"
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
         },
         {
           "data": "2026-12-22",
           "tipo": "encerramento",
           "titulo": "Encerramento da oferta",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-16"
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
         }
       ],
       "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/33886841-6cfe-491d-ae2e-a7cc5d5661ef"
+        },
         {
           "nome_documento": "Aviso ao Mercado",
           "data_publicacao": "2026-12-16",
@@ -12759,7 +12795,7 @@
           "avaliacao_risco": null,
           "isin": null,
           "matched_ticker": null,
-          "incentivada": 0
+          "incentivada": 1
         }
       ],
       "cronograma": [
@@ -13148,7 +13184,7 @@
       "data_anuncio_inicio": "2026-12-21",
       "data_encerramento_previsto": null,
       "data_inicio_negociacao": null,
-      "inteligencia_atualizada_em": "2026-12-20 20:58:13",
+      "inteligencia_atualizada_em": "2026-12-21 03:20:01",
       "possui_book": 0,
       "resumo_oferta": null,
       "matched_ticker": null,
@@ -13229,35 +13265,26 @@
       ],
       "cronograma": [
         {
-          "data": "2026-12-14",
-          "tipo": "inicio_reserva",
-          "titulo": "Abertura das reservas",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-11"
-        },
-        {
-          "data": "2026-12-18",
-          "tipo": "fim_reserva",
-          "titulo": "Fim das reservas",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-11"
-        },
-        {
           "data": "2026-12-21",
           "tipo": "anuncio_inicio",
           "titulo": "Início da oferta",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-11"
+          "doc_origem": "Comunicado ao Mercado",
+          "doc_data": "2026-12-18"
         },
         {
           "data": "2026-12-22",
           "tipo": "liquidacao",
           "titulo": "Liquidação",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-11"
+          "doc_origem": "Comunicado ao Mercado",
+          "doc_data": "2026-12-18"
         }
       ],
       "documentos": [
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/5acacdc9-41bf-43aa-a5a1-ed209e26004a"
+        },
         {
           "nome_documento": "Aviso ao Mercado",
           "data_publicacao": "2026-12-11",
@@ -13324,7 +13351,7 @@
       "data_anuncio_inicio": "2026-12-18",
       "data_encerramento_previsto": null,
       "data_inicio_negociacao": null,
-      "inteligencia_atualizada_em": "2026-12-20 20:58:16",
+      "inteligencia_atualizada_em": "2026-12-21 03:20:06",
       "possui_book": 0,
       "resumo_oferta": null,
       "matched_ticker": null,
@@ -13336,9 +13363,9 @@
           "volume_serie_reais": 1050000000.0,
           "quantidade_ativos": 1050000.0,
           "pu_nominal": 1000.0,
-          "book_taxa": "",
+          "book_taxa": "CDI + 3,50%",
           "taxa_remuneracao_maxima": "CDI + 3,50%",
-          "taxa_remuneracao_final": "",
+          "taxa_remuneracao_final": "CDI + 3,50%",
           "data_emissao": "2026-12-10",
           "data_vencimento": "2031-12-28",
           "forma_amortizacao": "Semestral, a partir de 28 de dezembro de 2028",
@@ -13354,18 +13381,23 @@
           "data": "2026-12-18",
           "tipo": "anuncio_inicio",
           "titulo": "Início da oferta",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-11"
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
         },
         {
           "data": "2026-12-21",
           "tipo": "liquidacao",
           "titulo": "Liquidação",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-11"
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
         }
       ],
       "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/fdd83fc0-c979-48b1-ab73-501f9b86e78e"
+        },
         {
           "nome_documento": "Aviso ao Mercado",
           "data_publicacao": "2026-12-11",
@@ -13462,7 +13494,7 @@
       "data_anuncio_inicio": "2026-12-18",
       "data_encerramento_previsto": "2026-12-22",
       "data_inicio_negociacao": null,
-      "inteligencia_atualizada_em": "2026-12-20 20:58:17",
+      "inteligencia_atualizada_em": "2026-12-21 03:20:12",
       "possui_book": 0,
       "resumo_oferta": null,
       "matched_ticker": null,
@@ -13474,9 +13506,9 @@
           "volume_serie_reais": 1100000000.0,
           "quantidade_ativos": 1100000.0,
           "pu_nominal": 1000.0,
-          "book_taxa": "",
+          "book_taxa": "CDI + 1,00%",
           "taxa_remuneracao_maxima": "CDI + 1,00%",
-          "taxa_remuneracao_final": "",
+          "taxa_remuneracao_final": "CDI + 1,00%",
           "data_emissao": "2026-12-21",
           "data_vencimento": "2033-12-20",
           "forma_amortizacao": "O saldo do Valor Nominal Unitário das Debêntures será amortizado em 1 (uma) única parcela, devida na Data de Vencimento.",
@@ -13492,25 +13524,30 @@
           "data": "2026-12-18",
           "tipo": "anuncio_inicio",
           "titulo": "Início da oferta",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-10"
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
         },
         {
           "data": "2026-12-21",
           "tipo": "liquidacao",
           "titulo": "Liquidação",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-10"
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
         },
         {
           "data": "2026-12-22",
           "tipo": "encerramento",
           "titulo": "Encerramento da oferta",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-10"
+          "doc_origem": "Anúncio de Início da Distribuição",
+          "doc_data": "2026-12-18"
         }
       ],
       "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1372a4de-3d18-4ba2-9173-b12abb8ab628"
+        },
         {
           "nome_documento": "Aviso ao Mercado",
           "data_publicacao": "2026-12-10",
@@ -13723,15 +13760,15 @@
       "cnpj_coordenador_lider": "06271464000119",
       "valor_total_reais": 1800000000.0,
       "data_processo": "2026-12-02",
-      "data_liquidacao_doc": "2026-12-22",
+      "data_liquidacao_doc": "2026-12-30",
       "data_vencimento_doc": null,
       "data_inicio_reserva": "2026-12-02",
       "data_fim_reserva": "2026-12-18",
-      "data_bookbuilding": "2026-12-18",
-      "data_anuncio_inicio": "2026-12-21",
-      "data_encerramento_previsto": null,
+      "data_bookbuilding": "2026-12-02",
+      "data_anuncio_inicio": "2026-12-29",
+      "data_encerramento_previsto": "2027-06-27",
       "data_inicio_negociacao": null,
-      "inteligencia_atualizada_em": "2026-12-20 20:58:20",
+      "inteligencia_atualizada_em": "2026-12-21 03:20:19",
       "possui_book": 0,
       "resumo_oferta": "3ª (TERCEIRA) EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS EM AÇÕES, DA ESPÉCIE COM GARANTIA REAL, COM GARANTIA FIDEJUSSÓRIA ADICIONAL, EM SÉRIE ÚNICA, PARA DISTRIBUIÇÃO PÚBLICA, SOB O RITO DE REGISTRO AUTOMÁTICO DE DISTRIBUIÇÃO, DA BRASIL HIDRO PARTICIPAÇÕES S.A.",
       "matched_ticker": null,
@@ -13765,6 +13802,13 @@
           "doc_data": "2026-12-02"
         },
         {
+          "data": "2026-12-02",
+          "tipo": "bookbuilding",
+          "titulo": "Definição da taxa",
+          "doc_origem": "Aviso ao Mercado",
+          "doc_data": "2026-12-02"
+        },
+        {
           "data": "2026-12-18",
           "tipo": "fim_reserva",
           "titulo": "Fim das reservas",
@@ -13772,28 +13816,33 @@
           "doc_data": "2026-12-02"
         },
         {
-          "data": "2026-12-18",
-          "tipo": "bookbuilding",
-          "titulo": "Definição da taxa",
-          "doc_origem": "Aviso ao Mercado",
-          "doc_data": "2026-12-02"
-        },
-        {
-          "data": "2026-12-21",
+          "data": "2026-12-29",
           "tipo": "anuncio_inicio",
           "titulo": "Início da oferta",
           "doc_origem": "Aviso ao Mercado",
           "doc_data": "2026-12-02"
         },
         {
-          "data": "2026-12-22",
+          "data": "2026-12-30",
           "tipo": "liquidacao",
           "titulo": "Liquidação",
+          "doc_origem": "Aviso ao Mercado",
+          "doc_data": "2026-12-02"
+        },
+        {
+          "data": "2027-06-27",
+          "tipo": "encerramento",
+          "titulo": "Encerramento da oferta",
           "doc_origem": "Aviso ao Mercado",
           "doc_data": "2026-12-02"
         }
       ],
       "documentos": [
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
+        },
         {
           "nome_documento": "Aviso ao Mercado",
           "data_publicacao": "2026-12-02",
@@ -14027,6 +14076,104 @@
     }
   ],
   "ofertas_recentes": [
+    {
+      "id_requerimento": "29220",
+      "numero_processo": "SRE/4149/2026",
+      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/191",
+      "tipo_ativo": "CRA",
+      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
+      "cnpj_emissor": "10753164000143",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
+      "cnpj_coordenador_lider": "10753164000143",
+      "valor_total_reais": 120000000.0,
+      "data_processo": "2026-12-18",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29220_46599",
+          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
+          "volume_serie_reais": 120000000.0,
+          "quantidade_ativos": 120000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "IPCA + 11,00%",
+          "taxa_remuneracao_final": "IPCA + 11,00%",
+          "data_emissao": "2026-12-16",
+          "data_vencimento": "2056-11-21",
+          "forma_amortizacao": "Bullet",
+          "subordinacao": "Os CRA não terão qualquer tipo de prioridade e/ou subordinação entre si",
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/dd85d6e2-f46f-48a1-8792-36f35686b7c1"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29216",
+      "numero_processo": "SRE/4148/2026",
+      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/190",
+      "tipo_ativo": "CRA",
+      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
+      "cnpj_emissor": "10753164000143",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
+      "cnpj_coordenador_lider": "10753164000143",
+      "valor_total_reais": 120000000.0,
+      "data_processo": "2026-12-18",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29216_46595",
+          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
+          "volume_serie_reais": 120000000.0,
+          "quantidade_ativos": 120000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "IPCA + 11,00%",
+          "taxa_remuneracao_final": "IPCA + 11,00%",
+          "data_emissao": "2026-12-16",
+          "data_vencimento": "2056-11-21",
+          "forma_amortizacao": "BULLET",
+          "subordinacao": "Os CRA não terão qualquer tipo de prioridade e/ou subordinação entre si",
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [],
+      "ativo_secundario": null
+    },
     {
       "id_requerimento": "29155",
       "numero_processo": "SRE/4124/2026",
@@ -30683,154 +30830,6 @@
       "ativo_secundario": {
         "ticker": "26I4928070",
         "isin": "BRPVSCCRIC70"
-      }
-    },
-    {
-      "id_requerimento": "27982",
-      "numero_processo": "SRE/3016/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/459",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Oferta Encerrada",
-      "nome_emissor": "CIA SANEAMENTO BÁSICO ESTADO SÃO PAULO",
-      "cnpj_emissor": "43776517000180",
-      "nome_devedor_real": "CIA SANEAMENTO BÁSICO ESTADO SÃO PAULO",
-      "cnpj_devedor_real": "43776517000180",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "BANCO SANTANDER (BRASIL) S.A.",
-      "cnpj_coordenador_lider": "90400888000142",
-      "valor_total_reais": 59503400.0,
-      "data_processo": "2026-09-28",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": "SBSPH4",
-      "matched_isin": "BRSBSPDBS2F4",
-      "series": [
-        {
-          "id_serie": "27982_44828",
-          "descricao_serie": "Série Única",
-          "volume_serie_reais": 59503400.0,
-          "quantidade_ativos": 59503400.0,
-          "pu_nominal": 1.0,
-          "book_taxa": "6,30% a.a. (Pré)",
-          "taxa_remuneracao_maxima": "6,30% a.a. (Pré)",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-21",
-          "data_vencimento": "2031-08-04",
-          "forma_amortizacao": "Em uma única parcela, no vencimento",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRSBSPDBS2F4",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Encerramento da Distribuição",
-          "data_publicacao": "2026-10-01",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/6d6d6e98-2943-4b08-bb9e-d6e753d0cbc5"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/cd918b53-374c-4717-b429-5bdd50f47cba"
-        },
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-09-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/713673cd-fb62-40d2-b72c-a88f316e132e"
-        },
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-09-18",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/011c5c17-c209-4916-94ed-f39401f4e365"
-        }
-      ],
-      "ativo_secundario": {
-        "ticker": "SBSPH4",
-        "isin": "BRSBSPDBS2F4"
-      }
-    },
-    {
-      "id_requerimento": "28041",
-      "numero_processo": "SRE/3112/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/457;CVM/SRE/AUT/DEB/PRI/2026/458",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Oferta Encerrada",
-      "nome_emissor": "GVS PORTFOLIO 3 SPE S.A",
-      "cnpj_emissor": "61168292000160",
-      "nome_devedor_real": "GVS PORTFOLIO 3 SPE S.A",
-      "cnpj_devedor_real": "61168292000160",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "BANCO DAYCOVAL S.A.",
-      "cnpj_coordenador_lider": "62232889000190",
-      "valor_total_reais": 127700000.0,
-      "data_processo": "2026-09-28",
-      "data_liquidacao_doc": "2026-09-30",
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": "GVSP12",
-      "matched_isin": "BRGVSPDBS018",
-      "series": [
-        {
-          "id_serie": "28041_44924",
-          "descricao_serie": "Primeira Série (Incentivada)",
-          "volume_serie_reais": 15000000.0,
-          "quantidade_ativos": 112700.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "IPCA + 2,60%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2041-12-15",
-          "forma_amortizacao": "Semestralmente, com o primeiro pagamento em 15 de dezembro de 2029",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRGVSPDBS000",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "28041_44925",
-          "descricao_serie": "Segunda Série (Institucional)",
-          "volume_serie_reais": 15000000.0,
-          "quantidade_ativos": 15000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "IPCA + 3,15%",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-09-15",
-          "data_vencimento": "2029-12-15",
-          "forma_amortizacao": "Semestral, com o primeiro pagamento em 15 de junho de 2028",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRGVSPDBS018",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-09-29",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/3fe50cef-3d33-45e7-b157-d692f0ef6bec"
-        },
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-09-24",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/2bbdcb48-3e3a-44b4-a35b-6592c888cf59"
-        }
-      ],
-      "ativo_secundario": {
-        "ticker": "GVSP12",
-        "isin": "BRGVSPDBS018"
       }
     }
   ]
