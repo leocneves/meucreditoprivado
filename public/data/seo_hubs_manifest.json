@@ -1280,6 +1280,12 @@
       "priority": "0.85"
     },
     {
+      "loc": "https://fixdatabrasil.com.br/emissor/boa-safra/",
+      "lastmod": "2026-12-21",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
       "loc": "https://fixdatabrasil.com.br/emissor/btg-windsor/",
       "lastmod": "2026-12-21",
       "changefreq": "daily",
@@ -1635,12 +1641,6 @@
     },
     {
       "loc": "https://fixdatabrasil.com.br/emissor/frigol-s-a/",
-      "lastmod": "2026-12-21",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
-      "loc": "https://fixdatabrasil.com.br/emissor/boa-safra/",
       "lastmod": "2026-12-21",
       "changefreq": "daily",
       "priority": "0.85"
@@ -6794,12 +6794,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/agropecuaria-maggi-ltda/",
-      "lastmod": "2026-12-21",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/daniel-franciosi/",
       "lastmod": "2026-12-11",
       "changefreq": "daily",
@@ -8066,12 +8060,6 @@
       "priority": "0.85"
     },
     {
-      "loc": "https://fixdatabrasil.com.br/emissor/estr-mayfair/",
-      "lastmod": "2026-10-16",
-      "changefreq": "daily",
-      "priority": "0.85"
-    },
-    {
       "loc": "https://fixdatabrasil.com.br/emissor/guanabara/",
       "lastmod": "2026-10-26",
       "changefreq": "daily",
@@ -9222,6 +9210,18 @@
       "lastmod": "2026-12-07",
       "changefreq": "daily",
       "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/itaueira-agropecuaria-s-a/",
+      "lastmod": "2026-12-17",
+      "changefreq": "daily",
+      "priority": "0.85"
+    },
+    {
+      "loc": "https://fixdatabrasil.com.br/emissor/hakone-participacoes-societarias-s-a/",
+      "lastmod": "2026-05-27",
+      "changefreq": "daily",
+      "priority": "0.85"
     }
   ],
   "sector_slugs": {
@@ -9956,6 +9956,10 @@
       "name": "PANTANAL AGRÍCOLA",
       "lastmod": "2026-12-21"
     },
+    "boa-safra": {
+      "name": "BOA SAFRA",
+      "lastmod": "2026-12-21"
+    },
     "btg-windsor": {
       "name": "BTG WINDSOR",
       "lastmod": "2026-12-21"
@@ -10194,10 +10198,6 @@
     },
     "frigol-s-a": {
       "name": "FRIGOL S.A.",
-      "lastmod": "2026-12-21"
-    },
-    "boa-safra": {
-      "name": "BOA SAFRA",
       "lastmod": "2026-12-21"
     },
     "usina-caete-s-a": {
@@ -13632,10 +13632,6 @@
       "name": "FERTZ",
       "lastmod": "2026-10-16"
     },
-    "agropecuaria-maggi-ltda": {
-      "name": "AGROPECUÁRIA MAGGI LTDA.",
-      "lastmod": "2026-12-21"
-    },
     "daniel-franciosi": {
       "name": "DANIEL FRANCIOSI",
       "lastmod": "2026-12-11"
@@ -14480,10 +14476,6 @@
       "name": "FAHL SPE INDAIATUBA",
       "lastmod": "2026-11-16"
     },
-    "estr-mayfair": {
-      "name": "ESTR MAYFAIR",
-      "lastmod": "2026-10-16"
-    },
     "guanabara": {
       "name": "GUANABARA",
       "lastmod": "2026-10-26"
@@ -15251,6 +15243,14 @@
     "e-vino-comercio-de-vinhos-s-a": {
       "name": "E-VINO COMÉRCIO DE VINHOS S.A.",
       "lastmod": "2026-12-07"
+    },
+    "itaueira-agropecuaria-s-a": {
+      "name": "ITAUEIRA AGROPECUARIA S.A.",
+      "lastmod": "2026-12-17"
+    },
+    "hakone-participacoes-societarias-s-a": {
+      "name": "HAKONE PARTICIPACOES SOCIETARIAS S.A.",
+      "lastmod": "2026-05-27"
     }
   }
 }
