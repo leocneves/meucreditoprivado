@@ -52,6 +52,8 @@ const TOOL_LABELS: Record<string, string> = {
   detalhes_ativo: 'Ficha do Ativo',
   consultar_devedor: 'Raio-X CVM',
   listar_documentos_metadados: 'Documentos Oficiais',
+  consultar_novidades_ativo: 'Novidades do Papel',
+  resumir_documento: 'Resumo de Documento',
   consultar_agenda_pagamentos: 'Agenda Futura',
   consultar_mercado_primario: 'CVM 160 Primário',
   consultar_negocios_b3: 'Negócios B3',
@@ -622,7 +624,7 @@ export const AiAssistantWidget: React.FC = () => {
         history: historyPayload,
       });
 
-      const fetchAskOnce = async (timeoutMs = 45000) => {
+      const fetchAskOnce = async (timeoutMs = 58000) => {
         const ctrl = new AbortController();
         const timer = window.setTimeout(() => ctrl.abort(), timeoutMs);
         try {
@@ -641,7 +643,7 @@ export const AiAssistantWidget: React.FC = () => {
       let lastFetchErr: any = null;
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const candidate = await fetchAskOnce(45000);
+          const candidate = await fetchAskOnce(58000);
           const ct = candidate.headers.get('content-type') || '';
           const isJsonResp = ct.includes('application/json');
           const isTransientTunnel = !isJsonResp || candidate.status === 502 || candidate.status === 503 || candidate.status === 504;
