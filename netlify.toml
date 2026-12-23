@@ -43,6 +43,20 @@
   force = true
   headers = { skip_zrok_interstitial = "true" }
 
+[[redirects]]
+  from = "/api/dev/*"
+  to = "https://fixdataia.shares.zrok.io/api/dev/:splat"
+  status = 200
+  force = true
+  headers = { skip_zrok_interstitial = "true" }
+
+[[redirects]]
+  from = "/api/v1/*"
+  to = "https://fixdataia.shares.zrok.io/api/v1/:splat"
+  status = 200
+  force = true
+  headers = { skip_zrok_interstitial = "true" }
+
 [[edge_functions]]
   path = "/data/*"
   function = "protect-data"

@@ -75,6 +75,52 @@ const isAllowedReferer = (referer: string): boolean => {
   }
 };
 
+const getSignedUrlSecret = (): string => {
+  try {
+    const nEnv = (globalThis as any).Netlify?.env?.get?.('FIXDATA_SIGNED_URL_SECRET');
+    if (nEnv) return String(nEnv).trim();
+  } catch {}
+  try {
+    const dEnv = (globalThis as any).Deno?.env?.get?.('FIXDATA_SIGNED_URL_SECRET');
+    if (dEnv) return String(dEnv).trim();
+  } catch {}
+  return '';
+};
+
+const timingSafeEqualHex = (a: string, b: string): boolean => {
+  if (a.length !== b.length || a.length === 0) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+};
+
+const verifySignedUrl = async (path: string, expRaw: string, sigHex: string): Promise<boolean> => {
+  const secret = getSignedUrlSecret();
+  if (!secret) return false;
+  if (!/^\d+$/.test(expRaw) || !/^[a-f0-9]{64}$/i.test(sigHex)) return false;
+
+  const exp = Number(expRaw);
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (exp < nowSec || exp > nowSec + 300) return false;
+
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const mac = await crypto.subtle.sign('HMAC', key, enc.encode(`${path}:${expRaw}`));
+  const expectedHex = Array.from(new Uint8Array(mac))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+
+  return timingSafeEqualHex(expectedHex, sigHex.toLowerCase());
+};
+
 const blockResponse = (reason: string, path: string, ua: string, context: any): Response => {
   console.log(
     JSON.stringify({
@@ -114,6 +160,41 @@ export default async (request: Request, context: any): Promise<Response> => {
   // 1. Arquivos internos de build nunca consumidos pelo frontend
   if (INTERNAL_ONLY_PATHS.has(path)) {
     return blockResponse('internal_only_file', path, ua, context);
+  }
+
+  // 1b. URLs assinadas geradas pela API autenticada (/api/v1/*)
+  const expParam = url.searchParams.get('exp');
+  const sigParam = url.searchParams.get('sig');
+  if (expParam && sigParam) {
+    const validSig = await verifySignedUrl(path, expParam, sigParam);
+    if (!validSig) {
+      console.log(
+        JSON.stringify({
+          event: 'data_signed_url_invalid',
+          path,
+          country: context?.geo?.country?.code ?? null,
+          ip: context?.ip ?? null,
+        })
+      );
+      return new Response(
+        JSON.stringify({
+          error: 'Assinatura expirada ou inválida. Solicite um novo link via /api/v1/.',
+        }),
+        {
+          status: 403,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'X-Robots-Tag': 'noindex, nofollow',
+            'Cache-Control': 'no-store',
+          },
+        }
+      );
+    }
+    const resp = await context.next();
+    const out = new Response(resp.body, resp);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    out.headers.set('Cache-Control', 'private, no-store');
+    return out;
   }
 
   // 2. Exceção de SEO para renderização JS por buscadores oficiais

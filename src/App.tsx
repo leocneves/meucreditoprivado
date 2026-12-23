@@ -16,10 +16,11 @@ const MethodologyPage = React.lazy(() => import('./pages/Methodology'));
 const AboutPage = React.lazy(() => import('./pages/About'));
 const TermsPage = React.lazy(() => import('./pages/Terms'));
 const PrivacyPage = React.lazy(() => import('./pages/Privacy'));
+const DevelopersPage = React.lazy(() => import('./pages/Developers'));
 import { 
   LayoutDashboard, LineChart, Files, Tag, Menu, X, Landmark, Coffee, 
   ArrowLeftRight, Building2, Calculator, LogOut, User as UserIcon, 
-  ChevronDown, TrendingUp, Sparkles, Calendar, Scale, MoreHorizontal 
+  ChevronDown, TrendingUp, Sparkles, Calendar, Scale, MoreHorizontal, Code2 
 } from 'lucide-react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LeadGate } from './components/LeadGate';
@@ -109,6 +110,12 @@ const Navbar = () => {
           label: 'Comparador de Ativos',
           desc: 'Comparação direta de taxas, spread e rating',
           icon: <Scale size={17} className="text-amber-500" />,
+        },
+        {
+          path: '/desenvolvedores/',
+          label: 'API para Devs',
+          desc: 'Chave de acesso e consumo via Python',
+          icon: <Code2 size={17} className="text-slate-700" />,
         },
       ],
     },
@@ -718,6 +725,9 @@ const App: React.FC = () => {
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/apoiar" element={<Contact />} />
+              <Route path="/desenvolvedores" element={<DevelopersPage />} />
+              <Route path="/developers" element={<DevelopersPage />} />
+              <Route path="/api-docs" element={<DevelopersPage />} />
             </Routes>
             </React.Suspense>
           </main>
@@ -754,6 +764,8 @@ const App: React.FC = () => {
                 <Link to="/ntnb/" className="hover:text-blue-600 transition">Curva NTN-B</Link>
                 <span>•</span>
                 <a href="/noticias/" className="hover:text-blue-600 transition">Boletins de Mercado</a>
+                <span>•</span>
+                <Link to="/desenvolvedores/" className="hover:text-blue-600 transition">API para Devs</Link>
                 <span>•</span>
                 <Link to="/contact/" className="hover:text-blue-600 transition">Contato & Apoio</Link>
               </div>
