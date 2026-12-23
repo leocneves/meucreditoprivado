@@ -382,53 +382,60 @@ export const fetchCSV = <T,>(url: string): Promise<T[]> => {
       ? `${normalizedUrl}&_t=${cacheBuster}` 
       : `${normalizedUrl}?_t=${cacheBuster}`;
 
-    Papa.parse(fetchTarget, {
-      download: true,
-      header: true,
-      skipEmptyLines: true,
-      complete: (results) => {
-        if (results.data && results.data.length > 0) {
-          const firstRowStr = JSON.stringify(results.data[0]);
-          if (firstRowStr.toLowerCase().includes('<!doctype') || firstRowStr.toLowerCase().includes('<html')) {
-            csvCache.delete(normalizedUrl);
-            reject(new Error(`HTML 404 recebido em vez do CSV ${normalizedUrl}`));
-            return;
-          }
-          if (normalizedUrl.includes('assets_master.csv')) {
-            (results.data as any[]).forEach(row => {
-              if (row) {
-                if (row.issuer) {
-                  row.issuer = sanitizeIssuerName(row.issuer);
-                }
-                if (row.setor || row.sector) {
-                  row.setor = normalizeSector(row.setor || row.sector);
-                }
-                // Normalize indexer with canonical priority (never use taxa_mercado, as stressed bonds trade at 30%+, which is not %DI)
-                const te = parseFloat(row.taxa_emissao || '');
-                const idxUpper = (row.indexador || '').trim().toUpperCase();
-                
-                if (idxUpper === 'DI+' || idxUpper === 'CDI+' || idxUpper === 'CDI +' || idxUpper === 'DI +' || (idxUpper.includes('DI') && idxUpper.includes('+'))) {
-                  row.indexador = 'DI+';
-                } else if (idxUpper === 'DI%' || idxUpper === '%DI' || idxUpper.includes('% DO CDI') || idxUpper.includes('%DO CDI')) {
-                  row.indexador = '%DI';
-                } else if (idxUpper === 'DI' || idxUpper === 'CDI') {
-                  if (!isNaN(te) && te >= 70 && te <= 200) {
-                    row.indexador = '%DI';
-                  } else {
-                    row.indexador = 'DI+';
-                  }
-                }
-              }
-            });
-          }
+    fetch(fetchTarget, { credentials: 'same-origin' })
+      .then(async (resp) => {
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status} ao carregar CSV ${normalizedUrl}`);
         }
-        resolve(results.data as T[]);
-      },
-      error: (error) => {
+        const csvText = await resp.text();
+        if (csvText.trimStart().slice(0, 20).toLowerCase().includes('<!doctype') || csvText.trimStart().slice(0, 20).toLowerCase().includes('<html')) {
+          throw new Error(`HTML 404 recebido em vez do CSV ${normalizedUrl}`);
+        }
+        Papa.parse(csvText, {
+          header: true,
+          skipEmptyLines: true,
+          complete: (results) => {
+            if (results.data && results.data.length > 0) {
+              if (normalizedUrl.includes('assets_master.csv')) {
+                (results.data as any[]).forEach(row => {
+                  if (row) {
+                    if (row.issuer) {
+                      row.issuer = sanitizeIssuerName(row.issuer);
+                    }
+                    if (row.setor || row.sector) {
+                      row.setor = normalizeSector(row.setor || row.sector);
+                    }
+                    // Normalize indexer with canonical priority (never use taxa_mercado, as stressed bonds trade at 30%+, which is not %DI)
+                    const te = parseFloat(row.taxa_emissao || '');
+                    const idxUpper = (row.indexador || '').trim().toUpperCase();
+                    
+                    if (idxUpper === 'DI+' || idxUpper === 'CDI+' || idxUpper === 'CDI +' || idxUpper === 'DI +' || (idxUpper.includes('DI') && idxUpper.includes('+'))) {
+                      row.indexador = 'DI+';
+                    } else if (idxUpper === 'DI%' || idxUpper === '%DI' || idxUpper.includes('% DO CDI') || idxUpper.includes('%DO CDI')) {
+                      row.indexador = '%DI';
+                    } else if (idxUpper === 'DI' || idxUpper === 'CDI') {
+                      if (!isNaN(te) && te >= 70 && te <= 200) {
+                        row.indexador = '%DI';
+                      } else {
+                        row.indexador = 'DI+';
+                      }
+                    }
+                  }
+                });
+              }
+            }
+            resolve(results.data as T[]);
+          },
+          error: (error: Error) => {
+            csvCache.delete(normalizedUrl);
+            reject(error);
+          }
+        });
+      })
+      .catch((error) => {
         csvCache.delete(normalizedUrl);
         reject(error);
-      }
-    });
+      });
   });
 
   csvCache.set(normalizedUrl, promise);

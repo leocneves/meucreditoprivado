@@ -1,33 +1,42 @@
 User-agent: *
 Allow: /
+Disallow: /data/
 
-# Motores de IA e Busca Conversacional (Permissão Total e Alta Prioridade)
+# Motores de IA e Busca Conversacional (Páginas permitidas, datasets brutos bloqueados)
 User-agent: Bingbot
 Allow: /
 
 User-agent: GPTBot
 Allow: /
+Disallow: /data/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /data/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /data/
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /data/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /data/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /data/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /data/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /data/
 
 # Sitemap Index Oficial
 Sitemap: https://fixdatabrasil.com.br/sitemap.xml

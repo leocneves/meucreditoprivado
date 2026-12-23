@@ -2,9 +2,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import { installDataFetchGuard } from './utils/dataGuard';
 import App from './App';
 import { initPostHog } from './utils/posthog';
 
+installDataFetchGuard();
 initPostHog();
 
 const rootElement = document.getElementById('root');

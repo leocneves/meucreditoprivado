@@ -42,3 +42,7 @@
   status = 200
   force = true
   headers = { skip_zrok_interstitial = "true" }
+
+[[edge_functions]]
+  path = "/data/*"
+  function = "protect-data"
