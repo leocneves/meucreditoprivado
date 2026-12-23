@@ -22,7 +22,6 @@ import {
   Building2,
   ShieldCheck,
   ShieldAlert,
-  Activity,
   Search,
   Filter,
   Info,
@@ -306,8 +305,6 @@ const DebtorRadar: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [loadingFull, setLoadingFull] = useState<boolean>(false);
   const [devedoresResumo, setDevedoresResumo] = useState<DevedorItem[]>([]);
-  const [setores, setSetores] = useState<string[]>([]);
-  const [selectedSetor, setSelectedSetor] = useState<string>("TODOS");
   const [searchTerm, setSearchTerm] = useState<string>(searchParams.get("search") || searchParams.get("q") || "");
   
   // Devedor selecionado
@@ -432,7 +429,6 @@ const DebtorRadar: React.FC = () => {
           const data = JSON.parse(safeText);
           const devs: DevedorItem[] = data.devedores || [];
           setDevedoresResumo(devs);
-          setSetores(data.setores_disponiveis || []);
 
           const urlCnpj = searchParams.get("cnpj");
           const urlSearch = searchParams.get("search") || searchParams.get("q");
@@ -702,18 +698,15 @@ const DebtorRadar: React.FC = () => {
 
   // Lista filtrada para busca e seleção
   const filteredDevedores = useMemo(() => {
-    return devedoresResumo.filter((d) => {
-      const matchSetor = selectedSetor === "TODOS" || d.setor === selectedSetor;
-      const term = searchTerm.toLowerCase().trim();
-      const matchTerm =
-        !term ||
-        d.razao_social.toLowerCase().includes(term) ||
-        (d.nome_fantasia && d.nome_fantasia.toLowerCase().includes(term)) ||
-        d.cnpj.includes(term) ||
-        d.cnpj_formatado.includes(term);
-      return matchSetor && matchTerm;
-    });
-  }, [devedoresResumo, selectedSetor, searchTerm]);
+    const term = searchTerm.toLowerCase().trim();
+    if (!term) return devedoresResumo;
+    return devedoresResumo.filter((d) => (
+      d.razao_social.toLowerCase().includes(term) ||
+      (d.nome_fantasia && d.nome_fantasia.toLowerCase().includes(term)) ||
+      d.cnpj.includes(term) ||
+      d.cnpj_formatado.includes(term)
+    ));
+  }, [devedoresResumo, searchTerm]);
 
   // Formatações auxiliares
   const formatBRL = (val: number | null | undefined): string => {
@@ -916,15 +909,6 @@ const DebtorRadar: React.FC = () => {
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
             <div>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="px-2.5 sm:px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  <Activity size={14} className="text-blue-400" />
-                  Análise Fundamentalista CVM
-                </span>
-                <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-lg text-[11px] sm:text-xs font-bold tracking-wider">
-                  Solvência &amp; Perfil da Dívida
-                </span>
-              </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
                 Raio-X do Devedor <span className="text-blue-400 font-light">&amp; Risco de Crédito</span>
               </h1>
@@ -935,19 +919,11 @@ const DebtorRadar: React.FC = () => {
               </p>
             </div>
 
-            {/* Micro métricas */}
-            <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-4 w-full md:w-auto bg-white/5 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-white/10">
-              <div className="text-center px-1.5 sm:px-3 border-r border-white/10">
+            {/* Micro métrica */}
+            <div className="inline-flex items-center justify-center px-5 py-3 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shrink-0 self-start md:self-auto">
+              <div className="text-center">
                 <div className="text-lg sm:text-2xl font-black text-blue-400">{devedoresResumo.length || "800+"}</div>
                 <div className="text-[10px] sm:text-2xs uppercase tracking-wider text-slate-400 font-semibold">Devedores CVM</div>
-              </div>
-              <div className="text-center px-1.5 sm:px-3 border-r border-white/10">
-                <div className="text-lg sm:text-2xl font-black text-emerald-400">Altman Z&apos;&apos;</div>
-                <div className="text-[10px] sm:text-2xs uppercase tracking-wider text-slate-400 font-semibold">Modelo Solvência</div>
-              </div>
-              <div className="text-center px-1.5 sm:px-3">
-                <div className="text-lg sm:text-2xl font-black text-amber-400">100%</div>
-                <div className="text-[10px] sm:text-2xs uppercase tracking-wider text-slate-400 font-semibold">Padrão CVM / CPC</div>
               </div>
             </div>
           </div>
@@ -1024,73 +1000,6 @@ const DebtorRadar: React.FC = () => {
                 ))}
               </div>
             )}
-          </div>
-
-          {/* Filtro por Setor Centrado */}
-          <div className="space-y-2">
-            <div className="text-center text-2xs font-bold text-slate-400 uppercase tracking-wider">
-              Filtrar por Setor de Atuação
-            </div>
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:gap-2 sm:overflow-visible sm:pb-0 max-w-4xl mx-auto">
-              <button
-                type="button"
-                onClick={() => setSelectedSetor("TODOS")}
-                className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
-                  selectedSetor === "TODOS"
-                    ? "bg-slate-900 text-white shadow-xs sm:scale-105"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
-              >
-                Todos ({devedoresResumo.length})
-              </button>
-              {setores.slice(0, 8).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setSelectedSetor(s)}
-                  className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
-                    selectedSetor === s
-                      ? "bg-blue-600 text-white shadow-xs sm:scale-105"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Devedores em Destaque / Filtrados */}
-          <div className="pt-3 border-t border-slate-100">
-            <div className="flex items-center justify-between text-xs text-slate-500 mb-2.5">
-              <span className="font-bold text-slate-700">Devedores Disponíveis ({filteredDevedores.length})</span>
-              <span className="text-2xs text-slate-400 hidden sm:inline">Clique no emissor para abrir o Raio-X completo</span>
-            </div>
-            <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto pr-1">
-              {filteredDevedores.slice(0, 36).map((d) => {
-                const isSelected = selectedCnpj === d.cnpj;
-                return (
-                  <button
-                    key={d.cnpj}
-                    type="button"
-                    onClick={() => handleSelectDevedor(d.cnpj)}
-                    className={`px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 border transition-all cursor-pointer max-w-full ${
-                      isSelected
-                        ? "bg-blue-600 border-blue-600 text-white shadow-md font-bold ring-2 ring-blue-400/40 sm:scale-105"
-                        : "bg-white border-slate-200 text-slate-700 hover:border-blue-300 hover:bg-blue-50/50"
-                    }`}
-                  >
-                    <Building2 size={13} className={`shrink-0 ${isSelected ? "text-white" : "text-blue-500"}`} />
-                    <span className="truncate max-w-[175px] sm:max-w-[200px]">{d.razao_social}</span>
-                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                      isSelected ? "bg-blue-700 text-blue-100" : "bg-slate-100 text-slate-600"
-                    }`}>
-                      {d.kpis_resumo?.classificacao ? d.kpis_resumo.classificacao.split(" ")[0] : "CVM"}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
 
