@@ -1684,7 +1684,7 @@ STATIC_PAGES_META = [
     {
         "slug": "contact",
         "title": "Contato, Parcerias e Apoio ao Projeto | FIXDATA",
-        "description": "Entre em contato com a equipe de desenvolvimento do FIXDATA para sugestões, dados adicionais ou parcerias institucionais.",
+        "description": "Entre em contato com Leonardo Contador Neves, Idealizador e Desenvolvedor do FIXDATA, para sugestões, dados adicionais, parcerias ou apoio ao projeto.",
         "keywords": "contato fixdata, feedback, apoio projeto, dados renda fixa brasil",
         "h1": "Contato e Apoio ao Projeto",
         "lead": "Canal oficial para dúvidas, sugestões analíticas e parcerias.",

@@ -74,7 +74,7 @@ export default function AboutPage() {
           <div className="space-y-3 text-center md:text-left">
             <div>
               <h3 className="text-xl font-black text-slate-900">Leonardo Contador Neves</h3>
-              <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mt-0.5">Engenharia de Dados & Modelagem Financeira</p>
+              <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mt-0.5">Idealizador e Desenvolvedor do FIXDATA</p>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Desenvolvedor e entusiasta do mercado de capitais brasileiro, responsável pela arquitetura de dados, modelagem das curvas de juros e pipelines de inteligência do FIXDATA.

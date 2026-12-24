@@ -40,12 +40,7 @@ import {
   X,
   ArrowRight,
   Send,
-  Download,
-  ArrowLeftRight,
-  Calculator,
-  Scale,
-  Tag,
-  Landmark
+  Download
 } from 'lucide-react';
 
 /* ================= TIPOS DE FLUXO & COBERTURA ================= */
@@ -592,29 +587,6 @@ const Home: React.FC = () => {
 
         <div className="pt-2">
           <SearchBar assets={assets} />
-        </div>
-
-        {/* Faixa compacta de acesso rápido às 8 ferramentas (ocultada no mobile pois a barra inferior cobre a navegação) */}
-        <div className="hidden md:grid md:grid-cols-4 lg:grid-cols-8 gap-2 pt-1">
-          {[
-            { to: '/negocios/', label: 'Negócios B3', icon: <ArrowLeftRight size={14} className="text-blue-600 shrink-0" /> },
-            { to: '/raiox-devedor/', label: 'Raio-X CVM', icon: <Building2 size={14} className="text-indigo-600 shrink-0" /> },
-            { to: '/charts/', label: 'Spreads', icon: <BarChart3 size={14} className="text-emerald-600 shrink-0" /> },
-            { to: '/calculadora/', label: 'Calculadora', icon: <Calculator size={14} className="text-teal-600 shrink-0" /> },
-            { to: '/primary/', label: 'Primário', icon: <Tag size={14} className="text-purple-600 shrink-0" /> },
-            { to: '/comparar/', label: 'Comparador', icon: <Scale size={14} className="text-amber-500 shrink-0" /> },
-            { to: '/agenda/', label: 'Agenda', icon: <CalendarDays size={14} className="text-cyan-600 shrink-0" /> },
-            { to: '/ntnb/', label: 'Curva NTN-B', icon: <Landmark size={14} className="text-amber-600 shrink-0" /> },
-          ].map((tool) => (
-            <Link
-              key={tool.to}
-              to={tool.to}
-              className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white hover:bg-blue-50/70 border border-slate-200 hover:border-blue-300 text-xs font-bold text-slate-700 hover:text-blue-700 shadow-2xs transition whitespace-nowrap"
-            >
-              {tool.icon}
-              <span>{tool.label}</span>
-            </Link>
-          ))}
         </div>
 
         {/* Banner Canal Telegram */}

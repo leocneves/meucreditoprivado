@@ -52,14 +52,9 @@ const Contact: React.FC = () => {
               LN
             </div>
             <div className="space-y-1">
-              <div className="flex items-center justify-center sm:justify-start gap-2">
-                <h2 className="text-xl md:text-2xl font-black text-slate-800">
-                  Leonardo Contador Neves
-                </h2>
-                <span className="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-0.5 rounded-full">
-                  Autor / Dev
-                </span>
-              </div>
+              <h2 className="text-xl md:text-2xl font-black text-slate-800">
+                Leonardo Contador Neves
+              </h2>
               <p className="text-slate-600 font-medium text-sm md:text-base">
                 Idealizador e Desenvolvedor do FIXDATA
               </p>

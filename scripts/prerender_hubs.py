@@ -3280,7 +3280,7 @@ def build_rich_static_page_body(slug: str, df_active_count: int, format_currency
                     "@type": "Person",
                     "name": "Leonardo Contador Neves",
                     "url": "https://www.linkedin.com/in/leonardo-contador-neves-096312119/",
-                    "jobTitle": "Engenharia de Dados & Modelagem Financeira",
+                    "jobTitle": "Idealizador e Desenvolvedor do FIXDATA",
                     "worksFor": {"@type": "Organization", "name": "FIXDATA", "url": f"{BASE_URL}/"},
                 },
             ],
@@ -3402,7 +3402,7 @@ def build_rich_static_page_body(slug: str, df_active_count: int, format_currency
     titles_map = {
         "termos": ("Termos de Serviço &amp; Uso", "Condições gerais de utilização do FIXDATA, origem oficial dos dados (ANBIMA, B3, CVM) e aviso legal de que a plataforma possui caráter exclusivamente informativo e educacional, não constituindo recomendação de investimento."),
         "privacidade": ("Política de Privacidade &amp; LGPD", "Informações sobre conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), telemetria anônima de navegação e autenticação voluntária via Google OAuth 2.0."),
-        "contact": ("Contato, Parcerias &amp; Apoio ao Projeto", "Canal oficial para dúvidas técnicas, sugestões de melhoria, parcerias institucionais e apoio ao projeto independente FIXDATA, desenvolvido por Leonardo Contador Neves."),
+        "contact": ("Contato, Parcerias &amp; Apoio ao Projeto", "Canal oficial para dúvidas técnicas, sugestões de melhoria, parcerias institucionais e apoio ao projeto independente FIXDATA — Leonardo Contador Neves, Idealizador e Desenvolvedor do FIXDATA."),
     }
     h1_t, desc_t = titles_map.get(slug, ("FIXDATA", "Plataforma aberta de renda fixa e crédito privado brasileiro."))
     body = f"""
