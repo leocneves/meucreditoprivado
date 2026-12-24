@@ -63,12 +63,6 @@ const Navbar = () => {
           icon: <ArrowLeftRight size={17} className="text-blue-600" />,
         },
         {
-          path: '/charts/',
-          label: 'Dashboard Secundário',
-          desc: 'Spreads ANBIMA, dispersão de PU e taxas indicativas',
-          icon: <LineChart size={17} className="text-emerald-600" />,
-        },
-        {
           path: '/ntnb/',
           label: 'Curva NTN-B',
           desc: 'Estrutura a termo do juro real e prêmios de risco',
@@ -80,12 +74,6 @@ const Navbar = () => {
           desc: 'Ofertas públicas CVM 160 e emissões em andamento',
           icon: <Tag size={17} className="text-purple-600" />,
         },
-        {
-          path: '/agenda/',
-          label: 'Agenda de Pagamentos',
-          desc: 'Cronograma de amortizações e cupons futuros',
-          icon: <Calendar size={17} className="text-cyan-600" />,
-        },
       ],
     },
     {
@@ -93,6 +81,12 @@ const Navbar = () => {
       label: 'Ferramentas',
       icon: <Calculator size={16} />,
       items: [
+        {
+          path: '/charts/',
+          label: 'Dashboard Secundário',
+          desc: 'Spreads ANBIMA, dispersão de PU e taxas indicativas',
+          icon: <LineChart size={17} className="text-emerald-600" />,
+        },
         {
           path: '/raiox-devedor/',
           label: 'Raio-X do Devedor',
@@ -110,6 +104,12 @@ const Navbar = () => {
           label: 'Comparador de Ativos',
           desc: 'Comparação direta de taxas, spread e rating',
           icon: <Scale size={17} className="text-amber-500" />,
+        },
+        {
+          path: '/agenda/',
+          label: 'Agenda de Pagamentos',
+          desc: 'Cronograma de amortizações e cupons futuros',
+          icon: <Calendar size={17} className="text-cyan-600" />,
         },
         {
           path: '/desenvolvedores/',
