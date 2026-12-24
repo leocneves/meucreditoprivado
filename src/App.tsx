@@ -64,8 +64,8 @@ const Navbar = () => {
         },
         {
           path: '/ntnb/',
-          label: 'Curva NTN-B',
-          desc: 'Estrutura a termo do juro real e prêmios de risco',
+          label: 'Curvas de Juros',
+          desc: 'NTN-B, DI Futuro (B3) e inflação implícita',
           icon: <Landmark size={17} className="text-amber-600" />,
         },
         {
@@ -127,7 +127,7 @@ const Navbar = () => {
     if (cleanTarget === '/') return cleanCurrent === '/';
     if (cleanTarget === '/negocios') return cleanCurrent === '/negocios' || cleanCurrent === '/trades';
     if (cleanTarget === '/charts') return cleanCurrent === '/charts';
-    if (cleanTarget === '/ntnb') return cleanCurrent === '/ntnb' || cleanCurrent === '/dashboard-ntnb';
+    if (cleanTarget === '/ntnb') return cleanCurrent === '/ntnb' || cleanCurrent === '/dashboard-ntnb' || cleanCurrent === '/curvas' || cleanCurrent === '/curva-di';
     if (cleanTarget === '/primary') return cleanCurrent === '/primary' || cleanCurrent === '/primario' || cleanCurrent === '/mercado-primario';
     if (cleanTarget === '/agenda') return cleanCurrent === '/agenda' || cleanCurrent === '/agenda-pagamentos';
     if (cleanTarget === '/raiox-devedor') return cleanCurrent === '/raiox-devedor' || cleanCurrent === '/devedor';
@@ -571,7 +571,7 @@ const MobileBottomNav: React.FC = () => {
     { path: '/primary/', label: 'Mercado Primário CVM 160', icon: <Tag size={17} className="text-purple-600" /> },
     { path: '/comparar/', label: 'Comparador de Ativos', icon: <Scale size={17} className="text-amber-500" /> },
     { path: '/agenda/', label: 'Agenda de Pagamentos', icon: <Calendar size={17} className="text-cyan-600" /> },
-    { path: '/ntnb/', label: 'Curva NTN-B & Spreads', icon: <Landmark size={17} className="text-amber-600" /> },
+    { path: '/ntnb/', label: 'Curvas de Juros', icon: <Landmark size={17} className="text-amber-600" /> },
     { path: '/sobre/', label: 'Sobre o FIXDATA', icon: <Files size={17} className="text-slate-500" /> },
     { path: '/contact/', label: 'Contato & Apoio', icon: <Coffee size={17} className="text-amber-600" /> },
   ];
@@ -708,6 +708,8 @@ const App: React.FC = () => {
               <Route path="/charts" element={<Charts />} />
               <Route path="/ntnb" element={<NtnbDashboard />} />
               <Route path="/dashboard-ntnb" element={<NtnbDashboard />} />
+              <Route path="/curvas" element={<NtnbDashboard />} />
+              <Route path="/curva-di" element={<NtnbDashboard />} />
               <Route path="/primary" element={<Primary />} />
               <Route path="/primario" element={<Primary />} />
               <Route path="/mercado-primario" element={<Primary />} />
@@ -761,7 +763,7 @@ const App: React.FC = () => {
                 <span>•</span>
                 <Link to="/negocios/" className="hover:text-blue-600 transition">Negócios B3</Link>
                 <span>•</span>
-                <Link to="/ntnb/" className="hover:text-blue-600 transition">Curva NTN-B</Link>
+                <Link to="/ntnb/" className="hover:text-blue-600 transition">Curvas de Juros</Link>
                 <span>•</span>
                 <a href="/noticias/" className="hover:text-blue-600 transition">Boletins de Mercado</a>
                 <span>•</span>

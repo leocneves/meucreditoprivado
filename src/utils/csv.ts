@@ -311,6 +311,30 @@ export interface NtnbRecord {
   titulo_nome: string;
 }
 
+export interface DiFuturoRecord {
+  date: string;
+  ticker: string;
+  data_vencimento: string;
+  vertice_ano: string;
+  mes_codigo: string;
+  dias_uteis: string;
+  taxa_ajuste: string;
+  pu_ajuste?: string;
+  taxa_fechamento?: string;
+  negocios?: string;
+  contratos?: string;
+  volume_financeiro?: string;
+}
+
+export interface EttjRecord {
+  date: string;
+  vertice_dias: string;
+  prazo_anos: string;
+  taxa_ettj_pref: string;
+  taxa_ettj_ipca: string;
+  inflacao_implicita: string;
+}
+
 export interface Emitter {
   cnpj: string;
   cnpj_formatado?: string;
