@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ResponsiveContainer,
@@ -19,7 +19,9 @@ import {
   ArrowDownRight,
   SlidersHorizontal,
   RotateCcw,
-  Search
+  Search,
+  Info,
+  X
 } from 'lucide-react';
 
 type Horizon = '30D' | '90D' | '12M';
@@ -185,6 +187,26 @@ const Projections: React.FC = () => {
   const [factorHorizon, setFactorHorizon] = useState<Horizon>('30D');
   const [chartView, setChartView] = useState<'12M' | '90D'>('12M');
   const [showSim, setShowSim] = useState(false);
+  const [showMethodInfo, setShowMethodInfo] = useState(false);
+  const methodInfoRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!showMethodInfo) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (methodInfoRef.current && !methodInfoRef.current.contains(e.target as Node)) {
+        setShowMethodInfo(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowMethodInfo(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showMethodInfo]);
 
   // Sliders do simulador
   const [shockCapPct, setShockCapPct] = useState<number>(0);
@@ -437,9 +459,57 @@ const Projections: React.FC = () => {
     <div className="space-y-8 max-w-7xl mx-auto pb-12">
       {/* HEADER */}
       <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Projeções de Spreads e Fluxo
-        </h1>
+        <div className="flex items-center gap-2 relative" ref={methodInfoRef}>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Projeções de Spreads e Fluxo
+          </h1>
+          <button
+            type="button"
+            aria-label="Como funciona a metodologia"
+            aria-expanded={showMethodInfo}
+            onClick={() => setShowMethodInfo(v => !v)}
+            className={`p-1.5 rounded-full transition cursor-pointer ${
+              showMethodInfo
+                ? 'text-blue-600 bg-blue-50'
+                : 'text-slate-400 hover:text-blue-600 hover:bg-blue-50'
+            }`}
+          >
+            <Info size={18} />
+          </button>
+
+          {showMethodInfo && (
+            <div className="absolute left-0 top-full mt-2 z-40 w-[min(92vw,460px)] bg-white border border-slate-200 rounded-2xl shadow-xl p-4 text-xs text-slate-600 space-y-2.5 leading-relaxed">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <span className="font-bold text-slate-900 text-sm">Como funciona a projeção</span>
+                <button
+                  type="button"
+                  aria-label="Fechar"
+                  onClick={() => setShowMethodInfo(false)}
+                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+              <ul className="space-y-2 list-disc pl-4">
+                <li>
+                  <strong className="text-slate-800">Demanda de recursos:</strong> consolida a captação líquida diária dos fundos de crédito (CVM, sem dupla contagem de FICs), o caixa excedente acima do nível histórico e o reinvestimento esperado de juros e vencimentos futuros.
+                </li>
+                <li>
+                  <strong className="text-slate-800">Oferta primária:</strong> subtrai o pipeline aberto (CVM 160) e o ritmo recente de emissões para apurar o saldo líquido de dinheiro entrando ou saindo do mercado.
+                </li>
+                <li>
+                  <strong className="text-slate-800">Modelo de spreads:</strong> cruza esse saldo técnico com o fluxo de varejo na B3, o movimento da curva de juros e a reversão à média histórica (regressão regularizada para 30D/90D e reversão à média + saldo técnico para 12M).
+                </li>
+                <li>
+                  <strong className="text-slate-800">Faixa IC 80%:</strong> indica o intervalo provável de erro com base na volatilidade histórica dos resíduos; quanto maior o horizonte, mais ampla a incerteza.
+                </li>
+              </ul>
+              <p className="text-[11px] text-slate-400 pt-1 border-t border-slate-100">
+                Os parâmetros completos e referências acadêmicas estão na Nota Metodológica ao final da página.
+              </p>
+            </div>
+          )}
+        </div>
         <p className="text-sm text-slate-600 max-w-3xl">
           Projeção de spreads baseada na captação diária dos fundos de crédito (CVM), agenda de pagamentos futuros, ofertas primárias e histórico da ANBIMA.
         </p>
