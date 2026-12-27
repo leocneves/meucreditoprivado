@@ -61,6 +61,7 @@ http://meucreditoprivado.netlify.app/* https://fixdatabrasil.com.br/:splat 301!
 /desenvolvedores*  /index.html         200
 /developers*       /index.html         200
 /api-docs*         /index.html         200
+/projecoes*        /index.html         200
 
 # BEGIN AUTO_EMITTER_REDIRECTS
 # Redirecionamentos 301 automáticos de slugs antigos/aliases de emissores para o slug canônico

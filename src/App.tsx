@@ -17,6 +17,7 @@ const AboutPage = React.lazy(() => import('./pages/About'));
 const TermsPage = React.lazy(() => import('./pages/Terms'));
 const PrivacyPage = React.lazy(() => import('./pages/Privacy'));
 const DevelopersPage = React.lazy(() => import('./pages/Developers'));
+const ProjectionsPage = React.lazy(() => import('./pages/Projections'));
 import { 
   LayoutDashboard, LineChart, Files, Tag, Menu, X, Landmark, Coffee, 
   ArrowLeftRight, Building2, Calculator, LogOut, User as UserIcon, 
@@ -110,6 +111,12 @@ const Navbar = () => {
           label: 'Agenda de Pagamentos',
           desc: 'Cronograma de amortizações e cupons futuros',
           icon: <Calendar size={17} className="text-cyan-600" />,
+        },
+        {
+          path: '/projecoes/',
+          label: 'Projeções',
+          desc: 'Fluxo de fundos CP, dinheiro novo e spreads',
+          icon: <TrendingUp size={17} className="text-blue-600" />,
         },
         {
           path: '/desenvolvedores/',
@@ -571,6 +578,7 @@ const MobileBottomNav: React.FC = () => {
     { path: '/primary/', label: 'Mercado Primário CVM 160', icon: <Tag size={17} className="text-purple-600" /> },
     { path: '/comparar/', label: 'Comparador de Ativos', icon: <Scale size={17} className="text-amber-500" /> },
     { path: '/agenda/', label: 'Agenda de Pagamentos', icon: <Calendar size={17} className="text-cyan-600" /> },
+    { path: '/projecoes/', label: 'Projeções de Fluxo & Spreads', icon: <TrendingUp size={17} className="text-blue-600" /> },
     { path: '/ntnb/', label: 'Curvas de Juros', icon: <Landmark size={17} className="text-amber-600" /> },
     { path: '/sobre/', label: 'Sobre o FIXDATA', icon: <Files size={17} className="text-slate-500" /> },
     { path: '/contact/', label: 'Contato & Apoio', icon: <Coffee size={17} className="text-amber-600" /> },
@@ -741,6 +749,18 @@ const App: React.FC = () => {
               <Route path="/desenvolvedores" element={<DevelopersPage />} />
               <Route path="/developers" element={<DevelopersPage />} />
               <Route path="/api-docs" element={<DevelopersPage />} />
+              <Route
+                path="/projecoes"
+                element={
+                  <LeadGate
+                    title="Projeções de Fluxo & Spreads"
+                    subtitle="Balanço técnico de fundos de crédito privado, dinheiro novo projetado, simulação de estresse e projeção de spreads por book."
+                    featureOrigin="projecoes"
+                  >
+                    <ProjectionsPage />
+                  </LeadGate>
+                }
+              />
             </Routes>
             </React.Suspense>
           </main>
