@@ -1,8 +1,10 @@
 {
   "metadata": {
-    "atualizado_em": "2026-12-27 16:04:55",
+    "modelo_versao": "v2_purged_cv_ridge",
+    "atualizado_em": "2026-12-27 17:29:39",
     "data_ref_spreads": "2026-12-24",
     "data_ref_fundos": "2026-12-23",
+    "data_ref_bcb_usd": "2026-12-24",
     "competencia_cda": "2026-11",
     "n_pregoes_modelo": 229,
     "n_fundos_cp_dedup": 1915
@@ -165,78 +167,89 @@
       "label": "Debêntures Incentivadas IPCA+",
       "benchmark": "ETTJ IPCA / NTN-B",
       "spread_atual_bps": 56.3,
-      "media_historica_bps": 14.9,
+      "media_historica_bps": 17.1,
       "horizontes": {
         "30D": {
-          "spread_projetado_bps": 45.5,
-          "delta_bps": -10.8,
-          "delta_pct": -19.1,
-          "ic80_min_bps": -14.3,
-          "ic80_max_bps": 105.3,
-          "banda_erro_bps": 59.8,
-          "banda_erro_pct": 106.2,
-          "mae_backtest_bps": 13.8,
-          "acerto_direcional_pct": 63.6,
-          "metodo": "Ridge + Newey-West HAC",
+          "spread_projetado_bps": 54.9,
+          "delta_bps": -1.4,
+          "delta_pct": -2.5,
+          "ic80_min_bps": 28.1,
+          "ic80_max_bps": 81.6,
+          "banda_erro_bps": 26.8,
+          "banda_erro_pct": 47.6,
+          "mae_backtest_bps": 14.0,
+          "mae_rw_bps": 14.5,
+          "skill_vs_rw_pct": 3.2,
+          "n_testes_backtest": 39,
+          "alpha_cv": 1200.0,
+          "acerto_direcional_pct": 41.0,
+          "metodo": "Purged-CV Ridge (6 fatores)",
           "contribuicoes_bps": {
-            "fluxo_fundos": 13.0,
-            "saldo_tecnico": -9.5,
-            "pressao_pf": 1.8,
-            "macro_curva": -0.9,
-            "reversao_media": -19.4
+            "fluxo_fundos": -1.8,
+            "amplitude_resgates": -0.1,
+            "dispersao_anbima": 0.3,
+            "basis_b3_anbima": 0.1,
+            "macro_curva": 0.3,
+            "cambio_risco": -0.2
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -1.81,
-            "beta_primario_100pct": -3.39,
-            "beta_juros_100bps": 0.86
+            "beta_captacao_100pct": -2.61,
+            "beta_primario_100pct": 2.17,
+            "beta_juros_100bps": 2.17
           }
         },
         "90D": {
-          "spread_projetado_bps": 39.7,
-          "delta_bps": -16.5,
-          "delta_pct": -29.4,
-          "ic80_min_bps": -141.2,
-          "ic80_max_bps": 220.6,
-          "banda_erro_bps": 180.9,
-          "banda_erro_pct": 321.5,
-          "mae_backtest_bps": 29.1,
-          "acerto_direcional_pct": 83.3,
-          "metodo": "Ridge + Newey-West HAC",
+          "spread_projetado_bps": 50.4,
+          "delta_bps": -5.9,
+          "delta_pct": -10.5,
+          "ic80_min_bps": -15.0,
+          "ic80_max_bps": 115.7,
+          "banda_erro_bps": 65.3,
+          "banda_erro_pct": 116.1,
+          "mae_backtest_bps": 46.3,
+          "mae_rw_bps": 46.5,
+          "skill_vs_rw_pct": 0.4,
+          "n_testes_backtest": 20,
+          "alpha_cv": 1200.0,
+          "acerto_direcional_pct": 45.0,
+          "metodo": "Purged-CV Ridge (6 fatores)",
           "contribuicoes_bps": {
-            "fluxo_fundos": -0.1,
-            "saldo_tecnico": -10.2,
-            "pressao_pf": 2.2,
-            "macro_curva": -1.1,
-            "reversao_media": -24.6
+            "fluxo_fundos": -5.4,
+            "amplitude_resgates": -0.2,
+            "dispersao_anbima": -1.2,
+            "basis_b3_anbima": 0.2,
+            "macro_curva": 0.5,
+            "cambio_risco": 0.1
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 2.09,
-            "beta_primario_100pct": -3.63,
-            "beta_juros_100bps": 1.08
+            "beta_captacao_100pct": -8.37,
+            "beta_primario_100pct": 6.98,
+            "beta_juros_100bps": 6.98
           }
         },
         "12M": {
-          "spread_projetado_bps": 67.6,
-          "delta_bps": 11.3,
-          "delta_pct": 20.2,
-          "ic80_min_bps": -294.1,
-          "ic80_max_bps": 429.4,
-          "banda_erro_bps": 361.8,
-          "banda_erro_pct": 642.9,
+          "spread_projetado_bps": 68.8,
+          "delta_bps": 12.6,
+          "delta_pct": 22.3,
+          "ic80_min_bps": -39.0,
+          "ic80_max_bps": 176.7,
+          "banda_erro_bps": 107.8,
+          "banda_erro_pct": 191.6,
           "mae_backtest_bps": null,
+          "mae_rw_bps": null,
+          "skill_vs_rw_pct": null,
+          "n_testes_backtest": 0,
           "acerto_direcional_pct": null,
           "metodo": "Estrutural (Ornstein-Uhlenbeck + Técnico)",
           "contribuicoes_bps": {
             "fluxo_fundos": 17.5,
             "saldo_tecnico": 17.5,
-            "pressao_pf": 0.0,
-            "macro_curva": 0.0,
-            "reversao_media": -23.7
+            "reversao_media": -22.4
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 2.82,
-            "beta_primario_100pct": -4.9,
-            "beta_juros_100bps": 1.35
+            "beta_captacao_100pct": -11.3,
+            "beta_primario_100pct": 9.42,
+            "beta_juros_100bps": 8.73
           }
         }
       }
@@ -246,78 +259,89 @@
       "label": "Debêntures Corporativas DI+",
       "benchmark": "CDI+",
       "spread_atual_bps": 91.2,
-      "media_historica_bps": 96.5,
+      "media_historica_bps": 96.4,
       "horizontes": {
         "30D": {
-          "spread_projetado_bps": 94.6,
-          "delta_bps": 3.4,
-          "delta_pct": 3.8,
-          "ic80_min_bps": 68.9,
-          "ic80_max_bps": 120.4,
-          "banda_erro_bps": 25.7,
-          "banda_erro_pct": 28.2,
-          "mae_backtest_bps": 4.9,
-          "acerto_direcional_pct": 39.4,
-          "metodo": "Ridge + Newey-West HAC",
+          "spread_projetado_bps": 91.5,
+          "delta_bps": 0.3,
+          "delta_pct": 0.3,
+          "ic80_min_bps": 85.6,
+          "ic80_max_bps": 97.4,
+          "banda_erro_bps": 5.9,
+          "banda_erro_pct": 6.5,
+          "mae_backtest_bps": 3.7,
+          "mae_rw_bps": 3.3,
+          "skill_vs_rw_pct": -10.3,
+          "n_testes_backtest": 39,
+          "alpha_cv": 1200.0,
+          "acerto_direcional_pct": 38.5,
+          "metodo": "Purged-CV Ridge (6 fatores)",
           "contribuicoes_bps": {
-            "fluxo_fundos": 0.4,
-            "saldo_tecnico": 0.8,
-            "pressao_pf": -0.0,
-            "macro_curva": 0.3,
-            "reversao_media": 2.5
+            "fluxo_fundos": -0.2,
+            "amplitude_resgates": 0.1,
+            "dispersao_anbima": 0.4,
+            "basis_b3_anbima": 0.0,
+            "macro_curva": 0.1,
+            "cambio_risco": -0.1
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -0.29,
-            "beta_primario_100pct": 0.29,
-            "beta_juros_100bps": -0.2
+            "beta_captacao_100pct": -0.6,
+            "beta_primario_100pct": 0.5,
+            "beta_juros_100bps": 0.5
           }
         },
         "90D": {
-          "spread_projetado_bps": 97.4,
-          "delta_bps": 6.2,
-          "delta_pct": 6.8,
-          "ic80_min_bps": 71.1,
-          "ic80_max_bps": 123.6,
-          "banda_erro_bps": 26.2,
-          "banda_erro_pct": 28.8,
-          "mae_backtest_bps": 4.7,
-          "acerto_direcional_pct": 38.9,
-          "metodo": "Ridge + Newey-West HAC",
+          "spread_projetado_bps": 91.8,
+          "delta_bps": 0.6,
+          "delta_pct": 0.6,
+          "ic80_min_bps": 84.9,
+          "ic80_max_bps": 98.6,
+          "banda_erro_bps": 6.8,
+          "banda_erro_pct": 7.5,
+          "mae_backtest_bps": 2.5,
+          "mae_rw_bps": 2.4,
+          "skill_vs_rw_pct": -4.3,
+          "n_testes_backtest": 20,
+          "alpha_cv": 1200.0,
+          "acerto_direcional_pct": 15.0,
+          "metodo": "Purged-CV Ridge (6 fatores)",
           "contribuicoes_bps": {
-            "fluxo_fundos": 6.7,
-            "saldo_tecnico": 0.3,
-            "pressao_pf": 0.1,
-            "macro_curva": -4.2,
-            "reversao_media": 5.2
+            "fluxo_fundos": 0.3,
+            "amplitude_resgates": 0.0,
+            "dispersao_anbima": 0.3,
+            "basis_b3_anbima": 0.1,
+            "macro_curva": 0.1,
+            "cambio_risco": -0.3
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -2.0,
-            "beta_primario_100pct": 0.12,
-            "beta_juros_100bps": 2.88
+            "beta_captacao_100pct": -0.45,
+            "beta_primario_100pct": 0.38,
+            "beta_juros_100bps": 0.38
           }
         },
         "12M": {
           "spread_projetado_bps": 129.2,
           "delta_bps": 38.0,
           "delta_pct": 41.7,
-          "ic80_min_bps": 76.8,
-          "ic80_max_bps": 181.7,
-          "banda_erro_bps": 52.5,
-          "banda_erro_pct": 57.5,
+          "ic80_min_bps": 117.9,
+          "ic80_max_bps": 140.4,
+          "banda_erro_bps": 11.2,
+          "banda_erro_pct": 12.3,
           "mae_backtest_bps": null,
+          "mae_rw_bps": null,
+          "skill_vs_rw_pct": null,
+          "n_testes_backtest": 0,
           "acerto_direcional_pct": null,
           "metodo": "Estrutural (Ornstein-Uhlenbeck + Técnico)",
           "contribuicoes_bps": {
             "fluxo_fundos": 17.5,
             "saldo_tecnico": 17.5,
-            "pressao_pf": 0.0,
-            "macro_curva": 0.0,
             "reversao_media": 3.0
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -2.7,
-            "beta_primario_100pct": 0.16,
-            "beta_juros_100bps": 3.6
+            "beta_captacao_100pct": -0.61,
+            "beta_primario_100pct": 0.51,
+            "beta_juros_100bps": 0.47
           }
         }
       }
@@ -327,78 +351,89 @@
       "label": "CRI / CRA IPCA+",
       "benchmark": "ETTJ IPCA / NTN-B",
       "spread_atual_bps": 203.7,
-      "media_historica_bps": 160.0,
+      "media_historica_bps": 164.7,
       "horizontes": {
         "30D": {
-          "spread_projetado_bps": 182.0,
-          "delta_bps": -21.7,
-          "delta_pct": -10.6,
-          "ic80_min_bps": 101.4,
-          "ic80_max_bps": 262.7,
-          "banda_erro_bps": 80.6,
-          "banda_erro_pct": 39.6,
-          "mae_backtest_bps": 16.0,
-          "acerto_direcional_pct": 66.7,
-          "metodo": "Ridge + Newey-West HAC",
+          "spread_projetado_bps": 174.1,
+          "delta_bps": -29.6,
+          "delta_pct": -14.5,
+          "ic80_min_bps": 145.8,
+          "ic80_max_bps": 202.5,
+          "banda_erro_bps": 28.3,
+          "banda_erro_pct": 13.9,
+          "mae_backtest_bps": 17.4,
+          "mae_rw_bps": 18.9,
+          "skill_vs_rw_pct": 7.9,
+          "n_testes_backtest": 33,
+          "alpha_cv": 50.0,
+          "acerto_direcional_pct": 78.8,
+          "metodo": "Purged-CV Ridge (6 fatores)",
           "contribuicoes_bps": {
-            "fluxo_fundos": -24.9,
-            "saldo_tecnico": -0.7,
-            "pressao_pf": 0.0,
-            "macro_curva": 5.0,
-            "reversao_media": -10.3
+            "fluxo_fundos": -36.3,
+            "amplitude_resgates": 0.6,
+            "dispersao_anbima": 7.2,
+            "basis_b3_anbima": -4.8,
+            "macro_curva": 4.2,
+            "cambio_risco": -0.4
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 7.3,
-            "beta_primario_100pct": -0.24,
-            "beta_juros_100bps": -4.92
+            "beta_captacao_100pct": -12.9,
+            "beta_primario_100pct": 9.03,
+            "beta_juros_100bps": -3.8
           }
         },
         "90D": {
-          "spread_projetado_bps": 176.3,
-          "delta_bps": -27.4,
-          "delta_pct": -13.4,
-          "ic80_min_bps": 64.6,
-          "ic80_max_bps": 288.0,
-          "banda_erro_bps": 111.7,
-          "banda_erro_pct": 54.8,
-          "mae_backtest_bps": 23.7,
-          "acerto_direcional_pct": 83.3,
-          "metodo": "Ridge + Newey-West HAC",
+          "spread_projetado_bps": 153.1,
+          "delta_bps": -50.6,
+          "delta_pct": -24.8,
+          "ic80_min_bps": 87.7,
+          "ic80_max_bps": 218.5,
+          "banda_erro_bps": 65.4,
+          "banda_erro_pct": 32.1,
+          "mae_backtest_bps": 43.7,
+          "mae_rw_bps": 44.0,
+          "skill_vs_rw_pct": 0.5,
+          "n_testes_backtest": 17,
+          "alpha_cv": 50.0,
+          "acerto_direcional_pct": 70.6,
+          "metodo": "Purged-CV Ridge (6 fatores)",
           "contribuicoes_bps": {
-            "fluxo_fundos": -14.4,
-            "saldo_tecnico": -8.9,
-            "pressao_pf": 0.5,
-            "macro_curva": -13.2,
-            "reversao_media": -21.8
+            "fluxo_fundos": -61.3,
+            "amplitude_resgates": -1.0,
+            "dispersao_anbima": 29.3,
+            "basis_b3_anbima": -7.4,
+            "macro_curva": -15.9,
+            "cambio_risco": 5.8
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 5.95,
-            "beta_primario_100pct": -3.17,
-            "beta_juros_100bps": 12.92
+            "beta_captacao_100pct": -21.81,
+            "beta_primario_100pct": 15.27,
+            "beta_juros_100bps": 14.41
           }
         },
         "12M": {
-          "spread_projetado_bps": 213.7,
-          "delta_bps": 10.0,
-          "delta_pct": 4.9,
-          "ic80_min_bps": -9.7,
-          "ic80_max_bps": 437.0,
-          "banda_erro_bps": 223.4,
-          "banda_erro_pct": 109.7,
+          "spread_projetado_bps": 216.4,
+          "delta_bps": 12.7,
+          "delta_pct": 6.2,
+          "ic80_min_bps": 108.5,
+          "ic80_max_bps": 324.2,
+          "banda_erro_bps": 107.9,
+          "banda_erro_pct": 53.0,
           "mae_backtest_bps": null,
+          "mae_rw_bps": null,
+          "skill_vs_rw_pct": null,
+          "n_testes_backtest": 0,
           "acerto_direcional_pct": null,
           "metodo": "Estrutural (Ornstein-Uhlenbeck + Técnico)",
           "contribuicoes_bps": {
             "fluxo_fundos": 17.5,
             "saldo_tecnico": 17.5,
-            "pressao_pf": 0.0,
-            "macro_curva": 0.0,
-            "reversao_media": -25.0
+            "reversao_media": -22.3
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 8.03,
-            "beta_primario_100pct": -4.28,
-            "beta_juros_100bps": 16.15
+            "beta_captacao_100pct": -29.44,
+            "beta_primario_100pct": 20.61,
+            "beta_juros_100bps": 18.01
           }
         }
       }
@@ -408,78 +443,89 @@
       "label": "CRI / CRA CDI+",
       "benchmark": "CDI+",
       "spread_atual_bps": 235.6,
-      "media_historica_bps": 169.8,
+      "media_historica_bps": 176.0,
       "horizontes": {
         "30D": {
-          "spread_projetado_bps": 225.1,
-          "delta_bps": -10.5,
-          "delta_pct": -4.5,
-          "ic80_min_bps": 160.9,
-          "ic80_max_bps": 289.3,
-          "banda_erro_bps": 64.2,
-          "banda_erro_pct": 27.3,
-          "mae_backtest_bps": 16.1,
-          "acerto_direcional_pct": 60.6,
-          "metodo": "Ridge + Newey-West HAC",
+          "spread_projetado_bps": 232.5,
+          "delta_bps": -3.1,
+          "delta_pct": -1.3,
+          "ic80_min_bps": 203.6,
+          "ic80_max_bps": 261.4,
+          "banda_erro_bps": 28.9,
+          "banda_erro_pct": 12.3,
+          "mae_backtest_bps": 18.7,
+          "mae_rw_bps": 18.5,
+          "skill_vs_rw_pct": -1.5,
+          "n_testes_backtest": 33,
+          "alpha_cv": 1200.0,
+          "acerto_direcional_pct": 33.3,
+          "metodo": "Purged-CV Ridge (6 fatores)",
           "contribuicoes_bps": {
-            "fluxo_fundos": -7.7,
-            "saldo_tecnico": 1.0,
-            "pressao_pf": -0.5,
-            "macro_curva": -5.8,
-            "reversao_media": -5.3
+            "fluxo_fundos": -2.1,
+            "amplitude_resgates": 0.0,
+            "dispersao_anbima": -0.2,
+            "basis_b3_anbima": -0.0,
+            "macro_curva": -0.7,
+            "cambio_risco": -0.1
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 2.02,
-            "beta_primario_100pct": 0.35,
-            "beta_juros_100bps": 3.97
+            "beta_captacao_100pct": -3.32,
+            "beta_primario_100pct": 2.77,
+            "beta_juros_100bps": 2.77
           }
         },
         "90D": {
-          "spread_projetado_bps": 259.5,
-          "delta_bps": 23.9,
-          "delta_pct": 10.1,
-          "ic80_min_bps": 196.8,
-          "ic80_max_bps": 322.1,
-          "banda_erro_bps": 62.7,
-          "banda_erro_pct": 26.6,
-          "mae_backtest_bps": 16.1,
-          "acerto_direcional_pct": 83.3,
-          "metodo": "Ridge + Newey-West HAC",
+          "spread_projetado_bps": 232.6,
+          "delta_bps": -3.0,
+          "delta_pct": -1.3,
+          "ic80_min_bps": 185.3,
+          "ic80_max_bps": 279.9,
+          "banda_erro_bps": 47.3,
+          "banda_erro_pct": 20.1,
+          "mae_backtest_bps": 30.8,
+          "mae_rw_bps": 30.1,
+          "skill_vs_rw_pct": -2.7,
+          "n_testes_backtest": 17,
+          "alpha_cv": 1200.0,
+          "acerto_direcional_pct": 5.9,
+          "metodo": "Purged-CV Ridge (6 fatores)",
           "contribuicoes_bps": {
-            "fluxo_fundos": 13.4,
-            "saldo_tecnico": 4.1,
-            "pressao_pf": -1.5,
-            "macro_curva": -8.5,
-            "reversao_media": -12.0
+            "fluxo_fundos": -1.4,
+            "amplitude_resgates": -0.2,
+            "dispersao_anbima": -0.4,
+            "basis_b3_anbima": 0.1,
+            "macro_curva": -1.2,
+            "cambio_risco": 0.2
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -4.7,
-            "beta_primario_100pct": 1.45,
-            "beta_juros_100bps": 5.84
+            "beta_captacao_100pct": -5.41,
+            "beta_primario_100pct": 4.51,
+            "beta_juros_100bps": 4.51
           }
         },
         "12M": {
-          "spread_projetado_bps": 232.9,
-          "delta_bps": -2.7,
-          "delta_pct": -1.1,
-          "ic80_min_bps": 107.5,
-          "ic80_max_bps": 358.3,
-          "banda_erro_bps": 125.4,
-          "banda_erro_pct": 53.2,
+          "spread_projetado_bps": 236.5,
+          "delta_bps": 0.9,
+          "delta_pct": 0.4,
+          "ic80_min_bps": 158.4,
+          "ic80_max_bps": 314.5,
+          "banda_erro_bps": 78.1,
+          "banda_erro_pct": 33.1,
           "mae_backtest_bps": null,
+          "mae_rw_bps": null,
+          "skill_vs_rw_pct": null,
+          "n_testes_backtest": 0,
           "acerto_direcional_pct": null,
           "metodo": "Estrutural (Ornstein-Uhlenbeck + Técnico)",
           "contribuicoes_bps": {
             "fluxo_fundos": 17.5,
             "saldo_tecnico": 17.5,
-            "pressao_pf": 0.0,
-            "macro_curva": 0.0,
-            "reversao_media": -37.7
+            "reversao_media": -34.1
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -6.35,
-            "beta_primario_100pct": 1.96,
-            "beta_juros_100bps": 7.3
+            "beta_captacao_100pct": -7.3,
+            "beta_primario_100pct": 6.09,
+            "beta_juros_100bps": 5.64
           }
         }
       }

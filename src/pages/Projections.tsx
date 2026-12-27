@@ -36,6 +36,9 @@ interface BookHorizon {
   banda_erro_bps: number;
   banda_erro_pct: number;
   mae_backtest_bps: number | null;
+  mae_rw_bps?: number | null;
+  skill_vs_rw_pct?: number | null;
+  n_testes_backtest?: number;
   acerto_direcional_pct: number | null;
   metodo: string;
   contribuicoes_bps: Record<string, number>;
@@ -148,11 +151,15 @@ const BOOK_ORDER: BookId[] = [
 ];
 
 const FACTOR_LABELS: Record<string, string> = {
-  fluxo_fundos: 'Fluxo de Fundos',
+  fluxo_fundos: 'Captação Fundos (CVM)',
+  amplitude_resgates: 'Amplitude de Resgates (CVM)',
+  dispersao_anbima: 'Dispersão ANBIMA',
+  basis_b3_anbima: 'Basis B3 × ANBIMA',
+  macro_curva: 'Curva de Juros (NTN-B / Pré)',
+  cambio_risco: 'Dólar PTAX (BCB)',
   saldo_tecnico: 'Saldo Oferta × Demanda',
   pressao_pf: 'Fluxo Pessoa Física',
-  macro_curva: 'Curva de Juros',
-  reversao_media: 'Reversão à Média'
+  reversao_media: 'Reversão à Média (OU)'
 };
 
 const fmtDate = (d?: string) => {
@@ -498,10 +505,10 @@ const Projections: React.FC = () => {
                   <strong className="text-slate-800">Oferta primária:</strong> subtrai o pipeline aberto (CVM 160) e o ritmo recente de emissões para apurar o saldo líquido de dinheiro entrando ou saindo do mercado.
                 </li>
                 <li>
-                  <strong className="text-slate-800">Modelo de spreads:</strong> cruza esse saldo técnico com o fluxo de varejo na B3, o movimento da curva de juros e a reversão à média histórica (regressão regularizada para 30D/90D e reversão à média + saldo técnico para 12M).
+                  <strong className="text-slate-800">Modelo de spreads:</strong> em 30D e 90D usa regressão Ridge com validação temporal purgada (sem <em>look-ahead</em>) sobre 6 fatores: captação e amplitude de resgates dos fundos (CVM), dispersão ANBIMA, basis B3 × ANBIMA, curva de juros unificada (NTN-B + ETTJ) e Dólar PTAX (BCB). Em 12M combina reversão à média (Ornstein–Uhlenbeck) e saldo técnico.
                 </li>
                 <li>
-                  <strong className="text-slate-800">Faixa IC 80%:</strong> indica o intervalo provável de erro com base na volatilidade histórica dos resíduos; quanto maior o horizonte, mais ampla a incerteza.
+                  <strong className="text-slate-800">Faixa IC 80%:</strong> calibrada pelo erro médio quadrático (RMSE) fora da amostra no backtest <em>purged walk-forward</em>, comparado ao baseline Random Walk.
                 </li>
               </ul>
               <p className="text-[11px] text-slate-400 pt-1 border-t border-slate-100">
@@ -873,9 +880,18 @@ const Projections: React.FC = () => {
                           [{st.ic80_min_bps.toFixed(0)} ; {st.ic80_max_bps.toFixed(0)}]
                         </td>
                         <td className="py-2.5 px-3 text-right text-xs text-slate-500">
-                          {st.mae_backtest_bps !== null
-                            ? `MAE ${st.mae_backtest_bps.toFixed(1)} bps`
-                            : 'Estrutural OU'}
+                          {st.mae_backtest_bps !== null ? (
+                            <div>
+                              <span>MAE {st.mae_backtest_bps.toFixed(1).replace('.', ',')} bps</span>
+                              {st.mae_rw_bps != null && (
+                                <div className="text-[11px] text-slate-400">
+                                  RW {st.mae_rw_bps.toFixed(1).replace('.', ',')} bps
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            'Estrutural OU'
+                          )}
                         </td>
                       </tr>
                     );
@@ -1278,7 +1294,7 @@ const Projections: React.FC = () => {
             <strong>2. Balanço Técnico:</strong> Eventos futuros de juros, amortizações e vencimentos são divididos entre Fundos (participação observada no CDA) e Pessoa Física / Outros, somados à captação projetada e ao excesso de caixa sobre o nível histórico de cada fundo, subtraindo as ofertas primárias CVM 160.
           </p>
           <p>
-            <strong>3. Modelo de Spreads:</strong> Baseado na decomposição estrutural de <em>Merton (1974)</em> e <em>Fabozzi</em>, no fator técnico de oferta e demanda de <em>Collin-Dufresne, Goldstein &amp; Martin (2001)</em>, na liquidez de funding dos fundos de <em>Brunnermeier &amp; Pedersen (2009)</em> e na reversão à média de <em>Ornstein–Uhlenbeck</em>. Horizontes de 30D e 90D são estimados por regressão Ridge com erros-padrão HAC de <em>Newey–West</em> (IC 80%); 12M combina reversão à média e saldo técnico anualizado.
+            <strong>3. Modelo de Spreads:</strong> Baseado na decomposição estrutural de <em>Merton (1974)</em> e <em>Fabozzi</em>, no fator técnico de oferta e demanda de <em>Collin-Dufresne, Goldstein &amp; Martin (2001)</em>, na liquidez de funding dos fundos de <em>Brunnermeier &amp; Pedersen (2009)</em> e na reversão à média de <em>Ornstein–Uhlenbeck</em>. Horizontes de 30D e 90D são estimados por regressão Ridge sem intercepto sobre 6 fatores (captação e amplitude de resgates CVM, dispersão ANBIMA, basis B3 × ANBIMA, curva unificada NTN-B/ETTJ e Dólar PTAX BCB) com seleção de regularização via validação cruzada temporal purgada (<em>purged walk-forward</em>, erro L1) e IC 80% calibrado pelo RMSE fora da amostra; 12M combina reversão à média e saldo técnico anualizado.
           </p>
         </div>
       </details>
