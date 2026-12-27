@@ -3,15 +3,15 @@ import { Link } from 'react-router-dom';
 import {
   ResponsiveContainer,
   ComposedChart,
-  BarChart,
+  AreaChart,
+  Area,
   Bar,
   Line,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  ReferenceLine,
-  Cell
+  ReferenceLine
 } from 'recharts';
 import {
   ArrowUpRight,
@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 
 type Horizon = '30D' | '90D' | '12M';
+type BookId = 'deb_incentivada_ipca' | 'deb_corp_di' | 'cricra_ipca' | 'cricra_cdi';
 
 interface BookHorizon {
   spread_projetado_bps: number;
@@ -43,7 +44,7 @@ interface BookHorizon {
 }
 
 interface BookData {
-  id: string;
+  id: BookId;
   label: string;
   benchmark: string;
   spread_atual_bps: number;
@@ -69,6 +70,14 @@ interface MonthlyPoint {
   reinvest_pf_bi: number;
   oferta_primaria_bi: number;
   saldo_bi: number;
+}
+
+interface FundHistPoint {
+  date: string;
+  pl_bi: number;
+  captacao_dia_bi: number;
+  captacao_21d_bi: number;
+  n_fundos: number;
 }
 
 interface CrowdingItem {
@@ -124,14 +133,22 @@ interface ProjectionsPayload {
     cricra_ipca: number;
     cricra_cdi: number;
   }>;
+  historico_fundos?: FundHistPoint[];
   crowding: CrowdingItem[];
 }
 
+const BOOK_ORDER: BookId[] = [
+  'deb_incentivada_ipca',
+  'deb_corp_di',
+  'cricra_ipca',
+  'cricra_cdi'
+];
+
 const FACTOR_LABELS: Record<string, string> = {
-  fluxo_fundos: 'Fluxo Fundos',
-  saldo_tecnico: 'Saldo Técnico',
-  pressao_pf: 'Pressão PF',
-  macro_curva: 'Curva Juros',
+  fluxo_fundos: 'Fluxo de Fundos',
+  saldo_tecnico: 'Saldo Oferta × Demanda',
+  pressao_pf: 'Fluxo Pessoa Física',
+  macro_curva: 'Curva de Juros',
   reversao_media: 'Reversão à Média'
 };
 
@@ -139,6 +156,12 @@ const fmtDate = (d?: string) => {
   if (!d) return '-';
   const p = d.split('-');
   return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d;
+};
+
+const fmtShortDate = (d?: string) => {
+  if (!d) return '-';
+  const p = d.split('-');
+  return p.length === 3 ? `${p[2]}/${p[1]}` : d;
 };
 
 const fmtBi = (v: number, showSign = false) => {
@@ -156,16 +179,20 @@ const Projections: React.FC = () => {
   const [payload, setPayload] = useState<ProjectionsPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [horizon, setHorizon] = useState<Horizon>('30D');
 
-  // Stress simulator sliders
-  const [shockCapPct, setShockCapPct] = useState<number>(0); // -100% a +100%
-  const [shockPrimPct, setShockPrimPct] = useState<number>(0); // -50% a +100%
-  const [shockRatesBps, setShockRatesBps] = useState<number>(0); // -100 a +150 bps
+  const [selectedBookId, setSelectedBookId] = useState<BookId>('deb_incentivada_ipca');
+  const [factorHorizon, setFactorHorizon] = useState<Horizon>('30D');
+  const [showSim, setShowSim] = useState(false);
 
-  // Crowding filters
+  // Sliders do simulador
+  const [shockCapPct, setShockCapPct] = useState<number>(0);
+  const [shockPrimPct, setShockPrimPct] = useState<number>(0);
+  const [shockRatesBps, setShockRatesBps] = useState<number>(0);
+
+  // Crowding
   const [crowdFilter, setCrowdFilter] = useState<'all' | 'Resgate' | 'Captação'>('all');
   const [crowdQuery, setCrowdQuery] = useState<string>('');
+  const [showAllCrowd, setShowAllCrowd] = useState<boolean>(false);
 
   useEffect(() => {
     let mounted = true;
@@ -193,35 +220,109 @@ const Projections: React.FC = () => {
 
   const isStressed = shockCapPct !== 0 || shockPrimPct !== 0 || shockRatesBps !== 0;
 
-  const adjustedBalance = useMemo(() => {
+  const selectedBook: BookData | null = useMemo(() => {
     if (!payload) return null;
-    const base = payload.balanco_tecnico.por_horizonte[horizon];
-    const capAdj = base.captacao_fundos_bi * (1 + shockCapPct / 100);
-    const primAdj = base.oferta_primaria_bi * (1 + shockPrimPct / 100);
-    const demAdj = capAdj + base.excesso_caixa_bi + base.reinvest_fundos_bi + base.reinvest_pf_bi;
-    const saldoAdj = demAdj - primAdj;
-    const est = payload.balanco_tecnico.estoque_ativo_bi || 1300;
-    return {
-      ...base,
-      captacao_fundos_bi: capAdj,
-      oferta_primaria_bi: primAdj,
-      demanda_total_bi: demAdj,
-      saldo_tecnico_bi: saldoAdj,
-      saldo_pct_estoque: (saldoAdj / est) * 100
-    };
-  }, [payload, horizon, shockCapPct, shockPrimPct, shockRatesBps]);
+    return payload.spreads_books[selectedBookId] || Object.values(payload.spreads_books)[0] || null;
+  }, [payload, selectedBookId]);
 
-  const waterfallData = useMemo(() => {
-    if (!adjustedBalance) return [];
-    return [
-      { name: 'Captação Fundos', val: Number(adjustedBalance.captacao_fundos_bi.toFixed(2)), fill: adjustedBalance.captacao_fundos_bi >= 0 ? '#2563eb' : '#dc2626' },
-      { name: 'Excesso Caixa', val: Number(adjustedBalance.excesso_caixa_bi.toFixed(2)), fill: '#0ea5e9' },
-      { name: 'Cupons/Amort. Fundos', val: Number(adjustedBalance.reinvest_fundos_bi.toFixed(2)), fill: '#10b981' },
-      { name: 'Cupons/Amort. PF', val: Number(adjustedBalance.reinvest_pf_bi.toFixed(2)), fill: '#14b8a6' },
-      { name: 'Oferta Primária (-)', val: Number((-adjustedBalance.oferta_primaria_bi).toFixed(2)), fill: '#f59e0b' },
-      { name: 'Saldo Técnico', val: Number(adjustedBalance.saldo_tecnico_bi.toFixed(2)), fill: adjustedBalance.saldo_tecnico_bi >= 0 ? '#059669' : '#b91c1c' }
-    ];
-  }, [adjustedBalance]);
+  const computeStressedHorizon = (book: BookData, hz: Horizon) => {
+    const h = book.horizontes[hz];
+    const stressDelta =
+      h.sensibilidades.beta_captacao_100pct * (shockCapPct / 100) +
+      h.sensibilidades.beta_primario_100pct * (shockPrimPct / 100) +
+      h.sensibilidades.beta_juros_100bps * (shockRatesBps / 100);
+    const delta = h.delta_bps + stressDelta;
+    const proj = book.spread_atual_bps + delta;
+    const denom = Math.max(Math.abs(book.spread_atual_bps), 25);
+    const deltaPct = (delta / denom) * 100;
+    return {
+      ...h,
+      spread_projetado_bps: proj,
+      delta_bps: delta,
+      delta_pct: deltaPct,
+      ic80_min_bps: proj - h.banda_erro_bps,
+      ic80_max_bps: proj + h.banda_erro_bps
+    };
+  };
+
+  // Série contínua: últimos ~90 pregões reais + Hoje + (+30D, +90D, +12M)
+  const fanChartData = useMemo(() => {
+    if (!payload || !selectedBook) return [];
+    const hist = (payload.historico_spreads || []).slice(-90);
+    const pts: Array<{
+      label: string;
+      fullDate: string;
+      spreadReal: number | null;
+      spreadProj: number | null;
+      icRange: [number, number] | null;
+      icMin?: number;
+      icMax?: number;
+    }> = [];
+
+    hist.forEach((row, idx) => {
+      const val = Number((row as any)[selectedBook.id]);
+      if (isNaN(val)) return;
+      const isLast = idx === hist.length - 1;
+      pts.push({
+        label: isLast ? 'Hoje' : fmtShortDate(row.date),
+        fullDate: fmtDate(row.date),
+        spreadReal: Number(val.toFixed(1)),
+        spreadProj: isLast ? Number(selectedBook.spread_atual_bps.toFixed(1)) : null,
+        icRange: isLast
+          ? [Number(selectedBook.spread_atual_bps.toFixed(1)), Number(selectedBook.spread_atual_bps.toFixed(1))]
+          : null
+      });
+    });
+
+    (['30D', '90D', '12M'] as const).forEach(hz => {
+      const st = computeStressedHorizon(selectedBook, hz);
+      const lbl = hz === '30D' ? '+30 dias' : hz === '90D' ? '+90 dias' : '+12 meses';
+      pts.push({
+        label: lbl,
+        fullDate: `Projeção ${lbl}`,
+        spreadReal: null,
+        spreadProj: Number(st.spread_projetado_bps.toFixed(1)),
+        icRange: [Number(st.ic80_min_bps.toFixed(1)), Number(st.ic80_max_bps.toFixed(1))],
+        icMin: Number(st.ic80_min_bps.toFixed(1)),
+        icMax: Number(st.ic80_max_bps.toFixed(1))
+      });
+    });
+
+    return pts;
+  }, [payload, selectedBook, shockCapPct, shockPrimPct, shockRatesBps]);
+
+  const adjustedBalances = useMemo(() => {
+    if (!payload) return null;
+    const est = payload.balanco_tecnico.estoque_ativo_bi || 1300;
+    const calc = (hz: Horizon) => {
+      const b = payload.balanco_tecnico.por_horizonte[hz];
+      const cap = b.captacao_fundos_bi * (1 + shockCapPct / 100);
+      const prim = b.oferta_primaria_bi * (1 + shockPrimPct / 100);
+      const dem = cap + b.excesso_caixa_bi + b.reinvest_fundos_bi + b.reinvest_pf_bi;
+      const saldo = dem - prim;
+      return {
+        ...b,
+        captacao_fundos_bi: cap,
+        oferta_primaria_bi: prim,
+        demanda_total_bi: dem,
+        saldo_tecnico_bi: saldo,
+        saldo_pct_estoque: (saldo / est) * 100
+      };
+    };
+    return {
+      '30D': calc('30D'),
+      '90D': calc('90D'),
+      '12M': calc('12M')
+    };
+  }, [payload, shockCapPct, shockPrimPct]);
+
+  const fundFlowChart = useMemo(() => {
+    if (!payload?.historico_fundos) return [];
+    return payload.historico_fundos.slice(-120).map(pt => ({
+      ...pt,
+      label: fmtShortDate(pt.date)
+    }));
+  }, [payload]);
 
   const filteredCrowding = useMemo(() => {
     if (!payload) return [];
@@ -241,7 +342,7 @@ const Projections: React.FC = () => {
     );
   }
 
-  if (error || !payload || !adjustedBalance) {
+  if (error || !payload || !selectedBook || !adjustedBalances) {
     return (
       <div className="max-w-7xl mx-auto py-12 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600">
         Dados de projeções ainda não disponíveis ({error || 'sem snapshot'}).
@@ -249,347 +350,565 @@ const Projections: React.FC = () => {
     );
   }
 
-  const books = Object.values(payload.spreads_books);
+  const visibleCrowding = showAllCrowd ? filteredCrowding : filteredCrowding.slice(0, 15);
+  const factorHorizonObj = computeStressedHorizon(selectedBook, factorHorizon);
+  const factorEntries = Object.entries(factorHorizonObj.contribuicoes_bps);
+  const maxAbsFactor = Math.max(5, ...factorEntries.map(([, v]) => Math.abs(v)));
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="space-y-8 max-w-7xl mx-auto pb-12">
       {/* HEADER */}
-      <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Projeções
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Fundos CVM até <strong className="text-slate-700">{fmtDate(payload.metadata.data_ref_fundos)}</strong> ·
-            CDA base <strong className="text-slate-700">{payload.metadata.competencia_cda}</strong> ·
-            Spreads até <strong className="text-slate-700">{fmtDate(payload.metadata.data_ref_spreads)}</strong>
-          </p>
-        </div>
-
-        <div className="p-1 bg-slate-100 rounded-xl flex items-center gap-1 text-xs font-bold self-start md:self-auto">
-          {(['30D', '90D', '12M'] as const).map(hz => (
-            <button
-              key={hz}
-              type="button"
-              onClick={() => setHorizon(hz)}
-              className={`px-4 py-2 rounded-lg transition cursor-pointer ${
-                horizon === hz ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {hz}
-            </button>
-          ))}
-        </div>
+      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Projeções de Spreads e Fluxo
+        </h1>
+        <p className="text-sm text-slate-600 max-w-3xl">
+          Projeção de spreads baseada na captação diária dos fundos de crédito (CVM), agenda de pagamentos futuros, ofertas primárias e histórico da ANBIMA.
+        </p>
+        <p className="text-xs text-slate-400 pt-1">
+          Fundos CVM: <strong className="text-slate-600">{fmtDate(payload.metadata.data_ref_fundos)}</strong> ·
+          Carteiras CDA: <strong className="text-slate-600">{payload.metadata.competencia_cda}</strong> ·
+          Spreads ANBIMA: <strong className="text-slate-600">{fmtDate(payload.metadata.data_ref_spreads)}</strong>
+        </p>
       </div>
 
-      {/* SEÇÃO 1: PROJEÇÃO DE SPREADS POR BOOK */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 tabular-nums">
-        {books.map(book => {
-          const h = book.horizontes[horizon];
-          const stressDelta =
-            h.sensibilidades.beta_captacao_100pct * (shockCapPct / 100) +
-            h.sensibilidades.beta_primario_100pct * (shockPrimPct / 100) +
-            h.sensibilidades.beta_juros_100bps * (shockRatesBps / 100);
-          const delta = h.delta_bps + stressDelta;
-          const proj = book.spread_atual_bps + delta;
-          const denom = Math.max(Math.abs(book.spread_atual_bps), 25);
-          const deltaPct = (delta / denom) * 100;
-          const minIc = proj - h.banda_erro_bps;
-          const maxIc = proj + h.banda_erro_bps;
-          const isTightening = delta <= 0;
-
-          return (
-            <div key={book.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h2 className="text-sm font-extrabold text-slate-900 leading-snug">{book.label}</h2>
-                    <span className="text-[11px] text-slate-400 font-semibold">{book.benchmark}</span>
-                  </div>
+      {/* SEÇÃO 1: GRÁFICO DE LINHA (HISTÓRICO + PROJEÇÃO DE SPREADS) */}
+      <section className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        {/* Seletor de Book */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
+          {BOOK_ORDER.map(bid => {
+            const b = payload.spreads_books[bid];
+            if (!b) return null;
+            const st30 = computeStressedHorizon(b, '30D');
+            const active = b.id === selectedBook.id;
+            const isTight = st30.delta_bps <= 0;
+            return (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setSelectedBookId(b.id as BookId)}
+                className={`text-left p-3.5 rounded-xl border transition cursor-pointer ${
+                  active
+                    ? 'border-blue-600 bg-blue-50/50 ring-1 ring-blue-600/20'
+                    : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                }`}
+              >
+                <div className="text-xs font-bold text-slate-800 truncate">{b.label}</div>
+                <div className="flex items-baseline justify-between mt-1.5 gap-2">
+                  <span className="text-lg font-extrabold text-slate-900">
+                    {b.spread_atual_bps.toFixed(0)} <span className="text-xs font-semibold text-slate-500">bps</span>
+                  </span>
                   <span
-                    className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-bold shrink-0 ${
-                      isTightening ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
+                    className={`inline-flex items-center gap-0.5 text-xs font-bold ${
+                      isTight ? 'text-emerald-700' : 'text-amber-700'
                     }`}
                   >
-                    {isTightening ? <ArrowDownRight size={13} /> : <ArrowUpRight size={13} />}
-                    {fmtSigned(delta)} bps
+                    {isTight ? <ArrowDownRight size={13} /> : <ArrowUpRight size={13} />}
+                    {fmtSigned(st30.delta_bps)} bps (30D)
                   </span>
                 </div>
+              </button>
+            );
+          })}
+        </div>
 
-                <div className="mt-3 flex items-baseline justify-between border-b border-slate-100 pb-3">
-                  <div>
-                    <span className="text-[11px] text-slate-400 uppercase font-bold block">Projetado ({horizon})</span>
-                    <strong className="text-2xl font-extrabold text-slate-900">
-                      {proj.toFixed(1).replace('.', ',')} bps
-                    </strong>
-                    <span className="text-xs text-slate-500 font-semibold ml-1.5">
-                      ({fmtSigned(deltaPct)}%)
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-[11px] text-slate-400 uppercase font-bold block">Atual</span>
-                    <span className="text-sm font-bold text-slate-700">
-                      {book.spread_atual_bps.toFixed(1).replace('.', ',')} bps
-                    </span>
-                  </div>
+        {/* Título do gráfico + botão Simular */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+          <div>
+            <h2 className="text-lg font-extrabold text-slate-900">
+              {selectedBook.label} — Histórico e Projeção (bps)
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Linha contínua: spread mediano observado (ANBIMA). Linha tracejada e área sombreada: projeção central e faixa de erro IC 80% (+30d, +90d, +12m).
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowSim(s => !s)}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              showSim || isStressed
+                ? 'bg-slate-900 text-white border-slate-900'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            <SlidersHorizontal size={14} />
+            <span>{isStressed ? 'Cenário Simulado Ativo' : 'Simular Cenário'}</span>
+          </button>
+        </div>
+
+        {/* Sliders de cenário (quando aberto) */}
+        {showSim && (
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4 tabular-nums">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-slate-700">
+                Ajuste os parâmetros para recalcular a linha projetada e o saldo técnico em tempo real
+              </span>
+              {isStressed && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShockCapPct(0);
+                    setShockPrimPct(0);
+                    setShockRatesBps(0);
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline cursor-pointer"
+                >
+                  <RotateCcw size={12} />
+                  Resetar
+                </button>
+              )}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div>
+                <div className="flex justify-between text-xs font-bold mb-1">
+                  <span className="text-slate-600">Captação Fundos</span>
+                  <span className="text-blue-700">{shockCapPct >= 0 ? `+${shockCapPct}` : shockCapPct}%</span>
                 </div>
-
-                <div className="mt-2.5 text-xs text-slate-600 flex items-center justify-between">
-                  <span>Faixa IC 80%:</span>
-                  <span className="font-mono font-bold text-slate-800">
-                    [{minIc.toFixed(0)} ; {maxIc.toFixed(0)}] bps (±{h.banda_erro_pct.toFixed(0)}%)
-                  </span>
+                <input
+                  type="range"
+                  min={-100}
+                  max={100}
+                  step={10}
+                  value={shockCapPct}
+                  onChange={e => setShockCapPct(Number(e.target.value))}
+                  className="w-full accent-slate-900 cursor-pointer"
+                />
+              </div>
+              <div>
+                <div className="flex justify-between text-xs font-bold mb-1">
+                  <span className="text-slate-600">Oferta Primária</span>
+                  <span className="text-amber-700">{shockPrimPct >= 0 ? `+${shockPrimPct}` : shockPrimPct}%</span>
                 </div>
+                <input
+                  type="range"
+                  min={-50}
+                  max={100}
+                  step={10}
+                  value={shockPrimPct}
+                  onChange={e => setShockPrimPct(Number(e.target.value))}
+                  className="w-full accent-slate-900 cursor-pointer"
+                />
+              </div>
+              <div>
+                <div className="flex justify-between text-xs font-bold mb-1">
+                  <span className="text-slate-600">Curva NTN-B / DI</span>
+                  <span className="text-slate-900">{shockRatesBps >= 0 ? `+${shockRatesBps}` : shockRatesBps} bps</span>
+                </div>
+                <input
+                  type="range"
+                  min={-100}
+                  max={150}
+                  step={25}
+                  value={shockRatesBps}
+                  onChange={e => setShockRatesBps(Number(e.target.value))}
+                  className="w-full accent-slate-900 cursor-pointer"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
-                {/* Decomposição por fator */}
-                <div className="mt-3 pt-2.5 border-t border-slate-100 space-y-1">
-                  {Object.entries(h.contribuicoes_bps).map(([k, val]) => (
-                    <div key={k} className="flex items-center justify-between text-[11px]">
-                      <span className="text-slate-500">{FACTOR_LABELS[k] || k}</span>
-                      <span className={`font-mono font-semibold ${val <= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
+        {/* Fan Chart */}
+        <div className="w-full" style={{ height: '340px' }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart data={fanChartData} margin={{ top: 14, right: 24, left: 4, bottom: 5 }}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+              <XAxis dataKey="label" stroke="#64748b" fontSize={11} tickLine={false} minTickGap={18} />
+              <YAxis
+                domain={['auto', 'auto']}
+                stroke="#64748b"
+                fontSize={11}
+                tickLine={false}
+                tickFormatter={v => `${Number(v).toFixed(0)} bps`}
+              />
+              <ReferenceLine
+                y={selectedBook.media_historica_bps}
+                stroke="#94a3b8"
+                strokeDasharray="3 3"
+                label={{
+                  value: `Média (${selectedBook.media_historica_bps.toFixed(0)} bps)`,
+                  position: 'insideTopLeft',
+                  fill: '#64748b',
+                  fontSize: 11
+                }}
+              />
+              <ReferenceLine x="Hoje" stroke="#cbd5e1" strokeDasharray="3 3" />
+              <Tooltip
+                content={({ active, payload: tp }) => {
+                  if (!active || !tp || !tp.length) return null;
+                  const pt = tp[0].payload;
+                  return (
+                    <div className="bg-slate-900 text-white p-3 rounded-xl shadow-xl text-xs space-y-1 tabular-nums">
+                      <p className="font-bold border-b border-slate-700 pb-1">{pt.fullDate}</p>
+                      {pt.spreadReal !== null && (
+                        <p className="text-blue-300 font-bold">Spread observado: {pt.spreadReal} bps</p>
+                      )}
+                      {pt.spreadProj !== null && (
+                        <p className="text-emerald-300 font-bold">Projeção central: {pt.spreadProj} bps</p>
+                      )}
+                      {pt.icMin !== undefined && pt.icMax !== undefined && (
+                        <p className="text-slate-300">
+                          Faixa IC 80%: [{pt.icMin} ; {pt.icMax}] bps
+                        </p>
+                      )}
+                    </div>
+                  );
+                }}
+              />
+              <Area
+                type="monotone"
+                dataKey="icRange"
+                fill="#93c5fd"
+                fillOpacity={0.32}
+                stroke="none"
+                connectNulls={false}
+                isAnimationActive={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="spreadReal"
+                name="Histórico"
+                stroke="#2563eb"
+                strokeWidth={2.4}
+                dot={false}
+                connectNulls={false}
+                isAnimationActive={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="spreadProj"
+                name="Projeção"
+                stroke="#0f172a"
+                strokeWidth={2.4}
+                strokeDasharray="6 4"
+                dot={{ r: 4, fill: '#0f172a' }}
+                connectNulls={false}
+                isAnimationActive={false}
+              />
+            </ComposedChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Tabela Resumo + Decomposição lado a lado */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-slate-100">
+          {/* Tabela 30D / 90D / 12M */}
+          <div className="lg:col-span-7 space-y-3">
+            <h3 className="text-sm font-extrabold text-slate-900">
+              Resumo da Projeção — {selectedBook.label}
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm tabular-nums">
+                <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-bold border-b border-slate-200">
+                  <tr>
+                    <th className="py-2.5 px-3">Prazo</th>
+                    <th className="py-2.5 px-3 text-right">Projetado</th>
+                    <th className="py-2.5 px-3 text-right">Variação</th>
+                    <th className="py-2.5 px-3 text-right">Faixa IC 80%</th>
+                    <th className="py-2.5 px-3 text-right">Backtest</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {(['30D', '90D', '12M'] as const).map(hz => {
+                    const st = computeStressedHorizon(selectedBook, hz);
+                    const isTight = st.delta_bps <= 0;
+                    return (
+                      <tr key={hz} className="hover:bg-slate-50">
+                        <td className="py-2.5 px-3 font-bold text-slate-900">
+                          {hz === '30D' ? '30 dias' : hz === '90D' ? '90 dias' : '12 meses'}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-extrabold text-slate-900">
+                          {st.spread_projetado_bps.toFixed(1).replace('.', ',')} bps
+                        </td>
+                        <td className={`py-2.5 px-3 text-right font-bold ${isTight ? 'text-emerald-700' : 'text-amber-700'}`}>
+                          {fmtSigned(st.delta_bps)} bps ({fmtSigned(st.delta_pct)}%)
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono text-slate-600">
+                          [{st.ic80_min_bps.toFixed(0)} ; {st.ic80_max_bps.toFixed(0)}]
+                        </td>
+                        <td className="py-2.5 px-3 text-right text-xs text-slate-500">
+                          {st.mae_backtest_bps !== null
+                            ? `MAE ${st.mae_backtest_bps.toFixed(1)} bps`
+                            : 'Estrutural OU'}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Decomposição por fator */}
+          <div className="lg:col-span-5 space-y-3 tabular-nums">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-extrabold text-slate-900">O que explica a projeção</h3>
+              <div className="p-0.5 bg-slate-100 rounded-lg flex items-center text-xs font-bold">
+                {(['30D', '90D', '12M'] as const).map(hz => (
+                  <button
+                    key={hz}
+                    type="button"
+                    onClick={() => setFactorHorizon(hz)}
+                    className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
+                      factorHorizon === hz ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500 hover:text-slate-800'
+                    }`}
+                  >
+                    {hz}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2.5 bg-slate-50/70 p-4 rounded-xl border border-slate-100">
+              {factorEntries.map(([k, val]) => {
+                const widthPct = Math.min(100, Math.round((Math.abs(val) / maxAbsFactor) * 100));
+                const neg = val <= 0;
+                return (
+                  <div key={k} className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-slate-700">{FACTOR_LABELS[k] || k}</span>
+                      <span className={`font-mono font-bold ${neg ? 'text-emerald-700' : 'text-amber-700'}`}>
                         {fmtSigned(val)} bps
                       </span>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                <span>{h.metodo}</span>
-                {h.mae_backtest_bps !== null ? (
-                  <span className="font-semibold text-slate-600">
-                    MAE {h.mae_backtest_bps.toFixed(1)} bps · {h.acerto_direcional_pct?.toFixed(0)}% dir.
-                  </span>
-                ) : (
-                  <span className="font-semibold text-slate-500">Reversão OU</span>
-                )}
-              </div>
+                    <div className="h-1.5 w-full bg-slate-200/70 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${neg ? 'bg-emerald-500' : 'bg-amber-500'}`}
+                        style={{ width: `${Math.max(4, widthPct)}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          );
-        })}
-      </div>
-
-      {/* SEÇÃO 2: BALANÇO TÉCNICO DE DINHEIRO NOVO */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 tabular-nums">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-            Fundos CP ({payload.fundos.n_fundos.toLocaleString('pt-BR')} não-FIC)
-          </span>
-          <strong className="text-2xl font-extrabold text-slate-900 mt-1 block">
-            {fmtBi(payload.fundos.pl_total_bi)}
-          </strong>
-          <span className="text-xs text-slate-500 mt-1 block">
-            Captação 30D: <strong className={payload.fundos.captacao_30d_bi >= 0 ? 'text-emerald-700' : 'text-red-600'}>{fmtBi(payload.fundos.captacao_30d_bi, true)}</strong>
-          </span>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-            Caixa Estimado vs. Estrutural
-          </span>
-          <strong className="text-2xl font-extrabold text-slate-900 mt-1 block">
-            {payload.fundos.pct_caixa_atual.toFixed(1).replace('.', ',')}%
-          </strong>
-          <span className="text-xs text-slate-500 mt-1 block">
-            Excesso: <strong className="text-slate-800">{fmtBi(payload.fundos.excesso_caixa_bi, true)}</strong> (base {payload.fundos.pct_caixa_estrutural.toFixed(1)}%)
-          </span>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-            Dinheiro Novo ({horizon})
-          </span>
-          <strong className={`text-2xl font-extrabold mt-1 block ${adjustedBalance.saldo_tecnico_bi >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
-            {fmtBi(adjustedBalance.saldo_tecnico_bi, true)}
-          </strong>
-          <span className="text-xs text-slate-500 mt-1 block">
-            {adjustedBalance.saldo_pct_estoque >= 0 ? '+' : ''}{adjustedBalance.saldo_pct_estoque.toFixed(2).replace('.', ',')}% do estoque ativo
-          </span>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-            Fluxo Varejo B3 (&lt; R$ 100k, 21D)
-          </span>
-          <strong className="text-2xl font-extrabold text-slate-900 mt-1 block">
-            R$ {payload.balanco_tecnico.pf_proxy.vol_varejo_21d_mi.toFixed(0)} Mi
-          </strong>
-          <span className="text-xs text-slate-500 mt-1 block">
-            {payload.balanco_tecnico.pf_proxy.variacao_vs_media_pct >= 0 ? '+' : ''}
-            {payload.balanco_tecnico.pf_proxy.variacao_vs_media_pct.toFixed(1)}% vs. média ({payload.balanco_tecnico.pf_proxy.share_varejo_pct.toFixed(1)}% vol.)
-          </span>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* WATERFALL */}
-        <div className="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-base font-extrabold text-slate-900">
-              Composição do Balanço Técnico ({horizon})
-            </h3>
-            <p className="text-xs text-slate-500">
-              Entradas estimadas (Fundos + PF) vs. Oferta Primária em R$ Bi.
-            </p>
           </div>
-          <div style={{ height: '290px' }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={waterfallData} layout="vertical" margin={{ top: 5, right: 24, left: 10, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f1f5f9" />
-                <XAxis type="number" stroke="#64748b" fontSize={11} tickFormatter={v => `${v}B`} />
-                <YAxis type="category" dataKey="name" width={132} stroke="#475569" fontSize={11} tickLine={false} />
-                <ReferenceLine x={0} stroke="#94a3b8" />
-                <Tooltip
-                  formatter={(v: any) => [`R$ ${Number(v).toFixed(2)} Bi`, 'Fluxo']}
-                  contentStyle={{ backgroundColor: '#0f172a', border: 'none', borderRadius: '10px', color: '#fff', fontSize: '12px' }}
-                />
-                <Bar dataKey="val" radius={[0, 6, 6, 0]}>
-                  {waterfallData.map((entry, idx) => (
-                    <Cell key={idx} fill={entry.fill} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+        </div>
+      </section>
+
+      {/* SEÇÃO 2: DE ONDE VÊM OS DADOS */}
+      <section className="space-y-5">
+        <div>
+          <h2 className="text-xl font-extrabold text-slate-900">
+            Dados Capturados que Alimentam a Projeção
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Séries reais da CVM (fundos e ofertas), B3 (negócios) e agenda de pagamentos futuros.
+          </p>
+        </div>
+
+        {/* 4 KPIs */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+              Fundos de Crédito (CVM)
+            </span>
+            <strong className="text-2xl font-extrabold text-slate-900 mt-1 block">
+              {fmtBi(payload.fundos.pl_total_bi)}
+            </strong>
+            <span className="text-xs text-slate-500 mt-1 block">
+              {payload.fundos.n_fundos.toLocaleString('pt-BR')} fundos (sem FICs)
+            </span>
+          </div>
+
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+              Captação Líquida (30D)
+            </span>
+            <strong className={`text-2xl font-extrabold mt-1 block ${payload.fundos.captacao_30d_bi >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
+              {fmtBi(payload.fundos.captacao_30d_bi, true)}
+            </strong>
+            <span className="text-xs text-slate-500 mt-1 block">
+              90D: {fmtBi(payload.fundos.captacao_90d_bi, true)}
+            </span>
+          </div>
+
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+              Caixa Estimado (CDA)
+            </span>
+            <strong className="text-2xl font-extrabold text-slate-900 mt-1 block">
+              {payload.fundos.pct_caixa_atual.toFixed(1).replace('.', ',')}%
+            </strong>
+            <span className="text-xs text-slate-500 mt-1 block">
+              Base {payload.fundos.pct_caixa_estrutural.toFixed(1)}% ({fmtBi(payload.fundos.excesso_caixa_bi, true)})
+            </span>
+          </div>
+
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+              Varejo B3 (&lt; R$ 100k, 21D)
+            </span>
+            <strong className="text-2xl font-extrabold text-slate-900 mt-1 block">
+              R$ {(payload.balanco_tecnico.pf_proxy.vol_varejo_21d_mi / 1000).toFixed(2).replace('.', ',')} Bi
+            </strong>
+            <span className="text-xs text-slate-500 mt-1 block">
+              {payload.balanco_tecnico.pf_proxy.variacao_vs_media_pct >= 0 ? '+' : ''}
+              {payload.balanco_tecnico.pf_proxy.variacao_vs_media_pct.toFixed(1)}% vs. média ({payload.balanco_tecnico.pf_proxy.share_varejo_pct.toFixed(1)}% B3)
+            </span>
           </div>
         </div>
 
-        {/* SÉRIE MENSAL 12M */}
-        <div className="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-          <div className="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
+        {/* 2 Gráficos lado a lado */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Gráfico A: Captação acumulada 21D */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div className="border-b border-slate-100 pb-3">
               <h3 className="text-base font-extrabold text-slate-900">
-                Projeção Mensal — Próximos 12 Meses (R$ Bi)
+                Captação Líquida Acumulada 21D — Fundos CVM
               </h3>
               <p className="text-xs text-slate-500">
-                Cupons/Amortizações (Fundos + PF) + Captação Estimada vs. Oferta Primária.
+                Soma móvel de 21 pregões (captações menos resgates) em R$ Bi.
               </p>
             </div>
-            <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
-              <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Reinv. Fundos</span>
-              <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-teal-400"></span>Reinv. PF</span>
-              <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-blue-600"></span>Captação</span>
-              <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>Primário</span>
-            </div>
-          </div>
-          <div style={{ height: '290px' }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={payload.balanco_tecnico.mensal_12m} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                <XAxis dataKey="mes" stroke="#64748b" fontSize={11} tickLine={false} />
-                <YAxis stroke="#64748b" fontSize={11} tickLine={false} tickFormatter={v => `${v}B`} />
-                <ReferenceLine y={0} stroke="#cbd5e1" />
-                <Tooltip
-                  contentStyle={{ backgroundColor: '#0f172a', border: 'none', borderRadius: '10px', color: '#fff', fontSize: '12px' }}
-                  formatter={(v: any, name: string) => [`R$ ${Number(v).toFixed(2)} Bi`, name]}
-                />
-                <Bar dataKey="reinvest_fundos_bi" name="Reinv. Fundos" stackId="dem" fill="#10b981" />
-                <Bar dataKey="reinvest_pf_bi" name="Reinv. PF" stackId="dem" fill="#2dd4bf" />
-                <Bar dataKey="captacao_est_bi" name="Captação Est." stackId="dem" fill="#2563eb" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="oferta_primaria_bi" name="Oferta Primária" fill="#f59e0b" radius={[4, 4, 0, 0]} />
-                <Line type="monotone" dataKey="saldo_bi" name="Saldo Líquido" stroke="#0f172a" strokeWidth={2.2} dot={{ r: 3 }} />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* SEÇÃO 3: SIMULADOR DE ESTRESSE */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal size={18} className="text-slate-700" />
-            <div>
-              <h3 className="text-base font-extrabold text-slate-900">Simulador de Estresse (What-If)</h3>
-              <p className="text-xs text-slate-500">
-                Ajuste captação dos fundos, ritmo de emissões primárias e choque na curva de juros para recalcular os cards acima.
-              </p>
-            </div>
-          </div>
-          {isStressed && (
-            <button
-              type="button"
-              onClick={() => {
-                setShockCapPct(0);
-                setShockPrimPct(0);
-                setShockRatesBps(0);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
-            >
-              <RotateCcw size={13} />
-              Resetar Base
-            </button>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 tabular-nums">
-          <div className="space-y-2">
-            <div className="flex justify-between text-xs font-bold">
-              <span className="text-slate-700">Choque Captação Fundos</span>
-              <span className="text-blue-700">{shockCapPct >= 0 ? `+${shockCapPct}` : shockCapPct}%</span>
-            </div>
-            <input
-              type="range"
-              min={-100}
-              max={100}
-              step={10}
-              value={shockCapPct}
-              onChange={e => setShockCapPct(Number(e.target.value))}
-              className="w-full accent-slate-900 cursor-pointer"
-            />
-            <div className="flex justify-between text-[11px] text-slate-400">
-              <span>-100%</span><span>Base (0%)</span><span>+100%</span>
+            <div style={{ height: '270px' }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={fundFlowChart} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                  <XAxis dataKey="label" stroke="#64748b" fontSize={11} tickLine={false} minTickGap={22} />
+                  <YAxis stroke="#64748b" fontSize={11} tickLine={false} tickFormatter={v => `${v}B`} />
+                  <ReferenceLine y={0} stroke="#94a3b8" strokeDasharray="3 3" />
+                  <Tooltip
+                    content={({ active, payload: tp }) => {
+                      if (!active || !tp || !tp.length) return null;
+                      const pt = tp[0].payload;
+                      return (
+                        <div className="bg-slate-900 text-white p-3 rounded-xl shadow-xl text-xs space-y-1 tabular-nums">
+                          <p className="font-bold border-b border-slate-700 pb-1">{fmtDate(pt.date)}</p>
+                          <p className="text-blue-300 font-bold">Acum. 21D: {fmtBi(pt.captacao_21d_bi, true)}</p>
+                          <p className="text-slate-300">No dia: {fmtBi(pt.captacao_dia_bi, true)}</p>
+                          <p className="text-slate-400">PL: {fmtBi(pt.pl_bi)} ({pt.n_fundos} fundos)</p>
+                        </div>
+                      );
+                    }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="captacao_21d_bi"
+                    stroke="#2563eb"
+                    strokeWidth={2}
+                    fill="#93c5fd"
+                    fillOpacity={0.28}
+                    isAnimationActive={false}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex justify-between text-xs font-bold">
-              <span className="text-slate-700">Choque Oferta Primária</span>
-              <span className="text-amber-700">{shockPrimPct >= 0 ? `+${shockPrimPct}` : shockPrimPct}%</span>
+          {/* Gráfico B: 12M Pagamentos vs Emissões */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div className="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-base font-extrabold text-slate-900">
+                  Pagamentos Futuros vs. Novas Emissões (12M)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Agenda de cupons/amortizações + captação vs. oferta primária (R$ Bi/mês).
+                </p>
+              </div>
+              <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+                <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Pagamentos</span>
+                <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-blue-600"></span>Captação</span>
+                <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>Emissões</span>
+              </div>
             </div>
-            <input
-              type="range"
-              min={-50}
-              max={100}
-              step={10}
-              value={shockPrimPct}
-              onChange={e => setShockPrimPct(Number(e.target.value))}
-              className="w-full accent-slate-900 cursor-pointer"
-            />
-            <div className="flex justify-between text-[11px] text-slate-400">
-              <span>-50%</span><span>Base (0%)</span><span>+100%</span>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-between text-xs font-bold">
-              <span className="text-slate-700">Choque Curva NTN-B / DI</span>
-              <span className="text-slate-900">{shockRatesBps >= 0 ? `+${shockRatesBps}` : shockRatesBps} bps</span>
-            </div>
-            <input
-              type="range"
-              min={-100}
-              max={150}
-              step={25}
-              value={shockRatesBps}
-              onChange={e => setShockRatesBps(Number(e.target.value))}
-              className="w-full accent-slate-900 cursor-pointer"
-            />
-            <div className="flex justify-between text-[11px] text-slate-400">
-              <span>-100 bps</span><span>Base (0)</span><span>+150 bps</span>
+            <div style={{ height: '270px' }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={payload.balanco_tecnico.mensal_12m} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                  <XAxis dataKey="mes" stroke="#64748b" fontSize={11} tickLine={false} />
+                  <YAxis stroke="#64748b" fontSize={11} tickLine={false} tickFormatter={v => `${v}B`} />
+                  <ReferenceLine y={0} stroke="#cbd5e1" />
+                  <Tooltip
+                    contentStyle={{ backgroundColor: '#0f172a', border: 'none', borderRadius: '10px', color: '#fff', fontSize: '12px' }}
+                    formatter={(v: any, name: string) => [`R$ ${Number(v).toFixed(2)} Bi`, name]}
+                  />
+                  <Bar dataKey="reinvest_fundos_bi" name="Cupons/Amort. Fundos" stackId="dem" fill="#10b981" />
+                  <Bar dataKey="reinvest_pf_bi" name="Cupons/Amort. PF" stackId="dem" fill="#2dd4bf" />
+                  <Bar dataKey="captacao_est_bi" name="Captação Est." stackId="dem" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="oferta_primaria_bi" name="Novas Emissões" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                  <Line type="monotone" dataKey="saldo_bi" name="Saldo Líquido" stroke="#0f172a" strokeWidth={2.2} dot={{ r: 3 }} />
+                </ComposedChart>
+              </ResponsiveContainer>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* SEÇÃO 4: CROWDING & PRESSÃO DE RESGATE */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        {/* Tabela Unificada do Balanço Técnico */}
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+          <h3 className="text-base font-extrabold text-slate-900">
+            Balanço Técnico — Dinheiro Novo Projetado (R$ Bi)
+          </h3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs sm:text-sm tabular-nums">
+              <thead className="bg-slate-50 text-slate-500 text-xs uppercase font-bold border-b border-slate-200">
+                <tr>
+                  <th className="py-3 px-4">Componente</th>
+                  <th className="py-3 px-4 text-right">30 dias</th>
+                  <th className="py-3 px-4 text-right">90 dias</th>
+                  <th className="py-3 px-4 text-right">12 meses</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                <tr className="hover:bg-slate-50">
+                  <td className="py-2.5 px-4 text-slate-700">Captação líquida projetada (Fundos CVM)</td>
+                  <td className="py-2.5 px-4 text-right font-mono">{fmtBi(adjustedBalances['30D'].captacao_fundos_bi, true)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono">{fmtBi(adjustedBalances['90D'].captacao_fundos_bi, true)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono">{fmtBi(adjustedBalances['12M'].captacao_fundos_bi, true)}</td>
+                </tr>
+                <tr className="hover:bg-slate-50">
+                  <td className="py-2.5 px-4 text-slate-700">Excesso de caixa dos fundos (CDA)</td>
+                  <td className="py-2.5 px-4 text-right font-mono">{fmtBi(adjustedBalances['30D'].excesso_caixa_bi, true)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono">{fmtBi(adjustedBalances['90D'].excesso_caixa_bi, true)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono">{fmtBi(adjustedBalances['12M'].excesso_caixa_bi, true)}</td>
+                </tr>
+                <tr className="hover:bg-slate-50">
+                  <td className="py-2.5 px-4 text-slate-700">Cupons, amortizações e vencimentos — Fundos</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-emerald-700">{fmtBi(adjustedBalances['30D'].reinvest_fundos_bi, true)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-emerald-700">{fmtBi(adjustedBalances['90D'].reinvest_fundos_bi, true)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-emerald-700">{fmtBi(adjustedBalances['12M'].reinvest_fundos_bi, true)}</td>
+                </tr>
+                <tr className="hover:bg-slate-50">
+                  <td className="py-2.5 px-4 text-slate-700">Cupons, amortizações e vencimentos — PF / Outros</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-emerald-700">{fmtBi(adjustedBalances['30D'].reinvest_pf_bi, true)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-emerald-700">{fmtBi(adjustedBalances['90D'].reinvest_pf_bi, true)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-emerald-700">{fmtBi(adjustedBalances['12M'].reinvest_pf_bi, true)}</td>
+                </tr>
+                <tr className="hover:bg-slate-50">
+                  <td className="py-2.5 px-4 text-slate-700">(-) Novas emissões primárias (CVM 160)</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-amber-700">-{fmtBi(adjustedBalances['30D'].oferta_primaria_bi)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-amber-700">-{fmtBi(adjustedBalances['90D'].oferta_primaria_bi)}</td>
+                  <td className="py-2.5 px-4 text-right font-mono text-amber-700">-{fmtBi(adjustedBalances['12M'].oferta_primaria_bi)}</td>
+                </tr>
+                <tr className="bg-slate-50 font-extrabold">
+                  <td className="py-3 px-4 text-slate-900">(=) Saldo líquido estimado (Dinheiro Novo)</td>
+                  {(['30D', '90D', '12M'] as const).map(hz => {
+                    const b = adjustedBalances[hz];
+                    return (
+                      <td key={hz} className={`py-3 px-4 text-right font-mono ${b.saldo_tecnico_bi >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
+                        {fmtBi(b.saldo_tecnico_bi, true)}
+                        <span className="block text-[11px] font-semibold text-slate-500">
+                          ({b.saldo_pct_estoque >= 0 ? '+' : ''}{b.saldo_pct_estoque.toFixed(2).replace('.', ',')}% estoque)
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* SEÇÃO 3: CONCENTRAÇÃO EM FUNDOS */}
+      <section className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <h3 className="text-base font-extrabold text-slate-900">
-              Crowding &amp; Pressão de Fluxo por Ativo (CDA × Informe Diário)
-            </h3>
+            <h2 className="text-lg font-extrabold text-slate-900">
+              Concentração em Fundos (CDA × Informe Diário)
+            </h2>
             <p className="text-xs text-slate-500">
-              Maiores posições em fundos CP não-FIC e fluxo 30D ponderado dos fundos detentores.
+              Ativos vivos com maior volume nas carteiras abertas da CVM cruzados com o fluxo de 30 dias dos fundos detentores.
             </p>
           </div>
 
@@ -615,7 +934,7 @@ const Projections: React.FC = () => {
                     crowdFilter === f ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {f === 'all' ? 'Todos' : f === 'Resgate' ? 'Sob Resgate' : 'Sob Captação'}
+                  {f === 'all' ? 'Todos' : f === 'Resgate' ? 'Fundos em Resgate' : 'Fundos em Captação'}
                 </button>
               ))}
             </div>
@@ -629,15 +948,15 @@ const Projections: React.FC = () => {
                 <th className="py-3 px-3">Ativo</th>
                 <th className="py-3 px-3">Emissor / Devedor</th>
                 <th className="py-3 px-3">Tipo / Ind.</th>
-                <th className="py-3 px-3 text-right">Posição Fundos</th>
+                <th className="py-3 px-3 text-right">Em Fundos</th>
                 <th className="py-3 px-3 text-right">% Estoque</th>
-                <th className="py-3 px-3 text-right">Fundos</th>
+                <th className="py-3 px-3 text-right">Nº Fundos</th>
                 <th className="py-3 px-3 text-right">Fluxo 30D Detentores</th>
-                <th className="py-3 px-3 text-center">Pressão</th>
+                <th className="py-3 px-3 text-center">Situação</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {filteredCrowding.map(row => (
+              {visibleCrowding.map(row => (
                 <tr key={row.ticker} className="hover:bg-slate-50 transition">
                   <td className="py-2.5 px-3 font-bold">
                     <Link to={`/asset/${row.ticker.toLowerCase()}/`} className="text-blue-600 hover:underline">
@@ -676,7 +995,7 @@ const Projections: React.FC = () => {
                   </td>
                 </tr>
               ))}
-              {filteredCrowding.length === 0 && (
+              {visibleCrowding.length === 0 && (
                 <tr>
                   <td colSpan={8} className="py-8 text-center text-xs text-slate-400">
                     Nenhum ativo encontrado para o filtro selecionado.
@@ -686,22 +1005,34 @@ const Projections: React.FC = () => {
             </tbody>
           </table>
         </div>
-      </div>
 
-      {/* SEÇÃO 5: NOTA METODOLÓGICA */}
+        {filteredCrowding.length > 15 && (
+          <div className="pt-2 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllCrowd(v => !v)}
+              className="px-4 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer"
+            >
+              {showAllCrowd ? 'Mostrar menos' : `Mostrar todos (${filteredCrowding.length})`}
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* NOTA METODOLÓGICA */}
       <details className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 text-xs text-slate-600 space-y-2">
         <summary className="font-bold text-slate-800 cursor-pointer select-none">
-          Nota Metodológica &amp; Referências Teóricas
+          Nota Metodológica &amp; Referências
         </summary>
         <div className="pt-3 space-y-2 leading-relaxed border-t border-slate-100 mt-3">
           <p>
-            <strong>1. Deduplicação FIC → Master e Nowcasting (CVM):</strong> Fundos com ≥60% do PL em cotas (BLC_2) são classificados como FIC e excluídos da soma para evitar dupla contagem. Para fundos sob sigilo de 90 dias no CDA mais recente, utiliza-se a última carteira aberta ajustada pelos fluxos diários do Informe Diário (<code>inf_diario_fi</code>) até D-2.
+            <strong>1. Fundos CVM e Deduplicação:</strong> Fundos com ≥60% do patrimônio em cotas (BLC_2 do CDA) são classificados como FIC e excluídos da soma para evitar dupla contagem. Para fundos sob sigilo de 90 dias no CDA mais recente, utiliza-se a última carteira aberta ajustada pelo fluxo diário de captação e resgates (<code>inf_diario_fi</code>).
           </p>
           <p>
-            <strong>2. Balanço Técnico e Reinvestimento:</strong> Eventos futuros de juros, amortizações e vencimentos (<code>tb_fluxos_futuros_consolidado</code>) são particionados entre Fundos (proporção observada no CDA) e Pessoa Física / Não-Fundos, somados à captação projetada e ao excesso de caixa sobre o nível estrutural, deduzindo o pipeline aberto CVM 160 e o ritmo histórico de emissões.
+            <strong>2. Balanço Técnico:</strong> Eventos futuros de juros, amortizações e vencimentos são divididos entre Fundos (participação observada no CDA) e Pessoa Física / Outros, somados à captação projetada e ao excesso de caixa sobre o nível histórico de cada fundo, subtraindo as ofertas primárias CVM 160.
           </p>
           <p>
-            <strong>3. Modelo Econométrico de Spreads:</strong> Fundamentado na decomposição estrutural de <em>Merton (1974)</em> e <em>Fabozzi</em>, no fator técnico local de <em>Collin-Dufresne, Goldstein &amp; Martin (2001)</em>, na relação entre <em>funding liquidity</em> e liquidez de mercado de <em>Brunnermeier &amp; Pedersen (2009)</em> e na reversão à média de <em>Ornstein–Uhlenbeck</em>. Os horizontes de 30D e 90D são estimados via regressão Ridge regularizada com erros-padrão HAC de <em>Newey–West</em> (IC 80%); o horizonte de 12M combina reversão à média estrutural e saldo técnico anualizado.
+            <strong>3. Modelo de Spreads:</strong> Baseado na decomposição estrutural de <em>Merton (1974)</em> e <em>Fabozzi</em>, no fator técnico de oferta e demanda de <em>Collin-Dufresne, Goldstein &amp; Martin (2001)</em>, na liquidez de funding dos fundos de <em>Brunnermeier &amp; Pedersen (2009)</em> e na reversão à média de <em>Ornstein–Uhlenbeck</em>. Horizontes de 30D e 90D são estimados por regressão Ridge com erros-padrão HAC de <em>Newey–West</em> (IC 80%); 12M combina reversão à média e saldo técnico anualizado.
           </p>
         </div>
       </details>

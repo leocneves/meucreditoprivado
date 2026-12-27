@@ -1,23 +1,23 @@
 {
   "metadata": {
-    "atualizado_em": "2026-12-27 15:57:40",
+    "atualizado_em": "2026-12-27 16:04:55",
     "data_ref_spreads": "2026-12-24",
     "data_ref_fundos": "2026-12-23",
-    "competencia_cda": "2026-08",
+    "competencia_cda": "2026-11",
     "n_pregoes_modelo": 229,
-    "n_fundos_cp_dedup": 3137
+    "n_fundos_cp_dedup": 1915
   },
   "fundos": {
-    "n_fundos": 3137,
-    "pl_total_bi": 2810.79,
-    "captacao_30d_bi": -57.94,
-    "captacao_90d_bi": -85.4,
-    "captacao_ewma_30d_bi": -47.35,
-    "caixa_atual_bi": 1037.43,
-    "caixa_estrutural_bi": 1063.75,
-    "excesso_caixa_bi": -26.31,
-    "pct_caixa_atual": 35.4,
-    "pct_caixa_estrutural": 36.3
+    "n_fundos": 1915,
+    "pl_total_bi": 1628.37,
+    "captacao_30d_bi": -38.16,
+    "captacao_90d_bi": -53.59,
+    "captacao_ewma_30d_bi": -28.28,
+    "caixa_atual_bi": 686.66,
+    "caixa_estrutural_bi": 699.21,
+    "excesso_caixa_bi": -12.55,
+    "pct_caixa_atual": 40.6,
+    "pct_caixa_estrutural": 41.4
   },
   "balanco_tecnico": {
     "estoque_ativo_bi": 2398.9,
@@ -25,132 +25,132 @@
     "ritmo_mensal_primario_bi": 18.58,
     "por_horizonte": {
       "30D": {
-        "captacao_fundos_bi": -47.35,
+        "captacao_fundos_bi": -28.28,
         "excesso_caixa_bi": 0.0,
-        "reinvest_fundos_bi": 3.04,
-        "reinvest_pf_bi": 3.19,
-        "demanda_total_bi": -41.12,
+        "reinvest_fundos_bi": 2.56,
+        "reinvest_pf_bi": 3.44,
+        "demanda_total_bi": -22.28,
         "oferta_primaria_bi": 38.79,
-        "saldo_tecnico_bi": -79.91,
-        "saldo_pct_estoque": -3.33
+        "saldo_tecnico_bi": -61.07,
+        "saldo_pct_estoque": -2.55
       },
       "90D": {
-        "captacao_fundos_bi": -127.85,
+        "captacao_fundos_bi": -76.36,
         "excesso_caixa_bi": 0.0,
-        "reinvest_fundos_bi": 15.89,
-        "reinvest_pf_bi": 10.97,
-        "demanda_total_bi": -100.99,
+        "reinvest_fundos_bi": 12.16,
+        "reinvest_pf_bi": 12.95,
+        "demanda_total_bi": -51.24,
         "oferta_primaria_bi": 98.7,
-        "saldo_tecnico_bi": -199.69,
-        "saldo_pct_estoque": -8.32
+        "saldo_tecnico_bi": -149.94,
+        "saldo_pct_estoque": -6.25
       },
       "12M": {
-        "captacao_fundos_bi": -402.48,
+        "captacao_fundos_bi": -240.38,
         "excesso_caixa_bi": 0.0,
-        "reinvest_fundos_bi": 121.78,
-        "reinvest_pf_bi": 76.61,
-        "demanda_total_bi": -204.08,
+        "reinvest_fundos_bi": 88.12,
+        "reinvest_pf_bi": 94.66,
+        "demanda_total_bi": -57.61,
         "oferta_primaria_bi": 264.09,
-        "saldo_tecnico_bi": -468.16,
-        "saldo_pct_estoque": -19.52
+        "saldo_tecnico_bi": -321.69,
+        "saldo_pct_estoque": -13.41
       }
     },
     "mensal_12m": [
       {
         "mes": "2026-12",
-        "captacao_est_bi": -47.35,
-        "reinvest_fundos_bi": 0.69,
-        "reinvest_pf_bi": 0.67,
+        "captacao_est_bi": -28.28,
+        "reinvest_fundos_bi": 0.58,
+        "reinvest_pf_bi": 0.72,
         "oferta_primaria_bi": 38.79,
-        "saldo_bi": -84.78
+        "saldo_bi": -65.77
       },
       {
         "mes": "2027-01",
-        "captacao_est_bi": -43.56,
-        "reinvest_fundos_bi": 2.5,
-        "reinvest_pf_bi": 2.65,
+        "captacao_est_bi": -26.02,
+        "reinvest_fundos_bi": 2.11,
+        "reinvest_pf_bi": 2.85,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -56.99
+        "saldo_bi": -39.63
       },
       {
         "mes": "2027-02",
-        "captacao_est_bi": -40.08,
-        "reinvest_fundos_bi": 5.58,
-        "reinvest_pf_bi": 3.14,
+        "captacao_est_bi": -23.94,
+        "reinvest_fundos_bi": 4.38,
+        "reinvest_pf_bi": 3.74,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -49.93
+        "saldo_bi": -34.39
       },
       {
         "mes": "2027-03",
-        "captacao_est_bi": -36.87,
-        "reinvest_fundos_bi": 7.69,
-        "reinvest_pf_bi": 4.91,
+        "captacao_est_bi": -22.02,
+        "reinvest_fundos_bi": 5.5,
+        "reinvest_pf_bi": 6.12,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -42.85
+        "saldo_bi": -28.99
       },
       {
         "mes": "2027-04",
-        "captacao_est_bi": -33.92,
-        "reinvest_fundos_bi": 8.36,
-        "reinvest_pf_bi": 5.38,
+        "captacao_est_bi": -20.26,
+        "reinvest_fundos_bi": 6.57,
+        "reinvest_pf_bi": 6.34,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -38.77
+        "saldo_bi": -25.94
       },
       {
         "mes": "2027-05",
-        "captacao_est_bi": -31.21,
-        "reinvest_fundos_bi": 8.7,
-        "reinvest_pf_bi": 4.78,
+        "captacao_est_bi": -18.64,
+        "reinvest_fundos_bi": 6.46,
+        "reinvest_pf_bi": 5.98,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -36.31
+        "saldo_bi": -24.79
       },
       {
         "mes": "2027-06",
-        "captacao_est_bi": -28.71,
-        "reinvest_fundos_bi": 14.9,
-        "reinvest_pf_bi": 9.45,
+        "captacao_est_bi": -17.15,
+        "reinvest_fundos_bi": 11.84,
+        "reinvest_pf_bi": 11.15,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -22.95
+        "saldo_bi": -12.74
       },
       {
         "mes": "2027-07",
-        "captacao_est_bi": -26.41,
-        "reinvest_fundos_bi": 15.79,
-        "reinvest_pf_bi": 10.84,
+        "captacao_est_bi": -15.78,
+        "reinvest_fundos_bi": 11.65,
+        "reinvest_pf_bi": 12.99,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -18.37
+        "saldo_bi": -9.72
       },
       {
         "mes": "2027-08",
-        "captacao_est_bi": -24.3,
-        "reinvest_fundos_bi": 8.25,
-        "reinvest_pf_bi": 5.51,
+        "captacao_est_bi": -14.51,
+        "reinvest_fundos_bi": 5.88,
+        "reinvest_pf_bi": 6.78,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -29.12
+        "saldo_bi": -20.44
       },
       {
         "mes": "2027-09",
-        "captacao_est_bi": -22.36,
-        "reinvest_fundos_bi": 15.57,
-        "reinvest_pf_bi": 8.76,
+        "captacao_est_bi": -13.35,
+        "reinvest_fundos_bi": 10.76,
+        "reinvest_pf_bi": 11.38,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -16.6
+        "saldo_bi": -9.8
       },
       {
         "mes": "2027-10",
-        "captacao_est_bi": -20.57,
-        "reinvest_fundos_bi": 8.63,
-        "reinvest_pf_bi": 5.96,
+        "captacao_est_bi": -12.28,
+        "reinvest_fundos_bi": 5.55,
+        "reinvest_pf_bi": 7.62,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -24.57
+        "saldo_bi": -17.69
       },
       {
         "mes": "2027-11",
-        "captacao_est_bi": -18.92,
-        "reinvest_fundos_bi": 8.54,
-        "reinvest_pf_bi": 5.11,
+        "captacao_est_bi": -11.3,
+        "reinvest_fundos_bi": 5.45,
+        "reinvest_pf_bi": 6.73,
         "oferta_primaria_bi": 18.58,
-        "saldo_bi": -23.86
+        "saldo_bi": -17.71
       }
     ],
     "pf_proxy": {
@@ -168,61 +168,61 @@
       "media_historica_bps": 14.9,
       "horizontes": {
         "30D": {
-          "spread_projetado_bps": 41.1,
-          "delta_bps": -15.2,
-          "delta_pct": -26.9,
-          "ic80_min_bps": -23.6,
-          "ic80_max_bps": 105.8,
-          "banda_erro_bps": 64.7,
-          "banda_erro_pct": 115.0,
-          "mae_backtest_bps": 14.0,
-          "acerto_direcional_pct": 66.7,
+          "spread_projetado_bps": 45.5,
+          "delta_bps": -10.8,
+          "delta_pct": -19.1,
+          "ic80_min_bps": -14.3,
+          "ic80_max_bps": 105.3,
+          "banda_erro_bps": 59.8,
+          "banda_erro_pct": 106.2,
+          "mae_backtest_bps": 13.8,
+          "acerto_direcional_pct": 63.6,
           "metodo": "Ridge + Newey-West HAC",
           "contribuicoes_bps": {
-            "fluxo_fundos": 15.9,
-            "saldo_tecnico": -12.3,
-            "pressao_pf": -5.9,
-            "macro_curva": -1.3,
-            "reversao_media": -15.4
+            "fluxo_fundos": 13.0,
+            "saldo_tecnico": -9.5,
+            "pressao_pf": 1.8,
+            "macro_curva": -0.9,
+            "reversao_media": -19.4
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -2.07,
-            "beta_primario_100pct": -5.06,
-            "beta_juros_100bps": 1.29
+            "beta_captacao_100pct": -1.81,
+            "beta_primario_100pct": -3.39,
+            "beta_juros_100bps": 0.86
           }
         },
         "90D": {
-          "spread_projetado_bps": 30.1,
-          "delta_bps": -26.1,
-          "delta_pct": -46.5,
-          "ic80_min_bps": -143.1,
-          "ic80_max_bps": 203.3,
-          "banda_erro_bps": 173.2,
-          "banda_erro_pct": 307.9,
-          "mae_backtest_bps": 27.9,
+          "spread_projetado_bps": 39.7,
+          "delta_bps": -16.5,
+          "delta_pct": -29.4,
+          "ic80_min_bps": -141.2,
+          "ic80_max_bps": 220.6,
+          "banda_erro_bps": 180.9,
+          "banda_erro_pct": 321.5,
+          "mae_backtest_bps": 29.1,
           "acerto_direcional_pct": 83.3,
           "metodo": "Ridge + Newey-West HAC",
           "contribuicoes_bps": {
-            "fluxo_fundos": 3.4,
-            "saldo_tecnico": -6.0,
-            "pressao_pf": -12.1,
-            "macro_curva": -0.6,
-            "reversao_media": -25.4
+            "fluxo_fundos": -0.1,
+            "saldo_tecnico": -10.2,
+            "pressao_pf": 2.2,
+            "macro_curva": -1.1,
+            "reversao_media": -24.6
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 0.35,
-            "beta_primario_100pct": -2.45,
-            "beta_juros_100bps": 0.59
+            "beta_captacao_100pct": 2.09,
+            "beta_primario_100pct": -3.63,
+            "beta_juros_100bps": 1.08
           }
         },
         "12M": {
           "spread_projetado_bps": 67.6,
           "delta_bps": 11.3,
           "delta_pct": 20.2,
-          "ic80_min_bps": -278.9,
-          "ic80_max_bps": 414.1,
-          "banda_erro_bps": 346.5,
-          "banda_erro_pct": 615.8,
+          "ic80_min_bps": -294.1,
+          "ic80_max_bps": 429.4,
+          "banda_erro_bps": 361.8,
+          "banda_erro_pct": 642.9,
           "mae_backtest_bps": null,
           "acerto_direcional_pct": null,
           "metodo": "Estrutural (Ornstein-Uhlenbeck + Técnico)",
@@ -234,9 +234,9 @@
             "reversao_media": -23.7
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 0.47,
-            "beta_primario_100pct": -3.31,
-            "beta_juros_100bps": 0.74
+            "beta_captacao_100pct": 2.82,
+            "beta_primario_100pct": -4.9,
+            "beta_juros_100bps": 1.35
           }
         }
       }
@@ -249,61 +249,61 @@
       "media_historica_bps": 96.5,
       "horizontes": {
         "30D": {
-          "spread_projetado_bps": 93.3,
-          "delta_bps": 2.1,
-          "delta_pct": 2.3,
+          "spread_projetado_bps": 94.6,
+          "delta_bps": 3.4,
+          "delta_pct": 3.8,
           "ic80_min_bps": 68.9,
-          "ic80_max_bps": 117.7,
-          "banda_erro_bps": 24.4,
-          "banda_erro_pct": 26.8,
-          "mae_backtest_bps": 4.7,
-          "acerto_direcional_pct": 36.4,
+          "ic80_max_bps": 120.4,
+          "banda_erro_bps": 25.7,
+          "banda_erro_pct": 28.2,
+          "mae_backtest_bps": 4.9,
+          "acerto_direcional_pct": 39.4,
           "metodo": "Ridge + Newey-West HAC",
           "contribuicoes_bps": {
-            "fluxo_fundos": -0.4,
-            "saldo_tecnico": 2.3,
-            "pressao_pf": -1.2,
-            "macro_curva": -0.1,
-            "reversao_media": 2.2
+            "fluxo_fundos": 0.4,
+            "saldo_tecnico": 0.8,
+            "pressao_pf": -0.0,
+            "macro_curva": 0.3,
+            "reversao_media": 2.5
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -0.41,
-            "beta_primario_100pct": 0.96,
-            "beta_juros_100bps": 0.05
+            "beta_captacao_100pct": -0.29,
+            "beta_primario_100pct": 0.29,
+            "beta_juros_100bps": -0.2
           }
         },
         "90D": {
-          "spread_projetado_bps": 95.8,
-          "delta_bps": 4.6,
-          "delta_pct": 5.1,
-          "ic80_min_bps": 70.5,
-          "ic80_max_bps": 121.2,
-          "banda_erro_bps": 25.4,
-          "banda_erro_pct": 27.8,
-          "mae_backtest_bps": 4.6,
-          "acerto_direcional_pct": 33.3,
+          "spread_projetado_bps": 97.4,
+          "delta_bps": 6.2,
+          "delta_pct": 6.8,
+          "ic80_min_bps": 71.1,
+          "ic80_max_bps": 123.6,
+          "banda_erro_bps": 26.2,
+          "banda_erro_pct": 28.8,
+          "mae_backtest_bps": 4.7,
+          "acerto_direcional_pct": 38.9,
           "metodo": "Ridge + Newey-West HAC",
           "contribuicoes_bps": {
-            "fluxo_fundos": 6.2,
-            "saldo_tecnico": 0.0,
-            "pressao_pf": -0.5,
-            "macro_curva": -4.4,
+            "fluxo_fundos": 6.7,
+            "saldo_tecnico": 0.3,
+            "pressao_pf": 0.1,
+            "macro_curva": -4.2,
             "reversao_media": 5.2
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -1.95,
-            "beta_primario_100pct": 0.01,
-            "beta_juros_100bps": 3.01
+            "beta_captacao_100pct": -2.0,
+            "beta_primario_100pct": 0.12,
+            "beta_juros_100bps": 2.88
           }
         },
         "12M": {
           "spread_projetado_bps": 129.2,
           "delta_bps": 38.0,
           "delta_pct": 41.7,
-          "ic80_min_bps": 78.5,
-          "ic80_max_bps": 180.0,
-          "banda_erro_bps": 50.7,
-          "banda_erro_pct": 55.6,
+          "ic80_min_bps": 76.8,
+          "ic80_max_bps": 181.7,
+          "banda_erro_bps": 52.5,
+          "banda_erro_pct": 57.5,
           "mae_backtest_bps": null,
           "acerto_direcional_pct": null,
           "metodo": "Estrutural (Ornstein-Uhlenbeck + Técnico)",
@@ -315,9 +315,9 @@
             "reversao_media": 3.0
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -2.63,
-            "beta_primario_100pct": 0.01,
-            "beta_juros_100bps": 3.76
+            "beta_captacao_100pct": -2.7,
+            "beta_primario_100pct": 0.16,
+            "beta_juros_100bps": 3.6
           }
         }
       }
@@ -330,61 +330,61 @@
       "media_historica_bps": 160.0,
       "horizontes": {
         "30D": {
-          "spread_projetado_bps": 183.2,
-          "delta_bps": -20.5,
-          "delta_pct": -10.1,
-          "ic80_min_bps": 102.9,
-          "ic80_max_bps": 263.5,
-          "banda_erro_bps": 80.3,
-          "banda_erro_pct": 39.4,
+          "spread_projetado_bps": 182.0,
+          "delta_bps": -21.7,
+          "delta_pct": -10.6,
+          "ic80_min_bps": 101.4,
+          "ic80_max_bps": 262.7,
+          "banda_erro_bps": 80.6,
+          "banda_erro_pct": 39.6,
           "mae_backtest_bps": 16.0,
           "acerto_direcional_pct": 66.7,
           "metodo": "Ridge + Newey-West HAC",
           "contribuicoes_bps": {
-            "fluxo_fundos": -22.6,
-            "saldo_tecnico": 0.3,
-            "pressao_pf": -1.1,
-            "macro_curva": 4.2,
-            "reversao_media": -10.2
+            "fluxo_fundos": -24.9,
+            "saldo_tecnico": -0.7,
+            "pressao_pf": 0.0,
+            "macro_curva": 5.0,
+            "reversao_media": -10.3
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 6.97,
-            "beta_primario_100pct": 0.13,
-            "beta_juros_100bps": -4.07
+            "beta_captacao_100pct": 7.3,
+            "beta_primario_100pct": -0.24,
+            "beta_juros_100bps": -4.92
           }
         },
         "90D": {
-          "spread_projetado_bps": 177.5,
-          "delta_bps": -26.2,
-          "delta_pct": -12.9,
-          "ic80_min_bps": 75.7,
-          "ic80_max_bps": 279.2,
-          "banda_erro_bps": 101.8,
-          "banda_erro_pct": 50.0,
-          "mae_backtest_bps": 24.3,
+          "spread_projetado_bps": 176.3,
+          "delta_bps": -27.4,
+          "delta_pct": -13.4,
+          "ic80_min_bps": 64.6,
+          "ic80_max_bps": 288.0,
+          "banda_erro_bps": 111.7,
+          "banda_erro_pct": 54.8,
+          "mae_backtest_bps": 23.7,
           "acerto_direcional_pct": 83.3,
           "metodo": "Ridge + Newey-West HAC",
           "contribuicoes_bps": {
-            "fluxo_fundos": -10.8,
-            "saldo_tecnico": -3.1,
-            "pressao_pf": -6.7,
-            "macro_curva": -14.1,
-            "reversao_media": -22.0
+            "fluxo_fundos": -14.4,
+            "saldo_tecnico": -8.9,
+            "pressao_pf": 0.5,
+            "macro_curva": -13.2,
+            "reversao_media": -21.8
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 4.09,
-            "beta_primario_100pct": -1.27,
-            "beta_juros_100bps": 13.76
+            "beta_captacao_100pct": 5.95,
+            "beta_primario_100pct": -3.17,
+            "beta_juros_100bps": 12.92
           }
         },
         "12M": {
           "spread_projetado_bps": 213.7,
           "delta_bps": 10.0,
           "delta_pct": 4.9,
-          "ic80_min_bps": 10.2,
-          "ic80_max_bps": 417.2,
-          "banda_erro_bps": 203.5,
-          "banda_erro_pct": 99.9,
+          "ic80_min_bps": -9.7,
+          "ic80_max_bps": 437.0,
+          "banda_erro_bps": 223.4,
+          "banda_erro_pct": 109.7,
           "mae_backtest_bps": null,
           "acerto_direcional_pct": null,
           "metodo": "Estrutural (Ornstein-Uhlenbeck + Técnico)",
@@ -396,9 +396,9 @@
             "reversao_media": -25.0
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 5.52,
-            "beta_primario_100pct": -1.71,
-            "beta_juros_100bps": 17.2
+            "beta_captacao_100pct": 8.03,
+            "beta_primario_100pct": -4.28,
+            "beta_juros_100bps": 16.15
           }
         }
       }
@@ -411,61 +411,61 @@
       "media_historica_bps": 169.8,
       "horizontes": {
         "30D": {
-          "spread_projetado_bps": 227.5,
-          "delta_bps": -8.0,
-          "delta_pct": -3.4,
-          "ic80_min_bps": 162.7,
-          "ic80_max_bps": 292.3,
-          "banda_erro_bps": 64.8,
-          "banda_erro_pct": 27.5,
+          "spread_projetado_bps": 225.1,
+          "delta_bps": -10.5,
+          "delta_pct": -4.5,
+          "ic80_min_bps": 160.9,
+          "ic80_max_bps": 289.3,
+          "banda_erro_bps": 64.2,
+          "banda_erro_pct": 27.3,
           "mae_backtest_bps": 16.1,
-          "acerto_direcional_pct": 63.6,
+          "acerto_direcional_pct": 60.6,
           "metodo": "Ridge + Newey-West HAC",
           "contribuicoes_bps": {
-            "fluxo_fundos": -8.7,
-            "saldo_tecnico": 2.2,
-            "pressao_pf": 1.8,
-            "macro_curva": -5.6,
-            "reversao_media": -5.9
+            "fluxo_fundos": -7.7,
+            "saldo_tecnico": 1.0,
+            "pressao_pf": -0.5,
+            "macro_curva": -5.8,
+            "reversao_media": -5.3
           },
           "sensibilidades": {
-            "beta_captacao_100pct": 2.17,
-            "beta_primario_100pct": 0.92,
-            "beta_juros_100bps": 3.86
+            "beta_captacao_100pct": 2.02,
+            "beta_primario_100pct": 0.35,
+            "beta_juros_100bps": 3.97
           }
         },
         "90D": {
-          "spread_projetado_bps": 264.3,
-          "delta_bps": 28.8,
-          "delta_pct": 12.2,
-          "ic80_min_bps": 194.9,
-          "ic80_max_bps": 333.7,
-          "banda_erro_bps": 69.4,
-          "banda_erro_pct": 29.4,
-          "mae_backtest_bps": 17.5,
+          "spread_projetado_bps": 259.5,
+          "delta_bps": 23.9,
+          "delta_pct": 10.1,
+          "ic80_min_bps": 196.8,
+          "ic80_max_bps": 322.1,
+          "banda_erro_bps": 62.7,
+          "banda_erro_pct": 26.6,
+          "mae_backtest_bps": 16.1,
           "acerto_direcional_pct": 83.3,
           "metodo": "Ridge + Newey-West HAC",
           "contribuicoes_bps": {
-            "fluxo_fundos": 12.3,
-            "saldo_tecnico": 5.4,
-            "pressao_pf": 3.3,
-            "macro_curva": -9.7,
-            "reversao_media": -13.5
+            "fluxo_fundos": 13.4,
+            "saldo_tecnico": 4.1,
+            "pressao_pf": -1.5,
+            "macro_curva": -8.5,
+            "reversao_media": -12.0
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -5.1,
-            "beta_primario_100pct": 2.21,
-            "beta_juros_100bps": 6.62
+            "beta_captacao_100pct": -4.7,
+            "beta_primario_100pct": 1.45,
+            "beta_juros_100bps": 5.84
           }
         },
         "12M": {
           "spread_projetado_bps": 232.9,
           "delta_bps": -2.7,
           "delta_pct": -1.1,
-          "ic80_min_bps": 94.2,
-          "ic80_max_bps": 371.7,
-          "banda_erro_bps": 138.7,
-          "banda_erro_pct": 58.9,
+          "ic80_min_bps": 107.5,
+          "ic80_max_bps": 358.3,
+          "banda_erro_bps": 125.4,
+          "banda_erro_pct": 53.2,
           "mae_backtest_bps": null,
           "acerto_direcional_pct": null,
           "metodo": "Estrutural (Ornstein-Uhlenbeck + Técnico)",
@@ -477,9 +477,9 @@
             "reversao_media": -37.7
           },
           "sensibilidades": {
-            "beta_captacao_100pct": -6.88,
-            "beta_primario_100pct": 2.98,
-            "beta_juros_100bps": 8.28
+            "beta_captacao_100pct": -6.35,
+            "beta_primario_100pct": 1.96,
+            "beta_juros_100bps": 7.3
           }
         }
       }
@@ -1747,16 +1747,1278 @@
       "cricra_cdi": 235.6
     }
   ],
+  "historico_fundos": [
+    {
+      "date": "2026-04-07",
+      "pl_bi": 2747.66,
+      "captacao_dia_bi": 2.844,
+      "captacao_21d_bi": 8.05,
+      "n_fundos": 3150
+    },
+    {
+      "date": "2026-04-08",
+      "pl_bi": 2773.96,
+      "captacao_dia_bi": 24.311,
+      "captacao_21d_bi": 34.17,
+      "n_fundos": 3150
+    },
+    {
+      "date": "2026-04-09",
+      "pl_bi": 2773.11,
+      "captacao_dia_bi": -1.854,
+      "captacao_21d_bi": 31.63,
+      "n_fundos": 3150
+    },
+    {
+      "date": "2026-04-10",
+      "pl_bi": 2774.22,
+      "captacao_dia_bi": -0.219,
+      "captacao_21d_bi": 27.16,
+      "n_fundos": 3151
+    },
+    {
+      "date": "2026-04-13",
+      "pl_bi": 2774.41,
+      "captacao_dia_bi": -1.75,
+      "captacao_21d_bi": 23.14,
+      "n_fundos": 3150
+    },
+    {
+      "date": "2026-04-14",
+      "pl_bi": 2773.95,
+      "captacao_dia_bi": -1.832,
+      "captacao_21d_bi": 20.96,
+      "n_fundos": 3154
+    },
+    {
+      "date": "2026-04-15",
+      "pl_bi": 2772.98,
+      "captacao_dia_bi": -1.825,
+      "captacao_21d_bi": 19.87,
+      "n_fundos": 3155
+    },
+    {
+      "date": "2026-04-16",
+      "pl_bi": 2775.62,
+      "captacao_dia_bi": 1.508,
+      "captacao_21d_bi": 16.64,
+      "n_fundos": 3156
+    },
+    {
+      "date": "2026-04-17",
+      "pl_bi": 2773.53,
+      "captacao_dia_bi": -4.168,
+      "captacao_21d_bi": 11.14,
+      "n_fundos": 3160
+    },
+    {
+      "date": "2026-04-20",
+      "pl_bi": 2765.37,
+      "captacao_dia_bi": -8.721,
+      "captacao_21d_bi": 1.78,
+      "n_fundos": 3160
+    },
+    {
+      "date": "2026-04-22",
+      "pl_bi": 2769.0,
+      "captacao_dia_bi": 1.411,
+      "captacao_21d_bi": 8.78,
+      "n_fundos": 3164
+    },
+    {
+      "date": "2026-04-23",
+      "pl_bi": 2769.53,
+      "captacao_dia_bi": -0.214,
+      "captacao_21d_bi": 7.78,
+      "n_fundos": 3166
+    },
+    {
+      "date": "2026-04-24",
+      "pl_bi": 2770.86,
+      "captacao_dia_bi": 0.741,
+      "captacao_21d_bi": 5.38,
+      "n_fundos": 3166
+    },
+    {
+      "date": "2026-04-27",
+      "pl_bi": 2768.16,
+      "captacao_dia_bi": -4.391,
+      "captacao_21d_bi": 3.12,
+      "n_fundos": 3170
+    },
+    {
+      "date": "2026-04-28",
+      "pl_bi": 2768.86,
+      "captacao_dia_bi": -0.435,
+      "captacao_21d_bi": 2.15,
+      "n_fundos": 3174
+    },
+    {
+      "date": "2026-04-29",
+      "pl_bi": 2767.17,
+      "captacao_dia_bi": -2.495,
+      "captacao_21d_bi": 2.33,
+      "n_fundos": 3179
+    },
+    {
+      "date": "2026-04-30",
+      "pl_bi": 2765.72,
+      "captacao_dia_bi": -3.529,
+      "captacao_21d_bi": 1.89,
+      "n_fundos": 3186
+    },
+    {
+      "date": "2026-05-04",
+      "pl_bi": 2764.14,
+      "captacao_dia_bi": -2.4,
+      "captacao_21d_bi": -7.5,
+      "n_fundos": 3187
+    },
+    {
+      "date": "2026-05-05",
+      "pl_bi": 2766.55,
+      "captacao_dia_bi": 0.715,
+      "captacao_21d_bi": -5.77,
+      "n_fundos": 3186
+    },
+    {
+      "date": "2026-05-06",
+      "pl_bi": 2769.07,
+      "captacao_dia_bi": 0.586,
+      "captacao_21d_bi": -4.89,
+      "n_fundos": 3189
+    },
+    {
+      "date": "2026-05-07",
+      "pl_bi": 2769.67,
+      "captacao_dia_bi": -0.968,
+      "captacao_21d_bi": -2.69,
+      "n_fundos": 3192
+    },
+    {
+      "date": "2026-05-08",
+      "pl_bi": 2771.18,
+      "captacao_dia_bi": -0.255,
+      "captacao_21d_bi": -5.79,
+      "n_fundos": 3198
+    },
+    {
+      "date": "2026-05-11",
+      "pl_bi": 2770.46,
+      "captacao_dia_bi": -2.225,
+      "captacao_21d_bi": -32.32,
+      "n_fundos": 3200
+    },
+    {
+      "date": "2026-05-12",
+      "pl_bi": 2778.13,
+      "captacao_dia_bi": 5.971,
+      "captacao_21d_bi": -24.5,
+      "n_fundos": 3201
+    },
+    {
+      "date": "2026-05-13",
+      "pl_bi": 2780.66,
+      "captacao_dia_bi": 1.739,
+      "captacao_21d_bi": -22.54,
+      "n_fundos": 3200
+    },
+    {
+      "date": "2026-05-14",
+      "pl_bi": 2779.48,
+      "captacao_dia_bi": -3.092,
+      "captacao_21d_bi": -23.88,
+      "n_fundos": 3202
+    },
+    {
+      "date": "2026-05-15",
+      "pl_bi": 2778.69,
+      "captacao_dia_bi": -1.044,
+      "captacao_21d_bi": -23.09,
+      "n_fundos": 3201
+    },
+    {
+      "date": "2026-05-18",
+      "pl_bi": 2781.06,
+      "captacao_dia_bi": -0.063,
+      "captacao_21d_bi": -21.33,
+      "n_fundos": 3205
+    },
+    {
+      "date": "2026-05-19",
+      "pl_bi": 2782.62,
+      "captacao_dia_bi": 0.55,
+      "captacao_21d_bi": -22.29,
+      "n_fundos": 3209
+    },
+    {
+      "date": "2026-05-20",
+      "pl_bi": 2778.61,
+      "captacao_dia_bi": -5.702,
+      "captacao_21d_bi": -23.82,
+      "n_fundos": 3210
+    },
+    {
+      "date": "2026-05-21",
+      "pl_bi": 2781.11,
+      "captacao_dia_bi": 0.892,
+      "captacao_21d_bi": -14.21,
+      "n_fundos": 3210
+    },
+    {
+      "date": "2026-05-22",
+      "pl_bi": 2782.11,
+      "captacao_dia_bi": -0.533,
+      "captacao_21d_bi": -16.15,
+      "n_fundos": 3213
+    },
+    {
+      "date": "2026-05-25",
+      "pl_bi": 2767.37,
+      "captacao_dia_bi": -3.957,
+      "captacao_21d_bi": -19.9,
+      "n_fundos": 3190
+    },
+    {
+      "date": "2026-05-26",
+      "pl_bi": 2781.94,
+      "captacao_dia_bi": 0.245,
+      "captacao_21d_bi": -20.39,
+      "n_fundos": 3220
+    },
+    {
+      "date": "2026-05-27",
+      "pl_bi": 2780.34,
+      "captacao_dia_bi": -2.712,
+      "captacao_21d_bi": -18.71,
+      "n_fundos": 3221
+    },
+    {
+      "date": "2026-05-28",
+      "pl_bi": 2775.47,
+      "captacao_dia_bi": -6.568,
+      "captacao_21d_bi": -24.85,
+      "n_fundos": 3222
+    },
+    {
+      "date": "2026-05-29",
+      "pl_bi": 2771.35,
+      "captacao_dia_bi": -5.91,
+      "captacao_21d_bi": -28.26,
+      "n_fundos": 3229
+    },
+    {
+      "date": "2026-06-01",
+      "pl_bi": 2770.2,
+      "captacao_dia_bi": -2.331,
+      "captacao_21d_bi": -27.06,
+      "n_fundos": 3230
+    },
+    {
+      "date": "2026-06-02",
+      "pl_bi": 2772.81,
+      "captacao_dia_bi": 1.04,
+      "captacao_21d_bi": -23.62,
+      "n_fundos": 3232
+    },
+    {
+      "date": "2026-06-03",
+      "pl_bi": 2768.16,
+      "captacao_dia_bi": -5.653,
+      "captacao_21d_bi": -29.99,
+      "n_fundos": 3233
+    },
+    {
+      "date": "2026-06-05",
+      "pl_bi": 2767.39,
+      "captacao_dia_bi": -0.76,
+      "captacao_21d_bi": -31.34,
+      "n_fundos": 3233
+    },
+    {
+      "date": "2026-06-08",
+      "pl_bi": 2771.13,
+      "captacao_dia_bi": 2.776,
+      "captacao_21d_bi": -27.59,
+      "n_fundos": 3233
+    },
+    {
+      "date": "2026-06-09",
+      "pl_bi": 2777.05,
+      "captacao_dia_bi": 4.391,
+      "captacao_21d_bi": -22.95,
+      "n_fundos": 3235
+    },
+    {
+      "date": "2026-06-10",
+      "pl_bi": 2776.53,
+      "captacao_dia_bi": -2.885,
+      "captacao_21d_bi": -23.61,
+      "n_fundos": 3239
+    },
+    {
+      "date": "2026-06-11",
+      "pl_bi": 2783.55,
+      "captacao_dia_bi": 4.047,
+      "captacao_21d_bi": -25.53,
+      "n_fundos": 3243
+    },
+    {
+      "date": "2026-06-12",
+      "pl_bi": 2784.09,
+      "captacao_dia_bi": -0.848,
+      "captacao_21d_bi": -28.12,
+      "n_fundos": 3238
+    },
+    {
+      "date": "2026-06-15",
+      "pl_bi": 2783.67,
+      "captacao_dia_bi": -2.866,
+      "captacao_21d_bi": -27.89,
+      "n_fundos": 3240
+    },
+    {
+      "date": "2026-06-16",
+      "pl_bi": 2790.65,
+      "captacao_dia_bi": 4.911,
+      "captacao_21d_bi": -21.94,
+      "n_fundos": 3243
+    },
+    {
+      "date": "2026-06-17",
+      "pl_bi": 2793.79,
+      "captacao_dia_bi": 2.2,
+      "captacao_21d_bi": -19.67,
+      "n_fundos": 3242
+    },
+    {
+      "date": "2026-06-18",
+      "pl_bi": 2795.11,
+      "captacao_dia_bi": -0.345,
+      "captacao_21d_bi": -20.57,
+      "n_fundos": 3251
+    },
+    {
+      "date": "2026-06-19",
+      "pl_bi": 2789.67,
+      "captacao_dia_bi": -4.053,
+      "captacao_21d_bi": -18.92,
+      "n_fundos": 3247
+    },
+    {
+      "date": "2026-06-22",
+      "pl_bi": 2789.52,
+      "captacao_dia_bi": -3.128,
+      "captacao_21d_bi": -22.94,
+      "n_fundos": 3249
+    },
+    {
+      "date": "2026-06-23",
+      "pl_bi": 2794.79,
+      "captacao_dia_bi": 4.97,
+      "captacao_21d_bi": -17.44,
+      "n_fundos": 3256
+    },
+    {
+      "date": "2026-06-24",
+      "pl_bi": 2799.21,
+      "captacao_dia_bi": 0.92,
+      "captacao_21d_bi": -12.56,
+      "n_fundos": 3262
+    },
+    {
+      "date": "2026-06-25",
+      "pl_bi": 2799.07,
+      "captacao_dia_bi": -0.98,
+      "captacao_21d_bi": -13.78,
+      "n_fundos": 3257
+    },
+    {
+      "date": "2026-06-26",
+      "pl_bi": 2800.29,
+      "captacao_dia_bi": 0.208,
+      "captacao_21d_bi": -10.86,
+      "n_fundos": 3266
+    },
+    {
+      "date": "2026-06-29",
+      "pl_bi": 2799.92,
+      "captacao_dia_bi": -3.275,
+      "captacao_21d_bi": -7.57,
+      "n_fundos": 3273
+    },
+    {
+      "date": "2026-06-30",
+      "pl_bi": 2804.96,
+      "captacao_dia_bi": 3.606,
+      "captacao_21d_bi": 1.94,
+      "n_fundos": 3273
+    },
+    {
+      "date": "2026-07-01",
+      "pl_bi": 2809.64,
+      "captacao_dia_bi": 4.625,
+      "captacao_21d_bi": 8.9,
+      "n_fundos": 3277
+    },
+    {
+      "date": "2026-07-02",
+      "pl_bi": 2811.7,
+      "captacao_dia_bi": 0.788,
+      "captacao_21d_bi": 8.65,
+      "n_fundos": 3279
+    },
+    {
+      "date": "2026-07-03",
+      "pl_bi": 2813.33,
+      "captacao_dia_bi": -0.292,
+      "captacao_21d_bi": 14.01,
+      "n_fundos": 3279
+    },
+    {
+      "date": "2026-07-06",
+      "pl_bi": 2812.55,
+      "captacao_dia_bi": -2.525,
+      "captacao_21d_bi": 12.24,
+      "n_fundos": 3281
+    },
+    {
+      "date": "2026-07-07",
+      "pl_bi": 2817.85,
+      "captacao_dia_bi": 4.884,
+      "captacao_21d_bi": 14.35,
+      "n_fundos": 3279
+    },
+    {
+      "date": "2026-07-08",
+      "pl_bi": 2822.17,
+      "captacao_dia_bi": 1.341,
+      "captacao_21d_bi": 11.3,
+      "n_fundos": 3284
+    },
+    {
+      "date": "2026-07-09",
+      "pl_bi": 2823.74,
+      "captacao_dia_bi": -0.154,
+      "captacao_21d_bi": 14.03,
+      "n_fundos": 3278
+    },
+    {
+      "date": "2026-07-10",
+      "pl_bi": 2825.36,
+      "captacao_dia_bi": -0.894,
+      "captacao_21d_bi": 9.09,
+      "n_fundos": 3283
+    },
+    {
+      "date": "2026-07-13",
+      "pl_bi": 2828.56,
+      "captacao_dia_bi": 1.215,
+      "captacao_21d_bi": 11.16,
+      "n_fundos": 3290
+    },
+    {
+      "date": "2026-07-14",
+      "pl_bi": 2834.45,
+      "captacao_dia_bi": 3.445,
+      "captacao_21d_bi": 17.47,
+      "n_fundos": 3297
+    },
+    {
+      "date": "2026-07-15",
+      "pl_bi": 2833.64,
+      "captacao_dia_bi": -0.739,
+      "captacao_21d_bi": 11.82,
+      "n_fundos": 3291
+    },
+    {
+      "date": "2026-07-16",
+      "pl_bi": 2838.62,
+      "captacao_dia_bi": 3.16,
+      "captacao_21d_bi": 12.78,
+      "n_fundos": 3297
+    },
+    {
+      "date": "2026-07-17",
+      "pl_bi": 2842.78,
+      "captacao_dia_bi": 3.24,
+      "captacao_21d_bi": 16.36,
+      "n_fundos": 3297
+    },
+    {
+      "date": "2026-07-20",
+      "pl_bi": 2835.83,
+      "captacao_dia_bi": -7.943,
+      "captacao_21d_bi": 12.47,
+      "n_fundos": 3299
+    },
+    {
+      "date": "2026-07-21",
+      "pl_bi": 2842.34,
+      "captacao_dia_bi": 4.073,
+      "captacao_21d_bi": 19.67,
+      "n_fundos": 3303
+    },
+    {
+      "date": "2026-07-22",
+      "pl_bi": 2845.07,
+      "captacao_dia_bi": 0.926,
+      "captacao_21d_bi": 15.63,
+      "n_fundos": 3304
+    },
+    {
+      "date": "2026-07-23",
+      "pl_bi": 2848.5,
+      "captacao_dia_bi": 1.945,
+      "captacao_21d_bi": 16.65,
+      "n_fundos": 3305
+    },
+    {
+      "date": "2026-07-24",
+      "pl_bi": 2849.6,
+      "captacao_dia_bi": 0.273,
+      "captacao_21d_bi": 17.91,
+      "n_fundos": 3305
+    },
+    {
+      "date": "2026-07-27",
+      "pl_bi": 2849.83,
+      "captacao_dia_bi": -2.623,
+      "captacao_21d_bi": 15.08,
+      "n_fundos": 3315
+    },
+    {
+      "date": "2026-07-28",
+      "pl_bi": 2854.64,
+      "captacao_dia_bi": 3.557,
+      "captacao_21d_bi": 21.91,
+      "n_fundos": 3316
+    },
+    {
+      "date": "2026-07-29",
+      "pl_bi": 2854.23,
+      "captacao_dia_bi": -1.266,
+      "captacao_21d_bi": 17.04,
+      "n_fundos": 3319
+    },
+    {
+      "date": "2026-07-30",
+      "pl_bi": 2852.39,
+      "captacao_dia_bi": -3.932,
+      "captacao_21d_bi": 8.48,
+      "n_fundos": 3321
+    },
+    {
+      "date": "2026-07-31",
+      "pl_bi": 2855.95,
+      "captacao_dia_bi": 1.893,
+      "captacao_21d_bi": 9.59,
+      "n_fundos": 3323
+    },
+    {
+      "date": "2026-08-03",
+      "pl_bi": 2854.66,
+      "captacao_dia_bi": -2.547,
+      "captacao_21d_bi": 7.33,
+      "n_fundos": 3323
+    },
+    {
+      "date": "2026-08-04",
+      "pl_bi": 2858.77,
+      "captacao_dia_bi": 2.018,
+      "captacao_21d_bi": 11.87,
+      "n_fundos": 3326
+    },
+    {
+      "date": "2026-08-05",
+      "pl_bi": 2856.22,
+      "captacao_dia_bi": -2.038,
+      "captacao_21d_bi": 4.95,
+      "n_fundos": 3326
+    },
+    {
+      "date": "2026-08-06",
+      "pl_bi": 2865.45,
+      "captacao_dia_bi": 8.048,
+      "captacao_21d_bi": 11.66,
+      "n_fundos": 3328
+    },
+    {
+      "date": "2026-08-07",
+      "pl_bi": 2868.52,
+      "captacao_dia_bi": 1.051,
+      "captacao_21d_bi": 12.86,
+      "n_fundos": 3324
+    },
+    {
+      "date": "2026-08-10",
+      "pl_bi": 2870.24,
+      "captacao_dia_bi": -1.13,
+      "captacao_21d_bi": 12.63,
+      "n_fundos": 3328
+    },
+    {
+      "date": "2026-08-11",
+      "pl_bi": 2878.82,
+      "captacao_dia_bi": 6.498,
+      "captacao_21d_bi": 17.91,
+      "n_fundos": 3332
+    },
+    {
+      "date": "2026-08-12",
+      "pl_bi": 2881.38,
+      "captacao_dia_bi": 1.019,
+      "captacao_21d_bi": 15.49,
+      "n_fundos": 3337
+    },
+    {
+      "date": "2026-08-13",
+      "pl_bi": 2885.18,
+      "captacao_dia_bi": 2.898,
+      "captacao_21d_bi": 19.12,
+      "n_fundos": 3341
+    },
+    {
+      "date": "2026-08-14",
+      "pl_bi": 2887.16,
+      "captacao_dia_bi": 0.664,
+      "captacao_21d_bi": 16.63,
+      "n_fundos": 3343
+    },
+    {
+      "date": "2026-08-17",
+      "pl_bi": 2879.68,
+      "captacao_dia_bi": 2.469,
+      "captacao_21d_bi": 15.86,
+      "n_fundos": 3341
+    },
+    {
+      "date": "2026-08-18",
+      "pl_bi": 2896.4,
+      "captacao_dia_bi": 5.795,
+      "captacao_21d_bi": 29.59,
+      "n_fundos": 3336
+    },
+    {
+      "date": "2026-08-19",
+      "pl_bi": 2891.89,
+      "captacao_dia_bi": -0.425,
+      "captacao_21d_bi": 25.09,
+      "n_fundos": 3316
+    },
+    {
+      "date": "2026-08-20",
+      "pl_bi": 2897.61,
+      "captacao_dia_bi": -3.451,
+      "captacao_21d_bi": 20.72,
+      "n_fundos": 3342
+    },
+    {
+      "date": "2026-08-21",
+      "pl_bi": 2901.4,
+      "captacao_dia_bi": 2.329,
+      "captacao_21d_bi": 21.1,
+      "n_fundos": 3346
+    },
+    {
+      "date": "2026-08-24",
+      "pl_bi": 2902.31,
+      "captacao_dia_bi": -0.945,
+      "captacao_21d_bi": 19.88,
+      "n_fundos": 3350
+    },
+    {
+      "date": "2026-08-25",
+      "pl_bi": 2902.9,
+      "captacao_dia_bi": -0.309,
+      "captacao_21d_bi": 22.2,
+      "n_fundos": 3348
+    },
+    {
+      "date": "2026-08-26",
+      "pl_bi": 2906.31,
+      "captacao_dia_bi": 1.398,
+      "captacao_21d_bi": 20.04,
+      "n_fundos": 3351
+    },
+    {
+      "date": "2026-08-27",
+      "pl_bi": 2905.11,
+      "captacao_dia_bi": -2.856,
+      "captacao_21d_bi": 18.45,
+      "n_fundos": 3351
+    },
+    {
+      "date": "2026-08-28",
+      "pl_bi": 2903.11,
+      "captacao_dia_bi": -2.399,
+      "captacao_21d_bi": 19.98,
+      "n_fundos": 3347
+    },
+    {
+      "date": "2026-08-31",
+      "pl_bi": 2904.29,
+      "captacao_dia_bi": 0.952,
+      "captacao_21d_bi": 19.04,
+      "n_fundos": 3352
+    },
+    {
+      "date": "2026-09-01",
+      "pl_bi": 2910.7,
+      "captacao_dia_bi": 3.031,
+      "captacao_21d_bi": 24.62,
+      "n_fundos": 3354
+    },
+    {
+      "date": "2026-09-02",
+      "pl_bi": 2913.03,
+      "captacao_dia_bi": 0.034,
+      "captacao_21d_bi": 22.63,
+      "n_fundos": 3354
+    },
+    {
+      "date": "2026-09-03",
+      "pl_bi": 2913.92,
+      "captacao_dia_bi": -0.07,
+      "captacao_21d_bi": 24.6,
+      "n_fundos": 3356
+    },
+    {
+      "date": "2026-09-04",
+      "pl_bi": 2914.11,
+      "captacao_dia_bi": -0.942,
+      "captacao_21d_bi": 15.61,
+      "n_fundos": 3355
+    },
+    {
+      "date": "2026-09-08",
+      "pl_bi": 2915.43,
+      "captacao_dia_bi": -1.695,
+      "captacao_21d_bi": 12.86,
+      "n_fundos": 3359
+    },
+    {
+      "date": "2026-09-09",
+      "pl_bi": 2923.25,
+      "captacao_dia_bi": 6.478,
+      "captacao_21d_bi": 20.47,
+      "n_fundos": 3360
+    },
+    {
+      "date": "2026-09-10",
+      "pl_bi": 2922.58,
+      "captacao_dia_bi": -2.467,
+      "captacao_21d_bi": 11.51,
+      "n_fundos": 3360
+    },
+    {
+      "date": "2026-09-11",
+      "pl_bi": 2923.73,
+      "captacao_dia_bi": 1.293,
+      "captacao_21d_bi": 11.78,
+      "n_fundos": 3359
+    },
+    {
+      "date": "2026-09-14",
+      "pl_bi": 2922.17,
+      "captacao_dia_bi": -2.244,
+      "captacao_21d_bi": 6.64,
+      "n_fundos": 3361
+    },
+    {
+      "date": "2026-09-15",
+      "pl_bi": 2925.57,
+      "captacao_dia_bi": 0.938,
+      "captacao_21d_bi": 6.91,
+      "n_fundos": 3363
+    },
+    {
+      "date": "2026-09-16",
+      "pl_bi": 2929.25,
+      "captacao_dia_bi": 2.396,
+      "captacao_21d_bi": 6.84,
+      "n_fundos": 3363
+    },
+    {
+      "date": "2026-09-17",
+      "pl_bi": 2932.96,
+      "captacao_dia_bi": 2.125,
+      "captacao_21d_bi": 3.17,
+      "n_fundos": 3368
+    },
+    {
+      "date": "2026-09-18",
+      "pl_bi": 2930.4,
+      "captacao_dia_bi": -3.799,
+      "captacao_21d_bi": -0.2,
+      "n_fundos": 3369
+    },
+    {
+      "date": "2026-09-21",
+      "pl_bi": 2927.28,
+      "captacao_dia_bi": -2.869,
+      "captacao_21d_bi": 0.38,
+      "n_fundos": 3371
+    },
+    {
+      "date": "2026-09-22",
+      "pl_bi": 2931.72,
+      "captacao_dia_bi": 2.162,
+      "captacao_21d_bi": 0.21,
+      "n_fundos": 3372
+    },
+    {
+      "date": "2026-09-23",
+      "pl_bi": 2933.07,
+      "captacao_dia_bi": 0.063,
+      "captacao_21d_bi": 1.22,
+      "n_fundos": 3373
+    },
+    {
+      "date": "2026-09-24",
+      "pl_bi": 2933.2,
+      "captacao_dia_bi": -0.342,
+      "captacao_21d_bi": 1.19,
+      "n_fundos": 3372
+    },
+    {
+      "date": "2026-09-25",
+      "pl_bi": 2928.61,
+      "captacao_dia_bi": -3.797,
+      "captacao_21d_bi": -4.01,
+      "n_fundos": 3373
+    },
+    {
+      "date": "2026-09-28",
+      "pl_bi": 2926.81,
+      "captacao_dia_bi": -2.593,
+      "captacao_21d_bi": -3.75,
+      "n_fundos": 3373
+    },
+    {
+      "date": "2026-09-29",
+      "pl_bi": 2929.71,
+      "captacao_dia_bi": -0.17,
+      "captacao_21d_bi": -1.52,
+      "n_fundos": 3375
+    },
+    {
+      "date": "2026-09-30",
+      "pl_bi": 2931.06,
+      "captacao_dia_bi": 2.04,
+      "captacao_21d_bi": -0.43,
+      "n_fundos": 3377
+    },
+    {
+      "date": "2026-10-01",
+      "pl_bi": 2933.09,
+      "captacao_dia_bi": -0.33,
+      "captacao_21d_bi": -3.79,
+      "n_fundos": 3378
+    },
+    {
+      "date": "2026-10-02",
+      "pl_bi": 2935.4,
+      "captacao_dia_bi": 0.578,
+      "captacao_21d_bi": -3.25,
+      "n_fundos": 3378
+    },
+    {
+      "date": "2026-10-05",
+      "pl_bi": 2935.27,
+      "captacao_dia_bi": -6.493,
+      "captacao_21d_bi": -9.67,
+      "n_fundos": 3378
+    },
+    {
+      "date": "2026-10-06",
+      "pl_bi": 2939.86,
+      "captacao_dia_bi": 2.3,
+      "captacao_21d_bi": -6.43,
+      "n_fundos": 3380
+    },
+    {
+      "date": "2026-10-07",
+      "pl_bi": 2942.28,
+      "captacao_dia_bi": 1.093,
+      "captacao_21d_bi": -3.64,
+      "n_fundos": 3381
+    },
+    {
+      "date": "2026-10-08",
+      "pl_bi": 2943.36,
+      "captacao_dia_bi": 0.821,
+      "captacao_21d_bi": -9.29,
+      "n_fundos": 3381
+    },
+    {
+      "date": "2026-10-09",
+      "pl_bi": 2948.94,
+      "captacao_dia_bi": 1.392,
+      "captacao_21d_bi": -5.44,
+      "n_fundos": 3382
+    },
+    {
+      "date": "2026-10-13",
+      "pl_bi": 2944.89,
+      "captacao_dia_bi": -3.075,
+      "captacao_21d_bi": -9.8,
+      "n_fundos": 3381
+    },
+    {
+      "date": "2026-10-14",
+      "pl_bi": 2946.28,
+      "captacao_dia_bi": 1.684,
+      "captacao_21d_bi": -5.88,
+      "n_fundos": 3381
+    },
+    {
+      "date": "2026-10-15",
+      "pl_bi": 2947.51,
+      "captacao_dia_bi": -0.665,
+      "captacao_21d_bi": -7.48,
+      "n_fundos": 3381
+    },
+    {
+      "date": "2026-10-16",
+      "pl_bi": 2948.45,
+      "captacao_dia_bi": -0.169,
+      "captacao_21d_bi": -10.04,
+      "n_fundos": 3386
+    },
+    {
+      "date": "2026-10-19",
+      "pl_bi": 2946.52,
+      "captacao_dia_bi": -1.588,
+      "captacao_21d_bi": -13.76,
+      "n_fundos": 3386
+    },
+    {
+      "date": "2026-10-20",
+      "pl_bi": 2943.83,
+      "captacao_dia_bi": -6.409,
+      "captacao_21d_bi": -16.37,
+      "n_fundos": 3387
+    },
+    {
+      "date": "2026-10-21",
+      "pl_bi": 2946.59,
+      "captacao_dia_bi": 1.17,
+      "captacao_21d_bi": -12.33,
+      "n_fundos": 3391
+    },
+    {
+      "date": "2026-10-22",
+      "pl_bi": 2949.12,
+      "captacao_dia_bi": 0.704,
+      "captacao_21d_bi": -13.79,
+      "n_fundos": 3390
+    },
+    {
+      "date": "2026-10-23",
+      "pl_bi": 2951.58,
+      "captacao_dia_bi": -0.27,
+      "captacao_21d_bi": -14.12,
+      "n_fundos": 3391
+    },
+    {
+      "date": "2026-10-26",
+      "pl_bi": 2939.53,
+      "captacao_dia_bi": -5.336,
+      "captacao_21d_bi": -19.11,
+      "n_fundos": 3391
+    },
+    {
+      "date": "2026-10-27",
+      "pl_bi": 2944.83,
+      "captacao_dia_bi": 1.848,
+      "captacao_21d_bi": -13.47,
+      "n_fundos": 3392
+    },
+    {
+      "date": "2026-10-28",
+      "pl_bi": 2939.6,
+      "captacao_dia_bi": -7.064,
+      "captacao_21d_bi": -17.94,
+      "n_fundos": 3392
+    },
+    {
+      "date": "2026-10-29",
+      "pl_bi": 2940.73,
+      "captacao_dia_bi": -1.202,
+      "captacao_21d_bi": -18.97,
+      "n_fundos": 3392
+    },
+    {
+      "date": "2026-10-30",
+      "pl_bi": 2938.99,
+      "captacao_dia_bi": -2.477,
+      "captacao_21d_bi": -23.49,
+      "n_fundos": 3391
+    },
+    {
+      "date": "2026-11-03",
+      "pl_bi": 1709.08,
+      "captacao_dia_bi": 22.935,
+      "captacao_21d_bi": -0.22,
+      "n_fundos": 2012
+    },
+    {
+      "date": "2026-11-04",
+      "pl_bi": 1710.51,
+      "captacao_dia_bi": 0.375,
+      "captacao_21d_bi": -0.43,
+      "n_fundos": 2012
+    },
+    {
+      "date": "2026-11-05",
+      "pl_bi": 1706.29,
+      "captacao_dia_bi": -4.446,
+      "captacao_21d_bi": 1.62,
+      "n_fundos": 2012
+    },
+    {
+      "date": "2026-11-06",
+      "pl_bi": 1705.64,
+      "captacao_dia_bi": -1.061,
+      "captacao_21d_bi": -1.74,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-09",
+      "pl_bi": 1705.03,
+      "captacao_dia_bi": -1.518,
+      "captacao_21d_bi": -4.35,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-10",
+      "pl_bi": 1706.09,
+      "captacao_dia_bi": 0.366,
+      "captacao_21d_bi": -4.81,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-11",
+      "pl_bi": 1708.68,
+      "captacao_dia_bi": 2.004,
+      "captacao_21d_bi": -4.19,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-12",
+      "pl_bi": 1709.34,
+      "captacao_dia_bi": 0.521,
+      "captacao_21d_bi": -0.6,
+      "n_fundos": 2014
+    },
+    {
+      "date": "2026-11-13",
+      "pl_bi": 1711.55,
+      "captacao_dia_bi": 1.507,
+      "captacao_21d_bi": -0.77,
+      "n_fundos": 2014
+    },
+    {
+      "date": "2026-11-16",
+      "pl_bi": 1711.13,
+      "captacao_dia_bi": -0.617,
+      "captacao_21d_bi": -0.73,
+      "n_fundos": 2014
+    },
+    {
+      "date": "2026-11-17",
+      "pl_bi": 1714.16,
+      "captacao_dia_bi": 2.152,
+      "captacao_21d_bi": 1.59,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-18",
+      "pl_bi": 1714.08,
+      "captacao_dia_bi": -1.004,
+      "captacao_21d_bi": 2.18,
+      "n_fundos": 2014
+    },
+    {
+      "date": "2026-11-19",
+      "pl_bi": 1709.79,
+      "captacao_dia_bi": -4.99,
+      "captacao_21d_bi": 3.6,
+      "n_fundos": 2014
+    },
+    {
+      "date": "2026-11-23",
+      "pl_bi": 1707.17,
+      "captacao_dia_bi": -3.426,
+      "captacao_21d_bi": -1.0,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-24",
+      "pl_bi": 1708.05,
+      "captacao_dia_bi": 0.061,
+      "captacao_21d_bi": -1.64,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-25",
+      "pl_bi": 1706.32,
+      "captacao_dia_bi": -2.346,
+      "captacao_21d_bi": -3.72,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-26",
+      "pl_bi": 1703.95,
+      "captacao_dia_bi": -3.811,
+      "captacao_21d_bi": -2.19,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-11-27",
+      "pl_bi": 1701.41,
+      "captacao_dia_bi": -3.194,
+      "captacao_21d_bi": -7.24,
+      "n_fundos": 2011
+    },
+    {
+      "date": "2026-11-30",
+      "pl_bi": 1696.01,
+      "captacao_dia_bi": -7.181,
+      "captacao_21d_bi": -7.35,
+      "n_fundos": 2012
+    },
+    {
+      "date": "2026-12-01",
+      "pl_bi": 1696.48,
+      "captacao_dia_bi": 1.646,
+      "captacao_21d_bi": -4.5,
+      "n_fundos": 2011
+    },
+    {
+      "date": "2026-12-02",
+      "pl_bi": 1699.56,
+      "captacao_dia_bi": 0.114,
+      "captacao_21d_bi": -1.91,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-12-03",
+      "pl_bi": 1695.81,
+      "captacao_dia_bi": -4.446,
+      "captacao_21d_bi": -29.29,
+      "n_fundos": 2013
+    },
+    {
+      "date": "2026-12-04",
+      "pl_bi": 1692.54,
+      "captacao_dia_bi": -3.497,
+      "captacao_21d_bi": -33.17,
+      "n_fundos": 2012
+    },
+    {
+      "date": "2026-12-07",
+      "pl_bi": 1690.45,
+      "captacao_dia_bi": -3.208,
+      "captacao_21d_bi": -31.93,
+      "n_fundos": 2011
+    },
+    {
+      "date": "2026-12-08",
+      "pl_bi": 1692.98,
+      "captacao_dia_bi": 1.95,
+      "captacao_21d_bi": -28.92,
+      "n_fundos": 2009
+    },
+    {
+      "date": "2026-12-09",
+      "pl_bi": 1693.45,
+      "captacao_dia_bi": -0.612,
+      "captacao_21d_bi": -28.01,
+      "n_fundos": 2012
+    },
+    {
+      "date": "2026-12-10",
+      "pl_bi": 1693.37,
+      "captacao_dia_bi": -1.109,
+      "captacao_21d_bi": -29.49,
+      "n_fundos": 2012
+    },
+    {
+      "date": "2026-12-11",
+      "pl_bi": 1696.5,
+      "captacao_dia_bi": 2.134,
+      "captacao_21d_bi": -29.36,
+      "n_fundos": 2010
+    },
+    {
+      "date": "2026-12-14",
+      "pl_bi": 1691.13,
+      "captacao_dia_bi": -6.052,
+      "captacao_21d_bi": -35.93,
+      "n_fundos": 2008
+    },
+    {
+      "date": "2026-12-15",
+      "pl_bi": 1690.73,
+      "captacao_dia_bi": -1.122,
+      "captacao_21d_bi": -38.56,
+      "n_fundos": 2008
+    },
+    {
+      "date": "2026-12-16",
+      "pl_bi": 1691.4,
+      "captacao_dia_bi": -0.101,
+      "captacao_21d_bi": -38.04,
+      "n_fundos": 2008
+    },
+    {
+      "date": "2026-12-17",
+      "pl_bi": 1691.05,
+      "captacao_dia_bi": -1.367,
+      "captacao_21d_bi": -41.56,
+      "n_fundos": 2007
+    },
+    {
+      "date": "2026-12-18",
+      "pl_bi": 1663.36,
+      "captacao_dia_bi": -4.616,
+      "captacao_21d_bi": -45.17,
+      "n_fundos": 2001
+    },
+    {
+      "date": "2026-12-21",
+      "pl_bi": 1660.63,
+      "captacao_dia_bi": -1.629,
+      "captacao_21d_bi": -41.81,
+      "n_fundos": 1998
+    },
+    {
+      "date": "2026-12-22",
+      "pl_bi": 1658.78,
+      "captacao_dia_bi": 1.338,
+      "captacao_21d_bi": -37.05,
+      "n_fundos": 1977
+    },
+    {
+      "date": "2026-12-23",
+      "pl_bi": 1628.37,
+      "captacao_dia_bi": -1.054,
+      "captacao_21d_bi": -38.16,
+      "n_fundos": 1915
+    }
+  ],
   "crowding": [
     {
       "ticker": "RBRAO3",
       "devedor": "OPEA SECURITIZADORA S.A.",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 5885.5,
-      "pct_estoque": 98.1,
-      "n_fundos": 23,
-      "fluxo_30d_detentores_pct": -2.73,
+      "vl_fundos_mi": 4892.41,
+      "pct_estoque": 81.5,
+      "n_fundos": 18,
+      "fluxo_30d_detentores_pct": -2.37,
       "regime": "Resgate"
     },
     {
@@ -1764,21 +3026,10 @@
       "devedor": "REDECARD S.A.",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 4526.15,
-      "pct_estoque": 100.0,
-      "n_fundos": 24,
-      "fluxo_30d_detentores_pct": -2.38,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "CHSF13",
-      "devedor": "AXIA ENERGIA NORDESTE S.A.",
-      "tipo": "Debênture",
-      "indexador": "IPCA",
-      "vl_fundos_mi": 4383.83,
-      "pct_estoque": 89.5,
-      "n_fundos": 936,
-      "fluxo_30d_detentores_pct": -5.71,
+      "vl_fundos_mi": 3548.25,
+      "pct_estoque": 88.7,
+      "n_fundos": 17,
+      "fluxo_30d_detentores_pct": -1.92,
       "regime": "Resgate"
     },
     {
@@ -1786,32 +3037,10 @@
       "devedor": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 4148.33,
-      "pct_estoque": 92.2,
-      "n_fundos": 184,
-      "fluxo_30d_detentores_pct": -1.73,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "RENTQ8",
-      "devedor": "LOCALIZA RENT A CAR S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 3843.0,
-      "pct_estoque": 68.1,
-      "n_fundos": 429,
-      "fluxo_30d_detentores_pct": -2.3,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "ENGIC4",
-      "devedor": "ENERGISA S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 3324.6,
-      "pct_estoque": 91.1,
-      "n_fundos": 452,
-      "fluxo_30d_detentores_pct": -2.06,
+      "vl_fundos_mi": 2903.95,
+      "pct_estoque": 64.5,
+      "n_fundos": 79,
+      "fluxo_30d_detentores_pct": -1.82,
       "regime": "Resgate"
     },
     {
@@ -1819,21 +3048,21 @@
       "devedor": "SUZANO S.A.",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 3019.06,
-      "pct_estoque": 75.5,
-      "n_fundos": 184,
-      "fluxo_30d_detentores_pct": -2.67,
+      "vl_fundos_mi": 2036.38,
+      "pct_estoque": 50.9,
+      "n_fundos": 93,
+      "fluxo_30d_detentores_pct": -2.73,
       "regime": "Resgate"
     },
     {
-      "ticker": "EUFA17",
-      "devedor": "EUROFARMA LABORATÓRIOS S.A.",
+      "ticker": "CHSF13",
+      "devedor": "AXIA ENERGIA NORDESTE S.A.",
       "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 3015.6,
-      "pct_estoque": 100.0,
-      "n_fundos": 323,
-      "fluxo_30d_detentores_pct": -2.36,
+      "indexador": "IPCA",
+      "vl_fundos_mi": 2029.04,
+      "pct_estoque": 41.4,
+      "n_fundos": 641,
+      "fluxo_30d_detentores_pct": -4.71,
       "regime": "Resgate"
     },
     {
@@ -1841,87 +3070,10 @@
       "devedor": "CIELO S.A.",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 2999.86,
-      "pct_estoque": 100.0,
-      "n_fundos": 193,
-      "fluxo_30d_detentores_pct": -2.88,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "TBSP12",
-      "devedor": "TIM BRASIL SERVIÇOS E PARTICIPAÇÕES S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2919.3,
-      "pct_estoque": 100.0,
-      "n_fundos": 252,
-      "fluxo_30d_detentores_pct": -2.03,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "TOTS16",
-      "devedor": "TOTVS S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2907.57,
-      "pct_estoque": 96.9,
-      "n_fundos": 86,
-      "fluxo_30d_detentores_pct": -1.97,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "CIEL17",
-      "devedor": "CIELO S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2855.0,
-      "pct_estoque": 63.4,
-      "n_fundos": 128,
-      "fluxo_30d_detentores_pct": -2.84,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "BCPSA5",
-      "devedor": "CLARO S.A.",
-      "tipo": "Debênture",
-      "indexador": "IPCA",
-      "vl_fundos_mi": 2793.67,
-      "pct_estoque": 100.0,
-      "n_fundos": 511,
-      "fluxo_30d_detentores_pct": -3.91,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "SBSPD7",
-      "devedor": "CIA SANEAMENTO BÁSICO ESTADO SÃO PAULO",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2782.36,
-      "pct_estoque": 79.5,
-      "n_fundos": 234,
-      "fluxo_30d_detentores_pct": -1.8,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "BCPSA7",
-      "devedor": "CLARO S.A.",
-      "tipo": "Debênture",
-      "indexador": "IPCA",
-      "vl_fundos_mi": 2715.24,
-      "pct_estoque": 90.5,
-      "n_fundos": 937,
-      "fluxo_30d_detentores_pct": -6.26,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "TSSG13",
-      "devedor": "TRANSPORTADORA ASSOCIADA DE GÁS S.A.- TAG S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2652.32,
-      "pct_estoque": 88.4,
-      "n_fundos": 50,
-      "fluxo_30d_detentores_pct": -3.29,
+      "vl_fundos_mi": 2026.94,
+      "pct_estoque": 67.6,
+      "n_fundos": 97,
+      "fluxo_30d_detentores_pct": -3.05,
       "regime": "Resgate"
     },
     {
@@ -1929,153 +3081,21 @@
       "devedor": "REDE D'OR SÃO LUIZ S.A.",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 2527.33,
-      "pct_estoque": 91.9,
-      "n_fundos": 205,
-      "fluxo_30d_detentores_pct": -2.04,
+      "vl_fundos_mi": 1972.51,
+      "pct_estoque": 71.7,
+      "n_fundos": 87,
+      "fluxo_30d_detentores_pct": -2.25,
       "regime": "Resgate"
     },
     {
-      "ticker": "NTSD26",
-      "devedor": "NOVA TRANSPORTADORA DO SUDESTE S.A. - NTS",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2476.31,
-      "pct_estoque": 92.9,
-      "n_fundos": 261,
-      "fluxo_30d_detentores_pct": -2.56,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "ROTY12",
-      "devedor": "CONCESSIONARIA ROTA SOROCABANA S.A.",
-      "tipo": "Debênture",
-      "indexador": "IPCA",
-      "vl_fundos_mi": 2473.35,
-      "pct_estoque": 100.0,
-      "n_fundos": 2,
-      "fluxo_30d_detentores_pct": 0.0,
-      "regime": "Neutro"
-    },
-    {
-      "ticker": "CEEDA0",
-      "devedor": "CIA ESTADUAL DE DISTRIBUIÇÃO DE ENERGIA ELETRICA",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2470.01,
-      "pct_estoque": 91.5,
-      "n_fundos": 388,
-      "fluxo_30d_detentores_pct": -2.59,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "MGPRA0",
-      "devedor": "CONCESSÃO METROVIÁRIA DO RIO DE JANEIRO S.A.",
-      "tipo": "Debênture",
-      "indexador": "IPCA",
-      "vl_fundos_mi": 2439.39,
-      "pct_estoque": 87.1,
-      "n_fundos": 1136,
-      "fluxo_30d_detentores_pct": -8.26,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "CIEL19",
-      "devedor": "CIELO S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2386.1,
-      "pct_estoque": 95.4,
-      "n_fundos": 126,
-      "fluxo_30d_detentores_pct": -2.27,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "NTSD36",
-      "devedor": "NOVA TRANSPORTADORA DO SUDESTE S.A. - NTS",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2364.77,
-      "pct_estoque": 88.7,
-      "n_fundos": 331,
-      "fluxo_30d_detentores_pct": -3.41,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "BSA3A0",
-      "devedor": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2335.67,
-      "pct_estoque": 89.8,
-      "n_fundos": 202,
-      "fluxo_30d_detentores_pct": -1.68,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "EXSE11",
-      "devedor": "EXES SECURITIZADORA S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2303.59,
-      "pct_estoque": 92.1,
-      "n_fundos": 233,
-      "fluxo_30d_detentores_pct": -2.22,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "TRGP13",
-      "devedor": "TECP - TRANSMISSORA DE ENERGIA CENTRAL PAULISTANA S.A.",
-      "tipo": "Debênture",
-      "indexador": "IPCA",
-      "vl_fundos_mi": 2261.72,
-      "pct_estoque": 92.3,
-      "n_fundos": 930,
-      "fluxo_30d_detentores_pct": -5.59,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "PASS14",
-      "devedor": "COMPASS GÁS E ENERGIA S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2230.24,
-      "pct_estoque": 97.4,
-      "n_fundos": 220,
-      "fluxo_30d_detentores_pct": -2.1,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "ISAED1",
-      "devedor": "ISA ENERGIA BRASIL S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2225.14,
-      "pct_estoque": 97.0,
-      "n_fundos": 206,
-      "fluxo_30d_detentores_pct": -2.42,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "TBSP22",
+      "ticker": "TBSP12",
       "devedor": "TIM BRASIL SERVIÇOS E PARTICIPAÇÕES S.A.",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 2179.9,
-      "pct_estoque": 98.7,
-      "n_fundos": 363,
-      "fluxo_30d_detentores_pct": -2.34,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "ASAIA1",
-      "devedor": "SENDAS DISTRIBUIDORA S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 2165.46,
-      "pct_estoque": 77.3,
-      "n_fundos": 481,
-      "fluxo_30d_detentores_pct": -3.14,
+      "vl_fundos_mi": 1950.28,
+      "pct_estoque": 69.9,
+      "n_fundos": 98,
+      "fluxo_30d_detentores_pct": -1.77,
       "regime": "Resgate"
     },
     {
@@ -2083,54 +3103,43 @@
       "devedor": "ECO101 CONCESSIONÁRIA DE RODOVIAS S.A.",
       "tipo": "Debênture",
       "indexador": "IPCA",
-      "vl_fundos_mi": 2085.87,
-      "pct_estoque": 86.9,
-      "n_fundos": 380,
-      "fluxo_30d_detentores_pct": -0.67,
-      "regime": "Neutro"
+      "vl_fundos_mi": 1743.27,
+      "pct_estoque": 72.6,
+      "n_fundos": 227,
+      "fluxo_30d_detentores_pct": 1.68,
+      "regime": "Captação"
     },
     {
-      "ticker": "CERT11",
-      "devedor": "CONCESSIONARIA ECOVIAS RAPOSO-CASTELO S.A.",
-      "tipo": "Debênture",
-      "indexador": "IPCA",
-      "vl_fundos_mi": 2067.71,
-      "pct_estoque": 94.0,
-      "n_fundos": 645,
-      "fluxo_30d_detentores_pct": -7.88,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "MRSAB3",
-      "devedor": "MRS LOGÍSTICA S.A.",
-      "tipo": "Debênture",
-      "indexador": "IPCA",
-      "vl_fundos_mi": 2017.27,
-      "pct_estoque": 91.7,
-      "n_fundos": 870,
-      "fluxo_30d_detentores_pct": -6.44,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "CGOS15",
-      "devedor": "EQUATORIAL GOIAS DISTRIBUIDORA DE ENERGIA S.A.",
+      "ticker": "CIEL19",
+      "devedor": "CIELO S.A.",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 1986.39,
-      "pct_estoque": 99.0,
-      "n_fundos": 238,
-      "fluxo_30d_detentores_pct": -2.4,
+      "vl_fundos_mi": 1736.02,
+      "pct_estoque": 69.4,
+      "n_fundos": 64,
+      "fluxo_30d_detentores_pct": -2.37,
       "regime": "Resgate"
     },
     {
-      "ticker": "IVIAA0",
-      "devedor": "CONCESSIONARIA DE RODOVIAS DO INTERIOR PAULISTA S.A.",
+      "ticker": "BCPSA7",
+      "devedor": "CLARO S.A.",
       "tipo": "Debênture",
       "indexador": "IPCA",
-      "vl_fundos_mi": 1942.77,
-      "pct_estoque": 77.7,
-      "n_fundos": 891,
-      "fluxo_30d_detentores_pct": -6.35,
+      "vl_fundos_mi": 1524.79,
+      "pct_estoque": 50.8,
+      "n_fundos": 590,
+      "fluxo_30d_detentores_pct": -3.21,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "SBSPD7",
+      "devedor": "CIA SANEAMENTO BÁSICO ESTADO SÃO PAULO",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1508.24,
+      "pct_estoque": 43.1,
+      "n_fundos": 110,
+      "fluxo_30d_detentores_pct": -1.58,
       "regime": "Resgate"
     },
     {
@@ -2138,43 +3147,65 @@
       "devedor": "COMPANHIA PAULISTA DE FORCA LUZ - CPFL",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 1903.61,
-      "pct_estoque": 79.3,
-      "n_fundos": 120,
-      "fluxo_30d_detentores_pct": -1.91,
+      "vl_fundos_mi": 1474.4,
+      "pct_estoque": 61.4,
+      "n_fundos": 63,
+      "fluxo_30d_detentores_pct": -1.82,
       "regime": "Resgate"
     },
     {
-      "ticker": "CPLDA1",
-      "devedor": "COPEL DISTRIBUIÇÃO S.A.",
+      "ticker": "CIELA0",
+      "devedor": "CIELO S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1397.17,
+      "pct_estoque": 55.9,
+      "n_fundos": 25,
+      "fluxo_30d_detentores_pct": -2.94,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "TSSG13",
+      "devedor": "TRANSPORTADORA ASSOCIADA DE GÁS S.A.- TAG S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1360.88,
+      "pct_estoque": 45.4,
+      "n_fundos": 15,
+      "fluxo_30d_detentores_pct": -2.92,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "TOTS16",
+      "devedor": "TOTVS S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1351.57,
+      "pct_estoque": 45.1,
+      "n_fundos": 21,
+      "fluxo_30d_detentores_pct": -1.52,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "ROTY12",
+      "devedor": "CONCESSIONARIA ROTA SOROCABANA S.A.",
       "tipo": "Debênture",
       "indexador": "IPCA",
-      "vl_fundos_mi": 1880.78,
-      "pct_estoque": 94.0,
-      "n_fundos": 837,
-      "fluxo_30d_detentores_pct": -8.01,
-      "regime": "Resgate"
+      "vl_fundos_mi": 1281.36,
+      "pct_estoque": 62.5,
+      "n_fundos": 1,
+      "fluxo_30d_detentores_pct": 0.0,
+      "regime": "Neutro"
     },
     {
-      "ticker": "ELET15",
-      "devedor": "AXIA ENERGIA S.A.",
+      "ticker": "CIEL17",
+      "devedor": "CIELO S.A.",
       "tipo": "Debênture",
       "indexador": "DI+",
-      "vl_fundos_mi": 1867.17,
-      "pct_estoque": 93.9,
-      "n_fundos": 180,
-      "fluxo_30d_detentores_pct": -1.91,
-      "regime": "Resgate"
-    },
-    {
-      "ticker": "BRMLB1",
-      "devedor": "BR MALLS PARTICIPAÇOES S.A.",
-      "tipo": "Debênture",
-      "indexador": "DI+",
-      "vl_fundos_mi": 1861.75,
-      "pct_estoque": 100.0,
-      "n_fundos": 208,
-      "fluxo_30d_detentores_pct": -1.54,
+      "vl_fundos_mi": 1266.15,
+      "pct_estoque": 28.1,
+      "n_fundos": 66,
+      "fluxo_30d_detentores_pct": -2.57,
       "regime": "Resgate"
     },
     {
@@ -2182,10 +3213,241 @@
       "devedor": "CEMIG DISTRIBUIÇÃO S.A.",
       "tipo": "Debênture",
       "indexador": "IPCA",
-      "vl_fundos_mi": 1855.69,
-      "pct_estoque": 92.8,
-      "n_fundos": 751,
-      "fluxo_30d_detentores_pct": -4.54,
+      "vl_fundos_mi": 1245.7,
+      "pct_estoque": 62.3,
+      "n_fundos": 526,
+      "fluxo_30d_detentores_pct": -1.67,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "BSA3A0",
+      "devedor": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1226.07,
+      "pct_estoque": 47.2,
+      "n_fundos": 81,
+      "fluxo_30d_detentores_pct": -2.14,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "MRSAB3",
+      "devedor": "MRS LOGÍSTICA S.A.",
+      "tipo": "Debênture",
+      "indexador": "IPCA",
+      "vl_fundos_mi": 1211.06,
+      "pct_estoque": 55.0,
+      "n_fundos": 571,
+      "fluxo_30d_detentores_pct": -3.88,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "EKTT12",
+      "devedor": "EKTT 9 SERVIÇOS DE TRANSMISSÃO DE ENERGIA ELÉTRICA SPE S.A.",
+      "tipo": "Debênture",
+      "indexador": "IPCA",
+      "vl_fundos_mi": 1145.64,
+      "pct_estoque": 100.0,
+      "n_fundos": 1,
+      "fluxo_30d_detentores_pct": 0.0,
+      "regime": "Neutro"
+    },
+    {
+      "ticker": "DXCO13",
+      "devedor": "DEXCO S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1138.66,
+      "pct_estoque": 75.9,
+      "n_fundos": 31,
+      "fluxo_30d_detentores_pct": -3.14,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "CEEDA0",
+      "devedor": "CIA ESTADUAL DE DISTRIBUIÇÃO DE ENERGIA ELETRICA",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1119.54,
+      "pct_estoque": 41.5,
+      "n_fundos": 123,
+      "fluxo_30d_detentores_pct": -2.47,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "EGIEA6",
+      "devedor": "ENGIE BRASIL ENERGIA S.A.",
+      "tipo": "Debênture",
+      "indexador": "IPCA",
+      "vl_fundos_mi": 1101.27,
+      "pct_estoque": 55.1,
+      "n_fundos": 598,
+      "fluxo_30d_detentores_pct": -2.47,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "INPS16",
+      "devedor": "INPASA AGROINDUSTRIAL S.A.",
+      "tipo": "Debênture",
+      "indexador": "IPCA",
+      "vl_fundos_mi": 1098.57,
+      "pct_estoque": 100.0,
+      "n_fundos": 1,
+      "fluxo_30d_detentores_pct": 0.0,
+      "regime": "Neutro"
+    },
+    {
+      "ticker": "SBSPG5",
+      "devedor": "CIA SANEAMENTO BÁSICO ESTADO SÃO PAULO",
+      "tipo": "Debênture",
+      "indexador": "IPCA",
+      "vl_fundos_mi": 1081.68,
+      "pct_estoque": 100.0,
+      "n_fundos": 1,
+      "fluxo_30d_detentores_pct": 0.0,
+      "regime": "Neutro"
+    },
+    {
+      "ticker": "CPLDA1",
+      "devedor": "COPEL DISTRIBUIÇÃO S.A.",
+      "tipo": "Debênture",
+      "indexador": "IPCA",
+      "vl_fundos_mi": 1072.29,
+      "pct_estoque": 53.6,
+      "n_fundos": 609,
+      "fluxo_30d_detentores_pct": -4.27,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "VEBMA7",
+      "devedor": "VOTORANTIM CIMENTOS S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1067.5,
+      "pct_estoque": 97.0,
+      "n_fundos": 39,
+      "fluxo_30d_detentores_pct": -3.02,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "VBBR19",
+      "devedor": "VIBRA ENERGIA S.A.",
+      "tipo": "Debênture",
+      "indexador": "Pré",
+      "vl_fundos_mi": 1061.18,
+      "pct_estoque": 100.0,
+      "n_fundos": 1,
+      "fluxo_30d_detentores_pct": 0.0,
+      "regime": "Neutro"
+    },
+    {
+      "ticker": "GGBRA7",
+      "devedor": "GERDAU S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1043.61,
+      "pct_estoque": 69.6,
+      "n_fundos": 63,
+      "fluxo_30d_detentores_pct": -2.9,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "NTSD26",
+      "devedor": "NOVA TRANSPORTADORA DO SUDESTE S.A. - NTS",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1027.67,
+      "pct_estoque": 38.5,
+      "n_fundos": 69,
+      "fluxo_30d_detentores_pct": -2.46,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "VBBR18",
+      "devedor": "VIBRA ENERGIA S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1016.72,
+      "pct_estoque": 50.8,
+      "n_fundos": 93,
+      "fluxo_30d_detentores_pct": -1.69,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "AURP12",
+      "devedor": "AUREN PARTICIPAÇÕES S.A.",
+      "tipo": "Debênture",
+      "indexador": "IPCA",
+      "vl_fundos_mi": 1004.57,
+      "pct_estoque": 50.2,
+      "n_fundos": 666,
+      "fluxo_30d_detentores_pct": -2.81,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "BSA319",
+      "devedor": "B3 S.A. - BRASIL, BOLSA, BALCÃO",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 1001.0,
+      "pct_estoque": 58.9,
+      "n_fundos": 25,
+      "fluxo_30d_detentores_pct": -2.11,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "TRGP13",
+      "devedor": "TECP - TRANSMISSORA DE ENERGIA CENTRAL PAULISTANA S.A.",
+      "tipo": "Debênture",
+      "indexador": "IPCA",
+      "vl_fundos_mi": 990.92,
+      "pct_estoque": 40.4,
+      "n_fundos": 600,
+      "fluxo_30d_detentores_pct": -1.9,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "TBSP22",
+      "devedor": "TIM BRASIL SERVIÇOS E PARTICIPAÇÕES S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 986.18,
+      "pct_estoque": 44.7,
+      "n_fundos": 139,
+      "fluxo_30d_detentores_pct": -1.85,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "BCPSA6",
+      "devedor": "CLARO S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 981.66,
+      "pct_estoque": 65.4,
+      "n_fundos": 21,
+      "fluxo_30d_detentores_pct": -2.73,
+      "regime": "Resgate"
+    },
+    {
+      "ticker": "EGIEA3",
+      "devedor": "ENGIE BRASIL ENERGIA S.A.",
+      "tipo": "Debênture",
+      "indexador": "Pré",
+      "vl_fundos_mi": 964.29,
+      "pct_estoque": 64.3,
+      "n_fundos": 18,
+      "fluxo_30d_detentores_pct": -0.11,
+      "regime": "Neutro"
+    },
+    {
+      "ticker": "ENGIC4",
+      "devedor": "ENERGISA S.A.",
+      "tipo": "Debênture",
+      "indexador": "DI+",
+      "vl_fundos_mi": 944.06,
+      "pct_estoque": 25.9,
+      "n_fundos": 141,
+      "fluxo_30d_detentores_pct": -1.73,
       "regime": "Resgate"
     }
   ]
