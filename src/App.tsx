@@ -18,10 +18,11 @@ const TermsPage = React.lazy(() => import('./pages/Terms'));
 const PrivacyPage = React.lazy(() => import('./pages/Privacy'));
 const DevelopersPage = React.lazy(() => import('./pages/Developers'));
 const ProjectionsPage = React.lazy(() => import('./pages/Projections'));
+const FundFlowsPage = React.lazy(() => import('./pages/FundFlows'));
 import { 
   LayoutDashboard, LineChart, Files, Tag, Menu, X, Landmark, Coffee, 
   ArrowLeftRight, Building2, Calculator, LogOut, User as UserIcon, 
-  ChevronDown, TrendingUp, Sparkles, Calendar, Scale, MoreHorizontal, Code2 
+  ChevronDown, TrendingUp, Sparkles, Calendar, Scale, MoreHorizontal, Code2, Briefcase 
 } from 'lucide-react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LeadGate } from './components/LeadGate';
@@ -74,6 +75,12 @@ const Navbar = () => {
           label: 'Mercado Primário',
           desc: 'Ofertas públicas CVM 160 e emissões em andamento',
           icon: <Tag size={17} className="text-purple-600" />,
+        },
+        {
+          path: '/fundos/',
+          label: 'Movimento dos Fundos',
+          desc: 'Maiores fundos de CP, carteiras abertas e compras/vendas',
+          icon: <Briefcase size={17} className="text-indigo-600" />,
         },
       ],
     },
@@ -136,6 +143,7 @@ const Navbar = () => {
     if (cleanTarget === '/charts') return cleanCurrent === '/charts';
     if (cleanTarget === '/ntnb') return cleanCurrent === '/ntnb' || cleanCurrent === '/dashboard-ntnb' || cleanCurrent === '/curvas' || cleanCurrent === '/curva-di';
     if (cleanTarget === '/primary') return cleanCurrent === '/primary' || cleanCurrent === '/primario' || cleanCurrent === '/mercado-primario';
+    if (cleanTarget === '/fundos') return cleanCurrent === '/fundos' || cleanCurrent === '/movimento-fundos';
     if (cleanTarget === '/agenda') return cleanCurrent === '/agenda' || cleanCurrent === '/agenda-pagamentos';
     if (cleanTarget === '/raiox-devedor') return cleanCurrent === '/raiox-devedor' || cleanCurrent === '/devedor';
     if (cleanTarget === '/calculadora') return cleanCurrent === '/calculadora' || cleanCurrent === '/calculator' || cleanCurrent === '/grossup';
@@ -576,6 +584,7 @@ const MobileBottomNav: React.FC = () => {
   const moreLinks = [
     { path: '/charts/', label: 'Dashboard Secundário', icon: <LineChart size={17} className="text-emerald-600" /> },
     { path: '/primary/', label: 'Mercado Primário CVM 160', icon: <Tag size={17} className="text-purple-600" /> },
+    { path: '/fundos/', label: 'Movimento dos Fundos', icon: <Briefcase size={17} className="text-indigo-600" /> },
     { path: '/comparar/', label: 'Comparador de Ativos', icon: <Scale size={17} className="text-amber-500" /> },
     { path: '/agenda/', label: 'Agenda de Pagamentos', icon: <Calendar size={17} className="text-cyan-600" /> },
     { path: '/projecoes/', label: 'Projeções de Fluxo & Spreads', icon: <TrendingUp size={17} className="text-blue-600" /> },
@@ -732,6 +741,8 @@ const App: React.FC = () => {
               <Route path="/primary" element={<Primary />} />
               <Route path="/primario" element={<Primary />} />
               <Route path="/mercado-primario" element={<Primary />} />
+              <Route path="/fundos" element={<FundFlowsPage />} />
+              <Route path="/movimento-fundos" element={<FundFlowsPage />} />
               <Route path="/agenda" element={<AgendaPage />} />
               <Route path="/agenda-pagamentos" element={<AgendaPage />} />
               <Route path="/comparar" element={<ComparatorPage />} />
@@ -795,6 +806,8 @@ const App: React.FC = () => {
                 <Link to="/negocios/" className="hover:text-blue-600 transition">Negócios B3</Link>
                 <span>•</span>
                 <Link to="/ntnb/" className="hover:text-blue-600 transition">Curvas de Juros</Link>
+                <span>•</span>
+                <Link to="/fundos/" className="hover:text-blue-600 transition">Movimento dos Fundos</Link>
                 <span>•</span>
                 <a href="/noticias/" className="hover:text-blue-600 transition">Boletins de Mercado</a>
                 <span>•</span>
