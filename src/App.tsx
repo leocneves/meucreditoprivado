@@ -705,7 +705,18 @@ const App: React.FC = () => {
               <Route path="/negocios" element={<Trades />} />
               <Route path="/trades" element={<Trades />} />
               <Route path="/asset/:ticker" element={<AssetPage />} />
-              <Route path="/charts" element={<Charts />} />
+              <Route
+                path="/charts"
+                element={
+                  <LeadGate
+                    title="Dashboard Secundário Completo"
+                    subtitle="Acompanhe spreads sobre NTN-B, dispersão de taxas ANBIMA por rating e setor e baixe a base completa em CSV."
+                    featureOrigin="charts_dashboard"
+                  >
+                    <Charts />
+                  </LeadGate>
+                }
+              />
               <Route path="/ntnb" element={<NtnbDashboard />} />
               <Route path="/dashboard-ntnb" element={<NtnbDashboard />} />
               <Route path="/curvas" element={<NtnbDashboard />} />
