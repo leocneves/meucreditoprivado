@@ -11,7 +11,8 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ReferenceLine
+  ReferenceLine,
+  ReferenceArea
 } from 'recharts';
 import {
   ArrowUpRight,
@@ -182,6 +183,7 @@ const Projections: React.FC = () => {
 
   const [selectedBookId, setSelectedBookId] = useState<BookId>('deb_incentivada_ipca');
   const [factorHorizon, setFactorHorizon] = useState<Horizon>('30D');
+  const [chartView, setChartView] = useState<'12M' | '90D'>('12M');
   const [showSim, setShowSim] = useState(false);
 
   // Sliders do simulador
@@ -245,10 +247,15 @@ const Projections: React.FC = () => {
     };
   };
 
-  // Série contínua: últimos ~90 pregões reais + Hoje + (+30D, +90D, +12M)
+  // Série contínua balanceada (~55% histórico amostrado + ~45% projeção)
   const fanChartData = useMemo(() => {
     if (!payload || !selectedBook) return [];
-    const hist = (payload.historico_spreads || []).slice(-90);
+    const allHist = payload.historico_spreads || [];
+    const rawHist = chartView === '12M' ? allHist.slice(-125) : allHist.slice(-65);
+    const step = chartView === '12M' ? 7 : 5;
+    const sampledHist = rawHist.filter((_, idx) => idx % step === 0 || idx === rawHist.length - 1);
+
+    const baseSpread = Number(selectedBook.spread_atual_bps.toFixed(1));
     const pts: Array<{
       label: string;
       fullDate: string;
@@ -257,39 +264,110 @@ const Projections: React.FC = () => {
       icRange: [number, number] | null;
       icMin?: number;
       icMax?: number;
+      deltaVsAtual: number | null;
+      deltaPctVsAtual: number | null;
+      isAnchor?: boolean;
     }> = [];
 
-    hist.forEach((row, idx) => {
+    sampledHist.forEach((row, idx) => {
       const val = Number((row as any)[selectedBook.id]);
       if (isNaN(val)) return;
-      const isLast = idx === hist.length - 1;
+      const isLast = idx === sampledHist.length - 1;
       pts.push({
         label: isLast ? 'Hoje' : fmtShortDate(row.date),
-        fullDate: fmtDate(row.date),
+        fullDate: isLast ? `Hoje (${fmtDate(row.date)})` : fmtDate(row.date),
         spreadReal: Number(val.toFixed(1)),
-        spreadProj: isLast ? Number(selectedBook.spread_atual_bps.toFixed(1)) : null,
-        icRange: isLast
-          ? [Number(selectedBook.spread_atual_bps.toFixed(1)), Number(selectedBook.spread_atual_bps.toFixed(1))]
-          : null
+        spreadProj: isLast ? baseSpread : null,
+        icRange: isLast ? [baseSpread, baseSpread] : null,
+        icMin: isLast ? baseSpread : undefined,
+        icMax: isLast ? baseSpread : undefined,
+        deltaVsAtual: null,
+        deltaPctVsAtual: null,
+        isAnchor: isLast
       });
     });
 
-    (['30D', '90D', '12M'] as const).forEach(hz => {
-      const st = computeStressedHorizon(selectedBook, hz);
-      const lbl = hz === '30D' ? '+30 dias' : hz === '90D' ? '+90 dias' : '+12 meses';
+    const st30 = computeStressedHorizon(selectedBook, '30D');
+    const st90 = computeStressedHorizon(selectedBook, '90D');
+    const st12 = computeStressedHorizon(selectedBook, '12M');
+
+    const hw30 = Math.max(1, (st30.ic80_max_bps - st30.ic80_min_bps) / 2);
+    const hw90 = Math.max(1, (st90.ic80_max_bps - st90.ic80_min_bps) / 2);
+    const hw12 = Math.max(1, (st12.ic80_max_bps - st12.ic80_min_bps) / 2);
+
+    const ouEase = (t: number) => (1 - Math.exp(-1.4 * t)) / (1 - Math.exp(-1.4));
+
+    const pushProjPoint = (
+      label: string,
+      fullDate: string,
+      projVal: number,
+      minVal: number,
+      maxVal: number,
+      isAnchor: boolean
+    ) => {
+      const proj = Number(projVal.toFixed(1));
+      const delta = Number((proj - baseSpread).toFixed(1));
+      const deltaPct = baseSpread !== 0 ? Number(((delta / baseSpread) * 100).toFixed(1)) : 0;
       pts.push({
-        label: lbl,
-        fullDate: `Projeção ${lbl}`,
+        label,
+        fullDate,
         spreadReal: null,
-        spreadProj: Number(st.spread_projetado_bps.toFixed(1)),
-        icRange: [Number(st.ic80_min_bps.toFixed(1)), Number(st.ic80_max_bps.toFixed(1))],
-        icMin: Number(st.ic80_min_bps.toFixed(1)),
-        icMax: Number(st.ic80_max_bps.toFixed(1))
+        spreadProj: proj,
+        icRange: [Number(minVal.toFixed(1)), Number(maxVal.toFixed(1))],
+        icMin: Number(minVal.toFixed(1)),
+        icMax: Number(maxVal.toFixed(1)),
+        deltaVsAtual: delta,
+        deltaPctVsAtual: deltaPct,
+        isAnchor
       });
-    });
+    };
+
+    if (chartView === '12M') {
+      for (let m = 1; m <= 12; m++) {
+        if (m === 1) {
+          pushProjPoint('+1M', 'Projeção +1 mês (30d)', st30.spread_projetado_bps, st30.ic80_min_bps, st30.ic80_max_bps, true);
+        } else if (m === 2) {
+          const midProj = st30.spread_projetado_bps + (st90.spread_projetado_bps - st30.spread_projetado_bps) * 0.5;
+          const midHw = hw30 + (hw90 - hw30) * Math.sqrt(0.5);
+          pushProjPoint('+2M', 'Projeção +2 meses (60d)', midProj, midProj - midHw, midProj + midHw, false);
+        } else if (m === 3) {
+          pushProjPoint('+3M', 'Projeção +3 meses (90d)', st90.spread_projetado_bps, st90.ic80_min_bps, st90.ic80_max_bps, true);
+        } else if (m === 12) {
+          pushProjPoint('+12M', 'Projeção +12 meses (1A)', st12.spread_projetado_bps, st12.ic80_min_bps, st12.ic80_max_bps, true);
+        } else {
+          const t = (m - 3) / 9;
+          const w = ouEase(t);
+          const proj = st90.spread_projetado_bps + (st12.spread_projetado_bps - st90.spread_projetado_bps) * w;
+          const hw = hw90 + (hw12 - hw90) * Math.sqrt(t);
+          pushProjPoint(`+${m}M`, `Projeção +${m} meses`, proj, proj - hw, proj + hw, false);
+        }
+      }
+    } else {
+      const steps = [15, 30, 45, 60, 75, 90];
+      steps.forEach(d => {
+        if (d === 15) {
+          const t = 0.5;
+          const proj = baseSpread + (st30.spread_projetado_bps - baseSpread) * t;
+          const hw = hw30 * Math.sqrt(t);
+          pushProjPoint('+15d', 'Projeção +15 dias', proj, proj - hw, proj + hw, false);
+        } else if (d === 30) {
+          pushProjPoint('+30d', 'Projeção +30 dias', st30.spread_projetado_bps, st30.ic80_min_bps, st30.ic80_max_bps, true);
+        } else if (d === 90) {
+          pushProjPoint('+90d', 'Projeção +90 dias', st90.spread_projetado_bps, st90.ic80_min_bps, st90.ic80_max_bps, true);
+        } else {
+          const t = (d - 30) / 60;
+          const w = ouEase(t);
+          const proj = st30.spread_projetado_bps + (st90.spread_projetado_bps - st30.spread_projetado_bps) * w;
+          const hw = hw30 + (hw90 - hw30) * Math.sqrt(t);
+          pushProjPoint(`+${d}d`, `Projeção +${d} dias`, proj, proj - hw, proj + hw, false);
+        }
+      });
+    }
 
     return pts;
-  }, [payload, selectedBook, shockCapPct, shockPrimPct, shockRatesBps]);
+  }, [payload, selectedBook, chartView, shockCapPct, shockPrimPct, shockRatesBps]);
+
+  const lastProjLabel = chartView === '12M' ? '+12M' : '+90d';
 
   const adjustedBalances = useMemo(() => {
     if (!payload) return null;
@@ -412,29 +490,52 @@ const Projections: React.FC = () => {
           })}
         </div>
 
-        {/* Título do gráfico + botão Simular */}
+        {/* Título do gráfico + seletor de horizonte e botão Simular */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
           <div>
             <h2 className="text-lg font-extrabold text-slate-900">
               {selectedBook.label} — Histórico e Projeção (bps)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Linha contínua: spread mediano observado (ANBIMA). Linha tracejada e área sombreada: projeção central e faixa de erro IC 80% (+30d, +90d, +12m).
+              Curva observada na ANBIMA à esquerda e trajetória projetada à direita (~45% da largura), com marcos de ancoragem em +1M, +3M e +12M.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowSim(s => !s)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-              showSim || isStressed
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-            }`}
-          >
-            <SlidersHorizontal size={14} />
-            <span>{isStressed ? 'Cenário Simulado Ativo' : 'Simular Cenário'}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setChartView('90D')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  chartView === '90D' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Foco 90D
+              </button>
+              <button
+                type="button"
+                onClick={() => setChartView('12M')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  chartView === '12M' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Horizonte 12M
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowSim(s => !s)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                showSim || isStressed
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              }`}
+            >
+              <SlidersHorizontal size={14} />
+              <span>{isStressed ? 'Cenário Simulado Ativo' : 'Simular Cenário'}</span>
+            </button>
+          </div>
         </div>
 
         {/* Sliders de cenário (quando aberto) */}
@@ -509,85 +610,160 @@ const Projections: React.FC = () => {
           </div>
         )}
 
-        {/* Fan Chart */}
-        <div className="w-full" style={{ height: '340px' }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={fanChartData} margin={{ top: 14, right: 24, left: 4, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-              <XAxis dataKey="label" stroke="#64748b" fontSize={11} tickLine={false} minTickGap={18} />
-              <YAxis
-                domain={['auto', 'auto']}
-                stroke="#64748b"
-                fontSize={11}
-                tickLine={false}
-                tickFormatter={v => `${Number(v).toFixed(0)} bps`}
-              />
-              <ReferenceLine
-                y={selectedBook.media_historica_bps}
-                stroke="#94a3b8"
-                strokeDasharray="3 3"
-                label={{
-                  value: `Média (${selectedBook.media_historica_bps.toFixed(0)} bps)`,
-                  position: 'insideTopLeft',
-                  fill: '#64748b',
-                  fontSize: 11
-                }}
-              />
-              <ReferenceLine x="Hoje" stroke="#cbd5e1" strokeDasharray="3 3" />
-              <Tooltip
-                content={({ active, payload: tp }) => {
-                  if (!active || !tp || !tp.length) return null;
-                  const pt = tp[0].payload;
-                  return (
-                    <div className="bg-slate-900 text-white p-3 rounded-xl shadow-xl text-xs space-y-1 tabular-nums">
-                      <p className="font-bold border-b border-slate-700 pb-1">{pt.fullDate}</p>
-                      {pt.spreadReal !== null && (
-                        <p className="text-blue-300 font-bold">Spread observado: {pt.spreadReal} bps</p>
-                      )}
-                      {pt.spreadProj !== null && (
-                        <p className="text-emerald-300 font-bold">Projeção central: {pt.spreadProj} bps</p>
-                      )}
-                      {pt.icMin !== undefined && pt.icMax !== undefined && (
-                        <p className="text-slate-300">
-                          Faixa IC 80%: [{pt.icMin} ; {pt.icMax}] bps
-                        </p>
-                      )}
-                    </div>
-                  );
-                }}
-              />
-              <Area
-                type="monotone"
-                dataKey="icRange"
-                fill="#93c5fd"
-                fillOpacity={0.32}
-                stroke="none"
-                connectNulls={false}
-                isAnimationActive={false}
-              />
-              <Line
-                type="monotone"
-                dataKey="spreadReal"
-                name="Histórico"
-                stroke="#2563eb"
-                strokeWidth={2.4}
-                dot={false}
-                connectNulls={false}
-                isAnimationActive={false}
-              />
-              <Line
-                type="monotone"
-                dataKey="spreadProj"
-                name="Projeção"
-                stroke="#0f172a"
-                strokeWidth={2.4}
-                strokeDasharray="6 4"
-                dot={{ r: 4, fill: '#0f172a' }}
-                connectNulls={false}
-                isAnimationActive={false}
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
+        {/* Legenda explícita + Fan Chart */}
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 px-1">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-4 h-0.5 bg-blue-600 inline-block rounded" />
+              Realizado ANBIMA
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-4 border-t-2 border-dashed border-slate-900 inline-block" />
+              Projeção central
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3.5 h-2.5 bg-blue-300/60 border border-blue-400/60 rounded-sm inline-block" />
+              Faixa de erro IC 80%
+            </span>
+          </div>
+
+          <div className="w-full" style={{ height: '360px' }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={fanChartData} margin={{ top: 16, right: 24, left: 4, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <ReferenceArea x1="Hoje" x2={lastProjLabel} fill="#eff6ff" fillOpacity={0.55} />
+                <XAxis dataKey="label" stroke="#64748b" fontSize={11} tickLine={false} minTickGap={16} />
+                <YAxis
+                  domain={['auto', 'auto']}
+                  stroke="#64748b"
+                  fontSize={11}
+                  tickLine={false}
+                  tickFormatter={v => `${Number(v).toFixed(0)} bps`}
+                />
+                <ReferenceLine
+                  y={selectedBook.media_historica_bps}
+                  stroke="#94a3b8"
+                  strokeDasharray="3 3"
+                  label={{
+                    value: `Média (${selectedBook.media_historica_bps.toFixed(0)} bps)`,
+                    position: 'insideTopLeft',
+                    fill: '#64748b',
+                    fontSize: 11
+                  }}
+                />
+                <ReferenceLine
+                  x="Hoje"
+                  stroke="#64748b"
+                  strokeDasharray="4 4"
+                  label={{
+                    value: 'Hoje',
+                    position: 'top',
+                    fill: '#475569',
+                    fontSize: 11,
+                    fontWeight: 700
+                  }}
+                />
+                <Tooltip
+                  content={({ active, payload: tp }) => {
+                    if (!active || !tp || !tp.length) return null;
+                    const pt = tp[0].payload;
+                    return (
+                      <div className="bg-slate-900 text-white p-3 rounded-xl shadow-xl text-xs space-y-1 tabular-nums">
+                        <p className="font-bold border-b border-slate-700 pb-1">{pt.fullDate}</p>
+                        {pt.spreadReal !== null && (
+                          <p className="text-blue-300 font-bold">Spread observado: {pt.spreadReal} bps</p>
+                        )}
+                        {pt.spreadProj !== null && (
+                          <p className="text-emerald-300 font-bold">Spread projetado: {pt.spreadProj} bps</p>
+                        )}
+                        {pt.deltaVsAtual !== null && pt.deltaPctVsAtual !== null && (
+                          <p className="text-slate-200">
+                            Variação vs Hoje:{' '}
+                            <span className="font-bold">
+                              {pt.deltaVsAtual >= 0 ? `+${pt.deltaVsAtual}` : pt.deltaVsAtual} bps (
+                              {pt.deltaPctVsAtual >= 0 ? `+${pt.deltaPctVsAtual}` : pt.deltaPctVsAtual}%)
+                            </span>
+                          </p>
+                        )}
+                        {pt.icMin !== undefined && pt.icMax !== undefined && (
+                          <p className="text-slate-300">
+                            Faixa IC 80%: [{pt.icMin} ; {pt.icMax}] bps
+                          </p>
+                        )}
+                      </div>
+                    );
+                  }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="icRange"
+                  fill="#93c5fd"
+                  fillOpacity={0.35}
+                  stroke="none"
+                  connectNulls={false}
+                  isAnimationActive={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="icMax"
+                  stroke="#60a5fa"
+                  strokeWidth={1}
+                  strokeDasharray="2 3"
+                  dot={false}
+                  activeDot={false}
+                  connectNulls={false}
+                  isAnimationActive={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="icMin"
+                  stroke="#60a5fa"
+                  strokeWidth={1}
+                  strokeDasharray="2 3"
+                  dot={false}
+                  activeDot={false}
+                  connectNulls={false}
+                  isAnimationActive={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="spreadReal"
+                  name="Histórico"
+                  stroke="#2563eb"
+                  strokeWidth={2.4}
+                  dot={false}
+                  connectNulls={false}
+                  isAnimationActive={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="spreadProj"
+                  name="Projeção"
+                  stroke="#0f172a"
+                  strokeWidth={2.4}
+                  strokeDasharray="6 4"
+                  dot={(dotProps: any) => {
+                    const { cx, cy, payload: p, index } = dotProps;
+                    if (cx == null || cy == null || p?.spreadProj === null) return <g key={index} />;
+                    const r = p?.isAnchor ? 4.5 : 2;
+                    return (
+                      <circle
+                        key={index}
+                        cx={cx}
+                        cy={cy}
+                        r={r}
+                        fill="#0f172a"
+                        stroke="#ffffff"
+                        strokeWidth={p?.isAnchor ? 1.5 : 0}
+                      />
+                    );
+                  }}
+                  connectNulls={false}
+                  isAnimationActive={false}
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
         {/* Tabela Resumo + Decomposição lado a lado */}
