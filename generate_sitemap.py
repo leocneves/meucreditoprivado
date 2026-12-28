@@ -186,6 +186,7 @@ def main():
         ("/charts/", market_date, "daily", "0.85"),
         ("/ntnb/", market_date, "daily", "0.85"),
         ("/primary/", market_date, "daily", "0.9"),
+        ("/fundos/", market_date, "weekly", "0.9"),
         ("/agenda/", market_date, "daily", "0.9"),
         ("/raiox-devedor/", market_date, "daily", "0.9"),
         ("/calculadora/", "2026-11-19", "weekly", "0.9"),

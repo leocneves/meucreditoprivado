@@ -11,6 +11,7 @@
 | Cronograma de Fluxos & Cupons | 134.650 eventos | Pagamentos realizados e previstos de juros e amortizações |
 | Solvência Contábil CVM (DFP/ITR) | 16.193 balanços (8.835.073 linhas) | 4.540 companhias mapeadas (Altman Z'', ICR, Dív. Líq./EBITDA) |
 | Ofertas Públicas & Documentos | 15.498 ofertas (4.579 CVM 160) e 313.275 docs | Prospectos, escrituras, termos e informes B3/CVM |
+| Carteiras de Fundos CP (CVM CDA) | 3.562 fundos (1.459 abertos em 2026-11) | R$ 542,94 bi em crédito privado (50,7% do PL); compras/vendas mensais |
 
 - **Rigor Cadastral (Vigentes vs. Históricos):** Diferentemente de agregadores generalistas que somam papéis vencidos ou resgatados como se estivessem ativos, o FIXDATA preserva todas as 16.088 séries para pesquisa histórica enquanto isola os 9.859 títulos vigentes para cálculo real de spreads NTN-B e liquidez.
 - **Fontes Oficiais:** Consolidação primária automatizada da ANBIMA, B3 e CVM.
@@ -18,6 +19,7 @@
 ## Módulos, Catálogos Públicos e Rankings
 - **Página Inicial:** https://fixdatabrasil.com.br/
 - **Dashboard Secundário & Download .CSV Completo:** https://fixdatabrasil.com.br/charts/
+- **Movimento dos Fundos de Crédito Privado (CVM CDA):** https://fixdatabrasil.com.br/fundos/ (maiores fundos, exposição em % do PL, carteiras abertas e papéis mais comprados/vendidos em Debêntures, CRIs e CRAs — gratuito mediante login Google)
 - **Boletins Diários de Mercado:** https://fixdatabrasil.com.br/noticias/ (Agenda da manhã, Radar CVM 160, Fechamento B3 e Parede Semanal)
 - **Rankings Comparativos:** https://fixdatabrasil.com.br/rankings/
   - https://fixdatabrasil.com.br/rankings/debentures-incentivadas-ipca/

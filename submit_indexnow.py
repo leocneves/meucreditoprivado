@@ -67,6 +67,7 @@ def get_delta_urls(limit: int = MAX_URLS_PER_DAY) -> tuple[list[str], str]:
         "cra/",
         "agenda/",
         "primary/",
+        "fundos/",
         "emissores/",
         "setores/",
         "noticias/",

@@ -228,6 +228,15 @@ def shared_navbar_html() -> str:
                           <p class="text-[11px] text-slate-400 group-hover/item:text-slate-500 leading-snug line-clamp-1 mt-0.5">Ofertas públicas CVM 160 e emissões em andamento</p>
                         </div>
                       </a>
+                      <a href="/fundos/" data-nav-sub="/fundos" class="flex items-start gap-3 p-2.5 rounded-xl transition-all group/item hover:bg-slate-50 text-slate-700">
+                        <div class="p-2 rounded-lg shrink-0 transition-colors bg-slate-100 text-slate-600 group-hover/item:bg-blue-50">
+                          <svg width="17" height="17" class="text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <span class="text-xs lg:text-sm font-bold block text-slate-800 group-hover/item:text-blue-600 transition-colors">Movimento dos Fundos</span>
+                          <p class="text-[11px] text-slate-400 group-hover/item:text-slate-500 leading-snug line-clamp-1 mt-0.5">Maiores fundos de CP, carteiras abertas e compras/vendas</p>
+                        </div>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -359,6 +368,7 @@ def shared_navbar_html() -> str:
               <a href="/negocios/" class="flex items-center p-2.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-blue-600">Negócios B3</a>
               <a href="/ntnb/" class="flex items-center p-2.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-blue-600">Curvas de Juros</a>
               <a href="/primary/" class="flex items-center p-2.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-blue-600">Mercado Primário</a>
+              <a href="/fundos/" class="flex items-center p-2.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-blue-600">Movimento dos Fundos</a>
             </div>
           </div>
           <div class="border border-slate-100 rounded-xl overflow-hidden">
@@ -737,6 +747,8 @@ def shared_footer_html() -> str:
             <span>•</span>
             <a href="/ntnb/" class="hover:text-blue-600 transition">Curva NTN-B</a>
             <span>•</span>
+            <a href="/fundos/" class="hover:text-blue-600 transition">Movimento dos Fundos</a>
+            <span>•</span>
             <a href="/noticias/" class="hover:text-blue-600 transition">Boletins de Mercado</a>
             <span>•</span>
             <a href="/contact/" class="hover:text-blue-600 transition">Contato &amp; Apoio</a>
@@ -851,6 +863,113 @@ def compute_inventory_stats(df: pd.DataFrame | None = None) -> dict:
     return stats
 
 
+def _load_movimento_fundos_meta() -> dict:
+    """Lê apenas os metadados agregados de public/data/movimento_fundos.json (sem expor carteiras)."""
+    defaults = {
+        "n_fundos_cp_mapeados": 3562,
+        "n_fundos_abertos_ultima": 1459,
+        "cp_aberto_ultima_bi": 542.94,
+        "pct_cp_ponderado_ultima": 50.71,
+        "compras_ultima_bi": 12.67,
+        "vendas_ultima_bi": 10.47,
+        "saldo_ultima_bi": 2.2,
+        "ultima_competencia": "2026-11",
+        "competencias_disponiveis": [],
+        "atualizado_em": "",
+    }
+    json_path = os.path.join("public", "data", "movimento_fundos.json")
+    if not os.path.exists(json_path):
+        return defaults
+    try:
+        with open(json_path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        meta = raw.get("metadata") or {}
+        for k, v in defaults.items():
+            if meta.get(k) not in (None, ""):
+                defaults[k] = meta[k]
+    except Exception:
+        pass
+    return defaults
+
+
+def _fmt_pt_decimal(val: float, digits: int = 2) -> str:
+    try:
+        return f"{float(val):,.{digits}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    except Exception:
+        return "0"
+
+
+def _build_fundos_dataset_dict(mov_meta: dict | None = None) -> dict:
+    m = mov_meta or _load_movimento_fundos_meta()
+    n_map = fmt_int(int(m.get("n_fundos_cp_mapeados") or 0))
+    n_open = fmt_int(int(m.get("n_fundos_abertos_ultima") or 0))
+    cp_bi = _fmt_pt_decimal(m.get("cp_aberto_ultima_bi") or 0, 2)
+    pct_cp = _fmt_pt_decimal(m.get("pct_cp_ponderado_ultima") or 0, 1)
+    comp = str(m.get("ultima_competencia") or "-")
+    return {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": f"Movimento dos Fundos de Crédito Privado (CVM CDA) — {n_map} Fundos Mapeados",
+        "description": (
+            f"Consolidado mensal de carteiras abertas da CVM (CDA blocos 4, 6 e 8) cobrindo {n_map} fundos com crédito privado "
+            f"({n_open} fundos com carteira aberta na competência {comp}, somando R$ {cp_bi} bi e exposição média de {pct_cp}% do PL), "
+            "com evolução histórica da alocação em crédito privado e ranking de Debêntures, CRIs e CRAs mais comprados e vendidos."
+        ),
+        "url": f"{BASE_URL}/fundos/",
+        "isAccessibleForFree": True,
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "creator": {"@type": "Organization", "name": "FIXDATA", "url": f"{BASE_URL}/"},
+        "variableMeasured": [
+            "Exposição em Crédito Privado (% do PL)",
+            "Estoque em Crédito Privado por Fundo (R$ Bi)",
+            "Compras Mensais Estimadas por Ativo (Debêntures, CRIs e CRAs)",
+            "Vendas Mensais Estimadas por Ativo (Debêntures, CRIs e CRAs)",
+            "Carteiras Abertas CVM CDA (Blocos 4, 6 e 8)",
+        ],
+        "size": f"{n_map} fundos mapeados ({n_open} com carteira aberta em {comp})",
+    }
+
+
+def build_fundos_page_jsonld(mov_meta: dict | None = None) -> str:
+    """Retorna script JSON-LD Schema.org (Dataset + FAQPage) para /fundos/."""
+    m = mov_meta or _load_movimento_fundos_meta()
+    n_map = fmt_int(int(m.get("n_fundos_cp_mapeados") or 0))
+    n_open = fmt_int(int(m.get("n_fundos_abertos_ultima") or 0))
+    cp_bi = _fmt_pt_decimal(m.get("cp_aberto_ultima_bi") or 0, 2)
+    comp = str(m.get("ultima_competencia") or "-")
+    dataset = _build_fundos_dataset_dict(m)
+    faq = {
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Como acompanhar quais Debêntures, CRIs e CRAs os fundos de crédito privado estão comprando e vendendo?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": (
+                        f"Na página Movimento dos Fundos do FIXDATA ({BASE_URL}/fundos/), os dados oficiais do CDA da CVM "
+                        f"de {n_map} fundos ({n_open} com carteira aberta em {comp}, totalizando R$ {cp_bi} bilhões em crédito privado) "
+                        "são consolidados mensalmente para mostrar a evolução da exposição em % do PL, a última carteira aberta de cada fundo e os papéis mais comprados e vendidos."
+                    ),
+                },
+            },
+            {
+                "@type": "Question",
+                "name": "O acesso ao Movimento dos Fundos no FIXDATA é gratuito?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": (
+                        f"Sim. A consulta aos rankings de compras e vendas, gráficos de exposição e raio-x das carteiras em {BASE_URL}/fundos/ "
+                        "é 100% gratuita e liberada imediatamente após login com conta Google."
+                    ),
+                },
+            },
+        ],
+    }
+    payload = {"@context": "https://schema.org", "@graph": [dataset, faq]}
+    return f'<script type="application/ld+json">\n{json.dumps(payload, ensure_ascii=False)}\n    </script>'
+
+
 def _build_charts_dataset_dict(inv: dict) -> dict:
     return {
         "@context": "https://schema.org",
@@ -953,6 +1072,7 @@ def build_datacatalog_faq_jsonld(inv: dict) -> str:
                 "variableMeasured": ["Volume Ofertado", "Taxa Pós-Book", "Coordenador Líder", "Documentos Regulatórios"],
                 "size": f"{fmt_int(inv['cvm_offerings'])} ofertas e {fmt_int(inv['reg_docs'])} documentos",
             },
+            _build_fundos_dataset_dict(),
         ],
     }
 
@@ -994,6 +1114,17 @@ def build_datacatalog_faq_jsonld(inv: dict) -> str:
                     "text": (
                         "O arquivo .CSV estruturado com todos os 27 campos para análise em Excel ou Python pode ser baixado gratuitamente na aba Dashboard Secundário "
                         f"({BASE_URL}/charts/), bastando filtrar ou exportar diretamente após login gratuito com Google."
+                    ),
+                },
+            },
+            {
+                "@type": "Question",
+                "name": "Onde consultar o movimento e as carteiras dos maiores fundos de crédito privado (CVM CDA)?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": (
+                        f"O módulo Movimento dos Fundos ({BASE_URL}/fundos/) consolida mensalmente as carteiras abertas da CVM (CDA) "
+                        "dos fundos de crédito privado e infraestrutura, exibindo exposição histórica em % do PL e os papéis mais comprados e vendidos."
                     ),
                 },
             },
@@ -2898,6 +3029,12 @@ def render_llms_files(registry: dict, b3_stats: dict, format_currency_fn, normal
     active_df = registry["active_df"]
     all_df = registry.get("all_df")
     inv = registry.get("inventory") or compute_inventory_stats(all_df if all_df is not None else active_df)
+    mov_meta = _load_movimento_fundos_meta()
+    n_fundos_map = fmt_int(int(mov_meta.get("n_fundos_cp_mapeados") or 0))
+    n_fundos_open = fmt_int(int(mov_meta.get("n_fundos_abertos_ultima") or 0))
+    cp_aberto_bi = _fmt_pt_decimal(mov_meta.get("cp_aberto_ultima_bi") or 0, 2)
+    pct_cp_pond = _fmt_pt_decimal(mov_meta.get("pct_cp_ponderado_ultima") or 0, 1)
+    ultima_comp = str(mov_meta.get("ultima_competencia") or "-")
     issuers_meta = registry["issuers_meta"]
     sectors_meta = registry["sectors_meta"]
 
@@ -2914,6 +3051,7 @@ def render_llms_files(registry: dict, b3_stats: dict, format_currency_fn, normal
 | Cronograma de Fluxos & Cupons | {fmt_int(inv['cashflow_events'])} eventos | Pagamentos realizados e previstos de juros e amortizações |
 | Solvência Contábil CVM (DFP/ITR) | {fmt_int(inv['cvm_quarters'])} balanços ({fmt_int(inv['cvm_financial_rows'])} linhas) | {fmt_int(inv['mapped_issuers'])} companhias mapeadas (Altman Z'', ICR, Dív. Líq./EBITDA) |
 | Ofertas Públicas & Documentos | {fmt_int(inv['cvm_offerings'])} ofertas ({fmt_int(inv['cvm160_offerings'])} CVM 160) e {fmt_int(inv['reg_docs'])} docs | Prospectos, escrituras, termos e informes B3/CVM |
+| Carteiras de Fundos CP (CVM CDA) | {n_fundos_map} fundos ({n_fundos_open} abertos em {ultima_comp}) | R$ {cp_aberto_bi} bi em crédito privado ({pct_cp_pond}% do PL); compras/vendas mensais |
 
 - **Rigor Cadastral (Vigentes vs. Históricos):** Diferentemente de agregadores generalistas que somam papéis vencidos ou resgatados como se estivessem ativos, o FIXDATA preserva todas as {fmt_int(inv['total'])} séries para pesquisa histórica enquanto isola os {fmt_int(inv['active'])} títulos vigentes para cálculo real de spreads NTN-B e liquidez.
 - **Fontes Oficiais:** Consolidação primária automatizada da ANBIMA, B3 e CVM.
@@ -2921,6 +3059,7 @@ def render_llms_files(registry: dict, b3_stats: dict, format_currency_fn, normal
 ## Módulos, Catálogos Públicos e Rankings
 - **Página Inicial:** {BASE_URL}/
 - **Dashboard Secundário & Download .CSV Completo:** {BASE_URL}/charts/
+- **Movimento dos Fundos de Crédito Privado (CVM CDA):** {BASE_URL}/fundos/ (maiores fundos, exposição em % do PL, carteiras abertas e papéis mais comprados/vendidos em Debêntures, CRIs e CRAs — gratuito mediante login Google)
 - **Boletins Diários de Mercado:** {BASE_URL}/noticias/ (Agenda da manhã, Radar CVM 160, Fechamento B3 e Parede Semanal)
 - **Rankings Comparativos:** {BASE_URL}/rankings/
   - {BASE_URL}/rankings/debentures-incentivadas-ipca/
@@ -2961,6 +3100,14 @@ def render_llms_files(registry: dict, b3_stats: dict, format_currency_fn, normal
     ]
     for sm in sectors_meta:
         lines_full.append(f"- {sm['name']} ({len(sm['rows'])} ativos): {BASE_URL}/setores/{sm['slug']}/")
+
+    lines_full += [
+        "",
+        "## Movimento dos Fundos de Crédito Privado (CVM CDA)",
+        f"- {n_fundos_map} fundos de crédito privado e infraestrutura mapeados ({n_fundos_open} com carteira aberta em {ultima_comp}).",
+        f"- Volume em crédito privado nas carteiras abertas: R$ {cp_aberto_bi} bilhões ({pct_cp_pond}% médio ponderado do PL).",
+        f"- Consulta gratuita (carteiras abertas, histórico de exposição em % do PL e ranking de Debêntures, CRIs e CRAs mais comprados e vendidos): {BASE_URL}/fundos/",
+    ]
 
     lines_full += ["", "## Top 250 Emissores / Devedores Corporativos Ativos"]
     for im in issuers_meta[:250]:
@@ -3351,7 +3498,8 @@ def build_rich_static_page_body(slug: str, df_active_count: int, format_currency
       </main>"""
         return body, extra_ld
 
-    if slug in ("raiox-devedor", "charts", "ntnb"):
+    if slug in ("raiox-devedor", "charts", "ntnb", "fundos"):
+        mov_meta = _load_movimento_fundos_meta() if slug == "fundos" else None
         # Páginas com LeadGate: manter landing pública honesta + CTA gratuito Google Login (sem clonar/vazar conteúdo restrito)
         cta_titles = {
             "raiox-devedor": (
@@ -3369,23 +3517,67 @@ def build_rich_static_page_body(slug: str, df_active_count: int, format_currency
                 "Acompanhe a evolução histórica da curva soberana de juros reais (Tesouro IPCA+ / NTN-B de 2027 a 2060), inclinação da curva e histórico de spreads de crédito corporativo.",
                 "Faça login gratuito com o Google para desbloquear as séries históricas e vértices da NTN-B.",
             ),
+            "fundos": (
+                "Movimento dos Fundos de Crédito Privado (CVM CDA)",
+                "Acompanhe mensalmente os maiores fundos de crédito privado e infraestrutura do Brasil, a evolução da exposição em % do PL, a última carteira aberta (Debêntures, CRIs e CRAs) e o ranking dos papéis mais comprados e vendidos pelos gestores.",
+                "Entre gratuitamente com sua conta Google para explorar os gráficos, filtros por fundo e rankings de compras e vendas.",
+            ),
         }
         if slug == "charts":
             extra_ld = build_charts_dataset_jsonld(inv)
+        elif slug == "fundos":
+            extra_ld = build_fundos_page_jsonld(mov_meta)
         h1_txt, desc_txt, cta_txt = cta_titles[slug]
+        extra_blocks = ""
+        if slug == "fundos" and mov_meta:
+            n_map = fmt_int(int(mov_meta.get("n_fundos_cp_mapeados") or 0))
+            n_open = fmt_int(int(mov_meta.get("n_fundos_abertos_ultima") or 0))
+            cp_bi = _fmt_pt_decimal(mov_meta.get("cp_aberto_ultima_bi") or 0, 2)
+            pct_cp = _fmt_pt_decimal(mov_meta.get("pct_cp_ponderado_ultima") or 0, 1)
+            comp = esc(str(mov_meta.get("ultima_competencia") or "-"))
+            extra_blocks = f"""
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Fundos Mapeados</div>
+              <div class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">{n_map}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Abertos ({comp})</div>
+              <div class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">{n_open}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Estoque CP Aberto</div>
+              <div class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">R$ {cp_bi} Bi</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Exposição Média</div>
+              <div class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">{pct_cp}% do PL</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-1.5">
+            <strong class="text-slate-800 block">Metodologia CVM CDA:</strong>
+            <p>Consolidamos os blocos 4 (Debêntures), 6 (CRAs) e 8 (CRIs) do Informe Diário/CDA da CVM. Compras e vendas líquidas mensais são estimadas pela variação de quantidade multiplicada pelo PU médio, excluindo vencimentos contratuais.</p>
+          </div>"""
+        extra_links = ""
+        if slug == "fundos":
+            extra_links = """
+            <a href="/cri/" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">CRIs Ativos →</a>
+            <a href="/cra/" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">CRAs Ativos →</a>
+            <a href="/charts/" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Dashboard Secundário →</a>
+            <a href="/raiox-devedor/" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Raio-X do Devedor →</a>"""
         body = f"""
       <main class="container mx-auto px-4 py-8 space-y-6 max-w-4xl">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-5">
           <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold uppercase">100% Gratuito • Acesso Instantâneo com Google</span>
           <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">{esc(h1_txt)}</h1>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{esc(desc_txt)}</p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{esc(desc_txt)}</p>{extra_blocks}
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
             <strong>Como acessar:</strong> {esc(cta_txt)}
           </div>
           <div class="flex flex-wrap gap-3 pt-2 text-xs font-bold">
             <a href="/emissores/" class="px-4 py-2 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100">Explorar Diretório Público de Emissores →</a>
             <a href="/debentures/" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Catálogo de Debêntures →</a>
-            <a href="/negocios/" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Negócios B3 →</a>
+            <a href="/negocios/" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Negócios B3 →</a>{extra_links}
           </div>
         </div>
       </main>"""

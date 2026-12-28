@@ -741,8 +741,30 @@ const App: React.FC = () => {
               <Route path="/primary" element={<Primary />} />
               <Route path="/primario" element={<Primary />} />
               <Route path="/mercado-primario" element={<Primary />} />
-              <Route path="/fundos" element={<FundFlowsPage />} />
-              <Route path="/movimento-fundos" element={<FundFlowsPage />} />
+              <Route
+                path="/fundos"
+                element={
+                  <LeadGate
+                    title="Movimento dos Fundos de Crédito Privado"
+                    subtitle="Acompanhe os maiores fundos com crédito privado, exposição histórica em % do PL, carteiras abertas (Debêntures, CRIs e CRAs) e os papéis mais comprados e vendidos na CVM."
+                    featureOrigin="movimento_fundos"
+                  >
+                    <FundFlowsPage />
+                  </LeadGate>
+                }
+              />
+              <Route
+                path="/movimento-fundos"
+                element={
+                  <LeadGate
+                    title="Movimento dos Fundos de Crédito Privado"
+                    subtitle="Acompanhe os maiores fundos com crédito privado, exposição histórica em % do PL, carteiras abertas (Debêntures, CRIs e CRAs) e os papéis mais comprados e vendidos na CVM."
+                    featureOrigin="movimento_fundos"
+                  >
+                    <FundFlowsPage />
+                  </LeadGate>
+                }
+              />
               <Route path="/agenda" element={<AgendaPage />} />
               <Route path="/agenda-pagamentos" element={<AgendaPage />} />
               <Route path="/comparar" element={<ComparatorPage />} />

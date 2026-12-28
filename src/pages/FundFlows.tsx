@@ -187,6 +187,10 @@ const FundFlows: React.FC = () => {
   const [rankTipo, setRankTipo] = useState<'all' | 'DEB' | 'CRI' | 'CRA'>('all');
 
   useEffect(() => {
+    document.title = 'Movimento dos Fundos de Crédito Privado — Carteiras CVM, Compras e Vendas | FIXDATA';
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
     fetch('/data/movimento_fundos.json')
       .then(async res => {

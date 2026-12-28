@@ -54,6 +54,7 @@ const staticSlugs = [
   'charts',
   'ntnb',
   'primary',
+  'fundos',
   'raiox-devedor',
   'calculadora',
   'contact',

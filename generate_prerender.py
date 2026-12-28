@@ -1666,6 +1666,14 @@ STATIC_PAGES_META = [
         "lead": "Acompanhamento de novas ofertas públicas de dívida corporativa registradas na CVM.",
     },
     {
+        "slug": "fundos",
+        "title": "Movimento dos Fundos de Crédito Privado — Carteiras CVM, Compras e Vendas | FIXDATA",
+        "description": "Acompanhe os maiores fundos de crédito privado no Brasil (CVM CDA), exposição histórica em % do PL, carteiras abertas de Debêntures, CRIs e CRAs e o ranking dos papéis mais comprados e vendidos pelos gestores.",
+        "keywords": "fundos de crédito privado, carteira fundos cvm cda, debêntures mais compradas por fundos, cri cra fundos, movimento dos fundos renda fixa, exposição crédito privado, fluxo fundos crédito privado",
+        "h1": "Movimento dos Fundos de Crédito Privado",
+        "lead": "Acompanhamento mensal de carteiras abertas (CVM CDA), exposição em crédito privado e papéis mais comprados e vendidos pelos maiores fundos do Brasil.",
+    },
+    {
         "slug": "raiox-devedor",
         "title": "Raio-X do Devedor e Solvência de Emissores CVM | FIXDATA",
         "description": "Dossiê executivo e solvência de mais de 800 companhias emissoras com modelo Altman Z'', índice de cobertura de juros (ICR), ratings e dívidas.",
@@ -2066,13 +2074,18 @@ def render_home_page(total_count: int = None, active_count: int = None):
               <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition">Agenda de Proventos & Cupons</h3>
               <p class="text-xs text-slate-500 leading-relaxed">Cronograma consolidado de pagamentos de juros, prêmios e amortizações para os próximos 12 meses.</p>
             </a>
-            <a href="/calculadora/" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-400 hover:shadow-md transition group space-y-2">
+            <a href="/fundos/" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-400 hover:shadow-md transition group space-y-2">
               <span class="text-xs font-bold text-blue-600 uppercase">Módulo 5</span>
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition">Movimento dos Fundos (CVM CDA)</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">Maiores fundos de crédito privado, exposição em % do PL, carteiras abertas e papéis mais comprados e vendidos.</p>
+            </a>
+            <a href="/calculadora/" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-400 hover:shadow-md transition group space-y-2">
+              <span class="text-xs font-bold text-blue-600 uppercase">Módulo 6</span>
               <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition">Calculadora de Equivalência</h3>
               <p class="text-xs text-slate-500 leading-relaxed">Simulação de gross-up e equivalência fiscal de títulos isentos (Lei 12.431) contra CDI e tributados.</p>
             </a>
             <a href="/metodologia/" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-400 hover:shadow-md transition group space-y-2">
-              <span class="text-xs font-bold text-blue-600 uppercase">Módulo 6</span>
+              <span class="text-xs font-bold text-blue-600 uppercase">Módulo 7</span>
               <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition">Metodologia & Governança</h3>
               <p class="text-xs text-slate-500 leading-relaxed">Convenções de contagem DU/252, modelos econométricos e fontes de dados oficiais ANBIMA, B3 e CVM.</p>
             </a>
