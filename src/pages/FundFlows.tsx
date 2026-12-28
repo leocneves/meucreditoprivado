@@ -164,6 +164,14 @@ const fmtMi = (v: number, showSign = false) => {
   return `R$ ${v < 0 ? '-' : ''}${s} Mi`;
 };
 
+const getTipoBadgeClass = (tipo?: string) => {
+  const t = String(tipo || '').toUpperCase();
+  if (t === 'CRI') return 'bg-purple-50 border-purple-200 text-purple-700';
+  if (t === 'CRA') return 'bg-amber-50 border-amber-200 text-amber-700';
+  if (t === 'DEB') return 'bg-blue-50 border-blue-200 text-blue-700';
+  return 'bg-slate-100 border-slate-200 text-slate-700';
+};
+
 const FundFlows: React.FC = () => {
   const [payload, setPayload] = useState<FundFlowsPayload | null>(null);
   const [loading, setLoading] = useState(true);
@@ -760,7 +768,7 @@ const FundFlows: React.FC = () => {
                                 </td>
                                 <td className="py-2 px-2.5 text-slate-600 max-w-[160px] truncate">{h.devedor}</td>
                                 <td className="py-2 px-2.5">
-                                  <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px]">
+                                  <span className={`px-1.5 py-0.5 rounded border font-semibold text-[10px] ${getTipoBadgeClass(h.tipo)}`}>
                                     {h.tipo}
                                   </span>
                                 </td>
@@ -852,7 +860,7 @@ const FundFlows: React.FC = () => {
               Papéis Mais Comprados × Mais Vendidos pelos Fundos
             </h2>
             <p className="text-xs text-slate-500">
-              Saldo líquido estimado (Compras − Vendas) pela variação mensal de quantidade nas carteiras abertas.
+              Saldo líquido estimado (Compras − Vendas) pela variação mensal de quantidade nas carteiras abertas (Debêntures, CRIs e CRAs).
             </p>
           </div>
 
@@ -924,7 +932,7 @@ const FundFlows: React.FC = () => {
                         ) : (
                           <span className="font-extrabold text-slate-800 shrink-0">{item.ticker}</span>
                         )}
-                        <span className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 text-[10px] font-bold shrink-0">
+                        <span className={`px-1.5 py-0.5 rounded border text-[10px] font-bold shrink-0 ${getTipoBadgeClass(item.tipo)}`}>
                           {item.tipo}
                         </span>
                         <span className="text-slate-600 truncate">{item.devedor}</span>
@@ -978,7 +986,7 @@ const FundFlows: React.FC = () => {
                         ) : (
                           <span className="font-extrabold text-slate-800 shrink-0">{item.ticker}</span>
                         )}
-                        <span className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 text-[10px] font-bold shrink-0">
+                        <span className={`px-1.5 py-0.5 rounded border text-[10px] font-bold shrink-0 ${getTipoBadgeClass(item.tipo)}`}>
                           {item.tipo}
                         </span>
                         <span className="text-slate-600 truncate">{item.devedor}</span>
@@ -1008,8 +1016,8 @@ const FundFlows: React.FC = () => {
 
       {/* RODAPÉ CURTO */}
       <p className="text-xs text-slate-400 px-1 leading-relaxed">
-        Fonte: CVM Dados Abertos (CDA mensal — BLC_4). Fundos de cotas (FICs) são excluídos para evitar dupla contagem.
-        Compras e vendas são estimadas pela variação mensal de quantidade entre carteiras abertas consecutivas (excluindo vencimentos), sem ruído de marcação a mercado.
+        Fonte: CVM Dados Abertos (CDA mensal — BLC_4 Debêntures, BLC_6 CRAs e BLC_8 CRIs). Fundos de cotas (FICs) são excluídos para evitar dupla contagem.
+        CRIs e CRAs sem código CETIP/ISIN no CDA são cruzados com a base do FIXDATA via securitizadora, data de vencimento, emissão e taxa; compras e vendas são estimadas pela variação mensal de quantidade entre carteiras abertas consecutivas (excluindo vencimentos).
       </p>
     </div>
   );
