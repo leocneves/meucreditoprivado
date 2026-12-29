@@ -22,6 +22,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
     () =>
       assets.map((a) => ({
         ...a,
+        _tickerNorm: String(a.ticker || '').trim().toUpperCase(),
+        _isinNorm: String(a.isin || '').trim().toUpperCase(),
         _issuerNorm: stripAccents(String(a.issuer || '')),
         _cnpjNorm: String(a.cnpj_emissor || '').replace(/\D/g, ''),
       })),
@@ -32,12 +34,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
     () =>
       new Fuse(indexedAssets, {
         keys: [
-          { name: 'ticker', weight: 0.45 },
-          { name: '_issuerNorm', weight: 0.35 },
-          { name: '_cnpjNorm', weight: 0.12 },
-          { name: 'tipo', weight: 0.08 },
+          { name: '_tickerNorm', weight: 0.42 },
+          { name: '_isinNorm', weight: 0.25 },
+          { name: '_issuerNorm', weight: 0.23 },
+          { name: '_cnpjNorm', weight: 0.06 },
+          { name: 'tipo', weight: 0.04 },
         ],
         threshold: 0.3,
+        ignoreLocation: true,
         includeScore: true,
       }),
     [indexedAssets]
@@ -46,24 +50,71 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
   const results = useMemo(() => {
     const clean = stripAccents(query.trim());
     if (!clean) return [];
-    const raw = fuse.search(clean).slice(0, 30);
-    raw.sort((a, b) => {
-      const aActive =
-        a.item.status_ativo === 'Ativo' ||
-        (a.item.status_ativo !== 'Inadimplente' && String(a.item.flag_vencido) !== '1' && String(a.item.flag_resgatado) !== '1');
-      const bActive =
-        b.item.status_ativo === 'Ativo' ||
-        (b.item.status_ativo !== 'Inadimplente' && String(b.item.flag_vencido) !== '1' && String(b.item.flag_resgatado) !== '1');
+    const qUpper = clean.toUpperCase();
+    const qCompact = qUpper.replace(/[\s.\-\/]/g, '');
+
+    const seen = new Set<string>();
+    const candidates: Array<{ item: (typeof indexedAssets)[number]; score: number }> = [];
+
+    if (qCompact.length >= 3) {
+      for (const item of indexedAssets) {
+        if (item._tickerNorm === qCompact || item._isinNorm === qCompact) {
+          const key = item._tickerNorm || item.ticker;
+          if (!seen.has(key)) {
+            seen.add(key);
+            candidates.push({ item, score: 0 });
+          }
+        }
+      }
+    }
+
+    for (const r of fuse.search(clean).slice(0, 40)) {
+      const key = r.item._tickerNorm || r.item.ticker;
+      if (!seen.has(key)) {
+        seen.add(key);
+        candidates.push({ item: r.item, score: r.score ?? 1 });
+      }
+    }
+
+    const getTier = (item: (typeof indexedAssets)[number]): number => {
+      if (qCompact.length >= 3 && (item._tickerNorm === qCompact || item._isinNorm === qCompact)) {
+        return 0;
+      }
+      if (
+        (qCompact.length >= 3 && item._tickerNorm.startsWith(qCompact)) ||
+        (qCompact.length >= 4 && item._isinNorm.startsWith(qCompact)) ||
+        (qCompact.length === 14 && item._cnpjNorm === qCompact)
+      ) {
+        return 1;
+      }
+      return 2;
+    };
+
+    const isActive = (item: (typeof indexedAssets)[number]): boolean =>
+      item.status_ativo === 'Ativo' ||
+      (item.status_ativo !== 'Inadimplente' &&
+        item.status_ativo !== 'Vencido' &&
+        item.status_ativo !== 'Resgatado' &&
+        String(item.flag_vencido) !== '1' &&
+        String(item.flag_resgatado) !== '1');
+
+    candidates.sort((a, b) => {
+      const tierDiff = getTier(a.item) - getTier(b.item);
+      if (tierDiff !== 0) return tierDiff;
+
+      const aActive = isActive(a.item);
+      const bActive = isActive(b.item);
       if (aActive !== bActive) return aActive ? -1 : 1;
 
       const aB3 = String(a.item.flag_b3) === '1' ? 1 : 0;
       const bB3 = String(b.item.flag_b3) === '1' ? 1 : 0;
       if (aB3 !== bB3) return bB3 - aB3;
 
-      return (a.score ?? 1) - (b.score ?? 1);
+      return a.score - b.score;
     });
-    return raw.slice(0, 6);
-  }, [fuse, query]);
+
+    return candidates.slice(0, 6);
+  }, [fuse, indexedAssets, query]);
 
   useEffect(() => {
     const clean = query.trim();
@@ -100,10 +151,10 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
           inputMode="search"
           enterKeyHint="search"
           autoComplete="off"
-          aria-label="Pesquisar ativo por ticker, emissor, CNPJ ou tipo"
+          aria-label="Pesquisar ativo por ticker, ISIN, emissor, CNPJ ou tipo"
           className="w-full px-4 py-3 pl-12 pr-10 bg-white border border-slate-200 rounded-xl shadow-sm
                      focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-sm sm:text-base"
-          placeholder="Ticker, emissor ou CNPJ (ex: PETR27, Petrobras)..."
+          placeholder="Ticker, ISIN, emissor ou CNPJ (ex: PETR27, BR..., Petrobras)..."
           value={query}
           onChange={e => setQuery(e.target.value)}
         />
