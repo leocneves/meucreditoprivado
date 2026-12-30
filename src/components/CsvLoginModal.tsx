@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { Lock, CheckCircle2, X, Download, Loader2 } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import React, { useEffect } from 'react';
+import { Lock, CheckCircle2, X, Download } from 'lucide-react';
 import { captureEvent } from '../utils/posthog';
+import { AuthLoginOptions } from './AuthLoginOptions';
 
 interface CsvLoginModalProps {
   isOpen: boolean;
@@ -13,8 +13,8 @@ interface CsvLoginModalProps {
 }
 
 /**
- * Contextual modal prompting free Google authentication right before exporting CSV files.
- * Triggers the queued CSV download immediately after sign-in completes.
+ * Contextual modal prompting free authentication (Google or email link) right before exporting CSV files.
+ * Triggers the queued CSV download immediately after Google sign-in completes.
  */
 export const CsvLoginModal: React.FC<CsvLoginModalProps> = ({
   isOpen,
@@ -22,11 +22,8 @@ export const CsvLoginModal: React.FC<CsvLoginModalProps> = ({
   onSuccessDownload,
   featureOrigin,
   title = 'Exportação Gratuita em .CSV',
-  subtitle = 'Entre com sua conta Google em 1 clique para iniciar o download automaticamente.'
+  subtitle = 'Entre com Google ou receba um link no seu e-mail para liberar o download em .CSV.'
 }) => {
-  const { loginWithGoogle } = useAuth();
-  const [isLoggingIn, setIsLoggingIn] = useState(false);
-
   useEffect(() => {
     if (!isOpen) return;
     captureEvent('lead_gate_viewed', {
@@ -36,40 +33,20 @@ export const CsvLoginModal: React.FC<CsvLoginModalProps> = ({
     });
 
     const handleKeyDown = (ev: KeyboardEvent) => {
-      if (ev.key === 'Escape' && !isLoggingIn) {
+      if (ev.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, featureOrigin, title, isLoggingIn, onClose]);
+  }, [isOpen, featureOrigin, title, onClose]);
 
   if (!isOpen) return null;
-
-  const handleGoogleLogin = async () => {
-    setIsLoggingIn(true);
-    captureEvent('lead_gate_login_clicked', {
-      feature: featureOrigin,
-      title,
-      gate_type: 'csv_modal'
-    });
-    try {
-      const loggedUser = await loginWithGoogle(featureOrigin);
-      if (loggedUser) {
-        onClose();
-        onSuccessDownload();
-      }
-    } finally {
-      setIsLoggingIn(false);
-    }
-  };
 
   return (
     <div
       className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
-      onClick={() => {
-        if (!isLoggingIn) onClose();
-      }}
+      onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="csv-login-modal-title"
@@ -81,9 +58,8 @@ export const CsvLoginModal: React.FC<CsvLoginModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          disabled={isLoggingIn}
           aria-label="Fechar janela de login"
-          className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer disabled:opacity-40"
+          className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer"
         >
           <X size={18} />
         </button>
@@ -115,33 +91,18 @@ export const CsvLoginModal: React.FC<CsvLoginModalProps> = ({
           </div>
           <div className="flex items-center gap-2">
             <Lock size={14} className="text-emerald-600 shrink-0" />
-            <span>Zero assinaturas ou cobranças — acesso livre com Google</span>
+            <span>Zero assinaturas ou cobranças — acesso livre com Google ou e-mail</span>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleGoogleLogin}
-          disabled={isLoggingIn}
-          className="w-full flex items-center justify-center gap-2.5 px-4 py-3 bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white rounded-xl text-sm font-bold shadow-md transition cursor-pointer"
-        >
-          {isLoggingIn ? (
-            <>
-              <Loader2 size={18} className="animate-spin" />
-              <span>Conectando...</span>
-            </>
-          ) : (
-            <>
-              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-              </svg>
-              <span>Continuar com o Google</span>
-            </>
-          )}
-        </button>
+        <AuthLoginOptions
+          origin={featureOrigin}
+          compact
+          onGoogleSuccess={() => {
+            onClose();
+            onSuccessDownload();
+          }}
+        />
       </div>
     </div>
   );

@@ -420,7 +420,7 @@ const MarkdownContent: React.FC<{ content: string; onInternalNav: () => void }> 
 };
 
 export const AiAssistantWidget: React.FC = () => {
-  const { user, loginWithGoogle } = useAuth();
+  const { user, openLoginModal } = useAuth();
   const location = useLocation();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -569,7 +569,11 @@ export const AiAssistantWidget: React.FC = () => {
     if (!q || loading) return;
 
     if (!user) {
-      await loginWithGoogle('ai_assistant');
+      openLoginModal({
+        origin: 'ai_assistant',
+        title: 'Entrar para usar a FixData IA',
+        subtitle: 'Acesso grátis com Google ou link por e-mail (3 perguntas por dia).',
+      });
       return;
     }
 
@@ -964,7 +968,13 @@ export const AiAssistantWidget: React.FC = () => {
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => loginWithGoogle('ai_assistant')}
+                      onClick={() =>
+                        openLoginModal({
+                          origin: 'ai_assistant',
+                          title: 'Entrar para usar a FixData IA',
+                          subtitle: 'Acesso grátis com Google ou link por e-mail (3 perguntas por dia).',
+                        })
+                      }
                       className="w-full text-left text-xs px-3 py-2 rounded-xl bg-slate-50 hover:bg-violet-50 border border-slate-200 hover:border-violet-200 text-slate-700 transition cursor-pointer"
                     >
                       “{p}”
@@ -973,11 +983,17 @@ export const AiAssistantWidget: React.FC = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => loginWithGoogle('ai_assistant')}
+                  onClick={() =>
+                    openLoginModal({
+                      origin: 'ai_assistant',
+                      title: 'Entrar para usar a FixData IA',
+                      subtitle: 'Acesso grátis com Google ou link por e-mail (3 perguntas por dia).',
+                    })
+                  }
                   className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
                 >
                   <LogIn size={15} />
-                  <span>Entrar com Google para conversar</span>
+                  <span>Entrar para conversar</span>
                 </button>
               </div>
             ) : (

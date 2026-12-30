@@ -161,7 +161,7 @@ print(ativo.get("cadastro", {}).get("devedor"), ativo.get("cadastro", {}).get("d
 #   https://fixdatabrasil.com.br/api/v1/cadastro -o cadastro_fixdata.csv`;
 
 const Developers: React.FC = () => {
-  const { user, loginWithGoogle, isConfigured } = useAuth();
+  const { user, openLoginModal, isConfigured } = useAuth();
   const [statusData, setStatusData] = useState<KeyStatus | null>(null);
   const [loadingStatus, setLoadingStatus] = useState(false);
   const [mutating, setMutating] = useState(false);
@@ -315,16 +315,22 @@ const Developers: React.FC = () => {
           {!user ? (
             <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <p className="text-sm text-slate-600">
-                Entre com sua conta Google para gerar ou consultar sua chave de API.
+                Entre com sua conta Google ou por e-mail para gerar ou consultar sua chave de API.
               </p>
               {isConfigured && (
                 <button
                   type="button"
-                  onClick={() => loginWithGoogle('developers_api')}
+                  onClick={() =>
+                    openLoginModal({
+                      origin: 'developers_api',
+                      title: 'Entrar para gerar chave de API',
+                      subtitle: 'Use sua conta Google ou receba um link de acesso por e-mail.',
+                    })
+                  }
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition cursor-pointer shrink-0"
                 >
                   <LogIn size={16} />
-                  Entrar com Google
+                  Entrar
                 </button>
               )}
             </div>
