@@ -210,7 +210,7 @@ const FundFlows: React.FC = () => {
             const tk = (a.ticker || '').trim().toUpperCase();
             const g = (a.grupo_economico || '').trim();
             const s = (a.grupo_slug || '').trim();
-            if (tk && g && g !== 'Pulverizado') {
+            if (tk && g && g.toUpperCase() !== 'PULVERIZADO') {
               gMap.set(tk, { grupo: g, slug: s });
             }
           }

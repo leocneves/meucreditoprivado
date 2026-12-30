@@ -557,7 +557,7 @@ const Home: React.FC = () => {
       if (isExcludedCorporate(issuer.toUpperCase())) return;
       const gNome = String(a.grupo_economico || '').trim();
       const gSlug = String(a.grupo_slug || '').trim();
-      if (!gNome || !gSlug || gNome === 'Pulverizado' || EXCLUDED_FIN_GROUPS.has(gSlug)) return;
+      if (!gNome || !gSlug || gNome.toUpperCase() === 'PULVERIZADO' || EXCLUDED_FIN_GROUPS.has(gSlug)) return;
 
       if (!grpMap[gSlug]) {
         grpMap[gSlug] = { name: gNome, slug: gSlug, count: 0, volume: 0, issuers: new Set() };

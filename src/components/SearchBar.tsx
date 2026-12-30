@@ -221,7 +221,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
                 {item.indexador && ` | ${item.indexador}`}
                 {item.rating && ` | ${item.rating}`}
                 {item.grupo_economico &&
-                  item.grupo_economico !== 'Pulverizado' &&
+                  item.grupo_economico.trim().toUpperCase() !== 'PULVERIZADO' &&
                   item.grupo_economico.toLowerCase() !== String(item.issuer || '').trim().toLowerCase() && (
                     <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-semibold">
                       Grupo: {item.grupo_economico}

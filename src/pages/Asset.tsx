@@ -823,7 +823,7 @@ const AssetPage: React.FC = () => {
             </Link>
           )}
 
-          {asset.grupo_slug && asset.grupo_economico && asset.grupo_economico !== 'Pulverizado' && (
+          {asset.grupo_slug && asset.grupo_economico && asset.grupo_economico.trim().toUpperCase() !== 'PULVERIZADO' && (
             <Link
               to={`/grupo/${asset.grupo_slug}/`}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-bold transition border border-slate-200 hover:border-blue-300"
@@ -964,7 +964,7 @@ const AssetPage: React.FC = () => {
                 asset.issuer || 'Emissor Privado'
               )}
             </p>
-            {asset.grupo_slug && asset.grupo_economico && asset.grupo_economico !== 'Pulverizado' && (
+            {asset.grupo_slug && asset.grupo_economico && asset.grupo_economico.trim().toUpperCase() !== 'PULVERIZADO' && (
               <div className="pt-1">
                 <Link
                   to={`/grupo/${asset.grupo_slug}/`}

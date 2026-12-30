@@ -481,7 +481,7 @@ const Trades: React.FC = () => {
           if (a.ticker) {
             const tkUp = a.ticker.trim().toUpperCase();
             assetMap.set(tkUp, a);
-            if (a.grupo_economico && a.grupo_economico !== 'Pulverizado') {
+            if (a.grupo_economico && a.grupo_economico.trim().toUpperCase() !== 'PULVERIZADO') {
               gMap[tkUp] = { grupo: a.grupo_economico, slug: a.grupo_slug || '' };
             }
           }
@@ -741,7 +741,7 @@ const Trades: React.FC = () => {
     const s = new Set<string>();
     trades.forEach(t => {
       const g = (t.grupo_economico || '').trim();
-      if (g && g !== 'Pulverizado') s.add(g);
+      if (g && g.toUpperCase() !== 'PULVERIZADO') s.add(g);
     });
     return Array.from(s).sort((a, b) => a.localeCompare(b, 'pt-BR'));
   }, [trades]);

@@ -1112,7 +1112,7 @@ def generate_asset_html(row):
         grupo_slug_row = str(row.get("grupo_slug") or "").strip()
         grupo_button = (
             f'<a href="/grupo/{esc(grupo_slug_row)}/" class="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg border border-slate-200">Grupo: {esc(grupo_nome_row)} &rarr;</a>'
-            if grupo_slug_row and grupo_nome_row and grupo_nome_row not in ("Pulverizado", "nan", "None")
+            if grupo_slug_row and grupo_nome_row and grupo_nome_row.upper() not in ("PULVERIZADO", "NAN", "NONE")
             else ""
         )
         raiox_button = f'<a href="/raiox-devedor/?cnpj={raiox_cnpj}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-lg transition shadow-xs">Ir para análise do devedor &rarr;</a>' if raiox_cnpj else ""

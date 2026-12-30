@@ -506,7 +506,7 @@ const CreditDashboard: React.FC = () => {
     const set = new Set<string>()
     base.forEach(a => {
       const g = (a.grupo_economico || '').trim()
-      if (g && g !== 'Pulverizado' && g !== '-' && g !== 'N/D') set.add(g)
+      if (g && g.toUpperCase() !== 'PULVERIZADO' && g !== '-' && g !== 'N/D') set.add(g)
     })
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR'))
   }, [ativosVivosBase, tiposSel, setoresSel, indexadoresSel])
@@ -737,7 +737,7 @@ const CreditDashboard: React.FC = () => {
     const counts: Record<string, number> = {}
     filteredAssets.forEach(a => {
       const g = (a.grupo_economico || '').trim()
-      if (!g || g === 'Pulverizado' || /\bsecuritizadora\b/i.test(g)) return
+      if (!g || g.toUpperCase() === 'PULVERIZADO' || /\bsecuritizadora\b/i.test(g)) return
       counts[g] = (counts[g] || 0) + 1
     })
     return toTopPieData(counts, 5)
@@ -2593,7 +2593,7 @@ const CreditDashboard: React.FC = () => {
                           ⚠️ Em RJ
                         </span>
                       )}
-                      {a.grupo_slug && a.grupo_economico && a.grupo_economico !== 'Pulverizado' &&
+                      {a.grupo_slug && a.grupo_economico && a.grupo_economico.trim().toUpperCase() !== 'PULVERIZADO' &&
                         a.grupo_economico.toLowerCase() !== String(a.issuer || '').trim().toLowerCase() && (
                           <div className="mt-0.5">
                             <Link
