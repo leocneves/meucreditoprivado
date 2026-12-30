@@ -737,7 +737,7 @@ const CreditDashboard: React.FC = () => {
     const counts: Record<string, number> = {}
     filteredAssets.forEach(a => {
       const g = (a.grupo_economico || '').trim()
-      if (!g || g === 'Pulverizado') return
+      if (!g || g === 'Pulverizado' || /\bsecuritizadora\b/i.test(g)) return
       counts[g] = (counts[g] || 0) + 1
     })
     return toTopPieData(counts, 5)
