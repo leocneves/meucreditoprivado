@@ -341,6 +341,15 @@ const CreditDashboard: React.FC = () => {
   const [rjSel, setRjSel] = useState<'ALL' | 'EXCLUIR_RJ' | 'APENAS_RJ'>('ALL')
   const [indexadoresSel, setIndexadoresSel] = useState<string[]>([])
   const [issuersSel, setIssuersSel] = useState<string[]>([])
+  const [groupsSel, setGroupsSel] = useState<string[]>(() => {
+    try {
+      const p = new URLSearchParams(window.location.search).get('grupo')
+      return p ? [p.trim()] : []
+    } catch {
+      return []
+    }
+  })
+  const [pieConcMode, setPieConcMode] = useState<'grupo' | 'emissor'>('grupo')
   const [tickersSel, setTickersSel] = useState<string[]>([])
   const [ratingsSel, setRatingsSel] = useState<string[]>([])
 
@@ -489,6 +498,19 @@ const CreditDashboard: React.FC = () => {
     return [...primaries, ...others]
   }, [ativosVivosBase, tiposSel, setoresSel])
 
+  const groupsOptions = useMemo(() => {
+    let base = ativosVivosBase
+    if (tiposSel.length) base = base.filter(a => tiposSel.includes(a.tipo || ''))
+    if (setoresSel.length) base = base.filter(a => setoresSel.includes(a.setor || ''))
+    if (indexadoresSel.length) base = base.filter(a => matchIndexador(a, indexadoresSel))
+    const set = new Set<string>()
+    base.forEach(a => {
+      const g = (a.grupo_economico || '').trim()
+      if (g && g !== 'Pulverizado' && g !== '-' && g !== 'N/D') set.add(g)
+    })
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+  }, [ativosVivosBase, tiposSel, setoresSel, indexadoresSel])
+
   const issuersOptions = useMemo(() => {
     let base = ativosVivosBase
     if (tiposSel.length) base = base.filter(a => tiposSel.includes(a.tipo || ''))
@@ -559,6 +581,9 @@ const CreditDashboard: React.FC = () => {
 
     if (issuersSel.length)
       base = base.filter(a => issuersSel.includes((a.issuer || '').trim().toUpperCase()))
+
+    if (groupsSel.length)
+      base = base.filter(a => groupsSel.includes((a.grupo_economico || '').trim()))
 
     if (tickersSel.length)
       base = base.filter(a => tickersSel.includes(a.ticker))
@@ -649,6 +674,7 @@ const CreditDashboard: React.FC = () => {
     rjSel,
     indexadoresSel,
     issuersSel,
+    groupsSel,
     tickersSel,
     ratingsSel,
     spreadMin,
@@ -706,6 +732,16 @@ const CreditDashboard: React.FC = () => {
     () => toTopPieData(countBy(filteredAssets, 'issuer'), 5),
     [filteredAssets]
   )
+
+  const pieGrupo = useMemo(() => {
+    const counts: Record<string, number> = {}
+    filteredAssets.forEach(a => {
+      const g = (a.grupo_economico || '').trim()
+      if (!g || g === 'Pulverizado') return
+      counts[g] = (counts[g] || 0) + 1
+    })
+    return toTopPieData(counts, 5)
+  }, [filteredAssets])
 
   const pieRating = useMemo(
     () => toTopPieData(countBy(filteredAssets, 'rating_normalizado'), 5),
@@ -898,6 +934,7 @@ const CreditDashboard: React.FC = () => {
     rjSel,
     indexadoresSel,
     issuersSel,
+    groupsSel,
     tickersSel,
     ratingsSel,
     spreadMin,
@@ -1366,6 +1403,7 @@ const CreditDashboard: React.FC = () => {
                 setSpreadHistIdx('ALL')
                 setIndexadoresSel([])
                 setIssuersSel([])
+                setGroupsSel([])
                 setTickersSel([])
                 setRatingsSel([])
                 setSpreadMin(null)
@@ -1387,8 +1425,8 @@ const CreditDashboard: React.FC = () => {
           )}
         </div>
 
-        {/* Linha 1: 6 SearchMultiSelects principais */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        {/* Linha 1: 7 SearchMultiSelects principais */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
           <SearchMultiSelect
             label="Tipo de Ativo"
             options={tiposOptions}
@@ -1406,6 +1444,12 @@ const CreditDashboard: React.FC = () => {
             options={indexadoresOptions}
             selected={indexadoresSel}
             onChange={setIndexadoresSel}
+          />
+          <SearchMultiSelect
+            label="Grupo Econômico"
+            options={groupsOptions}
+            selected={groupsSel}
+            onChange={setGroupsSel}
           />
           <SearchMultiSelect
             label="Emissores"
@@ -2181,7 +2225,33 @@ const CreditDashboard: React.FC = () => {
       {/* PIE CHARTS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <PieBox title="Indexador" subtitle="Top 5 + Outros" data={pieIndexador} />
-        <PieBox title="Emissores Mais Concentrados" subtitle="Top 5 + Outros" data={pieIssuer} />
+        <div className="relative">
+          <div className="absolute right-4 top-4 z-10 inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+            <button
+              type="button"
+              onClick={() => setPieConcMode('grupo')}
+              className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                pieConcMode === 'grupo' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Grupo
+            </button>
+            <button
+              type="button"
+              onClick={() => setPieConcMode('emissor')}
+              className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                pieConcMode === 'emissor' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Emissor
+            </button>
+          </div>
+          <PieBox
+            title={pieConcMode === 'grupo' ? 'Grupos Mais Concentrados' : 'Emissores Mais Concentrados'}
+            subtitle="Top 5 + Outros"
+            data={pieConcMode === 'grupo' ? pieGrupo : pieIssuer}
+          />
+        </div>
         <PieBox title="Ratings Mais Frequentes" subtitle="Top 5 + Outros" data={pieRating} />
       </div>
 
@@ -2523,6 +2593,17 @@ const CreditDashboard: React.FC = () => {
                           ⚠️ Em RJ
                         </span>
                       )}
+                      {a.grupo_slug && a.grupo_economico && a.grupo_economico !== 'Pulverizado' &&
+                        a.grupo_economico.toLowerCase() !== String(a.issuer || '').trim().toLowerCase() && (
+                          <div className="mt-0.5">
+                            <Link
+                              to={`/grupo/${a.grupo_slug}/`}
+                              className="text-[10px] text-indigo-600 hover:underline font-semibold"
+                            >
+                              Grupo: {a.grupo_economico}
+                            </Link>
+                          </div>
+                        )}
                     </td>
                     <td className="p-2.5 text-slate-700 max-w-[180px]" title={a.setor}>
                       <div className="inline-flex items-center gap-1 max-w-full">

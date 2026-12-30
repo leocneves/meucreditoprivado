@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { fetchCSV, Asset } from '../utils/csv';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -181,10 +182,13 @@ const FundFlows: React.FC = () => {
   const [fundQuery, setFundQuery] = useState('');
   const [selectedCnpj, setSelectedCnpj] = useState<string>('');
   const [raioxTab, setRaioxTab] = useState<'carteira' | 'movimentos'>('carteira');
+  const [holdingsViewMode, setHoldingsViewMode] = useState<'papel' | 'grupo'>('papel');
   const [holdingQuery, setHoldingQuery] = useState('');
+  const [assetGroupByTicker, setAssetGroupByTicker] = useState<Map<string, { grupo: string; slug: string }>>(new Map());
 
   const [rankWindow, setRankWindow] = useState<'ultima' | 'trimestre'>('ultima');
   const [rankTipo, setRankTipo] = useState<'all' | 'DEB' | 'CRI' | 'CRA'>('all');
+  const [rankEntityMode, setRankEntityMode] = useState<'papel' | 'grupo'>('papel');
 
   useEffect(() => {
     document.title = 'Movimento dos Fundos de Crédito Privado — Carteiras CVM, Compras e Vendas | FIXDATA';
@@ -192,13 +196,25 @@ const FundFlows: React.FC = () => {
 
   useEffect(() => {
     let mounted = true;
-    fetch('/data/movimento_fundos.json')
-      .then(async res => {
+    Promise.all([
+      fetch('/data/movimento_fundos.json').then(async res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
-      })
-      .then((data: FundFlowsPayload) => {
+      }),
+      fetchCSV<Asset>('/data/assets_master.csv').catch(() => [] as Asset[]),
+    ])
+      .then(([data, assetsList]: [FundFlowsPayload, Asset[]]) => {
         if (mounted) {
+          const gMap = new Map<string, { grupo: string; slug: string }>();
+          for (const a of assetsList || []) {
+            const tk = (a.ticker || '').trim().toUpperCase();
+            const g = (a.grupo_economico || '').trim();
+            const s = (a.grupo_slug || '').trim();
+            if (tk && g && g !== 'Pulverizado') {
+              gMap.set(tk, { grupo: g, slug: s });
+            }
+          }
+          setAssetGroupByTicker(gMap);
           setPayload(data);
           if (data.fundos && data.fundos.length > 0) {
             setSelectedCnpj(data.fundos[0].cnpj);
@@ -261,10 +277,36 @@ const FundFlows: React.FC = () => {
     if (!selectedFund) return [];
     const q = holdingQuery.trim().toLowerCase();
     if (!q) return selectedFund.carteira;
-    return selectedFund.carteira.filter(
-      h => h.ticker.toLowerCase().includes(q) || h.devedor.toLowerCase().includes(q) || h.tipo.toLowerCase().includes(q)
-    );
-  }, [selectedFund, holdingQuery]);
+    return selectedFund.carteira.filter(h => {
+      const grp = assetGroupByTicker.get((h.ticker || '').trim().toUpperCase())?.grupo || '';
+      return (
+        h.ticker.toLowerCase().includes(q) ||
+        h.devedor.toLowerCase().includes(q) ||
+        h.tipo.toLowerCase().includes(q) ||
+        grp.toLowerCase().includes(q)
+      );
+    });
+  }, [selectedFund, holdingQuery, assetGroupByTicker]);
+
+  const groupedHoldings = useMemo(() => {
+    if (!selectedFund) return [];
+    const map = new Map<string, { grupo: string; slug: string; vl_mi: number; pct_pl: number; compras_mi: number; vendas_mi: number; qtd_papeis: number }>();
+    for (const h of visibleHoldings) {
+      const tk = (h.ticker || '').trim().toUpperCase();
+      const hit = assetGroupByTicker.get(tk);
+      const grupo = hit?.grupo || (h.devedor || 'Outros').trim();
+      const slug = hit?.slug || '';
+      const key = slug || `raw:${grupo.toLowerCase()}`;
+      const cur = map.get(key) || { grupo, slug, vl_mi: 0, pct_pl: 0, compras_mi: 0, vendas_mi: 0, qtd_papeis: 0 };
+      cur.vl_mi += h.vl_mi || 0;
+      cur.pct_pl += h.pct_pl || 0;
+      cur.compras_mi += h.compras_mi || 0;
+      cur.vendas_mi += h.vendas_mi || 0;
+      cur.qtd_papeis += 1;
+      map.set(key, cur);
+    }
+    return Array.from(map.values()).sort((a, b) => b.pct_pl - a.pct_pl);
+  }, [selectedFund, visibleHoldings, assetGroupByTicker]);
 
   const { topBought, topSold } = useMemo(() => {
     if (!payload) return { topBought: [], topSold: [] };
@@ -276,8 +318,44 @@ const FundFlows: React.FC = () => {
     };
   }, [payload, rankWindow, rankTipo]);
 
-  const maxBuyMi = useMemo(() => Math.max(1, ...topBought.map(x => x.saldo_liq_mi)), [topBought]);
-  const maxSellMi = useMemo(() => Math.max(1, ...topSold.map(x => Math.abs(x.saldo_liq_mi))), [topSold]);
+  const { topBoughtGroups, topSoldGroups } = useMemo(() => {
+    if (!payload) return { topBoughtGroups: [], topSoldGroups: [] };
+    const win = payload.rankings_ativos[rankWindow];
+    const filterFn = (item: AssetRankItem) => rankTipo === 'all' || item.tipo === rankTipo;
+    const agg = (items: AssetRankItem[], isSold: boolean) => {
+      const m = new Map<string, { grupo: string; slug: string; saldo_liq_mi: number; compras_mi: number; vendas_mi: number; n_papeis: number; max_fundos: number }>();
+      for (const it of items.filter(filterFn)) {
+        const tk = (it.ticker || '').trim().toUpperCase();
+        const hit = assetGroupByTicker.get(tk);
+        const grupo = hit?.grupo || (it.devedor || 'Outros').trim();
+        const slug = hit?.slug || '';
+        const key = slug || `raw:${grupo.toLowerCase()}`;
+        const cur = m.get(key) || { grupo, slug, saldo_liq_mi: 0, compras_mi: 0, vendas_mi: 0, n_papeis: 0, max_fundos: 0 };
+        cur.saldo_liq_mi += it.saldo_liq_mi || 0;
+        cur.compras_mi += it.compras_mi || 0;
+        cur.vendas_mi += it.vendas_mi || 0;
+        cur.n_papeis += 1;
+        cur.max_fundos = Math.max(cur.max_fundos, isSold ? it.n_fundos_vendedores : it.n_fundos_compradores);
+        m.set(key, cur);
+      }
+      return Array.from(m.values())
+        .sort((a, b) => (isSold ? a.saldo_liq_mi - b.saldo_liq_mi : b.saldo_liq_mi - a.saldo_liq_mi))
+        .slice(0, 15);
+    };
+    return {
+      topBoughtGroups: agg(win.mais_comprados, false),
+      topSoldGroups: agg(win.mais_vendidos, true),
+    };
+  }, [payload, rankWindow, rankTipo, assetGroupByTicker]);
+
+  const maxBuyMi = useMemo(
+    () => Math.max(1, ...(rankEntityMode === 'grupo' ? topBoughtGroups.map(x => x.saldo_liq_mi) : topBought.map(x => x.saldo_liq_mi))),
+    [rankEntityMode, topBought, topBoughtGroups]
+  );
+  const maxSellMi = useMemo(
+    () => Math.max(1, ...(rankEntityMode === 'grupo' ? topSoldGroups.map(x => Math.abs(x.saldo_liq_mi)) : topSold.map(x => Math.abs(x.saldo_liq_mi)))),
+    [rankEntityMode, topSold, topSoldGroups]
+  );
 
   if (loading) {
     return (
@@ -727,20 +805,102 @@ const FundFlows: React.FC = () => {
                     </div>
 
                     {raioxTab === 'carteira' && (
-                      <div className="relative">
-                        <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                        <input
-                          type="text"
-                          value={holdingQuery}
-                          onChange={e => setHoldingQuery(e.target.value)}
-                          placeholder="Filtrar papel ou devedor..."
-                          className="pl-7 pr-2.5 py-1 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none w-44"
-                        />
+                      <div className="flex flex-wrap items-center gap-2">
+                        <div className="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                          <button
+                            type="button"
+                            onClick={() => setHoldingsViewMode('papel')}
+                            className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                              holdingsViewMode === 'papel' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'
+                            }`}
+                          >
+                            Por Papel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setHoldingsViewMode('grupo')}
+                            className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                              holdingsViewMode === 'grupo' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'
+                            }`}
+                          >
+                            Por Grupo (% PL)
+                          </button>
+                        </div>
+                        <div className="relative">
+                          <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                          <input
+                            type="text"
+                            value={holdingQuery}
+                            onChange={e => setHoldingQuery(e.target.value)}
+                            placeholder="Filtrar papel, devedor ou grupo..."
+                            className="pl-7 pr-2.5 py-1 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none w-48"
+                          />
+                        </div>
                       </div>
                     )}
                   </div>
 
                   {raioxTab === 'carteira' ? (
+                    holdingsViewMode === 'grupo' ? (
+                      <div className="overflow-x-auto max-h-72 overflow-y-auto">
+                        <table className="w-full text-left text-xs tabular-nums">
+                          <thead className="bg-slate-50 text-slate-500 font-bold sticky top-0 border-b border-slate-200">
+                            <tr>
+                              <th className="py-2 px-2.5">Grupo Econômico</th>
+                              <th className="py-2 px-2.5 text-center">Papéis</th>
+                              <th className="py-2 px-2.5 text-right">Posição</th>
+                              <th className="py-2 px-2.5 text-right">% PL (CVM 175)</th>
+                              <th className="py-2 px-2.5 text-right">Fluxo mês</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {groupedHoldings.map((g, i) => {
+                              const net = g.compras_mi - g.vendas_mi;
+                              return (
+                                <tr key={`${g.grupo}-${i}`} className="hover:bg-slate-50">
+                                  <td className="py-2 px-2.5 font-bold">
+                                    {g.slug ? (
+                                      <Link to={`/grupo/${g.slug}/`} className="text-blue-600 hover:underline">
+                                        {g.grupo}
+                                      </Link>
+                                    ) : (
+                                      <span className="text-slate-800">{g.grupo}</span>
+                                    )}
+                                  </td>
+                                  <td className="py-2 px-2.5 text-center text-slate-600">{g.qtd_papeis}</td>
+                                  <td className="py-2 px-2.5 text-right font-semibold text-slate-800">
+                                    {fmtMi(g.vl_mi)}
+                                  </td>
+                                  <td className="py-2 px-2.5 text-right font-bold">
+                                    <span
+                                      className={`inline-flex items-center px-1.5 py-0.5 rounded ${
+                                        g.pct_pl >= 20
+                                          ? 'bg-red-50 text-red-700'
+                                          : g.pct_pl >= 10
+                                          ? 'bg-amber-50 text-amber-700'
+                                          : 'text-slate-700'
+                                      }`}
+                                    >
+                                      {g.pct_pl.toFixed(2)}%
+                                    </span>
+                                  </td>
+                                  <td className={`py-2 px-2.5 text-right font-semibold ${net > 0 ? 'text-emerald-700' : net < 0 ? 'text-red-600' : 'text-slate-400'}`}>
+                                    {Math.abs(net) >= 0.05 ? fmtMi(net, true) : '-'}
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                            {groupedHoldings.length === 0 && (
+                              <tr>
+                                <td colSpan={5} className="py-6 text-center text-slate-400">
+                                  Nenhum grupo encontrado.
+                                </td>
+                              </tr>
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : (
                     <div className="overflow-x-auto max-h-72 overflow-y-auto">
                       <table className="w-full text-left text-xs tabular-nums">
                         <thead className="bg-slate-50 text-slate-500 font-bold sticky top-0 border-b border-slate-200">
@@ -798,6 +958,7 @@ const FundFlows: React.FC = () => {
                         </tbody>
                       </table>
                     </div>
+                    )
                   ) : (
                     <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto tabular-nums">
                       {selectedFund.movimentos_mes.map((mv, i) => {
@@ -904,6 +1065,27 @@ const FundFlows: React.FC = () => {
                 </button>
               ))}
             </div>
+
+            <div className="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setRankEntityMode('papel')}
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  rankEntityMode === 'papel' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'
+                }`}
+              >
+                Por Papel
+              </button>
+              <button
+                type="button"
+                onClick={() => setRankEntityMode('grupo')}
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  rankEntityMode === 'grupo' ? 'bg-white text-blue-700 shadow-2xs' : 'text-slate-600'
+                }`}
+              >
+                Por Grupo
+              </button>
+            </div>
           </div>
         </div>
 
@@ -915,11 +1097,52 @@ const FundFlows: React.FC = () => {
                 <ArrowUpRight size={16} />
                 Mais Comprados (Saldo Líquido)
               </h3>
-              <span className="text-[11px] font-semibold text-emerald-700">Top {topBought.length}</span>
+              <span className="text-[11px] font-semibold text-emerald-700">
+                Top {rankEntityMode === 'grupo' ? topBoughtGroups.length : topBought.length}
+              </span>
             </div>
 
             <div className="space-y-2.5">
-              {topBought.map((item, idx) => {
+              {rankEntityMode === 'grupo' ? (
+                <>
+                  {topBoughtGroups.map((g, idx) => {
+                    const wPct = Math.max(6, Math.round((g.saldo_liq_mi / maxBuyMi) * 100));
+                    return (
+                      <div key={`${g.grupo}-${idx}`} className="space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="text-slate-400 font-bold w-4 text-right">{idx + 1}.</span>
+                            {g.slug ? (
+                              <Link to={`/grupo/${g.slug}/`} className="font-extrabold text-blue-600 hover:underline truncate">
+                                {g.grupo}
+                              </Link>
+                            ) : (
+                              <span className="font-extrabold text-slate-800 truncate">{g.grupo}</span>
+                            )}
+                            <span className="text-[10px] text-slate-500 shrink-0">({g.n_papeis} {g.n_papeis === 1 ? 'papel' : 'papéis'})</span>
+                          </div>
+                          <div className="text-right shrink-0 font-bold text-emerald-700">
+                            {fmtMi(g.saldo_liq_mi, true)}
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between gap-3 pl-6">
+                          <div className="h-1.5 flex-1 bg-emerald-100 rounded-full overflow-hidden">
+                            <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${wPct}%` }} />
+                          </div>
+                          <span className="text-[10px] text-slate-500 shrink-0">
+                            C {fmtMi(g.compras_mi)} / V {fmtMi(g.vendas_mi)}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {topBoughtGroups.length === 0 && (
+                    <div className="py-6 text-center text-xs text-slate-400">Sem compras líquidas para o filtro.</div>
+                  )}
+                </>
+              ) : (
+                <>
+                  {topBought.map((item, idx) => {
                 const wPct = Math.max(6, Math.round((item.saldo_liq_mi / maxBuyMi) * 100));
                 return (
                   <div key={`${item.ticker}-${idx}`} className="space-y-1">
@@ -959,6 +1182,8 @@ const FundFlows: React.FC = () => {
               {topBought.length === 0 && (
                 <div className="py-6 text-center text-xs text-slate-400">Sem compras líquidas para o filtro.</div>
               )}
+                </>
+              )}
             </div>
           </div>
 
@@ -969,11 +1194,52 @@ const FundFlows: React.FC = () => {
                 <ArrowDownRight size={16} />
                 Mais Vendidos (Saldo Líquido)
               </h3>
-              <span className="text-[11px] font-semibold text-red-600">Top {topSold.length}</span>
+              <span className="text-[11px] font-semibold text-red-600">
+                Top {rankEntityMode === 'grupo' ? topSoldGroups.length : topSold.length}
+              </span>
             </div>
 
             <div className="space-y-2.5">
-              {topSold.map((item, idx) => {
+              {rankEntityMode === 'grupo' ? (
+                <>
+                  {topSoldGroups.map((g, idx) => {
+                    const wPct = Math.max(6, Math.round((Math.abs(g.saldo_liq_mi) / maxSellMi) * 100));
+                    return (
+                      <div key={`${g.grupo}-${idx}`} className="space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="text-slate-400 font-bold w-4 text-right">{idx + 1}.</span>
+                            {g.slug ? (
+                              <Link to={`/grupo/${g.slug}/`} className="font-extrabold text-blue-600 hover:underline truncate">
+                                {g.grupo}
+                              </Link>
+                            ) : (
+                              <span className="font-extrabold text-slate-800 truncate">{g.grupo}</span>
+                            )}
+                            <span className="text-[10px] text-slate-500 shrink-0">({g.n_papeis} {g.n_papeis === 1 ? 'papel' : 'papéis'})</span>
+                          </div>
+                          <div className="text-right shrink-0 font-bold text-red-600">
+                            {fmtMi(g.saldo_liq_mi, true)}
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between gap-3 pl-6">
+                          <div className="h-1.5 flex-1 bg-red-100 rounded-full overflow-hidden">
+                            <div className="h-full bg-red-500 rounded-full" style={{ width: `${wPct}%` }} />
+                          </div>
+                          <span className="text-[10px] text-slate-500 shrink-0">
+                            C {fmtMi(g.compras_mi)} / V {fmtMi(g.vendas_mi)}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {topSoldGroups.length === 0 && (
+                    <div className="py-6 text-center text-xs text-slate-400">Sem vendas líquidas para o filtro.</div>
+                  )}
+                </>
+              ) : (
+                <>
+                  {topSold.map((item, idx) => {
                 const wPct = Math.max(6, Math.round((Math.abs(item.saldo_liq_mi) / maxSellMi) * 100));
                 return (
                   <div key={`${item.ticker}-${idx}`} className="space-y-1">
@@ -1012,6 +1278,8 @@ const FundFlows: React.FC = () => {
               })}
               {topSold.length === 0 && (
                 <div className="py-6 text-center text-xs text-slate-400">Sem vendas líquidas para o filtro.</div>
+              )}
+                </>
               )}
             </div>
           </div>

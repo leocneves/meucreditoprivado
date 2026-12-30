@@ -64,6 +64,8 @@ export interface B3TradeRow {
   duration?: string;
   setor?: string;
   incentivada?: string;
+  grupo_economico?: string;
+  grupo_slug?: string;
 }
 
 export interface B3TopAsset {
@@ -376,6 +378,9 @@ const Trades: React.FC = () => {
   const [indexerFilter, setIndexerFilter] = useState<string>('TODOS');
   const [sectorFilter, setSectorFilter] = useState<string>('TODOS');
   const [debtorFilter, setDebtorFilter] = useState<string>('TODOS');
+  const [grupoFilter, setGrupoFilter] = useState<string>('TODOS');
+  const [topRankMode, setTopRankMode] = useState<'papel' | 'grupo' | 'emissor'>('papel');
+  const [assetGroupMap, setAssetGroupMap] = useState<Record<string, { grupo: string; slug: string }>>({});
   const [ratingFilter, setRatingFilter] = useState<string>('TODOS');
   const [taxFreeFilter, setTaxFreeFilter] = useState<string>('TODOS');
   const [searchParams] = useSearchParams();
@@ -471,14 +476,20 @@ const Trades: React.FC = () => {
 
         // Cria mapa de ativos para cruzamento cadastral instantâneo O(1)
         const assetMap = new Map<string, Asset>();
+        const gMap: Record<string, { grupo: string; slug: string }> = {};
         assetsMaster.forEach(a => {
           if (a.ticker) {
-            assetMap.set(a.ticker.trim().toUpperCase(), a);
+            const tkUp = a.ticker.trim().toUpperCase();
+            assetMap.set(tkUp, a);
+            if (a.grupo_economico && a.grupo_economico !== 'Pulverizado') {
+              gMap[tkUp] = { grupo: a.grupo_economico, slug: a.grupo_slug || '' };
+            }
           }
           if (a.isin) {
             assetMap.set(a.isin.trim().toUpperCase(), a);
           }
         });
+        setAssetGroupMap(gMap);
 
         // Cruza os negócios com o cadastro
         const enrichedTrades: B3TradeRow[] = (rawTrades || []).map(t => {
@@ -493,6 +504,8 @@ const Trades: React.FC = () => {
             taxa_emissao: t.taxa_emissao || cadastral?.taxa_emissao || undefined,
             rating: cadastral?.rating_normalizado || cadastral?.rating || '-',
             vencimento: cadastral?.vencimento || undefined,
+            grupo_economico: cadastral?.grupo_economico || undefined,
+            grupo_slug: cadastral?.grupo_slug || undefined,
             duration: cadastral?.duration || undefined,
             setor: normalizeSector(cadastral?.setor || cadastral?.sector || (t as any).setor),
             origem_setor: cadastral?.origem_setor,
@@ -553,7 +566,7 @@ const Trades: React.FC = () => {
       );
       if (matchesAnyDate && earliestDate) {
         setStartDate(earliestDate);
-      } else if (noRatePayload?.rows?.some(r =>
+      } else if (noRatePayload?.items?.some(r =>
         (r.ticker || '').toLowerCase().includes(q) ||
         (r.devedor || '').toLowerCase().includes(q)
       )) {
@@ -691,6 +704,11 @@ const Trades: React.FC = () => {
         if ((t.devedor || '').trim().toUpperCase() !== debtorFilter.toUpperCase()) return false;
       }
 
+      // 5b. Filtro de Grupo Econômico
+      if (grupoFilter !== 'TODOS') {
+        if ((t.grupo_economico || '').trim().toUpperCase() !== grupoFilter.toUpperCase()) return false;
+      }
+
       // 6. Filtro de Rating
       if (ratingFilter !== 'TODOS') {
         const r = (t.rating || '').toUpperCase();
@@ -707,16 +725,26 @@ const Trades: React.FC = () => {
       if (cleanSearch) {
         const tk = (t.ticker || '').toLowerCase();
         const dev = (t.devedor || '').toLowerCase();
+        const grp = (t.grupo_economico || '').toLowerCase();
         const isin = (t.isin || '').toLowerCase();
         const st = (t.setor || '').toLowerCase();
-        if (!tk.includes(cleanSearch) && !dev.includes(cleanSearch) && !isin.includes(cleanSearch) && !st.includes(cleanSearch)) {
+        if (!tk.includes(cleanSearch) && !dev.includes(cleanSearch) && !grp.includes(cleanSearch) && !isin.includes(cleanSearch) && !st.includes(cleanSearch)) {
           return false;
         }
       }
 
       return true;
     });
-  }, [trades, effectiveStartDate, effectiveEndDate, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers]);
+  }, [trades, effectiveStartDate, effectiveEndDate, instrumentFilter, indexerFilter, sectorFilter, debtorFilter, grupoFilter, ratingFilter, taxFreeFilter, search, includedTickers, excludedTickers]);
+
+  const availableGroups = useMemo(() => {
+    const s = new Set<string>();
+    trades.forEach(t => {
+      const g = (t.grupo_economico || '').trim();
+      if (g && g !== 'Pulverizado') s.add(g);
+    });
+    return Array.from(s).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }, [trades]);
 
   // Lista de Tickers distintos para o Seletor do Gráfico (alimentada pelos filtros reativos)
   const availableTickers = useMemo(() => {
@@ -1768,17 +1796,82 @@ const Trades: React.FC = () => {
           
           {/* Coluna 1: Maior volume */}
           <div className="bg-slate-800/90 rounded-2xl border border-blue-800/40 p-5 shadow-lg flex flex-col justify-between">
-            <div className="pb-3 border-b border-slate-700/60 mb-3">
-              <h3 className="text-sm font-black text-white uppercase tracking-wider">
-                Maior volume
-              </h3>
-              <span className="text-[11px] text-slate-400">
-                Top 5 por volume financeiro no período
-              </span>
+            <div className="pb-3 border-b border-slate-700/60 mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                  Maior volume
+                </h3>
+                <span className="text-[11px] text-slate-400">
+                  Top 5 por volume financeiro no período
+                </span>
+              </div>
+              <div className="inline-flex bg-slate-900/90 p-0.5 rounded-lg border border-slate-700">
+                {(['papel', 'grupo', 'emissor'] as const).map(m => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setTopRankMode(m)}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition cursor-pointer ${
+                      topRankMode === m ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {m === 'papel' ? 'Por Papel' : m === 'grupo' ? 'Por Grupo' : 'Por Emissor'}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="divide-y divide-slate-700/40 space-y-1">
-              {(activeKpiData?.top_volume || []).slice(0, 5).map((item, idx) => {
+              {topRankMode !== 'papel' ? (
+                (() => {
+                  const aggMap = new Map<string, { label: string; slug: string; volume: number; trades: number; tickers: Set<string> }>();
+                  for (const it of activeKpiData?.top_volume || []) {
+                    const tkUp = (it.ticker || '').trim().toUpperCase();
+                    const gHit = assetGroupMap[tkUp];
+                    const label = topRankMode === 'grupo' ? (gHit?.grupo || it.devedor || 'Emissor privado') : (it.devedor || 'Emissor privado');
+                    const slug = topRankMode === 'grupo' ? (gHit?.slug || '') : '';
+                    const key = slug || label.toUpperCase();
+                    const cur = aggMap.get(key) || { label, slug, volume: 0, trades: 0, tickers: new Set() };
+                    cur.volume += ((it as any).volume_financeiro || (it as any).volume_total || 0);
+                    cur.trades += ((it as any).qtd_negocios || (it as any).trades_total || 0);
+                    if (tkUp) cur.tickers.add(tkUp);
+                    aggMap.set(key, cur);
+                  }
+                  return Array.from(aggMap.values())
+                    .sort((a, b) => b.volume - a.volume)
+                    .slice(0, 5)
+                    .map((g, idx) => {
+                      const rankBadgeClass =
+                        idx === 0 ? 'bg-amber-400 text-slate-950 font-black ring-2 ring-amber-400/30' :
+                        idx === 1 ? 'bg-slate-300 text-slate-950 font-black ring-2 ring-slate-300/30' :
+                        idx === 2 ? 'bg-amber-700 text-amber-100 font-black ring-2 ring-amber-700/30' :
+                        'bg-slate-800 text-slate-400 font-bold border border-slate-700';
+                      return (
+                        <div key={`grp-vol-${g.label}-${idx}`} className="py-2 flex items-center justify-between gap-3 rounded-xl px-2">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] flex-shrink-0 ${rankBadgeClass}`}>
+                              {idx + 1}
+                            </span>
+                            <div className="min-w-0">
+                              {g.slug ? (
+                                <Link to={`/grupo/${g.slug}/`} className="font-black text-white hover:text-blue-300 text-xs sm:text-sm truncate block">
+                                  {g.label}
+                                </Link>
+                              ) : (
+                                <span className="font-black text-white text-xs sm:text-sm truncate block">{g.label}</span>
+                              )}
+                              <p className="text-[11px] text-slate-400">{g.tickers.size} {g.tickers.size === 1 ? 'papel' : 'papéis'} negociados</p>
+                            </div>
+                          </div>
+                          <div className="text-right flex-shrink-0">
+                            <div className="text-xs sm:text-sm font-black text-blue-400 font-mono">{formatMoney(g.volume)}</div>
+                            <div className="text-[10px] text-slate-400 font-mono">{g.trades.toLocaleString('pt-BR')} negócios</div>
+                          </div>
+                        </div>
+                      );
+                    });
+                })()
+              ) : (activeKpiData?.top_volume || []).slice(0, 5).map((item, idx) => {
                 const vol = item.volume_financeiro || item.volume_total || 0;
                 const trd = item.qtd_negocios || item.trades_total || 0;
                 const pu = item.preco_medio_ponderado || item.vwap || 0;
@@ -2049,6 +2142,22 @@ const Trades: React.FC = () => {
                   <option value="TODOS">Todos os setores ({availableSectors.length})</option>
                   {availableSectors.map(s => (
                     <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-bold text-slate-500 uppercase tracking-wider text-2xs mb-1">
+                  Grupo Econômico
+                </label>
+                <select
+                  value={grupoFilter}
+                  onChange={e => setGrupoFilter(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                >
+                  <option value="TODOS">Todos os grupos</option>
+                  {availableGroups.slice(0, 120).map(g => (
+                    <option key={g} value={g}>{g.length > 28 ? `${g.slice(0, 28)}...` : g}</option>
                   ))}
                 </select>
               </div>

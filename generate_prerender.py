@@ -1108,6 +1108,13 @@ def generate_asset_html(row):
     if effective_emitter:
         ri_button = f'<a href="{effective_emitter["site_ri"]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg border border-blue-200">Portal de RI &rarr;</a>' if effective_emitter.get("site_ri") else ""
         issuer_hub_button = f'<a href="/emissor/{resolved_issuer_slug}/" class="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-bold rounded-lg border border-slate-200">Todos os títulos do emissor &rarr;</a>' if resolved_issuer_slug else ""
+        grupo_nome_row = str(row.get("grupo_economico") or "").strip()
+        grupo_slug_row = str(row.get("grupo_slug") or "").strip()
+        grupo_button = (
+            f'<a href="/grupo/{esc(grupo_slug_row)}/" class="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg border border-slate-200">Grupo: {esc(grupo_nome_row)} &rarr;</a>'
+            if grupo_slug_row and grupo_nome_row and grupo_nome_row not in ("Pulverizado", "nan", "None")
+            else ""
+        )
         raiox_button = f'<a href="/raiox-devedor/?cnpj={raiox_cnpj}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-lg transition shadow-xs">Ir para análise do devedor &rarr;</a>' if raiox_cnpj else ""
         primary_emitter_title = effective_emitter.get("razao_social") or issuer
         fantasia_sub = f'<p class="text-xs text-slate-500 font-medium">{esc(effective_emitter["nome_fantasia"])}</p>' if effective_emitter.get("nome_fantasia") and effective_emitter.get("nome_fantasia") != primary_emitter_title else ""
@@ -1124,6 +1131,7 @@ def generate_asset_html(row):
             </div>
             <div class="flex flex-wrap items-center gap-2">
               {raiox_button}
+              {grupo_button}
               {issuer_hub_button}
               {ri_button}
             </div>

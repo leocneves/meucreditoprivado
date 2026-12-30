@@ -823,6 +823,17 @@ const AssetPage: React.FC = () => {
             </Link>
           )}
 
+          {asset.grupo_slug && asset.grupo_economico && asset.grupo_economico !== 'Pulverizado' && (
+            <Link
+              to={`/grupo/${asset.grupo_slug}/`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-bold transition border border-slate-200 hover:border-blue-300"
+              title="Ver dívida consolidada, subsidiárias e vencimentos do Grupo Econômico"
+            >
+              <Building2 size={13} className="text-blue-600" />
+              <span>Grupo: {asset.grupo_economico}</span>
+            </Link>
+          )}
+
           <Link
             to={`/negocios/?search=${encodeURIComponent(asset.ticker)}`}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-bold transition border border-slate-200 hover:border-blue-300"
@@ -953,6 +964,17 @@ const AssetPage: React.FC = () => {
                 asset.issuer || 'Emissor Privado'
               )}
             </p>
+            {asset.grupo_slug && asset.grupo_economico && asset.grupo_economico !== 'Pulverizado' && (
+              <div className="pt-1">
+                <Link
+                  to={`/grupo/${asset.grupo_slug}/`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-semibold transition border border-slate-200 hover:border-blue-300"
+                >
+                  <Building2 size={12} className="text-blue-600 shrink-0" />
+                  <span>Grupo Econômico: <strong className="font-bold">{asset.grupo_economico}</strong></span>
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* PAINEL DE COTAÇÕES E TAXAS (LAYOUT INSTITUCIONAL LIMPO E PROFISSIONAL) */}

@@ -19,6 +19,7 @@ const PrivacyPage = React.lazy(() => import('./pages/Privacy'));
 const DevelopersPage = React.lazy(() => import('./pages/Developers'));
 const ProjectionsPage = React.lazy(() => import('./pages/Projections'));
 const FundFlowsPage = React.lazy(() => import('./pages/FundFlows'));
+const EconomicGroupPage = React.lazy(() => import('./pages/EconomicGroup'));
 import { 
   LayoutDashboard, LineChart, Files, Tag, Menu, X, Landmark, Coffee, 
   ArrowLeftRight, Building2, Calculator, LogIn, LogOut, User as UserIcon, 
@@ -752,6 +753,7 @@ const App: React.FC = () => {
               />
               <Route path="/agenda" element={<AgendaPage />} />
               <Route path="/agenda-pagamentos" element={<AgendaPage />} />
+              <Route path="/grupo/:slug" element={<EconomicGroupPage />} />
               <Route path="/comparar" element={<ComparatorPage />} />
               <Route path="/comparator" element={<ComparatorPage />} />
               <Route path="/metodologia" element={<MethodologyPage />} />

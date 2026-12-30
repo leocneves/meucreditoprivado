@@ -76,6 +76,12 @@ const ENDPOINTS_TABLE = [
     desc: 'Indicadores financeiros CVM, alavancagem e rating dos devedores.',
   },
   {
+    id: 'grupos-economicos',
+    url: '/api/v1/grupos-economicos',
+    format: 'JSON',
+    desc: 'Consolidação de grupos econômicos (CVM 175 / controle societário FRE, QSA e BACEN) com estoque vivo e emissoras.',
+  },
+  {
     id: 'ativo-individual',
     url: '/api/v1/ativos/{ticker}',
     format: 'JSON',
@@ -87,6 +93,8 @@ const CADASTRO_COLS = [
   'ticker',
   'tipo',
   'issuer',
+  'grupo_economico',
+  'grupo_slug',
   'indexador',
   'taxa_emissao',
   'taxa_mercado',

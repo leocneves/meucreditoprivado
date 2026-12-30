@@ -25,6 +25,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
         _tickerNorm: String(a.ticker || '').trim().toUpperCase(),
         _isinNorm: String(a.isin || '').trim().toUpperCase(),
         _issuerNorm: stripAccents(String(a.issuer || '')),
+        _grupoNorm: stripAccents(String(a.grupo_economico || '')),
         _cnpjNorm: String(a.cnpj_emissor || '').replace(/\D/g, ''),
       })),
     [assets]
@@ -34,11 +35,12 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
     () =>
       new Fuse(indexedAssets, {
         keys: [
-          { name: '_tickerNorm', weight: 0.42 },
-          { name: '_isinNorm', weight: 0.25 },
-          { name: '_issuerNorm', weight: 0.23 },
-          { name: '_cnpjNorm', weight: 0.06 },
-          { name: 'tipo', weight: 0.04 },
+          { name: '_tickerNorm', weight: 0.38 },
+          { name: '_isinNorm', weight: 0.22 },
+          { name: '_issuerNorm', weight: 0.20 },
+          { name: '_grupoNorm', weight: 0.12 },
+          { name: '_cnpjNorm', weight: 0.05 },
+          { name: 'tipo', weight: 0.03 },
         ],
         threshold: 0.3,
         ignoreLocation: true,
@@ -218,6 +220,13 @@ const SearchBar: React.FC<SearchBarProps> = ({ assets }) => {
                 {item.tipo}
                 {item.indexador && ` | ${item.indexador}`}
                 {item.rating && ` | ${item.rating}`}
+                {item.grupo_economico &&
+                  item.grupo_economico !== 'Pulverizado' &&
+                  item.grupo_economico.toLowerCase() !== String(item.issuer || '').trim().toLowerCase() && (
+                    <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-semibold">
+                      Grupo: {item.grupo_economico}
+                    </span>
+                  )}
               </span>
 
               {item.isin && (

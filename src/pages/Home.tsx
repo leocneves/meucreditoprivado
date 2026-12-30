@@ -449,67 +449,69 @@ const Home: React.FC = () => {
 
   /* ================= TOP DEVEDORES & MAIORES SPREADS ================= */
 
+  const [topDebtorsMode, setTopDebtorsMode] = useState<'grupo' | 'emissor'>('grupo');
+
+  const isExcludedCorporate = (up: string) => {
+    if (
+      up.includes('SECURITIZADORA') ||
+      up.includes('SECURITIZACAO') ||
+      up.includes('SECURITIZAÇÃO') ||
+      up.includes('COMPANHIA DE SECURITIZACAO') ||
+      up.includes('CIA SEC') ||
+      up.includes('CIA. SEC') ||
+      up.includes('TRUSTEE') ||
+      up.includes('OPEA') ||
+      up.includes('VIRGO') ||
+      up.includes('VERT') ||
+      up.includes('TRUESEC') ||
+      up.startsWith('TRUE ') ||
+      up === 'TRUE' ||
+      up.includes('ECOAGRO') ||
+      up.includes('ECO. SEC') ||
+      up.includes('HABITASEC') ||
+      up.includes('FORTESEC') ||
+      up.includes('PROVINCIA') ||
+      up.includes('PROVÍNCIA') ||
+      up.includes('TRAVESSIA') ||
+      up === 'BARI' ||
+      up.includes('BARI SEC') ||
+      up.includes('CANAL SEC') ||
+      up.includes('CANAL CIA') ||
+      up.includes('LEVERAGE') ||
+      up.includes('RIZA') ||
+      up.includes('PENTAGONO') ||
+      up.includes('PENTÁGONO') ||
+      up.includes('CIBRASEC') ||
+      up.includes('OCTANTE') ||
+      up.includes('GAIA') ||
+      up.includes('VORTX') ||
+      up.includes('VÓRTX') ||
+      up.includes('ISEC') ||
+      up.includes('OLIVEIRA TRUST') ||
+      up.includes('REIT SEC') ||
+      up.includes('LIQI') ||
+      up.includes('ÉXES') ||
+      up.includes('EXES') ||
+      /\bSEC\.?\s+\d+E\b/.test(up) ||
+      /\bSPE\s+\d+\b/.test(up) ||
+      up.includes('ARRENDAMENTO MERCANTIL') ||
+      up.includes('ARREND. MERCANTIL') ||
+      up.includes('LEASING S.A') ||
+      up.includes('PULVERIZAD') ||
+      up.includes('NÃO INFORMADO') ||
+      up.includes('NAO INFORMADO') ||
+      up.includes('INDEFINIDO') ||
+      up.includes('DIVERSIFICADO') ||
+      up === 'N/D' ||
+      up === '-'
+    ) {
+      return true;
+    }
+    return false;
+  };
+
   const topEmissores = useMemo(() => {
     const issuerMap: Record<string, { count: number; volume: number; cnpjCounts: Record<string, number> }> = {};
-
-    const isExcludedCorporate = (up: string) => {
-      if (
-        up.includes('SECURITIZADORA') ||
-        up.includes('SECURITIZACAO') ||
-        up.includes('SECURITIZAÇÃO') ||
-        up.includes('COMPANHIA DE SECURITIZACAO') ||
-        up.includes('CIA SEC') ||
-        up.includes('CIA. SEC') ||
-        up.includes('TRUSTEE') ||
-        up.includes('OPEA') ||
-        up.includes('VIRGO') ||
-        up.includes('VERT') ||
-        up.includes('TRUESEC') ||
-        up.startsWith('TRUE ') ||
-        up === 'TRUE' ||
-        up.includes('ECOAGRO') ||
-        up.includes('ECO. SEC') ||
-        up.includes('HABITASEC') ||
-        up.includes('FORTESEC') ||
-        up.includes('PROVINCIA') ||
-        up.includes('PROVÍNCIA') ||
-        up.includes('TRAVESSIA') ||
-        up === 'BARI' ||
-        up.includes('BARI SEC') ||
-        up.includes('CANAL SEC') ||
-        up.includes('CANAL CIA') ||
-        up.includes('LEVERAGE') ||
-        up.includes('RIZA') ||
-        up.includes('PENTAGONO') ||
-        up.includes('PENTÁGONO') ||
-        up.includes('CIBRASEC') ||
-        up.includes('OCTANTE') ||
-        up.includes('GAIA') ||
-        up.includes('VORTX') ||
-        up.includes('VÓRTX') ||
-        up.includes('ISEC') ||
-        up.includes('OLIVEIRA TRUST') ||
-        up.includes('REIT SEC') ||
-        up.includes('LIQI') ||
-        up.includes('ÉXES') ||
-        up.includes('EXES') ||
-        /\bSEC\.?\s+\d+E\b/.test(up) ||
-        /\bSPE\s+\d+\b/.test(up) ||
-        up.includes('ARRENDAMENTO MERCANTIL') ||
-        up.includes('ARREND. MERCANTIL') ||
-        up.includes('LEASING S.A') ||
-        up.includes('PULVERIZAD') ||
-        up.includes('NÃO INFORMADO') ||
-        up.includes('NAO INFORMADO') ||
-        up.includes('INDEFINIDO') ||
-        up.includes('DIVERSIFICADO') ||
-        up === 'N/D' ||
-        up === '-'
-      ) {
-        return true;
-      }
-      return false;
-    };
 
     ativosVivos.forEach(a => {
       const issuer = a.issuer?.trim();
@@ -540,6 +542,41 @@ const Home: React.FC = () => {
           volumeBi: (d.volume / 1e9).toFixed(2)
         };
       });
+  }, [ativosVivos]);
+
+  const topGrupos = useMemo(() => {
+    const EXCLUDED_FIN_GROUPS = new Set([
+      'itau-unibanco', 'bradesco', 'santander', 'safra', 'btg-pactual', 'banco-bv',
+      'banco-do-brasil', 'caixa-economica-federal',
+    ]);
+    const grpMap: Record<string, { name: string; slug: string; count: number; volume: number; issuers: Set<string> }> = {};
+
+    ativosVivos.forEach(a => {
+      const issuer = a.issuer?.trim();
+      if (!issuer || issuer.toLowerCase() in { nan: 1, none: 1, '': 1 }) return;
+      if (isExcludedCorporate(issuer.toUpperCase())) return;
+      const gNome = String(a.grupo_economico || '').trim();
+      const gSlug = String(a.grupo_slug || '').trim();
+      if (!gNome || !gSlug || gNome === 'Pulverizado' || EXCLUDED_FIN_GROUPS.has(gSlug)) return;
+
+      if (!grpMap[gSlug]) {
+        grpMap[gSlug] = { name: gNome, slug: gSlug, count: 0, volume: 0, issuers: new Set() };
+      }
+      grpMap[gSlug].count++;
+      grpMap[gSlug].volume += (Number(a.volume) || 0);
+      grpMap[gSlug].issuers.add(issuer);
+    });
+
+    return Object.values(grpMap)
+      .sort((a, b) => b.volume - a.volume)
+      .slice(0, 6)
+      .map(g => ({
+        name: g.name,
+        slug: g.slug,
+        count: g.count,
+        issuersCount: g.issuers.size,
+        volumeBi: (g.volume / 1e9).toFixed(2),
+      }));
   }, [ativosVivos]);
 
   // Top Oportunidades / Spreads Mais Altos no Mercado Secundário (IPCA com rating AAA, exclui RJ e sem secundário)
@@ -1257,50 +1294,107 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            {/* TOP 6 MAIORES EMISSORES CORPORATIVOS */}
+            {/* TOP 6 MAIORES EMISSORES / GRUPOS CORPORATIVOS */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Building2 size={20} className="text-blue-600" />
-                  Top Devedores Corporativos em Circulação
-                </h3>
-                <span className="text-xs text-slate-500 font-medium">Exclui Securitizadoras e Leasing</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <Building2 size={20} className="text-blue-600" />
+                    Top Devedores Corporativos em Circulação
+                  </h3>
+                  <span className="text-[11px] text-slate-500 font-medium">Exclui Securitizadoras e Bancos/Leasing</span>
+                </div>
+                <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                  <button
+                    type="button"
+                    onClick={() => setTopDebtorsMode('grupo')}
+                    className={`px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                      topDebtorsMode === 'grupo'
+                        ? 'bg-white text-blue-700 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Por Grupo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTopDebtorsMode('emissor')}
+                    className={`px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                      topDebtorsMode === 'emissor'
+                        ? 'bg-white text-blue-700 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Por Emissor
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-2.5">
-                {topEmissores.map((item, idx) => {
-                  const matchedRaioXCnpj = resolveRaioXCnpj(raioxIndex, { cnpj: item.cnpj, issuer: item.name });
-                  const destLink = matchedRaioXCnpj
-                    ? `/raiox-devedor/?cnpj=${matchedRaioXCnpj}`
-                    : `/negocios/?search=${encodeURIComponent(item.name)}`;
-                  return (
-                    <Link
-                      key={idx}
-                      to={destLink}
-                      className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50/70 transition group cursor-pointer"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                          {idx + 1}
-                        </span>
-                        <div>
-                          <p className="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors flex items-center gap-1.5">
-                            {item.name}
-                            <ArrowUpRight size={13} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                          </p>
-                          <p className="text-xs text-slate-500">{item.count} títulos emitidos</p>
+                {topDebtorsMode === 'grupo'
+                  ? topGrupos.map((item, idx) => (
+                      <Link
+                        key={item.slug}
+                        to={`/grupo/${item.slug}/`}
+                        className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50/70 transition group cursor-pointer"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="w-6 h-6 shrink-0 rounded-full bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                            {idx + 1}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors flex items-center gap-1.5 truncate">
+                              {item.name}
+                              <ArrowUpRight size={13} className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                            </p>
+                            <p className="text-xs text-slate-500">
+                              {item.count} títulos ativos
+                              {item.issuersCount > 1 && ` • ${item.issuersCount} emissores`}
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="text-right">
-                        <p className="text-sm font-extrabold text-slate-900">R$ {item.volumeBi} bi</p>
-                        <p className="text-xs text-slate-400 group-hover:text-blue-600 font-medium">
-                          {matchedRaioXCnpj ? 'Ver Raio-X →' : 'Ver Negócios →'}
-                        </p>
-                      </div>
-                    </Link>
-                  );
-                })}
+                        <div className="text-right shrink-0">
+                          <p className="text-sm font-extrabold text-slate-900">R$ {item.volumeBi} bi</p>
+                          <p className="text-xs text-slate-400 group-hover:text-blue-600 font-medium">
+                            Ver Grupo →
+                          </p>
+                        </div>
+                      </Link>
+                    ))
+                  : topEmissores.map((item, idx) => {
+                      const matchedRaioXCnpj = resolveRaioXCnpj(raioxIndex, { cnpj: item.cnpj, issuer: item.name });
+                      const destLink = matchedRaioXCnpj
+                        ? `/raiox-devedor/?cnpj=${matchedRaioXCnpj}`
+                        : `/negocios/?search=${encodeURIComponent(item.name)}`;
+                      return (
+                        <Link
+                          key={idx}
+                          to={destLink}
+                          className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50/70 transition group cursor-pointer"
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                              {idx + 1}
+                            </span>
+                            <div>
+                              <p className="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors flex items-center gap-1.5">
+                                {item.name}
+                                <ArrowUpRight size={13} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                              </p>
+                              <p className="text-xs text-slate-500">{item.count} títulos emitidos</p>
+                            </div>
+                          </div>
+
+                          <div className="text-right">
+                            <p className="text-sm font-extrabold text-slate-900">R$ {item.volumeBi} bi</p>
+                            <p className="text-xs text-slate-400 group-hover:text-blue-600 font-medium">
+                              {matchedRaioXCnpj ? 'Ver Raio-X →' : 'Ver Negócios →'}
+                            </p>
+                          </div>
+                        </Link>
+                      );
+                    })}
               </div>
             </div>
 

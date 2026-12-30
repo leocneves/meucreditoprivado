@@ -5,6 +5,8 @@ export interface Asset {
   ticker: string;
   tipo?: string;
   issuer?: string;
+  grupo_economico?: string;
+  grupo_slug?: string;
   cd_cvm?: string;
   indexador?: string;
   taxa_emissao?: string;
@@ -353,7 +355,62 @@ export interface Emitter {
   tipo_emissor?: string;
   fonte_principal?: string;
   descricao?: string;
+  grupo_economico?: string;
+  grupo_slug?: string;
 }
+
+export interface EconomicGroupMember {
+  cnpj: string;
+  razao_social: string;
+  nome_curto: string;
+  cd_cvm?: string | null;
+  metodo: string;
+  fonte_detalhe: string;
+  pct_controle?: number | null;
+  volume_ativo: number;
+  qtd_ativos_vivos: number;
+}
+
+export interface EconomicGroupRecord {
+  slug: string;
+  nome: string;
+  setor_principal?: string;
+  tipo_grupo?: string;
+  cnpj_lider?: string | null;
+  cd_cvm_lider?: string | null;
+  volume_ativo: number;
+  qtd_ativos_vivos: number;
+  qtd_debentures: number;
+  qtd_cri: number;
+  qtd_cra: number;
+  qtd_b3: number;
+  qtd_emissores: number;
+  pior_rating?: string | null;
+  melhor_rating?: string | null;
+  duration_media_pond?: number | null;
+  origens: string[];
+  emissores: EconomicGroupMember[];
+}
+
+export interface EconomicGroupsPayload {
+  atualizado_em: string;
+  total_grupos: number;
+  grupos: EconomicGroupRecord[];
+}
+
+export const fetchEconomicGroups = async (): Promise<EconomicGroupRecord[]> => {
+  const cacheBuster = Math.floor(Date.now() / 3600000);
+  const resp = await fetch(`/data/grupos_economicos.json?_t=${cacheBuster}`, {
+    credentials: 'same-origin',
+  });
+  if (!resp.ok) {
+    throw new Error(`HTTP ${resp.status} ao carregar grupos_economicos.json`);
+  }
+  const rawText = await resp.text();
+  const safeText = rawText.replace(/:\s*NaN\b/g, ': null').replace(/:\s*Infinity\b/g, ': null');
+  const parsed = JSON.parse(safeText) as EconomicGroupsPayload;
+  return Array.isArray(parsed?.grupos) ? parsed.grupos : [];
+};
 
 export interface Metadata {
   last_update: string;
