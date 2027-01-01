@@ -40,7 +40,7 @@
         "volume_bi": 368.14
       }
     },
-    "data_atualizacao": "2026-12-30 03:08:02"
+    "data_atualizacao": "2026-12-31 03:07:05"
   },
   "evolucao_anual": [
     {
@@ -544,8 +544,8 @@
         "dot_color": "bg-rose-600",
         "total_ofertas": 68,
         "volume_total_reais": 70288665830.0,
-        "ofertas_ativas": 3,
-        "volume_ativo_reais": 3145000000.0
+        "ofertas_ativas": 1,
+        "volume_ativo_reais": 1200000000.0
       },
       {
         "id": "ITAU",
@@ -555,8 +555,8 @@
         "dot_color": "bg-orange-500",
         "total_ofertas": 96,
         "volume_total_reais": 70241980566.0,
-        "ofertas_ativas": 8,
-        "volume_ativo_reais": 3055000000.0
+        "ofertas_ativas": 6,
+        "volume_ativo_reais": 2810000000.0
       },
       {
         "id": "BB_UBS",
@@ -566,8 +566,8 @@
         "dot_color": "bg-yellow-500",
         "total_ofertas": 33,
         "volume_total_reais": 31390030830.0,
-        "ofertas_ativas": 4,
-        "volume_ativo_reais": 1995000000.0
+        "ofertas_ativas": 3,
+        "volume_ativo_reais": 1850000000.0
       },
       {
         "id": "SANTANDER",
@@ -577,8 +577,8 @@
         "dot_color": "bg-red-600",
         "total_ofertas": 38,
         "volume_total_reais": 26559342257.0,
-        "ofertas_ativas": 1,
-        "volume_ativo_reais": 500000000.0
+        "ofertas_ativas": 0,
+        "volume_ativo_reais": 0.0
       },
       {
         "id": "BTG",
@@ -599,8 +599,8 @@
         "dot_color": "bg-amber-500",
         "total_ofertas": 35,
         "volume_total_reais": 19449532113.55,
-        "ofertas_ativas": 5,
-        "volume_ativo_reais": 1182504884.67
+        "ofertas_ativas": 2,
+        "volume_ativo_reais": 310284884.66999996
       },
       {
         "id": "SAFRA",
@@ -610,8 +610,8 @@
         "dot_color": "bg-indigo-600",
         "total_ofertas": 13,
         "volume_total_reais": 7235000000.0,
-        "ofertas_ativas": 3,
-        "volume_ativo_reais": 1650000000.0
+        "ofertas_ativas": 0,
+        "volume_ativo_reais": 0.0
       }
     ],
     "todas_ofertas_distribuicao": [
@@ -659,10 +659,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-29",
         "taxas_indicativas": "103% do CDI | CDI + 5%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -687,10 +687,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-29",
         "taxas_indicativas": null,
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -715,10 +715,10 @@
         "data_vencimento": null,
         "data_liquidacao": null,
         "taxas_indicativas": null,
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": []
       },
@@ -826,10 +826,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-29",
         "taxas_indicativas": "IPCA + 7,6015% | IPCA + 7,7109%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -858,10 +858,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-29",
         "taxas_indicativas": "IPCA + 8,88%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -922,10 +922,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-29",
         "taxas_indicativas": "CDI + 3,60%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -954,10 +954,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-29",
         "taxas_indicativas": "CDI + 3,60%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -986,10 +986,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-29",
         "taxas_indicativas": "CDI + 3,60%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -1146,10 +1146,10 @@
         "data_vencimento": "2031-12-22",
         "data_liquidacao": null,
         "taxas_indicativas": null,
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -1178,10 +1178,10 @@
         "data_vencimento": "2031-12-22",
         "data_liquidacao": null,
         "taxas_indicativas": null,
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -1210,10 +1210,10 @@
         "data_vencimento": "2031-12-22",
         "data_liquidacao": null,
         "taxas_indicativas": null,
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -2518,10 +2518,10 @@
         "data_vencimento": null,
         "data_liquidacao": "2026-12-30",
         "taxas_indicativas": "CDI + 1,15%",
-        "status_oferta": "Registro Concedido",
-        "fase_oferta": "DISTRIBUICAO_ATIVA",
-        "fase_label": "Registro Concedido (Em Distribuição)",
-        "badge_fase": "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "status_oferta": "Oferta Encerrada",
+        "fase_oferta": "CONCLUIDA_RECENTE",
+        "fase_label": "Distribuída Recentemente",
+        "badge_fase": "bg-slate-100 text-slate-700 border-slate-200",
         "origem": "CVM_SRE",
         "documentos": [
           {
@@ -10414,7 +10414,7 @@
           "banco_nome": "Bradesco BBI",
           "volume_bi": 70.29,
           "total_ofertas": 68,
-          "ofertas_ativas": 3,
+          "ofertas_ativas": 1,
           "share_pct": 28.3,
           "cor": "#CC092F",
           "badge_bg": "bg-rose-50 text-rose-700 border-rose-200",
@@ -10425,7 +10425,7 @@
           "banco_nome": "Itaú BBA / Corretora",
           "volume_bi": 70.24,
           "total_ofertas": 96,
-          "ofertas_ativas": 8,
+          "ofertas_ativas": 6,
           "share_pct": 28.3,
           "cor": "#EC7000",
           "badge_bg": "bg-orange-50 text-orange-700 border-orange-200",
@@ -10436,7 +10436,7 @@
           "banco_nome": "BB / UBS BB",
           "volume_bi": 31.39,
           "total_ofertas": 33,
-          "ofertas_ativas": 4,
+          "ofertas_ativas": 3,
           "share_pct": 12.6,
           "cor": "#0284C7",
           "badge_bg": "bg-yellow-50 text-yellow-800 border-yellow-300",
@@ -10447,7 +10447,7 @@
           "banco_nome": "Santander",
           "volume_bi": 26.56,
           "total_ofertas": 38,
-          "ofertas_ativas": 1,
+          "ofertas_ativas": 0,
           "share_pct": 10.7,
           "cor": "#EC0000",
           "badge_bg": "bg-red-50 text-red-700 border-red-200",
@@ -10469,7 +10469,7 @@
           "banco_nome": "XP Investimentos",
           "volume_bi": 19.45,
           "total_ofertas": 35,
-          "ofertas_ativas": 5,
+          "ofertas_ativas": 2,
           "share_pct": 7.8,
           "cor": "#D97706",
           "badge_bg": "bg-amber-50 text-amber-700 border-amber-200",
@@ -10480,7 +10480,7 @@
           "banco_nome": "Banco Safra",
           "volume_bi": 7.24,
           "total_ofertas": 13,
-          "ofertas_ativas": 3,
+          "ofertas_ativas": 0,
           "share_pct": 2.9,
           "cor": "#4F46E5",
           "badge_bg": "bg-indigo-50 text-indigo-700 border-indigo-200",
@@ -11033,34 +11033,6 @@
     ],
     "proximos_eventos": [
       {
-        "data": "2026-12-30",
-        "tipo_evento": "inicio_reserva",
-        "titulo_simples": "Abertura das reservas",
-        "id_requerimento": "29365",
-        "tipo_ativo": "DEB",
-        "devedor": "TIC TRENS S.A.",
-        "securitizadora": null,
-        "valor_total_reais": 2505000000.0,
-        "taxa_indicativa": null,
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-28",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/bafadcb7-9a50-46a2-98ff-24168623d8f9"
-      },
-      {
-        "data": "2026-12-30",
-        "tipo_evento": "bookbuilding",
-        "titulo_simples": "Definição da taxa",
-        "id_requerimento": "29365",
-        "tipo_ativo": "DEB",
-        "devedor": "TIC TRENS S.A.",
-        "securitizadora": null,
-        "valor_total_reais": 2505000000.0,
-        "taxa_indicativa": null,
-        "doc_origem": "Aviso ao Mercado",
-        "doc_data": "2026-12-28",
-        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/bafadcb7-9a50-46a2-98ff-24168623d8f9"
-      },
-      {
         "data": "2027-01-04",
         "tipo_evento": "anuncio_inicio",
         "titulo_simples": "Início da oferta",
@@ -11134,6 +11106,34 @@
         "data": "2027-07-03",
         "tipo_evento": "encerramento",
         "titulo_simples": "Encerramento da oferta",
+        "id_requerimento": "29365",
+        "tipo_ativo": "DEB",
+        "devedor": "TIC TRENS S.A.",
+        "securitizadora": null,
+        "valor_total_reais": 2505000000.0,
+        "taxa_indicativa": null,
+        "doc_origem": "Aviso ao Mercado",
+        "doc_data": "2026-12-28",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/bafadcb7-9a50-46a2-98ff-24168623d8f9"
+      },
+      {
+        "data": "2026-12-30",
+        "tipo_evento": "inicio_reserva",
+        "titulo_simples": "Abertura das reservas",
+        "id_requerimento": "29365",
+        "tipo_ativo": "DEB",
+        "devedor": "TIC TRENS S.A.",
+        "securitizadora": null,
+        "valor_total_reais": 2505000000.0,
+        "taxa_indicativa": null,
+        "doc_origem": "Aviso ao Mercado",
+        "doc_data": "2026-12-28",
+        "doc_url": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/bafadcb7-9a50-46a2-98ff-24168623d8f9"
+      },
+      {
+        "data": "2026-12-30",
+        "tipo_evento": "bookbuilding",
+        "titulo_simples": "Definição da taxa",
         "id_requerimento": "29365",
         "tipo_ativo": "DEB",
         "devedor": "TIC TRENS S.A.",
@@ -11537,6 +11537,197 @@
   ],
   "ofertas_recentes": [
     {
+      "id_requerimento": "29421",
+      "numero_processo": "SRE/4342/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/940",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "OPEA SECURITIZADORA S.A.",
+      "cnpj_emissor": "02773542000122",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "OPEA SECURITIZADORA S.A.",
+      "cnpj_coordenador_lider": "02773542000122",
+      "valor_total_reais": 30000000.0,
+      "data_processo": "2026-12-29",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29421_46891",
+          "descricao_serie": "Emissão 310 - Reabertura de série",
+          "volume_serie_reais": 30000000.0,
+          "quantidade_ativos": 30000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 4,0000%",
+          "taxa_remuneracao_final": "CDI + 4,0000%",
+          "data_emissao": "2024-10-18",
+          "data_vencimento": "2027-10-27",
+          "forma_amortizacao": "Amortização no vencimento do CRI",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29304",
+      "numero_processo": "SRE/4326/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/928;CVM/SRE/AUT/CRI/PRI/2026/929;CVM/SRE/AUT/CRI/PRI/2026/930",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "CIA PROVINCIA DE SECURITIZAÇÃO",
+      "cnpj_emissor": "04200649000107",
+      "nome_devedor_real": "FGR INCORPORAÇÕES S.A., FGR INCORPORAÇÕES JARDINS VERSALHES SPE LTDA. E FGR INCORPORAÇÕES JARDINS LONDRES SPE LTDA.",
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 1,
+      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
+      "cnpj_coordenador_lider": "33775974000104",
+      "valor_total_reais": 80000000.0,
+      "data_processo": "2026-12-29",
+      "data_liquidacao_doc": "2026-12-29",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": "BRPVSCCRIDJ1",
+      "series": [
+        {
+          "id_serie": "29304_46715",
+          "descricao_serie": "CRI Sênior da 1° Série",
+          "volume_serie_reais": 80000000.0,
+          "quantidade_ativos": 30000000.0,
+          "pu_nominal": 1.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "IPCA + 9,00%",
+          "taxa_remuneracao_final": "IPCA + 9,00%",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2046-12-20",
+          "forma_amortizacao": "A amortização dos CRI Seniores da 1ª Série ocorrerá mensalmente, conforme o cronograma previsto no Anexo I do Termo de Securitização, com taxas de amortização variáveis. O primeiro pagamento de amortização está previsto para 22 de março de 2027, sendo o último pagamento na Data de Vencimento, observadas as disposições relativas à Repactuação Obrigatória.",
+          "subordinacao": "Os CRI Seniores da 1ª Série integram a Classe Sênior da emissão, contando com subordinação dos CRI Mezanino e dos CRI Juniores. Os CRI Mezanino representam 20% do Valor Total da Emissão e os CRI Juniores representam 20%, observados os percentuais de subordinação previstos no Termo de Securitização.",
+          "avaliacao_risco": "Não há",
+          "isin": "BRPVSCCRIDJ1",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29304_46716",
+          "descricao_serie": "CRI Sênior da 2° Série",
+          "volume_serie_reais": 80000000.0,
+          "quantidade_ativos": 30000000.0,
+          "pu_nominal": 1.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2046-12-20",
+          "forma_amortizacao": "A amortização dos CRI Seniores da 2ª Série ocorrerá mensalmente, conforme o cronograma previsto no Anexo I do Termo de Securitização, com taxas de amortização variáveis. O primeiro pagamento de amortização está previsto para 22 de março de 2027, sendo o último pagamento na Data de Vencimento, observadas as disposições relativas à Repactuação Obrigatória.",
+          "subordinacao": "Os CRI Seniores da 2ª Série integram a Classe Sênior da emissão, contando com subordinação dos CRI Mezanino e dos CRI Juniores. Os CRI Mezanino representam 20% do Valor Total da Emissão e os CRI Juniores representam 20%, observados os percentuais de subordinação previstos no Termo de Securitização.",
+          "avaliacao_risco": "Não há",
+          "isin": "BRPVSCCRIDK9",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29304_46717",
+          "descricao_serie": "CRI Mezanino",
+          "volume_serie_reais": 80000000.0,
+          "quantidade_ativos": 20000000.0,
+          "pu_nominal": 1.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "IPCA + 23,00%",
+          "taxa_remuneracao_final": "IPCA + 23,00%",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2046-12-20",
+          "forma_amortizacao": "A amortização dos CRI Mezanino ocorrerá mensalmente, conforme o cronograma previsto no Anexo I do Termo de Securitização, com taxas de amortização variáveis. O primeiro pagamento de amortização está previsto para 22 de março de 2027, sendo o último pagamento na Data de Vencimento, observadas as disposições relativas à Repactuação Obrigatória e à Cascata de Pagamentos.",
+          "subordinacao": "Os CRI Mezanino integram a Classe Subordinada, subclasse Mezanino, representando 20% do Valor Total da Emissão. Sua posição na estrutura de subordinação é intermediária entre os CRI Seniores e os CRI Juniores, observada a ordem de pagamentos estabelecida na Cascata de Pagamentos do Termo de Securitização.",
+          "avaliacao_risco": "Não há",
+          "isin": "BRPVSCCRIDL7",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-29",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/de61b26e-d5b6-4427-b56e-72b982b9da97"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29368",
+      "numero_processo": "SRE/4320/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/926",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "RIZA SECURITIZADORA S.A.",
+      "cnpj_emissor": "08769451000108",
+      "nome_devedor_real": "ONE INNOVATION EMPREENDIMENTOS E PARTICIPAÇÕES S.A.",
+      "cnpj_devedor_real": "19.164.554/0001-52",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ABC BRASIL DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A.",
+      "cnpj_coordenador_lider": "33817677000176",
+      "valor_total_reais": 130000000.0,
+      "data_processo": "2026-12-29",
+      "data_liquidacao_doc": "2026-12-30",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": "BRIMWLCRIS26",
+      "series": [
+        {
+          "id_serie": "29368_46815",
+          "descricao_serie": "Série Única",
+          "volume_serie_reais": 130000000.0,
+          "quantidade_ativos": 130000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 2,20%",
+          "taxa_remuneracao_final": "CDI + 2,20%",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2030-12-24",
+          "forma_amortizacao": "No vencimento, bullet",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": "BRIMWLCRIS26",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-29",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/d9eaf31f-39e7-4cf2-8c12-01cec7c459e6"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-29",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/8d8068b1-3561-4a0f-be8a-93468bd29302"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "29415",
       "numero_processo": "SRE/4335/2026",
       "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/213",
@@ -11571,52 +11762,6 @@
           "data_emissao": "2026-12-21",
           "data_vencimento": "2030-11-22",
           "forma_amortizacao": "Ressalvadas as hipóteses de Resgate Antecipado Facultativo e/ou do Resgate Antecipado Obrigatório decorrente do Vencimento Antecipado da CPR-Financeira, conforme o caso, conforme previstas neste Termo de Securitização, após o período de carência de 16 (dezesseis) meses, o saldo do \nValor Nominal Unitário dos CRA será pago em parcelas trimestrais",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29421",
-      "numero_processo": "SRE/4342/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/940",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "OPEA SECURITIZADORA S.A.",
-      "cnpj_emissor": "02773542000122",
-      "nome_devedor_real": null,
-      "cnpj_devedor_real": null,
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "OPEA SECURITIZADORA S.A.",
-      "cnpj_coordenador_lider": "02773542000122",
-      "valor_total_reais": 30000000.0,
-      "data_processo": "2026-12-29",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29421_46891",
-          "descricao_serie": "Emissão 310 - Reabertura de série",
-          "volume_serie_reais": 30000000.0,
-          "quantidade_ativos": 30000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 4,0000%",
-          "taxa_remuneracao_final": "CDI + 4,0000%",
-          "data_emissao": "2024-10-18",
-          "data_vencimento": "2027-10-27",
-          "forma_amortizacao": "Amortização no vencimento do CRI",
           "subordinacao": null,
           "avaliacao_risco": null,
           "isin": null,
@@ -11964,94 +12109,6 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "29304",
-      "numero_processo": "SRE/4326/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/928;CVM/SRE/AUT/CRI/PRI/2026/929;CVM/SRE/AUT/CRI/PRI/2026/930",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "CIA PROVINCIA DE SECURITIZAÇÃO",
-      "cnpj_emissor": "04200649000107",
-      "nome_devedor_real": "FGR INCORPORAÇÕES S.A., FGR INCORPORAÇÕES JARDINS VERSALHES SPE LTDA. E FGR INCORPORAÇÕES JARDINS LONDRES SPE LTDA.",
-      "cnpj_devedor_real": null,
-      "lastro_pulverizado": 1,
-      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
-      "cnpj_coordenador_lider": "33775974000104",
-      "valor_total_reais": 80000000.0,
-      "data_processo": "2026-12-29",
-      "data_liquidacao_doc": "2026-12-29",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": "BRPVSCCRIDJ1",
-      "series": [
-        {
-          "id_serie": "29304_46715",
-          "descricao_serie": "CRI Sênior da 1° Série",
-          "volume_serie_reais": 80000000.0,
-          "quantidade_ativos": 30000000.0,
-          "pu_nominal": 1.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "IPCA + 9,00%",
-          "taxa_remuneracao_final": "IPCA + 9,00%",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2046-12-20",
-          "forma_amortizacao": "A amortização dos CRI Seniores da 1ª Série ocorrerá mensalmente, conforme o cronograma previsto no Anexo I do Termo de Securitização, com taxas de amortização variáveis. O primeiro pagamento de amortização está previsto para 22 de março de 2027, sendo o último pagamento na Data de Vencimento, observadas as disposições relativas à Repactuação Obrigatória.",
-          "subordinacao": "Os CRI Seniores da 1ª Série integram a Classe Sênior da emissão, contando com subordinação dos CRI Mezanino e dos CRI Juniores. Os CRI Mezanino representam 20% do Valor Total da Emissão e os CRI Juniores representam 20%, observados os percentuais de subordinação previstos no Termo de Securitização.",
-          "avaliacao_risco": "Não há",
-          "isin": "BRPVSCCRIDJ1",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29304_46716",
-          "descricao_serie": "CRI Sênior da 2° Série",
-          "volume_serie_reais": 80000000.0,
-          "quantidade_ativos": 30000000.0,
-          "pu_nominal": 1.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2046-12-20",
-          "forma_amortizacao": "A amortização dos CRI Seniores da 2ª Série ocorrerá mensalmente, conforme o cronograma previsto no Anexo I do Termo de Securitização, com taxas de amortização variáveis. O primeiro pagamento de amortização está previsto para 22 de março de 2027, sendo o último pagamento na Data de Vencimento, observadas as disposições relativas à Repactuação Obrigatória.",
-          "subordinacao": "Os CRI Seniores da 2ª Série integram a Classe Sênior da emissão, contando com subordinação dos CRI Mezanino e dos CRI Juniores. Os CRI Mezanino representam 20% do Valor Total da Emissão e os CRI Juniores representam 20%, observados os percentuais de subordinação previstos no Termo de Securitização.",
-          "avaliacao_risco": "Não há",
-          "isin": "BRPVSCCRIDK9",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29304_46717",
-          "descricao_serie": "CRI Mezanino",
-          "volume_serie_reais": 80000000.0,
-          "quantidade_ativos": 20000000.0,
-          "pu_nominal": 1.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "IPCA + 23,00%",
-          "taxa_remuneracao_final": "IPCA + 23,00%",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2046-12-20",
-          "forma_amortizacao": "A amortização dos CRI Mezanino ocorrerá mensalmente, conforme o cronograma previsto no Anexo I do Termo de Securitização, com taxas de amortização variáveis. O primeiro pagamento de amortização está previsto para 22 de março de 2027, sendo o último pagamento na Data de Vencimento, observadas as disposições relativas à Repactuação Obrigatória e à Cascata de Pagamentos.",
-          "subordinacao": "Os CRI Mezanino integram a Classe Subordinada, subclasse Mezanino, representando 20% do Valor Total da Emissão. Sua posição na estrutura de subordinação é intermediária entre os CRI Seniores e os CRI Juniores, observada a ordem de pagamentos estabelecida na Cascata de Pagamentos do Termo de Securitização.",
-          "avaliacao_risco": "Não há",
-          "isin": "BRPVSCCRIDL7",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-29",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/de61b26e-d5b6-4427-b56e-72b982b9da97"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
       "id_requerimento": "29407",
       "numero_processo": "SRE/4324/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/927",
@@ -12095,63 +12152,6 @@
       ],
       "cronograma": [],
       "documentos": [],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29368",
-      "numero_processo": "SRE/4320/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/926",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "RIZA SECURITIZADORA S.A.",
-      "cnpj_emissor": "08769451000108",
-      "nome_devedor_real": "ONE INNOVATION EMPREENDIMENTOS E PARTICIPAÇÕES S.A.",
-      "cnpj_devedor_real": "19.164.554/0001-52",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "ABC BRASIL DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A.",
-      "cnpj_coordenador_lider": "33817677000176",
-      "valor_total_reais": 130000000.0,
-      "data_processo": "2026-12-29",
-      "data_liquidacao_doc": "2026-12-30",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": "BRIMWLCRIS26",
-      "series": [
-        {
-          "id_serie": "29368_46815",
-          "descricao_serie": "Série Única",
-          "volume_serie_reais": 130000000.0,
-          "quantidade_ativos": 130000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 2,20%",
-          "taxa_remuneracao_final": "CDI + 2,20%",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2030-12-24",
-          "forma_amortizacao": "No vencimento, bullet",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRIMWLCRIS26",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-12-29",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/d9eaf31f-39e7-4cf2-8c12-01cec7c459e6"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-29",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/8d8068b1-3561-4a0f-be8a-93468bd29302"
-        }
-      ],
       "ativo_secundario": null
     },
     {
@@ -12435,6 +12435,366 @@
       "ativo_secundario": null
     },
     {
+      "id_requerimento": "29183",
+      "numero_processo": "SRE/4289/2026",
+      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/210",
+      "tipo_ativo": "CRA",
+      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "OPEA SECURITIZADORA S.A.",
+      "cnpj_emissor": "02773542000122",
+      "nome_devedor_real": "BOCCHI INDUSTRIA E COMERCIO DE CEREAIS LTDA.",
+      "cnpj_devedor_real": "02.987.873/0001-65",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
+      "cnpj_coordenador_lider": "33775974000104",
+      "valor_total_reais": 100000000.0,
+      "data_processo": "2026-12-28",
+      "data_liquidacao_doc": "2026-12-28",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29183_46550",
+          "descricao_serie": "CRA Série Única",
+          "volume_serie_reais": 100000000.0,
+          "quantidade_ativos": 100000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-18",
+          "data_vencimento": "2031-12-23",
+          "forma_amortizacao": "O Valor Nominal Unitário dos CRA será amortizado integralmente, em parcela única, na Data de Vencimento, em 23 de dezembro de 2031, juntamente com a remuneração devida nessa data, ressalvadas as hipóteses de Resgate Antecipado e Oferta de Resgate Antecipado previstas no Termo de Securitização.",
+          "subordinacao": "Não haverá qualquer tipo de preferência, prioridade ou subordinação entre os Titulares dos CRA, tendo em vista que a Emissão será realizada em série única.",
+          "avaliacao_risco": "Não há",
+          "isin": "BRRBRACRA9E4",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/b4ee8cec-2a0a-44c9-b664-3c0fa45ff9b6"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29309",
+      "numero_processo": "SRE/4309/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/906;CVM/SRE/AUT/CRI/PRI/2026/907;CVM/SRE/AUT/CRI/PRI/2026/908",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "HABITASEC SECURITIZADORA SA",
+      "cnpj_emissor": "09304427000158",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
+      "cnpj_coordenador_lider": "33775974000104",
+      "valor_total_reais": 144000000.0,
+      "data_processo": "2026-12-28",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29309_46726",
+          "descricao_serie": "CRI Sênior: 1° Série",
+          "volume_serie_reais": 144000000.0,
+          "quantidade_ativos": 55000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 3,00%",
+          "taxa_remuneracao_final": "CDI + 3,00%",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2031-06-25",
+          "forma_amortizacao": "Amortização programada conforme as datas e os percentuais previstos no Anexo “Cronograma de Pagamentos”, observadas as condições de amortização extraordinária estabelecidas no Termo de Securitização.",
+          "subordinacao": "Não há subordinação dos CRI da 1ª Série, integrantes da Classe Sênior.",
+          "avaliacao_risco": "Os CRI não serão objeto de classificação de risco.",
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29309_46727",
+          "descricao_serie": "CRI Subordinado: 2° série",
+          "volume_serie_reais": 144000000.0,
+          "quantidade_ativos": 55000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 5,00%",
+          "taxa_remuneracao_final": "CDI + 5,00%",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2031-06-25",
+          "forma_amortizacao": "Amortização programada conforme as datas e os percentuais previstos no Anexo “Cronograma de Pagamentos”, observadas as condições de amortização extraordinária estabelecidas no Termo de Securitização.",
+          "subordinacao": "Os CRI da 2ª Série, integrantes da Classe Subordinada, são subordinados aos CRI da Classe Sênior.",
+          "avaliacao_risco": "Os CRI não serão objeto de classificação de risco.",
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29309_46728",
+          "descricao_serie": "CRI Sênior: 3° Série",
+          "volume_serie_reais": 144000000.0,
+          "quantidade_ativos": 34000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2031-06-25",
+          "forma_amortizacao": "Amortização programada conforme as datas e os percentuais previstos no Anexo “Cronograma de Pagamentos”, observadas as condições de amortização extraordinária estabelecidas no Termo de Securitização.",
+          "subordinacao": "Não há subordinação dos CRI da 3ª Série, integrantes da Classe Sênior.",
+          "avaliacao_risco": "Os CRI não serão objeto de classificação de risco.",
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29387",
+      "numero_processo": "SRE/4306/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/905",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "CIA PROVINCIA DE SECURITIZAÇÃO",
+      "cnpj_emissor": "04200649000107",
+      "nome_devedor_real": "CYRELA BRAZIL REAL TY S.A EMPREENDIMENTOS E PARTICIPAÇÕES E PELA ÁUREA EXTREMA LOGÍSTICA FUNDO DE INVESTIMENTO IMOBILIÁRIO – RESPONSABILIDADE LIMITADA",
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "OSLO CAPITAL DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A.",
+      "cnpj_coordenador_lider": "13673855000125",
+      "valor_total_reais": 220000000.0,
+      "data_processo": "2026-12-28",
+      "data_liquidacao_doc": "2026-12-29",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29387_46844",
+          "descricao_serie": "Certificados de Recebíveis Imobiliários",
+          "volume_serie_reais": 220000000.0,
+          "quantidade_ativos": 220000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 2,6%",
+          "taxa_remuneracao_final": "CDI + 2,6%",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2036-12-23",
+          "forma_amortizacao": "Mensal, conforme Cronograma de Pagamentos do Termo de Securitização.",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/547c3dbd-95fa-4012-98f2-5a27b8fd7fa1"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29353",
+      "numero_processo": "SRE/4295/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/902",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "LEVERAGE COMPANHIA SECURITIZADORA",
+      "cnpj_emissor": "48415978000140",
+      "nome_devedor_real": "LOTUS TOWER EMPREENDIMENTOS IMOBILIÁRIOS E PARTICIPAÇÕES LTDA.",
+      "cnpj_devedor_real": "41.415.195/0001-18",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "LEVERAGE COMPANHIA SECURITIZADORA",
+      "cnpj_coordenador_lider": "48415978000140",
+      "valor_total_reais": 75000000.0,
+      "data_processo": "2026-12-28",
+      "data_liquidacao_doc": "2026-12-28",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": "Oferta Pública de Distribuição dos Certificados de Recebíveis Imobiliários da Série Única da 139ª Emissão da Leverage Companhia Securitizadora, com lastro nos Créditos Imobiliários devidos pela Lotus Tower Empreendimentos Imobiliários e Participações Ltda.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29353_46791",
+          "descricao_serie": "CRI da Série Única",
+          "volume_serie_reais": 75000000.0,
+          "quantidade_ativos": 75000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 3,00%",
+          "taxa_remuneracao_final": "CDI + 3,00%",
+          "data_emissao": "2026-12-18",
+          "data_vencimento": "2028-12-22",
+          "forma_amortizacao": "Os CRI serão integralmente amortizados, em caráter ordinário, em parcela única na Data de Vencimento, sem prejuízo da Amortização Extraordinária (inclusive por Cash Sweep) e do Resgate Antecipado, observados os termos e condições do Termo de Securitização e do seu Anexo I (Cronograma de Pagamentos).",
+          "subordinacao": "Não há subordinação.",
+          "avaliacao_risco": "Não há.",
+          "isin": "BRLSECCRI862",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/ad2dde24-9055-4d27-9e3a-f90ab11c84b3"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29352",
+      "numero_processo": "SRE/4294/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/901",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "LEVERAGE COMPANHIA SECURITIZADORA",
+      "cnpj_emissor": "48415978000140",
+      "nome_devedor_real": "LOTUS TOWER EMPREENDIMENTOS IMOBILIÁRIOS E PARTICIPAÇÕES LTDA.",
+      "cnpj_devedor_real": "41.415.195/0001-18",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "LEVERAGE COMPANHIA SECURITIZADORA",
+      "cnpj_coordenador_lider": "48415978000140",
+      "valor_total_reais": 75000000.0,
+      "data_processo": "2026-12-28",
+      "data_liquidacao_doc": "2026-12-28",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": "Oferta Pública de Distribuição dos Certificados de Recebíveis Imobiliários da Série Única da 138ª Emissão da Leverage Companhia Securitizadora, com Lastro em Créditos Imobiliários Devidos pela Lotus Tower Empreendimentos Imobiliários e Participações Ltda.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29352_46790",
+          "descricao_serie": "CRI da Série Única",
+          "volume_serie_reais": 75000000.0,
+          "quantidade_ativos": 75000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 3,00%",
+          "taxa_remuneracao_final": "CDI + 3,00%",
+          "data_emissao": "2026-12-18",
+          "data_vencimento": "2028-12-22",
+          "forma_amortizacao": "Os CRI serão integralmente amortizados em caráter ordinário em sua Data de Vencimento, sem prejuízo da Amortização Extraordinária (inclusive por Cash Sweep) e do Resgate Antecipado, observados os termos e condições do Termo de Securitização e do Anexo I (Cronograma de Pagamentos).",
+          "subordinacao": "Não há subordinação.",
+          "avaliacao_risco": "Não há.",
+          "isin": "BRLSECCRI870",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9ff53727-edfe-4d8b-96bd-4b3beb2c17d1"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29373",
+      "numero_processo": "SRE/4293/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/899;CVM/SRE/AUT/CRI/PRI/2026/900",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "CANAL COMPANHIA DE SECURITIZAÇÃO",
+      "cnpj_emissor": "41811375000119",
+      "nome_devedor_real": "SÃO JOAQUIM ADMINISTRAÇÃO E PARTICIPAÇÃO LTDA.",
+      "cnpj_devedor_real": "59.104.984/0001-01",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "BANCO SAFRA S/A",
+      "cnpj_coordenador_lider": "58160789000128",
+      "valor_total_reais": 150000000.0,
+      "data_processo": "2026-12-28",
+      "data_liquidacao_doc": "2026-12-29",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29373_46822",
+          "descricao_serie": "Certificados de Recebíveis Imobiliários",
+          "volume_serie_reais": 150000000.0,
+          "quantidade_ativos": 75000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "103% do CDI",
+          "taxa_remuneracao_final": "103% do CDI",
+          "data_emissao": "2026-12-28",
+          "data_vencimento": "2031-12-22",
+          "forma_amortizacao": "anual, no 3º, 4º e 5º ano.",
+          "subordinacao": "CRI da 2ª Série são subordinados aos CRI da 1ª Série, nos termos da Cascata de Pagamentos",
+          "avaliacao_risco": "Não há",
+          "isin": "BRCASCCRIAB6",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29373_46823",
+          "descricao_serie": "Certificados de Recebíveis Imobiliarios",
+          "volume_serie_reais": 150000000.0,
+          "quantidade_ativos": 75000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 5%",
+          "taxa_remuneracao_final": "CDI + 5%",
+          "data_emissao": "2026-12-28",
+          "data_vencimento": "2036-12-22",
+          "forma_amortizacao": "Anual, no 8º, 9º e 10º.",
+          "subordinacao": "CRI da 2ª Série são subordinados aos CRI da 1ª Série, nos termos da Cascata de Pagamentos",
+          "avaliacao_risco": "Não há",
+          "isin": "BRCASCCRIAC4",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/505f86b8-3457-43de-9c74-357252afd23d"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "29383",
       "numero_processo": "SRE/4300/2026",
       "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/211;CVM/SRE/AUT/CRA/PRI/2026/212",
@@ -12500,58 +12860,6 @@
           "nome_documento": "Anúncio de Início da Distribuição",
           "data_publicacao": "2026-12-28",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/15306533-d698-4400-94da-4e76b877b245"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29183",
-      "numero_processo": "SRE/4289/2026",
-      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/210",
-      "tipo_ativo": "CRA",
-      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "OPEA SECURITIZADORA S.A.",
-      "cnpj_emissor": "02773542000122",
-      "nome_devedor_real": "BOCCHI INDUSTRIA E COMERCIO DE CEREAIS LTDA.",
-      "cnpj_devedor_real": "02.987.873/0001-65",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
-      "cnpj_coordenador_lider": "33775974000104",
-      "valor_total_reais": 100000000.0,
-      "data_processo": "2026-12-28",
-      "data_liquidacao_doc": "2026-12-28",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29183_46550",
-          "descricao_serie": "CRA Série Única",
-          "volume_serie_reais": 100000000.0,
-          "quantidade_ativos": 100000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-18",
-          "data_vencimento": "2031-12-23",
-          "forma_amortizacao": "O Valor Nominal Unitário dos CRA será amortizado integralmente, em parcela única, na Data de Vencimento, em 23 de dezembro de 2031, juntamente com a remuneração devida nessa data, ressalvadas as hipóteses de Resgate Antecipado e Oferta de Resgate Antecipado previstas no Termo de Securitização.",
-          "subordinacao": "Não haverá qualquer tipo de preferência, prioridade ou subordinação entre os Titulares dos CRA, tendo em vista que a Emissão será realizada em série única.",
-          "avaliacao_risco": "Não há",
-          "isin": "BRRBRACRA9E4",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/b4ee8cec-2a0a-44c9-b664-3c0fa45ff9b6"
         }
       ],
       "ativo_secundario": null
@@ -12784,140 +13092,6 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "29309",
-      "numero_processo": "SRE/4309/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/906;CVM/SRE/AUT/CRI/PRI/2026/907;CVM/SRE/AUT/CRI/PRI/2026/908",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "HABITASEC SECURITIZADORA SA",
-      "cnpj_emissor": "09304427000158",
-      "nome_devedor_real": null,
-      "cnpj_devedor_real": null,
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
-      "cnpj_coordenador_lider": "33775974000104",
-      "valor_total_reais": 144000000.0,
-      "data_processo": "2026-12-28",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29309_46726",
-          "descricao_serie": "CRI Sênior: 1° Série",
-          "volume_serie_reais": 144000000.0,
-          "quantidade_ativos": 55000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 3,00%",
-          "taxa_remuneracao_final": "CDI + 3,00%",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2031-06-25",
-          "forma_amortizacao": "Amortização programada conforme as datas e os percentuais previstos no Anexo “Cronograma de Pagamentos”, observadas as condições de amortização extraordinária estabelecidas no Termo de Securitização.",
-          "subordinacao": "Não há subordinação dos CRI da 1ª Série, integrantes da Classe Sênior.",
-          "avaliacao_risco": "Os CRI não serão objeto de classificação de risco.",
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29309_46727",
-          "descricao_serie": "CRI Subordinado: 2° série",
-          "volume_serie_reais": 144000000.0,
-          "quantidade_ativos": 55000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 5,00%",
-          "taxa_remuneracao_final": "CDI + 5,00%",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2031-06-25",
-          "forma_amortizacao": "Amortização programada conforme as datas e os percentuais previstos no Anexo “Cronograma de Pagamentos”, observadas as condições de amortização extraordinária estabelecidas no Termo de Securitização.",
-          "subordinacao": "Os CRI da 2ª Série, integrantes da Classe Subordinada, são subordinados aos CRI da Classe Sênior.",
-          "avaliacao_risco": "Os CRI não serão objeto de classificação de risco.",
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29309_46728",
-          "descricao_serie": "CRI Sênior: 3° Série",
-          "volume_serie_reais": 144000000.0,
-          "quantidade_ativos": 34000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2031-06-25",
-          "forma_amortizacao": "Amortização programada conforme as datas e os percentuais previstos no Anexo “Cronograma de Pagamentos”, observadas as condições de amortização extraordinária estabelecidas no Termo de Securitização.",
-          "subordinacao": "Não há subordinação dos CRI da 3ª Série, integrantes da Classe Sênior.",
-          "avaliacao_risco": "Os CRI não serão objeto de classificação de risco.",
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29387",
-      "numero_processo": "SRE/4306/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/905",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "CIA PROVINCIA DE SECURITIZAÇÃO",
-      "cnpj_emissor": "04200649000107",
-      "nome_devedor_real": "CYRELA BRAZIL REAL TY S.A EMPREENDIMENTOS E PARTICIPAÇÕES E PELA ÁUREA EXTREMA LOGÍSTICA FUNDO DE INVESTIMENTO IMOBILIÁRIO – RESPONSABILIDADE LIMITADA",
-      "cnpj_devedor_real": null,
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "OSLO CAPITAL DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A.",
-      "cnpj_coordenador_lider": "13673855000125",
-      "valor_total_reais": 220000000.0,
-      "data_processo": "2026-12-28",
-      "data_liquidacao_doc": "2026-12-29",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29387_46844",
-          "descricao_serie": "Certificados de Recebíveis Imobiliários",
-          "volume_serie_reais": 220000000.0,
-          "quantidade_ativos": 220000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 2,6%",
-          "taxa_remuneracao_final": "CDI + 2,6%",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2036-12-23",
-          "forma_amortizacao": "Mensal, conforme Cronograma de Pagamentos do Termo de Securitização.",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/547c3dbd-95fa-4012-98f2-5a27b8fd7fa1"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
       "id_requerimento": "29381",
       "numero_processo": "SRE/4298/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/904",
@@ -13017,180 +13191,6 @@
           "nome_documento": "Anúncio de Início da Distribuição",
           "data_publicacao": "2026-12-28",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/396e8dc5-7554-485e-93c7-75f9b7972f13"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29353",
-      "numero_processo": "SRE/4295/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/902",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "LEVERAGE COMPANHIA SECURITIZADORA",
-      "cnpj_emissor": "48415978000140",
-      "nome_devedor_real": "LOTUS TOWER EMPREENDIMENTOS IMOBILIÁRIOS E PARTICIPAÇÕES LTDA.",
-      "cnpj_devedor_real": "41.415.195/0001-18",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "LEVERAGE COMPANHIA SECURITIZADORA",
-      "cnpj_coordenador_lider": "48415978000140",
-      "valor_total_reais": 75000000.0,
-      "data_processo": "2026-12-28",
-      "data_liquidacao_doc": "2026-12-28",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": "Oferta Pública de Distribuição dos Certificados de Recebíveis Imobiliários da Série Única da 139ª Emissão da Leverage Companhia Securitizadora, com lastro nos Créditos Imobiliários devidos pela Lotus Tower Empreendimentos Imobiliários e Participações Ltda.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29353_46791",
-          "descricao_serie": "CRI da Série Única",
-          "volume_serie_reais": 75000000.0,
-          "quantidade_ativos": 75000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 3,00%",
-          "taxa_remuneracao_final": "CDI + 3,00%",
-          "data_emissao": "2026-12-18",
-          "data_vencimento": "2028-12-22",
-          "forma_amortizacao": "Os CRI serão integralmente amortizados, em caráter ordinário, em parcela única na Data de Vencimento, sem prejuízo da Amortização Extraordinária (inclusive por Cash Sweep) e do Resgate Antecipado, observados os termos e condições do Termo de Securitização e do seu Anexo I (Cronograma de Pagamentos).",
-          "subordinacao": "Não há subordinação.",
-          "avaliacao_risco": "Não há.",
-          "isin": "BRLSECCRI862",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/ad2dde24-9055-4d27-9e3a-f90ab11c84b3"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29352",
-      "numero_processo": "SRE/4294/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/901",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "LEVERAGE COMPANHIA SECURITIZADORA",
-      "cnpj_emissor": "48415978000140",
-      "nome_devedor_real": "LOTUS TOWER EMPREENDIMENTOS IMOBILIÁRIOS E PARTICIPAÇÕES LTDA.",
-      "cnpj_devedor_real": "41.415.195/0001-18",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "LEVERAGE COMPANHIA SECURITIZADORA",
-      "cnpj_coordenador_lider": "48415978000140",
-      "valor_total_reais": 75000000.0,
-      "data_processo": "2026-12-28",
-      "data_liquidacao_doc": "2026-12-28",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": "Oferta Pública de Distribuição dos Certificados de Recebíveis Imobiliários da Série Única da 138ª Emissão da Leverage Companhia Securitizadora, com Lastro em Créditos Imobiliários Devidos pela Lotus Tower Empreendimentos Imobiliários e Participações Ltda.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29352_46790",
-          "descricao_serie": "CRI da Série Única",
-          "volume_serie_reais": 75000000.0,
-          "quantidade_ativos": 75000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 3,00%",
-          "taxa_remuneracao_final": "CDI + 3,00%",
-          "data_emissao": "2026-12-18",
-          "data_vencimento": "2028-12-22",
-          "forma_amortizacao": "Os CRI serão integralmente amortizados em caráter ordinário em sua Data de Vencimento, sem prejuízo da Amortização Extraordinária (inclusive por Cash Sweep) e do Resgate Antecipado, observados os termos e condições do Termo de Securitização e do Anexo I (Cronograma de Pagamentos).",
-          "subordinacao": "Não há subordinação.",
-          "avaliacao_risco": "Não há.",
-          "isin": "BRLSECCRI870",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9ff53727-edfe-4d8b-96bd-4b3beb2c17d1"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29373",
-      "numero_processo": "SRE/4293/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/899;CVM/SRE/AUT/CRI/PRI/2026/900",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "CANAL COMPANHIA DE SECURITIZAÇÃO",
-      "cnpj_emissor": "41811375000119",
-      "nome_devedor_real": "SÃO JOAQUIM ADMINISTRAÇÃO E PARTICIPAÇÃO LTDA.",
-      "cnpj_devedor_real": "59.104.984/0001-01",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "BANCO SAFRA S/A",
-      "cnpj_coordenador_lider": "58160789000128",
-      "valor_total_reais": 150000000.0,
-      "data_processo": "2026-12-28",
-      "data_liquidacao_doc": "2026-12-29",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29373_46822",
-          "descricao_serie": "Certificados de Recebíveis Imobiliários",
-          "volume_serie_reais": 150000000.0,
-          "quantidade_ativos": 75000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "103% do CDI",
-          "taxa_remuneracao_final": "103% do CDI",
-          "data_emissao": "2026-12-28",
-          "data_vencimento": "2031-12-22",
-          "forma_amortizacao": "anual, no 3º, 4º e 5º ano.",
-          "subordinacao": "CRI da 2ª Série são subordinados aos CRI da 1ª Série, nos termos da Cascata de Pagamentos",
-          "avaliacao_risco": "Não há",
-          "isin": "BRCASCCRIAB6",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29373_46823",
-          "descricao_serie": "Certificados de Recebíveis Imobiliarios",
-          "volume_serie_reais": 150000000.0,
-          "quantidade_ativos": 75000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 5%",
-          "taxa_remuneracao_final": "CDI + 5%",
-          "data_emissao": "2026-12-28",
-          "data_vencimento": "2036-12-22",
-          "forma_amortizacao": "Anual, no 8º, 9º e 10º.",
-          "subordinacao": "CRI da 2ª Série são subordinados aos CRI da 1ª Série, nos termos da Cascata de Pagamentos",
-          "avaliacao_risco": "Não há",
-          "isin": "BRCASCCRIAC4",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/505f86b8-3457-43de-9c74-357252afd23d"
         }
       ],
       "ativo_secundario": null
@@ -13609,6 +13609,76 @@
       "ativo_secundario": null
     },
     {
+      "id_requerimento": "29334",
+      "numero_processo": "SRE/4259/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/887;CVM/SRE/AUT/CRI/PRI/2026/888",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "RIZA SECURITIZADORA S.A.",
+      "cnpj_emissor": "08769451000108",
+      "nome_devedor_real": "DIRECIONAL ENGENHARIA S.A.",
+      "cnpj_devedor_real": "16.614.075/0001-00",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
+      "cnpj_coordenador_lider": "02332886000104",
+      "valor_total_reais": 255000000.0,
+      "data_processo": "2026-12-23",
+      "data_liquidacao_doc": "2026-12-29",
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": "DA OFERTA PÚBLICA DE DISTRIBUIÇÃO DE CERTIFICADOS DE RECEBÍVEIS IMOBILIÁRIOS DA CLASSE SÊNIOR, EM 2 (DUAS) SÉRIES, DA 356ª (TRECENTÉSIMA QUINQUAGÉSIMA SEXTA) EMISSÃO DA RIZA SECURITIZADORA S.A. LASTREADOS EM CRÉDITOS IMOBILIÁRIOS DEVIDOS PELA DIRECIONAL ENGENHARIA S.A.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29334_46768",
+          "descricao_serie": "CRI Sênior 1ª Série",
+          "volume_serie_reais": 255000000.0,
+          "quantidade_ativos": 205000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-29",
+          "data_vencimento": "2034-12-15",
+          "forma_amortizacao": "o Valor Nominal Unitário Atualizado dos CRI Sênior 1ª Série serão amortizados em uma única parcela, na respectiva Data de Vencimento dos CRI, sem prejuízo da Amortização Extraordinária Obrigatória dos CRI Sênior",
+          "subordinacao": "Os CRI Subordinados corresponderão a, no mínimo, 15% (quinze por cento) do montante total dos CRI emitidos pela Emissora, nos termos do Termo de Securitização.",
+          "avaliacao_risco": null,
+          "isin": "BRIMWLCRIRV3",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29334_46772",
+          "descricao_serie": "CRI Sênior 2ª Série",
+          "volume_serie_reais": 255000000.0,
+          "quantidade_ativos": 50000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-29",
+          "data_vencimento": "2034-12-15",
+          "forma_amortizacao": "Valor Nominal Unitário dos CRI Sênior 2ª Série serão amortizados em uma única parcela, na respectiva Data de Vencimento do CRI.",
+          "subordinacao": "Os CRI Subordinados corresponderão a, no mínimo, 15% (quinze por cento) do montante total dos CRI emitidos pela Emissora, nos termos do Termo de Securitização.",
+          "avaliacao_risco": null,
+          "isin": "BRIMWLCRIRW1",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-23",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/dde9ba5c-8b4d-47e0-9155-f5334c7af817"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "29084",
       "numero_processo": "SRE/4227/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/863;CVM/SRE/AUT/CRI/PRI/2026/864;CVM/SRE/AUT/CRI/PRI/2026/865;CVM/SRE/AUT/CRI/PRI/2026/866;CVM/SRE/AUT/CRI/PRI/2026/867",
@@ -13730,7 +13800,10 @@
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/8e6adbde-44b1-453e-8d15-38c3c1e85b1a"
         }
       ],
-      "ativo_secundario": null
+      "ativo_secundario": {
+        "ticker": "26L1003458",
+        "isin": "BRPVSCCRID53"
+      }
     },
     {
       "id_requerimento": "29345",
@@ -13780,76 +13853,6 @@
           "nome_documento": "Anúncio de Início da Distribuição",
           "data_publicacao": "2026-12-23",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/5641f151-25aa-4053-bf74-67eae2a7f24d"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29334",
-      "numero_processo": "SRE/4259/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/887;CVM/SRE/AUT/CRI/PRI/2026/888",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "RIZA SECURITIZADORA S.A.",
-      "cnpj_emissor": "08769451000108",
-      "nome_devedor_real": "DIRECIONAL ENGENHARIA S.A.",
-      "cnpj_devedor_real": "16.614.075/0001-00",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
-      "cnpj_coordenador_lider": "02332886000104",
-      "valor_total_reais": 255000000.0,
-      "data_processo": "2026-12-23",
-      "data_liquidacao_doc": "2026-12-29",
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": "DA OFERTA PÚBLICA DE DISTRIBUIÇÃO DE CERTIFICADOS DE RECEBÍVEIS IMOBILIÁRIOS DA CLASSE SÊNIOR, EM 2 (DUAS) SÉRIES, DA 356ª (TRECENTÉSIMA QUINQUAGÉSIMA SEXTA) EMISSÃO DA RIZA SECURITIZADORA S.A. LASTREADOS EM CRÉDITOS IMOBILIÁRIOS DEVIDOS PELA DIRECIONAL ENGENHARIA S.A.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29334_46768",
-          "descricao_serie": "CRI Sênior 1ª Série",
-          "volume_serie_reais": 255000000.0,
-          "quantidade_ativos": 205000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-29",
-          "data_vencimento": "2034-12-15",
-          "forma_amortizacao": "o Valor Nominal Unitário Atualizado dos CRI Sênior 1ª Série serão amortizados em uma única parcela, na respectiva Data de Vencimento dos CRI, sem prejuízo da Amortização Extraordinária Obrigatória dos CRI Sênior",
-          "subordinacao": "Os CRI Subordinados corresponderão a, no mínimo, 15% (quinze por cento) do montante total dos CRI emitidos pela Emissora, nos termos do Termo de Securitização.",
-          "avaliacao_risco": null,
-          "isin": "BRIMWLCRIRV3",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29334_46772",
-          "descricao_serie": "CRI Sênior 2ª Série",
-          "volume_serie_reais": 255000000.0,
-          "quantidade_ativos": 50000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-29",
-          "data_vencimento": "2034-12-15",
-          "forma_amortizacao": "Valor Nominal Unitário dos CRI Sênior 2ª Série serão amortizados em uma única parcela, na respectiva Data de Vencimento do CRI.",
-          "subordinacao": "Os CRI Subordinados corresponderão a, no mínimo, 15% (quinze por cento) do montante total dos CRI emitidos pela Emissora, nos termos do Termo de Securitização.",
-          "avaliacao_risco": null,
-          "isin": "BRIMWLCRIRW1",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-23",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/dde9ba5c-8b4d-47e0-9155-f5334c7af817"
         }
       ],
       "ativo_secundario": null
@@ -14888,64 +14891,12 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "29280",
-      "numero_processo": "SRE/4216/2026",
-      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/207",
-      "tipo_ativo": "CRA",
-      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "ÉXES SECURITIZADORA S.A.",
-      "cnpj_emissor": "55085811000124",
-      "nome_devedor_real": "MANGANELI AGRO LTDA.",
-      "cnpj_devedor_real": "53.999.402/0001-08",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "ÉXES SECURITIZADORA S.A.",
-      "cnpj_coordenador_lider": "55085811000124",
-      "valor_total_reais": 24000000.0,
-      "data_processo": "2026-12-22",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": "9ª Emissão, em série única, de Certificados de Recebíveis do Agronegócio da Éxes Securitizadora S.A.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29280_46679",
-          "descricao_serie": "CRA",
-          "volume_serie_reais": 24000000.0,
-          "quantidade_ativos": 24000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "Conforme previsto na Cláusula 4.2 do Termo de Securitização",
-          "taxa_remuneracao_final": "Conforme previsto na Cláusula 4.2 do Termo de Securitização",
-          "data_emissao": "2026-12-22",
-          "data_vencimento": "2031-05-22",
-          "forma_amortizacao": "Conforme previsto na Cláusula 4.2 do Termo de Securitização",
-          "subordinacao": "Não há subordinação.",
-          "avaliacao_risco": null,
-          "isin": "BREXSECRA0A5",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-22",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/7dc505dd-afe9-4108-9c73-ea70086563c9"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
       "id_requerimento": "29264",
       "numero_processo": "SRE/4209/2026",
       "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/204;CVM/SRE/AUT/CRA/PRI/2026/205;CVM/SRE/AUT/CRA/PRI/2026/206",
       "tipo_ativo": "CRA",
       "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
-      "status_oferta": "Registro Concedido",
+      "status_oferta": "Oferta Encerrada",
       "nome_emissor": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
       "cnpj_emissor": "10753164000143",
       "nome_devedor_real": null,
@@ -15019,6 +14970,168 @@
       ],
       "cronograma": [],
       "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29209",
+      "numero_processo": "SRE/4207/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/843;CVM/SRE/AUT/CRI/PRI/2026/844",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "CIA PROVINCIA DE SECURITIZAÇÃO",
+      "cnpj_emissor": "04200649000107",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
+      "cnpj_coordenador_lider": "33775974000104",
+      "valor_total_reais": 499999000.0,
+      "data_processo": "2026-12-22",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29209_46584",
+          "descricao_serie": "CRI Sênior",
+          "volume_serie_reais": 499999000.0,
+          "quantidade_ativos": 400000000.0,
+          "pu_nominal": 1.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-14",
+          "data_vencimento": "2046-12-17",
+          "forma_amortizacao": "Os CRI Seniores serão amortizados mensalmente, conforme as taxas e datas previstas no Anexo III do Termo de Securitização, com início dos pagamentos programados em 15 de março de 2027, após o período de carência. Sem prejuízo da amortização programada, os CRI estão sujeitos à amortização extraordinária durante e após o período de carência, observadas as respectivas Cascatas de Pagamento. O pagamento integral deverá ocorrer até a respectiva Data de Vencimento, ressalvadas as hipóteses de resgate antecipado previstas no Termo.",
+          "subordinacao": "A emissão é composta por duas classes, Sênior e Subordinada, sendo a classe Subordinada dividida nas subclasses Mezanino e Júnior. Os CRI Seniores possuem preferência em relação aos CRI Subordinados no recebimento de juros remuneratórios, principal e encargos moratórios. Os CRI Mezaninos possuem preferência em relação ao CRI Júnior, mas subordinam-se aos CRI Seniores. O CRI Júnior subordina-se aos CRI Seniores e Mezaninos. Os pagamentos observam as Cascatas de Pagamento previstas no Termo de Securitização.",
+          "avaliacao_risco": "Não há",
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29209_46587",
+          "descricao_serie": "CRI Mezanino",
+          "volume_serie_reais": 499999000.0,
+          "quantidade_ativos": 99999000.0,
+          "pu_nominal": 1.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-14",
+          "data_vencimento": "2046-12-17",
+          "forma_amortizacao": "Os CRI Mezaninos serão amortizados mensalmente, conforme as taxas e datas previstas no Anexo III do Termo de Securitização, com início dos pagamentos programados em 15 de março de 2027, após o período de carência. Sem prejuízo da amortização programada, os CRI estão sujeitos à amortização extraordinária durante e após o período de carência, observadas as respectivas Cascatas de Pagamento. O pagamento integral deverá ocorrer até a respectiva Data de Vencimento, ressalvadas as hipóteses de resgate antecipado previstas no Termo",
+          "subordinacao": "A emissão é composta por duas classes, Sênior e Subordinada, sendo a classe Subordinada dividida nas subclasses Mezanino e Júnior. Os CRI Seniores possuem preferência em relação aos CRI Subordinados no recebimento de juros remuneratórios, principal e encargos moratórios. Os CRI Mezaninos possuem preferência em relação ao CRI Júnior, mas subordinam-se aos CRI Seniores. O CRI Júnior subordina-se aos CRI Seniores e Mezaninos. Os pagamentos observam as Cascatas de Pagamento previstas no Termo de Securitização.",
+          "avaliacao_risco": "Não há",
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29284",
+      "numero_processo": "SRE/4213/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/588",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "COX TRANSMISSORA 1 S.A.",
+      "cnpj_emissor": "55082801000135",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "BNDES",
+      "cnpj_coordenador_lider": "33657248000189",
+      "valor_total_reais": 198000000.0,
+      "data_processo": "2026-12-22",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29284_46683",
+          "descricao_serie": "Série única",
+          "volume_serie_reais": 198000000.0,
+          "quantidade_ativos": 198000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "IPCA + 0,15%",
+          "taxa_remuneracao_final": "IPCA + 0,15%",
+          "data_emissao": "2026-10-15",
+          "data_vencimento": "2050-08-15",
+          "forma_amortizacao": "O Saldo do Valor Nominal Unitário Atualizado das Debêntures será amortizado em 45 (quarenta e cinco) parcelas semestrais consecutivas, devidas sempre no dia 15 (quinze) dos meses de fevereiro e agosto de cada ano, sendo que a primeira parcela será devida em 15 de agosto de 2028.",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 1
+        }
+      ],
+      "cronograma": [],
+      "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29280",
+      "numero_processo": "SRE/4216/2026",
+      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/207",
+      "tipo_ativo": "CRA",
+      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
+      "status_oferta": "Registro Concedido",
+      "nome_emissor": "ÉXES SECURITIZADORA S.A.",
+      "cnpj_emissor": "55085811000124",
+      "nome_devedor_real": "MANGANELI AGRO LTDA.",
+      "cnpj_devedor_real": "53.999.402/0001-08",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ÉXES SECURITIZADORA S.A.",
+      "cnpj_coordenador_lider": "55085811000124",
+      "valor_total_reais": 24000000.0,
+      "data_processo": "2026-12-22",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": "9ª Emissão, em série única, de Certificados de Recebíveis do Agronegócio da Éxes Securitizadora S.A.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29280_46679",
+          "descricao_serie": "CRA",
+          "volume_serie_reais": 24000000.0,
+          "quantidade_ativos": 24000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "Conforme previsto na Cláusula 4.2 do Termo de Securitização",
+          "taxa_remuneracao_final": "Conforme previsto na Cláusula 4.2 do Termo de Securitização",
+          "data_emissao": "2026-12-22",
+          "data_vencimento": "2031-05-22",
+          "forma_amortizacao": "Conforme previsto na Cláusula 4.2 do Termo de Securitização",
+          "subordinacao": "Não há subordinação.",
+          "avaliacao_risco": null,
+          "isin": "BREXSECRA0A5",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-22",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/7dc505dd-afe9-4108-9c73-ea70086563c9"
+        }
+      ],
       "ativo_secundario": null
     },
     {
@@ -15450,70 +15563,6 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "29209",
-      "numero_processo": "SRE/4207/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/843;CVM/SRE/AUT/CRI/PRI/2026/844",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "CIA PROVINCIA DE SECURITIZAÇÃO",
-      "cnpj_emissor": "04200649000107",
-      "nome_devedor_real": null,
-      "cnpj_devedor_real": null,
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "ATIVA INVESTIMENTOS S.A. C.T.C.V.",
-      "cnpj_coordenador_lider": "33775974000104",
-      "valor_total_reais": 499999000.0,
-      "data_processo": "2026-12-22",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29209_46584",
-          "descricao_serie": "CRI Sênior",
-          "volume_serie_reais": 499999000.0,
-          "quantidade_ativos": 400000000.0,
-          "pu_nominal": 1.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-14",
-          "data_vencimento": "2046-12-17",
-          "forma_amortizacao": "Os CRI Seniores serão amortizados mensalmente, conforme as taxas e datas previstas no Anexo III do Termo de Securitização, com início dos pagamentos programados em 15 de março de 2027, após o período de carência. Sem prejuízo da amortização programada, os CRI estão sujeitos à amortização extraordinária durante e após o período de carência, observadas as respectivas Cascatas de Pagamento. O pagamento integral deverá ocorrer até a respectiva Data de Vencimento, ressalvadas as hipóteses de resgate antecipado previstas no Termo.",
-          "subordinacao": "A emissão é composta por duas classes, Sênior e Subordinada, sendo a classe Subordinada dividida nas subclasses Mezanino e Júnior. Os CRI Seniores possuem preferência em relação aos CRI Subordinados no recebimento de juros remuneratórios, principal e encargos moratórios. Os CRI Mezaninos possuem preferência em relação ao CRI Júnior, mas subordinam-se aos CRI Seniores. O CRI Júnior subordina-se aos CRI Seniores e Mezaninos. Os pagamentos observam as Cascatas de Pagamento previstas no Termo de Securitização.",
-          "avaliacao_risco": "Não há",
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29209_46587",
-          "descricao_serie": "CRI Mezanino",
-          "volume_serie_reais": 499999000.0,
-          "quantidade_ativos": 99999000.0,
-          "pu_nominal": 1.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-14",
-          "data_vencimento": "2046-12-17",
-          "forma_amortizacao": "Os CRI Mezaninos serão amortizados mensalmente, conforme as taxas e datas previstas no Anexo III do Termo de Securitização, com início dos pagamentos programados em 15 de março de 2027, após o período de carência. Sem prejuízo da amortização programada, os CRI estão sujeitos à amortização extraordinária durante e após o período de carência, observadas as respectivas Cascatas de Pagamento. O pagamento integral deverá ocorrer até a respectiva Data de Vencimento, ressalvadas as hipóteses de resgate antecipado previstas no Termo",
-          "subordinacao": "A emissão é composta por duas classes, Sênior e Subordinada, sendo a classe Subordinada dividida nas subclasses Mezanino e Júnior. Os CRI Seniores possuem preferência em relação aos CRI Subordinados no recebimento de juros remuneratórios, principal e encargos moratórios. Os CRI Mezaninos possuem preferência em relação ao CRI Júnior, mas subordinam-se aos CRI Seniores. O CRI Júnior subordina-se aos CRI Seniores e Mezaninos. Os pagamentos observam as Cascatas de Pagamento previstas no Termo de Securitização.",
-          "avaliacao_risco": "Não há",
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [],
-      "ativo_secundario": null
-    },
-    {
       "id_requerimento": "29281",
       "numero_processo": "SRE/4206/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/842",
@@ -15567,52 +15616,6 @@
         "ticker": "26E2430796",
         "isin": "BRCASCCRI8E3"
       }
-    },
-    {
-      "id_requerimento": "29284",
-      "numero_processo": "SRE/4213/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/588",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "COX TRANSMISSORA 1 S.A.",
-      "cnpj_emissor": "55082801000135",
-      "nome_devedor_real": null,
-      "cnpj_devedor_real": null,
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "BNDES",
-      "cnpj_coordenador_lider": "33657248000189",
-      "valor_total_reais": 198000000.0,
-      "data_processo": "2026-12-22",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29284_46683",
-          "descricao_serie": "Série única",
-          "volume_serie_reais": 198000000.0,
-          "quantidade_ativos": 198000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "IPCA + 0,15%",
-          "taxa_remuneracao_final": "IPCA + 0,15%",
-          "data_emissao": "2026-10-15",
-          "data_vencimento": "2050-08-15",
-          "forma_amortizacao": "O Saldo do Valor Nominal Unitário Atualizado das Debêntures será amortizado em 45 (quarenta e cinco) parcelas semestrais consecutivas, devidas sempre no dia 15 (quinze) dos meses de fevereiro e agosto de cada ano, sendo que a primeira parcela será devida em 15 de agosto de 2028.",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 1
-        }
-      ],
-      "cronograma": [],
-      "documentos": [],
-      "ativo_secundario": null
     },
     {
       "id_requerimento": "29274",
@@ -15719,6 +15722,150 @@
           "nome_documento": "Anúncio de Início da Distribuição",
           "data_publicacao": "2026-12-21",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/22ccddf3-40d6-49f7-bf21-bbb3bc4fa811"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29223",
+      "numero_processo": "SRE/4181/2026",
+      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/196;CVM/SRE/AUT/CRA/PRI/2026/197",
+      "tipo_ativo": "CRA",
+      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
+      "cnpj_emissor": "10753164000143",
+      "nome_devedor_real": null,
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
+      "cnpj_coordenador_lider": "10753164000143",
+      "valor_total_reais": 52500000.0,
+      "data_processo": "2026-12-21",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": null,
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29223_46603",
+          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
+          "volume_serie_reais": 52500000.0,
+          "quantidade_ativos": 37500.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "100% CDI + 4,50",
+          "taxa_remuneracao_final": "100% CDI + 4,50",
+          "data_emissao": "2026-12-16",
+          "data_vencimento": "2027-10-20",
+          "forma_amortizacao": "Variável: 50% em 21/07/2027 e 100% em 20/10/2027",
+          "subordinacao": "Os CRA Seniores não terão qualquer tipo de prioridade entre si. Os CRA Seniores terão prioridade sobre os CRA Subordinados Mezanino e os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Seniores; (ii) nos pagamentos do Amortização Extraordinária e/ou Resgate Antecipado Facultativo dos CRA Seniores, conforme o caso; (iii) no pagamento do Valor Nominal Unitário dos CRA Seniores na Data de Vencimento; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares de CRA Seniores",
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29223_46605",
+          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
+          "volume_serie_reais": 52500000.0,
+          "quantidade_ativos": 15000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "100% CDI + 6,0000%",
+          "taxa_remuneracao_final": "100% CDI + 6,0000%",
+          "data_emissao": "2026-12-16",
+          "data_vencimento": "2027-10-20",
+          "forma_amortizacao": "Variável:50% em 21/07/2027 e 100% em 20/10/2027",
+          "subordinacao": "Os CRA Subordinados Mezanino terão prioridade sobre os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Subordinados Mezanino; (ii) pagamentos de Amortização Extraordinária e/ou Resgate Antecipado dos CRA Subordinados Mezanino; (iii) no pagamento do Valor Nominal Unitário dos CRA Subordinados Mezanino na Data de Vencimento; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares de CRA Subordinados Mezanino",
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29260",
+      "numero_processo": "SRE/4197/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/916;CVM/SRE/AUT/CRI/PRI/2026/917",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "OPEA SECURITIZADORA S.A.",
+      "cnpj_emissor": "02773542000122",
+      "nome_devedor_real": "REDE D’OR SÃO LUIZ S.A.",
+      "cnpj_devedor_real": "06.047.087/0001-39",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
+      "cnpj_coordenador_lider": "02332886000104",
+      "valor_total_reais": 117220000.0,
+      "data_processo": "2026-12-21",
+      "data_liquidacao_doc": "2026-12-29",
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": "CERTIFICADOS DE RECEBÍVEIS IMOBILIÁRIOS DAS 1ª E 2ª SÉRIES DA 650ª (SEXCENTÉSIMA\nQUINQUAGÉSIMA) EMISSÃO DA OPEA SECURITIZADORA S.A. LASTREADOS EM CRÉDITOS IMOBILIÁRIOS DEVIDOS PELA REDE D'OR SÃO LUIZ S.A.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29260_46653",
+          "descricao_serie": "CRI IPCA I",
+          "volume_serie_reais": 117220000.0,
+          "quantidade_ativos": 82054.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "IPCA + 7,6015%",
+          "taxa_remuneracao_maxima": "NTN-B + 0,20%",
+          "taxa_remuneracao_final": "IPCA + 7,6015%",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2036-12-15",
+          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de resgate antecipado dos CRI, ou de vencimento antecipado das obrigações decorrentes dos CRI, nos termos previstos neste Termo, o Valor Nominal Unitário Atualizado dos CRI IPCA I será amortizado em uma parcela única, na Data de Vencimento dos CRI IPCA I, no valor correspondente a 100,0000% (cem por cento) do Valor Nominal Unitário Atualizado dos CRI IPCA I",
+          "subordinacao": "N/A.",
+          "avaliacao_risco": null,
+          "isin": "BRRBRACIR671",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29260_46654",
+          "descricao_serie": "CRI IPCA II",
+          "volume_serie_reais": 117220000.0,
+          "quantidade_ativos": 35166.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "IPCA + 7,7109%",
+          "taxa_remuneracao_maxima": "NTN-B + 0,35%",
+          "taxa_remuneracao_final": "IPCA + 7,7109%",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2041-12-15",
+          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de resgate antecipado dos CRI, ou de vencimento antecipado das obrigações decorrentes dos CRI, nos termos previstos neste Termo, o Valor Nominal Unitário Atualizado dos CRI IPCA II será amortizado em uma parcela única, na Data de Vencimento dos CRI IPCA II, no valor correspondente a 100,0000% (cem por cento) do Valor Nominal Unitário Atualizado dos CRI IPCA II",
+          "subordinacao": "N/A.",
+          "avaliacao_risco": null,
+          "isin": "BRRBRACIR689",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/6a6d88bb-143d-4e7c-8b78-6c358ccf3075"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-22",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/f56df4da-1158-4bc9-b7b9-69febd230ddb"
+        },
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-21",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/bb59aa42-ebf2-4f6b-9d9c-c00d34c8deef"
         }
       ],
       "ativo_secundario": null
@@ -15849,6 +15996,125 @@
       }
     },
     {
+      "id_requerimento": "29266",
+      "numero_processo": "SRE/4189/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/602",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "OLFAR S/A - ALIMENTO E ENERGIA",
+      "cnpj_emissor": "91830836000179",
+      "nome_devedor_real": "OLFAR S/A - ALIMENTO E ENERGIA",
+      "cnpj_devedor_real": "91.830.836/0001-79",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
+      "cnpj_coordenador_lider": "04845753000159",
+      "valor_total_reais": 100000000.0,
+      "data_processo": "2026-12-21",
+      "data_liquidacao_doc": "2026-12-29",
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29266_46661",
+          "descricao_serie": "Debêntures 12.431",
+          "volume_serie_reais": 100000000.0,
+          "quantidade_ativos": 100000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "IPCA + 8,88%",
+          "taxa_remuneracao_final": "IPCA + 8,88%",
+          "data_emissao": "2026-12-15",
+          "data_vencimento": "2033-12-15",
+          "forma_amortizacao": "Semestral, todo dia 15 de junho e de dezembro, a partir do 48º mês. A primeira parcela vence em 15/12/2030 e a última na Data de Vencimento",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": null,
+          "matched_ticker": null,
+          "incentivada": 1
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/ddd61895-fa2e-4265-8ebe-131cebaf089c"
+        },
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-21",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/dea104a9-ada6-4498-9720-4e21f8d7f6ba"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
+      "id_requerimento": "29245",
+      "numero_processo": "SRE/4186/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/601",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "COPAPA CIA PADUANA DE PAPEIS",
+      "cnpj_emissor": "31590862000145",
+      "nome_devedor_real": "COPAPA CIA PADUANA DE PAPEIS",
+      "cnpj_devedor_real": "31.590.862/0001-45",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
+      "cnpj_coordenador_lider": "04845753000159",
+      "valor_total_reais": 145000000.0,
+      "data_processo": "2026-12-21",
+      "data_liquidacao_doc": "2026-12-29",
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29245_46635",
+          "descricao_serie": "Única",
+          "volume_serie_reais": 145000000.0,
+          "quantidade_ativos": 145000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 3,60%",
+          "taxa_remuneracao_final": "CDI + 3,60%",
+          "data_emissao": "2026-12-23",
+          "data_vencimento": "2031-12-23",
+          "forma_amortizacao": "Será amortizado em parcelas mensais e consecutivas, a partir do 13º mês",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": "BRCPPADBS017",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/c1e5a35e-72ff-482d-8269-e35efb711833"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-28",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9140d0a5-7dde-4c62-b3f6-39d6357ea91f"
+        },
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-21",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/84881423-20b5-4978-adc0-aea92c6b7fc4"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "29267",
       "numero_processo": "SRE/4191/2026",
       "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/198",
@@ -15901,70 +16167,6 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "29223",
-      "numero_processo": "SRE/4181/2026",
-      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/196;CVM/SRE/AUT/CRA/PRI/2026/197",
-      "tipo_ativo": "CRA",
-      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
-      "cnpj_emissor": "10753164000143",
-      "nome_devedor_real": null,
-      "cnpj_devedor_real": null,
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
-      "cnpj_coordenador_lider": "10753164000143",
-      "valor_total_reais": 52500000.0,
-      "data_processo": "2026-12-21",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": null,
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29223_46603",
-          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
-          "volume_serie_reais": 52500000.0,
-          "quantidade_ativos": 37500.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "100% CDI + 4,50",
-          "taxa_remuneracao_final": "100% CDI + 4,50",
-          "data_emissao": "2026-12-16",
-          "data_vencimento": "2027-10-20",
-          "forma_amortizacao": "Variável: 50% em 21/07/2027 e 100% em 20/10/2027",
-          "subordinacao": "Os CRA Seniores não terão qualquer tipo de prioridade entre si. Os CRA Seniores terão prioridade sobre os CRA Subordinados Mezanino e os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Seniores; (ii) nos pagamentos do Amortização Extraordinária e/ou Resgate Antecipado Facultativo dos CRA Seniores, conforme o caso; (iii) no pagamento do Valor Nominal Unitário dos CRA Seniores na Data de Vencimento; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares de CRA Seniores",
-          "avaliacao_risco": null,
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29223_46605",
-          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
-          "volume_serie_reais": 52500000.0,
-          "quantidade_ativos": 15000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "100% CDI + 6,0000%",
-          "taxa_remuneracao_final": "100% CDI + 6,0000%",
-          "data_emissao": "2026-12-16",
-          "data_vencimento": "2027-10-20",
-          "forma_amortizacao": "Variável:50% em 21/07/2027 e 100% em 20/10/2027",
-          "subordinacao": "Os CRA Subordinados Mezanino terão prioridade sobre os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Subordinados Mezanino; (ii) pagamentos de Amortização Extraordinária e/ou Resgate Antecipado dos CRA Subordinados Mezanino; (iii) no pagamento do Valor Nominal Unitário dos CRA Subordinados Mezanino na Data de Vencimento; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares de CRA Subordinados Mezanino",
-          "avaliacao_risco": null,
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [],
-      "ativo_secundario": null
-    },
-    {
       "id_requerimento": "29276",
       "numero_processo": "SRE/4199/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/841",
@@ -16008,86 +16210,6 @@
       ],
       "cronograma": [],
       "documentos": [],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29260",
-      "numero_processo": "SRE/4197/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/916;CVM/SRE/AUT/CRI/PRI/2026/917",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "OPEA SECURITIZADORA S.A.",
-      "cnpj_emissor": "02773542000122",
-      "nome_devedor_real": "REDE D’OR SÃO LUIZ S.A.",
-      "cnpj_devedor_real": "06.047.087/0001-39",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
-      "cnpj_coordenador_lider": "02332886000104",
-      "valor_total_reais": 117220000.0,
-      "data_processo": "2026-12-21",
-      "data_liquidacao_doc": "2026-12-29",
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": "CERTIFICADOS DE RECEBÍVEIS IMOBILIÁRIOS DAS 1ª E 2ª SÉRIES DA 650ª (SEXCENTÉSIMA\nQUINQUAGÉSIMA) EMISSÃO DA OPEA SECURITIZADORA S.A. LASTREADOS EM CRÉDITOS IMOBILIÁRIOS DEVIDOS PELA REDE D'OR SÃO LUIZ S.A.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29260_46653",
-          "descricao_serie": "CRI IPCA I",
-          "volume_serie_reais": 117220000.0,
-          "quantidade_ativos": 82054.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "IPCA + 7,6015%",
-          "taxa_remuneracao_maxima": "NTN-B + 0,20%",
-          "taxa_remuneracao_final": "IPCA + 7,6015%",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2036-12-15",
-          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de resgate antecipado dos CRI, ou de vencimento antecipado das obrigações decorrentes dos CRI, nos termos previstos neste Termo, o Valor Nominal Unitário Atualizado dos CRI IPCA I será amortizado em uma parcela única, na Data de Vencimento dos CRI IPCA I, no valor correspondente a 100,0000% (cem por cento) do Valor Nominal Unitário Atualizado dos CRI IPCA I",
-          "subordinacao": "N/A.",
-          "avaliacao_risco": null,
-          "isin": "BRRBRACIR671",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29260_46654",
-          "descricao_serie": "CRI IPCA II",
-          "volume_serie_reais": 117220000.0,
-          "quantidade_ativos": 35166.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "IPCA + 7,7109%",
-          "taxa_remuneracao_maxima": "NTN-B + 0,35%",
-          "taxa_remuneracao_final": "IPCA + 7,7109%",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2041-12-15",
-          "forma_amortizacao": "Sem prejuízo dos pagamentos em decorrência de resgate antecipado dos CRI, ou de vencimento antecipado das obrigações decorrentes dos CRI, nos termos previstos neste Termo, o Valor Nominal Unitário Atualizado dos CRI IPCA II será amortizado em uma parcela única, na Data de Vencimento dos CRI IPCA II, no valor correspondente a 100,0000% (cem por cento) do Valor Nominal Unitário Atualizado dos CRI IPCA II",
-          "subordinacao": "N/A.",
-          "avaliacao_risco": null,
-          "isin": "BRRBRACIR689",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/6a6d88bb-143d-4e7c-8b78-6c358ccf3075"
-        },
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-12-22",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/f56df4da-1158-4bc9-b7b9-69febd230ddb"
-        },
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-12-21",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/bb59aa42-ebf2-4f6b-9d9c-c00d34c8deef"
-        }
-      ],
       "ativo_secundario": null
     },
     {
@@ -16465,63 +16587,6 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "29266",
-      "numero_processo": "SRE/4189/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/602",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "OLFAR S/A - ALIMENTO E ENERGIA",
-      "cnpj_emissor": "91830836000179",
-      "nome_devedor_real": "OLFAR S/A - ALIMENTO E ENERGIA",
-      "cnpj_devedor_real": "91.830.836/0001-79",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
-      "cnpj_coordenador_lider": "04845753000159",
-      "valor_total_reais": 100000000.0,
-      "data_processo": "2026-12-21",
-      "data_liquidacao_doc": "2026-12-29",
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29266_46661",
-          "descricao_serie": "Debêntures 12.431",
-          "volume_serie_reais": 100000000.0,
-          "quantidade_ativos": 100000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "IPCA + 8,88%",
-          "taxa_remuneracao_final": "IPCA + 8,88%",
-          "data_emissao": "2026-12-15",
-          "data_vencimento": "2033-12-15",
-          "forma_amortizacao": "Semestral, todo dia 15 de junho e de dezembro, a partir do 48º mês. A primeira parcela vence em 15/12/2030 e a última na Data de Vencimento",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 1
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/ddd61895-fa2e-4265-8ebe-131cebaf089c"
-        },
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-12-21",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/dea104a9-ada6-4498-9720-4e21f8d7f6ba"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
       "id_requerimento": "29188",
       "numero_processo": "SRE/4187/2026",
       "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/600",
@@ -16579,68 +16644,6 @@
           "nome_documento": "Aviso ao Mercado",
           "data_publicacao": "2026-12-21",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/1930e574-7924-4461-87c4-0516b5650dfe"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29245",
-      "numero_processo": "SRE/4186/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/601",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "COPAPA CIA PADUANA DE PAPEIS",
-      "cnpj_emissor": "31590862000145",
-      "nome_devedor_real": "COPAPA CIA PADUANA DE PAPEIS",
-      "cnpj_devedor_real": "31.590.862/0001-45",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "ITAU BBA ASSESSORIA FINANCEIRA S.A",
-      "cnpj_coordenador_lider": "04845753000159",
-      "valor_total_reais": 145000000.0,
-      "data_processo": "2026-12-21",
-      "data_liquidacao_doc": "2026-12-29",
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29245_46635",
-          "descricao_serie": "Única",
-          "volume_serie_reais": 145000000.0,
-          "quantidade_ativos": 145000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 3,60%",
-          "taxa_remuneracao_final": "CDI + 3,60%",
-          "data_emissao": "2026-12-23",
-          "data_vencimento": "2031-12-23",
-          "forma_amortizacao": "Será amortizado em parcelas mensais e consecutivas, a partir do 13º mês",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRCPPADBS017",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/c1e5a35e-72ff-482d-8269-e35efb711833"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-28",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9140d0a5-7dde-4c62-b3f6-39d6357ea91f"
-        },
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-12-21",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/84881423-20b5-4978-adc0-aea92c6b7fc4"
         }
       ],
       "ativo_secundario": null
@@ -16934,6 +16937,68 @@
       }
     },
     {
+      "id_requerimento": "29215",
+      "numero_processo": "SRE/4163/2026",
+      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/823",
+      "tipo_ativo": "CRI",
+      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "OPEA SECURITIZADORA S.A.",
+      "cnpj_emissor": "02773542000122",
+      "nome_devedor_real": "IGUATEMI S.A.",
+      "cnpj_devedor_real": "60.543.816/0001-93",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
+      "cnpj_coordenador_lider": "02332886000104",
+      "valor_total_reais": 500000000.0,
+      "data_processo": "2026-12-18",
+      "data_liquidacao_doc": null,
+      "data_vencimento_doc": "2031-12-22",
+      "possui_book": 0,
+      "resumo_oferta": "OFERTA PÚBLICA DE DISTRIBUIÇÃO DOS CERTIFICADOS DE RECEBÍVEIS IMOBILIÁRIOS, DA 652ª (SEISCENTÉSIMA QUINQUAGÉSIMA SEGUNDA) EMISSÃO, EM CLASSE ÚNICA, EM SÉRIE ÚNICA, DA OPEA SECURITIZADORA S.A., LASTREADOS EM CRÉDITOS IMOBILIÁRIOS DEVIDOS PELA IGUATEMI S.A.",
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29215_46594",
+          "descricao_serie": "Série Única",
+          "volume_serie_reais": 500000000.0,
+          "quantidade_ativos": 500000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "",
+          "taxa_remuneracao_final": "",
+          "data_emissao": "2026-12-21",
+          "data_vencimento": "2031-12-22",
+          "forma_amortizacao": "O Valor Nominal Unitário dos CRI será amortizado em uma única parcela, qual seja, na Data de Vencimento dos CRI, no valor correspondente a 100,0000% (cem por cento) do Valor Nominal Unitário dos CRI",
+          "subordinacao": null,
+          "avaliacao_risco": null,
+          "isin": "BRRBRACIR655",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Lâmina",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/960092ad-5ca2-4343-9425-e86ba6e73ef6"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/67f2f194-5715-42f3-a5f2-36c9e7257a61"
+        },
+        {
+          "nome_documento": "Prospecto Definitivo",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/7808a2d3-c83f-4896-bbe5-ce6ab46c0d1c"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "29100",
       "numero_processo": "SRE/4137/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/811;CVM/SRE/AUT/CRI/PRI/2026/812;CVM/SRE/AUT/CRI/PRI/2026/813",
@@ -17126,68 +17191,6 @@
         "ticker": "CENI02DZ30",
         "isin": "BRLSECCRI839"
       }
-    },
-    {
-      "id_requerimento": "29215",
-      "numero_processo": "SRE/4163/2026",
-      "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/823",
-      "tipo_ativo": "CRI",
-      "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "OPEA SECURITIZADORA S.A.",
-      "cnpj_emissor": "02773542000122",
-      "nome_devedor_real": "IGUATEMI S.A.",
-      "cnpj_devedor_real": "60.543.816/0001-93",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "XP INVESTIMENTOS CCTVM S.A.",
-      "cnpj_coordenador_lider": "02332886000104",
-      "valor_total_reais": 500000000.0,
-      "data_processo": "2026-12-18",
-      "data_liquidacao_doc": null,
-      "data_vencimento_doc": "2031-12-22",
-      "possui_book": 0,
-      "resumo_oferta": "OFERTA PÚBLICA DE DISTRIBUIÇÃO DOS CERTIFICADOS DE RECEBÍVEIS IMOBILIÁRIOS, DA 652ª (SEISCENTÉSIMA QUINQUAGÉSIMA SEGUNDA) EMISSÃO, EM CLASSE ÚNICA, EM SÉRIE ÚNICA, DA OPEA SECURITIZADORA S.A., LASTREADOS EM CRÉDITOS IMOBILIÁRIOS DEVIDOS PELA IGUATEMI S.A.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29215_46594",
-          "descricao_serie": "Série Única",
-          "volume_serie_reais": 500000000.0,
-          "quantidade_ativos": 500000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "",
-          "taxa_remuneracao_final": "",
-          "data_emissao": "2026-12-21",
-          "data_vencimento": "2031-12-22",
-          "forma_amortizacao": "O Valor Nominal Unitário dos CRI será amortizado em uma única parcela, qual seja, na Data de Vencimento dos CRI, no valor correspondente a 100,0000% (cem por cento) do Valor Nominal Unitário dos CRI",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": "BRRBRACIR655",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Lâmina",
-          "data_publicacao": "2026-12-18",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/960092ad-5ca2-4343-9425-e86ba6e73ef6"
-        },
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-18",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/67f2f194-5715-42f3-a5f2-36c9e7257a61"
-        },
-        {
-          "nome_documento": "Prospecto Definitivo",
-          "data_publicacao": "2026-12-18",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/7808a2d3-c83f-4896-bbe5-ce6ab46c0d1c"
-        }
-      ],
-      "ativo_secundario": null
     },
     {
       "id_requerimento": "29143",
@@ -18975,6 +18978,86 @@
       "ativo_secundario": null
     },
     {
+      "id_requerimento": "29115",
+      "numero_processo": "SRE/4055/2026",
+      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/208;CVM/SRE/AUT/CRA/PRI/2026/209",
+      "tipo_ativo": "CRA",
+      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "B.SEC Companhia de Securitização",
+      "cnpj_emissor": "03767538000114",
+      "nome_devedor_real": "OURO SAFRA S.A.",
+      "cnpj_devedor_real": "07.191.228/0001-55",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "B.SEC Companhia de Securitização",
+      "cnpj_coordenador_lider": "03767538000114",
+      "valor_total_reais": 120000000.0,
+      "data_processo": "2026-12-15",
+      "data_liquidacao_doc": "2026-12-28",
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": null,
+      "matched_ticker": null,
+      "matched_isin": null,
+      "series": [
+        {
+          "id_serie": "29115_46455",
+          "descricao_serie": "cra",
+          "volume_serie_reais": 72000000.0,
+          "quantidade_ativos": 48000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "100% CDI",
+          "taxa_remuneracao_final": "100% CDI",
+          "data_emissao": "2026-12-18",
+          "data_vencimento": "2030-12-09",
+          "forma_amortizacao": "Bullet",
+          "subordinacao": "Senior",
+          "avaliacao_risco": null,
+          "isin": "BRBSCSCRA068",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "29115_46456",
+          "descricao_serie": "cra",
+          "volume_serie_reais": 72000000.0,
+          "quantidade_ativos": 72000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "CDI + 2,20%",
+          "taxa_remuneracao_final": "CDI + 2,20%",
+          "data_emissao": "2026-12-18",
+          "data_vencimento": "2033-12-15",
+          "forma_amortizacao": "Bullet",
+          "subordinacao": "Subordinada",
+          "avaliacao_risco": null,
+          "isin": "BRBSCSCRA076",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-24",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9cf9b7d7-09d8-4dc7-aaae-c901a36dd3d2"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-17",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/d68f4642-4dce-4b0d-b5c6-9cb429cd83a9"
+        },
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-15",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/f010ba91-8ab5-432f-b5a7-540b9e36d6dd"
+        }
+      ],
+      "ativo_secundario": null
+    },
+    {
       "id_requerimento": "29124",
       "numero_processo": "SRE/4068/2026",
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/826;CVM/SRE/AUT/CRI/PRI/2026/827;CVM/SRE/AUT/CRI/PRI/2026/828",
@@ -19496,86 +19579,6 @@
           "nome_documento": "Aviso ao Mercado",
           "data_publicacao": "2026-12-15",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/010d0516-961b-4cde-b248-d07a0ab374b6"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "29115",
-      "numero_processo": "SRE/4055/2026",
-      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/208;CVM/SRE/AUT/CRA/PRI/2026/209",
-      "tipo_ativo": "CRA",
-      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "B.SEC Companhia de Securitização",
-      "cnpj_emissor": "03767538000114",
-      "nome_devedor_real": "OURO SAFRA S.A.",
-      "cnpj_devedor_real": "07.191.228/0001-55",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "B.SEC Companhia de Securitização",
-      "cnpj_coordenador_lider": "03767538000114",
-      "valor_total_reais": 120000000.0,
-      "data_processo": "2026-12-15",
-      "data_liquidacao_doc": "2026-12-28",
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": null,
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "29115_46455",
-          "descricao_serie": "cra",
-          "volume_serie_reais": 72000000.0,
-          "quantidade_ativos": 48000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "100% CDI",
-          "taxa_remuneracao_final": "100% CDI",
-          "data_emissao": "2026-12-18",
-          "data_vencimento": "2030-12-09",
-          "forma_amortizacao": "Bullet",
-          "subordinacao": "Senior",
-          "avaliacao_risco": null,
-          "isin": "BRBSCSCRA068",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "29115_46456",
-          "descricao_serie": "cra",
-          "volume_serie_reais": 72000000.0,
-          "quantidade_ativos": 72000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "CDI + 2,20%",
-          "taxa_remuneracao_final": "CDI + 2,20%",
-          "data_emissao": "2026-12-18",
-          "data_vencimento": "2033-12-15",
-          "forma_amortizacao": "Bullet",
-          "subordinacao": "Subordinada",
-          "avaliacao_risco": null,
-          "isin": "BRBSCSCRA076",
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-24",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/9cf9b7d7-09d8-4dc7-aaae-c901a36dd3d2"
-        },
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-12-17",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/d68f4642-4dce-4b0d-b5c6-9cb429cd83a9"
-        },
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-12-15",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/f010ba91-8ab5-432f-b5a7-540b9e36d6dd"
         }
       ],
       "ativo_secundario": null
@@ -22621,6 +22624,125 @@
       }
     },
     {
+      "id_requerimento": "28915",
+      "numero_processo": "SRE/3894/2026",
+      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/180;CVM/SRE/AUT/CRA/PRI/2026/181;CVM/SRE/AUT/CRA/PRI/2026/182;CVM/SRE/AUT/CRA/PRI/2026/183",
+      "tipo_ativo": "CRA",
+      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
+      "cnpj_emissor": "10753164000143",
+      "nome_devedor_real": "Carteira Pulverizada",
+      "cnpj_devedor_real": null,
+      "lastro_pulverizado": 1,
+      "nome_coordenador_lider": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
+      "cnpj_coordenador_lider": "10753164000143",
+      "valor_total_reais": 100000000.0,
+      "data_processo": "2026-12-02",
+      "data_liquidacao_doc": "2026-12-11",
+      "data_vencimento_doc": "2032-06-01",
+      "possui_book": 0,
+      "resumo_oferta": null,
+      "matched_ticker": "CRA026008N6",
+      "matched_isin": "BRECOACRAO01",
+      "series": [
+        {
+          "id_serie": "28915_46176",
+          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
+          "volume_serie_reais": 100000000.0,
+          "quantidade_ativos": 70000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "110% CDI",
+          "taxa_remuneracao_final": "110% CDI",
+          "data_emissao": "2026-12-01",
+          "data_vencimento": "2032-06-21",
+          "forma_amortizacao": "Bullet",
+          "subordinacao": "Os CRA Seniores não terão qualquer tipo de prioridade entre si. Os CRA Seniores terão prioridade sobre os CRA Subordinados Mezanino A, os CRA Subordinados Mezanino B e os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Seniores; (ii) nos pagamentos da Amortização Extraordinária e/ou do Resgate Antecipado dos CRA Seniores, conforme o caso; (iii) no pagamento do Valor Nominal Unitário dos CRA Seniores na Data de Vencimento dos CRA; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares",
+          "avaliacao_risco": null,
+          "isin": "BRECOACRAO01",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "28915_46177",
+          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
+          "volume_serie_reais": 100000000.0,
+          "quantidade_ativos": 10000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "100% CDI + 6,0000%",
+          "taxa_remuneracao_final": "100% CDI + 6,0000%",
+          "data_emissao": "2026-12-01",
+          "data_vencimento": "2032-06-21",
+          "forma_amortizacao": "Bullet",
+          "subordinacao": "Os CRA Subordinados Mezanino A terão prioridade sobre os CRA Subordinados Mezanino B e os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Subordinados Mezanino A; (ii) pagamentos de Amortização Extraordinária e/ou Resgate Antecipado dos CRA Subordinados Mezanino A; (iii) no pagamento do Valor Nominal Unitário dos CRA Subordinados Mezanino A na Data de Vencimento; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares de CRA Subordinados Mezanino A.",
+          "avaliacao_risco": null,
+          "isin": "BRECOACRAO19",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "28915_46178",
+          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
+          "volume_serie_reais": 100000000.0,
+          "quantidade_ativos": 10000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "100% CDI + 10,0000%",
+          "taxa_remuneracao_final": "100% CDI + 10,0000%",
+          "data_emissao": "2026-12-01",
+          "data_vencimento": "2032-06-21",
+          "forma_amortizacao": "Bullet",
+          "subordinacao": "Os CRA Subordinados Mezanino B terão prioridade sobre os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Subordinados Mezanino B; (ii) pagamentos de Amortização Extraordinária e/ou Resgate Antecipado dos CRA Subordinados Mezanino B; (iii) no pagamento do Valor Nominal Unitário dos CRA Subordinados Mezanino B na Data de Vencimento; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares de CRA Subordinados Mezanino B.",
+          "avaliacao_risco": null,
+          "isin": "BRECOACRAO27",
+          "matched_ticker": null,
+          "incentivada": 0
+        },
+        {
+          "id_serie": "28915_46179",
+          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
+          "volume_serie_reais": 100000000.0,
+          "quantidade_ativos": 10000.0,
+          "pu_nominal": 1000.0,
+          "book_taxa": "",
+          "taxa_remuneracao_maxima": "100% CDI + 12,0000%",
+          "taxa_remuneracao_final": "100% CDI + 12,0000%",
+          "data_emissao": "2026-12-01",
+          "data_vencimento": "2032-06-21",
+          "forma_amortizacao": "Bullet",
+          "subordinacao": "Os CRA Subordinados Júnior subordinam-se aos CRA Seniores, aos CRA Subordinados Mezanino A e aos CRA Subordinados Mezanino B para todos os fins e efeitos de direito, incluindo, sem limitação, com relação às hipóteses de pagamento de Amortização Extraordinária e/ou Resgate Antecipado dos CRA, conforme o caso, pagamento da Remuneração dos CRA, pagamento do Valor Nominal Unitário dos CRA na Data de Vencimento dos CRA, e/ou de liquidação do Patrimônio Separado.",
+          "avaliacao_risco": null,
+          "isin": "BRECOACRAO35",
+          "matched_ticker": null,
+          "incentivada": 0
+        }
+      ],
+      "cronograma": [],
+      "documentos": [
+        {
+          "nome_documento": "Prospecto Definitivo",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/19de70e4-f5c9-4356-a309-1eea6b2453bc"
+        },
+        {
+          "nome_documento": "Lâmina",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/650b0b2e-83cc-46b9-9249-70a10f2e8c59"
+        },
+        {
+          "nome_documento": "Anúncio de Início da Distribuição",
+          "data_publicacao": "2026-12-10",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/f51e2536-4b35-475f-9740-02fa082cbc7d"
+        }
+      ],
+      "ativo_secundario": {
+        "ticker": "CRA026008N6",
+        "isin": "BRECOACRAO01"
+      }
+    },
+    {
       "id_requerimento": "28925",
       "numero_processo": "SRE/3895/2026",
       "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/583",
@@ -22936,97 +23058,43 @@
       "ativo_secundario": null
     },
     {
-      "id_requerimento": "28915",
-      "numero_processo": "SRE/3894/2026",
-      "numero_registro": "CVM/SRE/AUT/CRA/PRI/2026/180;CVM/SRE/AUT/CRA/PRI/2026/181;CVM/SRE/AUT/CRA/PRI/2026/182;CVM/SRE/AUT/CRA/PRI/2026/183",
-      "tipo_ativo": "CRA",
-      "nome_valor_mobiliario": "Certificados de Recebíveis do Agronegócio",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
-      "cnpj_emissor": "10753164000143",
-      "nome_devedor_real": "Carteira Pulverizada",
-      "cnpj_devedor_real": null,
-      "lastro_pulverizado": 1,
-      "nome_coordenador_lider": "ECO. SEC. DTOS. CREDIT. AGRONEGÓCIOS S/A",
-      "cnpj_coordenador_lider": "10753164000143",
-      "valor_total_reais": 100000000.0,
+      "id_requerimento": "28889",
+      "numero_processo": "SRE/3875/2026",
+      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/605",
+      "tipo_ativo": "DEB",
+      "nome_valor_mobiliario": "Debêntures",
+      "status_oferta": "Oferta Encerrada",
+      "nome_emissor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
+      "cnpj_emissor": "55687227000149",
+      "nome_devedor_real": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
+      "cnpj_devedor_real": "55.687.227/0001-49",
+      "lastro_pulverizado": 0,
+      "nome_coordenador_lider": "BANCO BRADESCO BBI S.A.",
+      "cnpj_coordenador_lider": "06271464000119",
+      "valor_total_reais": 1800000000.0,
       "data_processo": "2026-12-02",
-      "data_liquidacao_doc": "2026-12-11",
-      "data_vencimento_doc": "2032-06-01",
-      "possui_book": 0,
-      "resumo_oferta": null,
-      "matched_ticker": "CRA026008N6",
-      "matched_isin": "BRECOACRAO01",
+      "data_liquidacao_doc": "2026-12-30",
+      "data_vencimento_doc": null,
+      "possui_book": 1,
+      "resumo_oferta": "3ª (TERCEIRA) EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS EM AÇÕES, DA ESPÉCIE COM GARANTIA REAL, COM GARANTIA FIDEJUSSÓRIA ADICIONAL, EM SÉRIE ÚNICA, PARA DISTRIBUIÇÃO PÚBLICA, SOB O RITO DE REGISTRO AUTOMÁTICO DE DISTRIBUIÇÃO, DA BRASIL HIDRO PARTICIPAÇÕES S.A.",
+      "matched_ticker": null,
+      "matched_isin": null,
       "series": [
         {
-          "id_serie": "28915_46176",
-          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
-          "volume_serie_reais": 100000000.0,
-          "quantidade_ativos": 70000.0,
+          "id_serie": "28889_46149",
+          "descricao_serie": "Debêntures Simples",
+          "volume_serie_reais": 1800000000.0,
+          "quantidade_ativos": 1800000.0,
           "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "110% CDI",
-          "taxa_remuneracao_final": "110% CDI",
-          "data_emissao": "2026-12-01",
-          "data_vencimento": "2032-06-21",
-          "forma_amortizacao": "Bullet",
-          "subordinacao": "Os CRA Seniores não terão qualquer tipo de prioridade entre si. Os CRA Seniores terão prioridade sobre os CRA Subordinados Mezanino A, os CRA Subordinados Mezanino B e os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Seniores; (ii) nos pagamentos da Amortização Extraordinária e/ou do Resgate Antecipado dos CRA Seniores, conforme o caso; (iii) no pagamento do Valor Nominal Unitário dos CRA Seniores na Data de Vencimento dos CRA; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares",
+          "book_taxa": "CDI + 1,15%",
+          "taxa_remuneracao_maxima": "CDI + 1,15%",
+          "taxa_remuneracao_final": "CDI + 1,15%",
+          "data_emissao": "2026-12-15",
+          "data_vencimento": "2035-12-15",
+          "forma_amortizacao": "O saldo do Valor Nominal Unitário será amortizado pela Emissora trimestralmente, em 35 (trinta e cinco) parcelas, devidas sempre nos dias 15 (quinze) dos meses de março, junho, setembro e dezembro de cada ano, a partir do 6º (sexto) mês (inclusive) contado da Data de Emissão, sendo o primeiro pagamento realizado em 15 de junho de 2027 e o último na Data de Vencimento das Debêntures, de acordo com as datas e percentuais previstos na tabela constante do Anexo I a esta Escritura de Emissão",
+          "subordinacao": null,
           "avaliacao_risco": null,
-          "isin": "BRECOACRAO01",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "28915_46177",
-          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
-          "volume_serie_reais": 100000000.0,
-          "quantidade_ativos": 10000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "100% CDI + 6,0000%",
-          "taxa_remuneracao_final": "100% CDI + 6,0000%",
-          "data_emissao": "2026-12-01",
-          "data_vencimento": "2032-06-21",
-          "forma_amortizacao": "Bullet",
-          "subordinacao": "Os CRA Subordinados Mezanino A terão prioridade sobre os CRA Subordinados Mezanino B e os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Subordinados Mezanino A; (ii) pagamentos de Amortização Extraordinária e/ou Resgate Antecipado dos CRA Subordinados Mezanino A; (iii) no pagamento do Valor Nominal Unitário dos CRA Subordinados Mezanino A na Data de Vencimento; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares de CRA Subordinados Mezanino A.",
-          "avaliacao_risco": null,
-          "isin": "BRECOACRAO19",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "28915_46178",
-          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
-          "volume_serie_reais": 100000000.0,
-          "quantidade_ativos": 10000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "100% CDI + 10,0000%",
-          "taxa_remuneracao_final": "100% CDI + 10,0000%",
-          "data_emissao": "2026-12-01",
-          "data_vencimento": "2032-06-21",
-          "forma_amortizacao": "Bullet",
-          "subordinacao": "Os CRA Subordinados Mezanino B terão prioridade sobre os CRA Subordinados Júnior (i) no recebimento da Remuneração dos CRA Subordinados Mezanino B; (ii) pagamentos de Amortização Extraordinária e/ou Resgate Antecipado dos CRA Subordinados Mezanino B; (iii) no pagamento do Valor Nominal Unitário dos CRA Subordinados Mezanino B na Data de Vencimento; e (iv) na hipótese de liquidação do Patrimônio Separado, não havendo qualquer tipo de preferência, prioridade ou subordinação entre os Titulares de CRA Subordinados Mezanino B.",
-          "avaliacao_risco": null,
-          "isin": "BRECOACRAO27",
-          "matched_ticker": null,
-          "incentivada": 0
-        },
-        {
-          "id_serie": "28915_46179",
-          "descricao_serie": "CERTIFICADO DE RECEBÍVEIS DO AGRONEGÓCIO",
-          "volume_serie_reais": 100000000.0,
-          "quantidade_ativos": 10000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "",
-          "taxa_remuneracao_maxima": "100% CDI + 12,0000%",
-          "taxa_remuneracao_final": "100% CDI + 12,0000%",
-          "data_emissao": "2026-12-01",
-          "data_vencimento": "2032-06-21",
-          "forma_amortizacao": "Bullet",
-          "subordinacao": "Os CRA Subordinados Júnior subordinam-se aos CRA Seniores, aos CRA Subordinados Mezanino A e aos CRA Subordinados Mezanino B para todos os fins e efeitos de direito, incluindo, sem limitação, com relação às hipóteses de pagamento de Amortização Extraordinária e/ou Resgate Antecipado dos CRA, conforme o caso, pagamento da Remuneração dos CRA, pagamento do Valor Nominal Unitário dos CRA na Data de Vencimento dos CRA, e/ou de liquidação do Patrimônio Separado.",
-          "avaliacao_risco": null,
-          "isin": "BRECOACRAO35",
+          "isin": null,
           "matched_ticker": null,
           "incentivada": 0
         }
@@ -23034,25 +23102,22 @@
       "cronograma": [],
       "documentos": [
         {
-          "nome_documento": "Prospecto Definitivo",
-          "data_publicacao": "2026-12-10",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/19de70e4-f5c9-4356-a309-1eea6b2453bc"
-        },
-        {
-          "nome_documento": "Lâmina",
-          "data_publicacao": "2026-12-10",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/650b0b2e-83cc-46b9-9249-70a10f2e8c59"
-        },
-        {
           "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-10",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/f51e2536-4b35-475f-9740-02fa082cbc7d"
+          "data_publicacao": "2026-12-29",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/6f88417e-edc6-40db-99a5-2670217aad99"
+        },
+        {
+          "nome_documento": "Comunicado ao Mercado",
+          "data_publicacao": "2026-12-18",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
+        },
+        {
+          "nome_documento": "Aviso ao Mercado",
+          "data_publicacao": "2026-12-02",
+          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb"
         }
       ],
-      "ativo_secundario": {
-        "ticker": "CRA026008N6",
-        "isin": "BRECOACRAO01"
-      }
+      "ativo_secundario": null
     },
     {
       "id_requerimento": "28849",
@@ -23207,68 +23272,6 @@
           "nome_documento": "Anúncio de Início da Distribuição",
           "data_publicacao": "2026-12-02",
           "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/72a3be26-cf47-4c5f-9247-027884d42c0a"
-        }
-      ],
-      "ativo_secundario": null
-    },
-    {
-      "id_requerimento": "28889",
-      "numero_processo": "SRE/3875/2026",
-      "numero_registro": "CVM/SRE/AUT/DEB/PRI/2026/605",
-      "tipo_ativo": "DEB",
-      "nome_valor_mobiliario": "Debêntures",
-      "status_oferta": "Registro Concedido",
-      "nome_emissor": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
-      "cnpj_emissor": "55687227000149",
-      "nome_devedor_real": "EDF BRASIL HIDRO PARTICIPACOES S.A.",
-      "cnpj_devedor_real": "55.687.227/0001-49",
-      "lastro_pulverizado": 0,
-      "nome_coordenador_lider": "BANCO BRADESCO BBI S.A.",
-      "cnpj_coordenador_lider": "06271464000119",
-      "valor_total_reais": 1800000000.0,
-      "data_processo": "2026-12-02",
-      "data_liquidacao_doc": "2026-12-30",
-      "data_vencimento_doc": null,
-      "possui_book": 1,
-      "resumo_oferta": "3ª (TERCEIRA) EMISSÃO DE DEBÊNTURES SIMPLES, NÃO CONVERSÍVEIS EM AÇÕES, DA ESPÉCIE COM GARANTIA REAL, COM GARANTIA FIDEJUSSÓRIA ADICIONAL, EM SÉRIE ÚNICA, PARA DISTRIBUIÇÃO PÚBLICA, SOB O RITO DE REGISTRO AUTOMÁTICO DE DISTRIBUIÇÃO, DA BRASIL HIDRO PARTICIPAÇÕES S.A.",
-      "matched_ticker": null,
-      "matched_isin": null,
-      "series": [
-        {
-          "id_serie": "28889_46149",
-          "descricao_serie": "Debêntures Simples",
-          "volume_serie_reais": 1800000000.0,
-          "quantidade_ativos": 1800000.0,
-          "pu_nominal": 1000.0,
-          "book_taxa": "CDI + 1,15%",
-          "taxa_remuneracao_maxima": "CDI + 1,15%",
-          "taxa_remuneracao_final": "CDI + 1,15%",
-          "data_emissao": "2026-12-15",
-          "data_vencimento": "2035-12-15",
-          "forma_amortizacao": "O saldo do Valor Nominal Unitário será amortizado pela Emissora trimestralmente, em 35 (trinta e cinco) parcelas, devidas sempre nos dias 15 (quinze) dos meses de março, junho, setembro e dezembro de cada ano, a partir do 6º (sexto) mês (inclusive) contado da Data de Emissão, sendo o primeiro pagamento realizado em 15 de junho de 2027 e o último na Data de Vencimento das Debêntures, de acordo com as datas e percentuais previstos na tabela constante do Anexo I a esta Escritura de Emissão",
-          "subordinacao": null,
-          "avaliacao_risco": null,
-          "isin": null,
-          "matched_ticker": null,
-          "incentivada": 0
-        }
-      ],
-      "cronograma": [],
-      "documentos": [
-        {
-          "nome_documento": "Anúncio de Início da Distribuição",
-          "data_publicacao": "2026-12-29",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/6f88417e-edc6-40db-99a5-2670217aad99"
-        },
-        {
-          "nome_documento": "Comunicado ao Mercado",
-          "data_publicacao": "2026-12-18",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/801da854-db03-4e21-ae24-3f2a65827ce1"
-        },
-        {
-          "nome_documento": "Aviso ao Mercado",
-          "data_publicacao": "2026-12-02",
-          "url_download": "https://web.cvm.gov.br/sre-publico-cvm/rest/download/431d6450-1d0c-4166-b385-2e5d42c47eeb"
         }
       ],
       "ativo_secundario": null
@@ -24451,7 +24454,7 @@
       "numero_registro": "CVM/SRE/AUT/CRI/PRI/2026/738",
       "tipo_ativo": "CRI",
       "nome_valor_mobiliario": "Certificados de Recebíveis Imobiliários",
-      "status_oferta": "Registro Concedido",
+      "status_oferta": "Oferta Encerrada",
       "nome_emissor": "ÉXES SECURITIZADORA S.A.",
       "cnpj_emissor": "55085811000124",
       "nome_devedor_real": "MAHAL FLATS SPE LTDA.",
